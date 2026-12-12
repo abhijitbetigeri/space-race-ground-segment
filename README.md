@@ -37,11 +37,13 @@ All components share one SQLite database. Control decisions are made only from p
 | `tools/lint_vm.py` | Static linter for the onboard Python subset |
 | `flight_sw/ascent_v1.py` | Ascent guidance program |
 | `flight_sw/site_fdir_v2.py` | Station fault detection, isolation and recovery program |
+| `flight_sw/site_carrier_v1.py` | Controller for a fuelled upper stage waiting in a staging orbit |
 | `ground_segment/ingestor.py` | Stream ingestor with cursor tracking and HTTP backfill |
 | `ground_segment/db.py`, `schema.sql` | Storage schema and query helpers |
 | `ground_segment/client.py` | API client with retry policy per endpoint |
 | `ground_segment/campaign.py` | Launch campaign state machine and launch gate |
 | `ground_segment/reinvest.py` | Reinvestment loop with stop rules |
+| `ground_segment/geo_reinvest.py` | Two-leg mission loop for geostationary stations, with credit repayment when a new station cannot repay itself |
 | `ground_segment/status.py` | Read-only `GET /status` endpoint |
 | `ground_segment/dashboard.py` | Operations dashboard: one page and a JSON endpoint over the SQLite store |
 
@@ -91,6 +93,19 @@ SKIPPED     HELD        FAILED
 
 The reinvestment loop starts a new campaign when cash exceeds a reserve plus one launch cost, and stops when measured payout per station falls below a threshold or the remaining ticks cannot repay a launch.
 
+## Two-leg transfer to geostationary orbit
+
+The upper stage reaches low orbit with about 20 t of propellant and a 7.8 t station kit; the Lambert transfer to `geo_ring` needs about 31 t. `geo_reinvest.py` closes the gap by staging propellant at `leo_equatorial`:
+
+1. **Ascent.** Launch due east (azimuth 90°) from an equatorial pad, which leaves a 0.5° plane change to the staging shell.
+2. **Top-up.** Either a ship-to-ship transfer from a tanker launched in the same tick, or a refuel from propellant an earlier tanker carried as cargo.
+3. **Transfer.** `launch_transit` to `geo_ring` with a 5.27 h time of flight. Observed: Δv 3,867 m/s, 31 to 32 t of propellant.
+4. **Deploy.** Deploy the kit, bind the station controller, and scrap the spent stage.
+
+One tanker supports two carriers: its remaining tank propellant tops up the first, and its 13.5 t of cargo propellant stays at the node for the second. Each step is confirmed from stream receipts or events before the next is sent, and the loop stops at the first failed step.
+
+When the measured payout no longer justifies another station, the loop uses idle cash to repay the credit line, since interest accrues every tick.
+
 ## Running
 
 ```bash
@@ -126,13 +141,16 @@ Twin against one server qualification run, 12 t payload, nominal dispersions:
 | Cutoff | 547.5 s | 547.0 s |
 | Upper-stage propellant remaining | 16.63 t | 16.78 t |
 
-The dispersion sweep passes 342 of 342 flights, including payloads up to 13.5 t, stage dry mass ±15%, thrust ±3% and winds up to 41 m/s. Eight live ascents with payloads from 2.6 t to 9.9 t all reached orbit.
+The dispersion sweep passes 342 of 342 flights, including payloads up to 13.5 t, stage dry mass ±15%, thrust ±3% and winds up to 41 m/s. Fourteen live ascents with payloads from 0 t to 13.5 t all reached orbit, and three transfers from low orbit to geostationary orbit completed.
 
 ## Operational notes
 
+- **Verify before irreversible steps.** Do not put a scrap in the same batch as a transfer it depends on; a failed transfer does not stop the scrap.
+- **Fuelled stages need their own controller.** `site_fdir_v2` commands more cryocooler power than a stage radiator can reject; use `site_carrier_v1` while a stage holds propellant.
 - **Spent upper stages** remain live assemblies in orbit. Left alone they overheat, decay into wrecks and add debris to the orbital node. Scrap or vent them in the same batch as deployment.
 - **Debris** damages every assembly at a node. At 20 to 60 t of debris, station health fell by about 0.5% per tick.
-- **Robotic repair** restores 25% health per action and needs co-located structural parts, plus avionics when health is low.
+- **Robotic repair** restores 25% health per action and needs co-located structural parts, plus avionics when health is low, and a fabricator, shipyard core or mobile frame at the same node.
+- **Payout falls as world supply grows.** Measure revenue per station before each new mission.
 - **Flare load shedding** to 15% duty reduces revenue in proportion for the duration of the flare.
 - **Blueprint limits.** A station with one solar power transmitter can be built on Earth; a second transmitter makes the blueprint shipyard-only.
 - **Stream cursor.** Never request `after_seq` above `latest_seq`; the server renumbers the retained window.
@@ -140,5 +158,5 @@ The dispersion sweep passes 342 of 342 flights, including payloads up to 13.5 t,
 ## Limitations
 
 - Ascent only: no booster recovery, reentry, powered descent or docking programs.
-- No ephemeris propagator or transfer solver; operations are limited to direct ascent into Earth orbital shells.
+- No ephemeris propagator or transfer solver; the geostationary transfer uses a fixed time of flight and relies on the server accepting it.
 - The twin models ascent flight only, not station thermal or power behaviour.
