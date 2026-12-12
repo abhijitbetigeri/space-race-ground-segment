@@ -55,12 +55,21 @@ def snapshot() -> dict:
         "SELECT tick, ok, summary FROM action_receipts ORDER BY tick DESC, seq DESC LIMIT 10")]
     events = [{"tick": e.get("tick"), "severity": e.get("severity"), "message": str(e.get("message"))[:150]}
               for e in db.events_since(max(0, tick - 300))][-6:][::-1]
+    history: dict[str, dict] = {}
+    for t, pj in conn.execute("SELECT tick, payload_json FROM stream_packets WHERE kind='telemetry_pulse' ORDER BY tick"):
+        for a in json.loads(pj).get("assemblies", []):
+            label = a.get("label") or ""
+            if label.startswith("beam") or label.startswith("yard"):
+                h = history.setdefault(label, {"label": label, "first_tick": t})
+                h["last_tick"] = t
+    for h in history.values():
+        h["lost"] = h["last_tick"] < tick - 5
     recent = [d for _, d in series[-20:]]
     epoch, last_seq = db.cursor()
     return {
         "tick": tick, "cash": last.get("cash"), "revenue_total": last.get("beamed_power_revenue_usd"),
         "rev_per_tick": round(sum(recent) / len(recent), 1) if recent else None,
-        "score": _score(), "stations": stations, "campaigns": camps, "receipts": receipts, "events": events,
+        "score": _score(), "stations": stations, "station_history": list(history.values()), "campaigns": camps, "receipts": receipts, "events": events,
         "series": series, "stream": {"epoch": epoch, "last_seq": last_seq,
                                      "packets": conn.execute("SELECT COUNT(*) FROM stream_packets").fetchone()[0]},
     }
@@ -120,11 +129,13 @@ function draw(){const svg=$('chart'),W=svg.clientWidth,H=230,l=46,r=10,t=8,b=24;
  svg.onmouseleave=()=>{$('tip').style.display='none';$('ch').setAttribute('visibility','hidden');$('cd').setAttribute('visibility','hidden')}}
 async function tick(){let d;try{d=await (await fetch('/api')).json()}catch(e){$('sub').textContent='dashboard server not reachable';return}
  const st=d.stations.filter(s=>s.health!=null),alive=st.filter(s=>s.health>.05).length;
+ const hist=d.station_history||(window.SNAPSHOT&&window.SNAPSHOT.station_history)||[];
  $('sub').textContent=`stream epoch ${d.stream.epoch} · last seq ${d.stream.last_seq} · ${d.stream.packets.toLocaleString()} packets stored`;
- $('tiles').innerHTML=[['Tick',d.tick.toLocaleString()],['Cash',usd(d.cash)],['Net economic value',usd(d.score.net_economic_value)],['Revenue per tick',usd(d.rev_per_tick)],['Stations alive',alive+' of '+st.length]]
+ $('tiles').innerHTML=[['Tick',d.tick.toLocaleString()],['Cash',usd(d.cash)],['Net economic value',usd(d.score.net_economic_value)],['Revenue per tick',usd(d.rev_per_tick)],['Stations alive',alive+' of '+Math.max(st.length,hist.length)]]
   .map(([k,v])=>`<div class="card tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
  $('stations').innerHTML='<tr><th>Station</th><th>Health</th><th>Status</th><th class="n">Bus K</th><th>Link</th></tr>'+d.stations.map(s=>{const [lab,col,ic]=status(s.health);
   return `<tr><td>${esc(s.label)}</td><td><span class="bar"><i style="width:${Math.round((s.health||0)*100)}%;background:${col}"></i></span>${s.health==null?'–':Math.round(s.health*100)+'%'}</td><td class="st"><span style="color:${col}">${ic}</span> ${lab}</td><td class="n">${s.temp_k==null?'–':Math.round(s.temp_k)}</td><td>${esc((s.link||'–').replace(/_/g,' '))}</td></tr>`}).join('');
+ if(!d.stations.length&&hist.length){$('stations').innerHTML='<tr><th>Station</th><th class="n">Deployed</th><th class="n">Lost</th><th>Status</th></tr>'+hist.map(h=>`<tr><td>${esc(h.label)}</td><td class="n">tick ${h.first_tick}</td><td class="n">tick ${h.last_tick}</td><td class="st"><span style="color:var(--critical)">✕</span> Lost to debris</td></tr>`).join('')}
  $('camps').innerHTML='<tr><th>Campaign</th><th>State</th><th>Station</th></tr>'+d.campaigns.map(c=>`<tr><td>${esc(c.id)}</td><td>${esc(c.state)}</td><td>${esc(c.station||'–')}</td></tr>`).join('');
  $('receipts').innerHTML=d.receipts.map(r=>`<div><b>${r.tick}</b> ${r.ok?'ok':'<b>REJECTED</b>'} · ${esc(r.summary)}</div>`).join('')||'none';
  $('events').innerHTML=d.events.map(e=>`<div><b>${e.tick}</b> ${esc(e.severity||'')} · ${esc(e.message)}</div>`).join('')||'none';
