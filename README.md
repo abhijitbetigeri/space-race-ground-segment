@@ -43,6 +43,7 @@ All components share one SQLite database. Control decisions are made only from p
 | `ground_segment/campaign.py` | Launch campaign state machine and launch gate |
 | `ground_segment/reinvest.py` | Reinvestment loop with stop rules |
 | `ground_segment/status.py` | Read-only `GET /status` endpoint |
+| `ground_segment/dashboard.py` | Operations dashboard: one page and a JSON endpoint over the SQLite store |
 
 ## Flight twin
 
@@ -99,6 +100,7 @@ cp .env.example .env                               # set SPACERACE_API_URL and S
 
 .venv/bin/python -m ground_segment.ingestor &      # stream -> data/ground_segment.db
 .venv/bin/python -m ground_segment.status &        # http://127.0.0.1:8080/status
+.venv/bin/python -m ground_segment.dashboard &     # http://127.0.0.1:8081/
 .venv/bin/python tools/lint_vm.py flight_sw/ascent_v1.py step
 .venv/bin/python tools/sweep.py                    # exit code 0 only if every flight reaches orbit
 .venv/bin/python -m ground_segment.campaign c1     # run one campaign
