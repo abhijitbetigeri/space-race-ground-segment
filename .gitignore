@@ -10,3 +10,6 @@ data/
 site-docs/
 spacerace-docs/
 deploy/
+docs-v2/
+replay/out/cache/
+rules/build/

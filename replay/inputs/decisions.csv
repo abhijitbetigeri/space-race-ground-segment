@@ -1,0 +1,45 @@
+# Our own decisions during the match, from action receipts seen in the operator session. cash_usd is spend (negative) or proceeds (positive).
+# kind: probe|stand|buy|build|launch|deploy|scrap|repair|borrow|repay|transfer|lost
+tick,phase,kind,item,node,cash_usd,note
+3432,leo,buy,propellant load 1,earth_malindi,-128520,415 t lox + 91 t lch4 + 16 t lh2
+3419,leo,stand,ascent_v1 qualification,earth_malindi,-2000,one paid flight stand run; matched the twin
+3464,leo,build,kit yard1 (shipyard station),earth_malindi,-153600,9.9 t
+3473,leo,launch,starter lifter + yard1,leo_freeflyer,0,first orbit flt-40034
+3479,leo,deploy,yard1,leo_freeflyer,0,spent stage left in orbit
+3848,leo,build,kit beam1 + rocket lifter2 + fuel,earth_malindi,-520122,kit 152400 rocket 238907 fuel 128815
+3856,leo,deploy,beam1,leo_freeflyer,0,first power station; 335 usd per tick; spent stage left in orbit
+4027,leo,deploy,beam_c3,leo_freeflyer,-525000,campaign c3; spent stage left in orbit
+4031,leo,deploy,beam_c4,leo_freeflyer,-525000,campaign c4; spent stage left in orbit
+4035,leo,deploy,beam_c5,leo_freeflyer,-525000,campaign c5; spent stage left in orbit
+4039,leo,deploy,beam_c6,leo_freeflyer,-525000,campaign c6; spent stage left in orbit
+4043,leo,deploy,beam_c7,leo_freeflyer,-525000,campaign c7; spent stage left in orbit
+4315,leo,scrap,seven spent stages,leo_freeflyer,0,first time stages were scrapped
+4344,leo,repair,repair mission r1 (rocket + 2.6 t avionics + fuel),leo_freeflyer,-495000,repaired 7 stations by 25 percent each
+4431,leo,lost,beam_c4,leo_freeflyer,0,debris wear then thermal runaway above 395 K; hulk shattered one tick later adding about 8 t of debris
+4437,leo,lost,beam_c6,leo_freeflyer,0,debris wear then thermal runaway above 395 K; hulk shattered one tick later adding about 8 t of debris
+4446,leo,lost,beam1,leo_freeflyer,0,debris wear then thermal runaway above 395 K; hulk shattered one tick later adding about 8 t of debris
+4467,leo,lost,beam_c5,leo_freeflyer,0,debris wear then thermal runaway above 395 K; hulk shattered one tick later adding about 8 t of debris
+4488,leo,lost,yard1,leo_freeflyer,0,debris wear then thermal runaway; uncontrolled then shattered adding about 8 t of debris
+4542,leo,lost,beam_c3,leo_freeflyer,0,debris wear then thermal runaway at 4430; uncontrolled then shattered adding about 8 t of debris
+4559,leo,lost,beam_c7,leo_freeflyer,0,debris wear then thermal runaway; uncontrolled then shattered adding about 8 t of debris
+5808,geo,borrow,credit draw,earth_malindi,509600,drew 520000 less 2 percent fee
+5808,geo,build,kit geo1 + carrier g1 + tanker t1 + lox + lch4,earth_malindi,-902781,kit 133200 rockets 477814 lox 211116 lch4 80651
+5814,geo,borrow,credit draw,earth_malindi,78400,drew 80000 less fee
+5814,geo,buy,lh2 for two rockets,earth_malindi,-24896,
+5828,geo,scrap,tanker t1 (by mistake),leo_equatorial,0,scrap was batched behind a transfer that failed; carrier stranded
+5862,geo,borrow,credit draw,earth_malindi,362600,drew 370000 less fee
+5862,geo,build,resupply rocket t2 + fuel + cargo propellant,earth_malindi,-409227,rocket 238907 lox 115219 lch4 40809 lh2 14292
+5881,geo,deploy,geo1,geo_ring,0,first geostationary station; 790 usd per tick; carrier scrapped at once
+5923,geo,borrow,credit draw,earth_malindi,852600,drew 870000 less fee
+5923,geo,build,kit geo2 + carrier g2 + tanker t3 + fuel,earth_malindi,-877024,kit 133200 rockets 477814 lox 239221 lh2 26789
+5931,geo,borrow,credit draw,earth_malindi,68600,drew 70000 less fee
+5931,geo,buy,lch4 for two rockets,earth_malindi,-82159,
+5937,geo,deploy,geo2,geo_ring,0,five ticks from launch to deploy
+5954,geo,borrow,credit draw,earth_malindi,548800,drew 560000 less fee
+5954,geo,build,kit geo3 + carrier g3 + fuel,earth_malindi,-555677,kit 133200 rocket 238907 lox 129040 lch4 42012 lh2 12518
+5960,geo,deploy,geo3,geo_ring,0,single rocket using staged propellant
+6148,geo,repay,first repayment by the loop,earth_malindi,-363000,loop switched to repay mode because payout was falling
+6402,geo,scrap,geo1 (salvage test at 30 percent health),geo_ring,0,lost 38000 of counted value
+6428,geo,lost,geo2,geo_ring,0,debris wear then thermal runaway at 6427; shattered at 6428
+6465,geo,lost,geo3,geo_ring,0,debris wear then thermal runaway at 6429; shattered at 6465
+7144,geo,repay,nine further repayments 6174 to 7144,earth_malindi,-400000,approximate total from receipts

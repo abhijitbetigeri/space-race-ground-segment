@@ -1,0 +1,15 @@
+{
+  "cash_floor": 150000,
+  "debt_cap": 600000,
+  "debris_gate_kg": 5000,
+  "risk_gate_permille": 500,
+  "trial_ticks": 40,
+  "pack_at_kg": 30000,
+  "debris_jump_kg": 20000,
+  "clear_at_kg": 8000,
+  "clear_ticks": 10,
+  "payback_safety_num": 2,
+  "payback_safety_den": 1,
+  "retire_health_permille": 250,
+  "retire_temp_k": 345
+}

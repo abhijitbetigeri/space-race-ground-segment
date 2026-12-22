@@ -1,0 +1,206 @@
+"""A small stand-in for the match server: money, hardware, receipts, and ways to fail."""
+from __future__ import annotations
+
+import json
+import math
+
+from company import designs as D
+
+
+class FakeWorld:
+    class Rejected(RuntimeError):
+        pass
+
+    def __init__(self, cash=4_000_000.0, weather="clear"):
+        self.tick, self.cash, self.weather = 100, cash, weather
+        self.asm = {"asm_starter_lifter_1": self._asm("asm_starter_lifter_1", "Starter Lifter Mk-I", "earth_jiuquan", D.STARTER_BP)}
+        self.kits, self.inv, self.bps, self.fsw, self.ssw = {}, {}, {D.STARTER_BP: {"id": D.STARTER_BP, "name": "Starter Lifter Mk-I", "import_cost": 199_088.9}}, {}, {}
+        self.pads = {"earth_jiuquan": {"dish_bandwidth_mbps": 150.0, "operational_tick": 0, "weather": {"clearance": "clear"}}}
+        self.receipts, self.keys, self.n, self.log = [], {}, 0, []
+        self.debris = {"leo_return": 0.0, "leo_freeflyer": 0.0}
+        self.tier = "high_gain_pass"
+        self.lose_receipts = 0          # drop the receipts of the next N batches
+        self.cut_after_send = 0         # apply the next N batches, then fail the HTTP call
+        self.cut_before_send = 0        # fail the next N calls before anything arrives
+        self.stand_outcome = "success"
+        self.stands = 0
+        self.min_cash = cash
+
+    def _asm(self, i, label, node, bp):
+        return {"assembly_id": i, "label": label, "node_id": node, "blueprint_id": bp, "health": 1.0, "in_transit": False,
+                "flight_programs": {}, "site_autonomy_program_id": None, "hardware": {"bus_temp_k": 290.0},
+                "fuel_lox_t": 0.0, "fuel_lch4_t": 0.0, "fuel_lh2_t": 0.0}
+
+    # ---- the interface of company.api.LiveApi
+    def latest_seq(self):
+        return len(self.receipts)
+
+    def receipts_after(self, mark):
+        return [r for r in self.receipts if r["tick"] > -mark] if mark < 0 else self.receipts[mark:]
+
+    def pulse(self):
+        return {"tick": self.tick, "home_weather": {"clearance": self.weather}, "orbital_compute_revenue_usd": 0, "beamed_power_revenue_usd": 0}
+
+    def pulses(self, n=40):
+        return [self.pulse()]
+
+    def snapshot(self, max_age=0):
+        self.advance()
+        return json.loads(json.dumps({
+            "tick": self.tick, "cash_usd": self.cash, "credit_debt": 0.0, "assemblies": self.asm, "payload_kits": self.kits,
+            "inventories": self.inv, "earth_pads": self.pads, "node_links": {n: {"tier": self.tier} for n in self.debris},
+            "blueprints": self.bps, "flight_software": self.fsw, "site_autonomy_programs": self.ssw, "home_spaceport_id": "earth_jiuquan",
+            "home_spaceport": {"manufacturing_cost_mult": 0.84, "propellant_cost_mult": 0.88}}))
+
+    def catalog(self):
+        return {"nodes": [{"id": n, "orbital_debris_t": d, "collision_risk_pct": 5.0} for n, d in self.debris.items()],
+                "earth_spaceports": [{"id": "earth_jiuquan", "manufacturing_cost_mult": 0.84, "propellant_cost_mult": 0.88},
+                                     {"id": "earth_cape_canaveral", "manufacturing_cost_mult": 1.0, "propellant_cost_mult": 1.0}]}
+
+    def macro(self):
+        return {"orbital_compute": {"base_price_usd": 620.0, "tick_world_supply": 40.0, "demand_capacity": 150.0},
+                "beamed_energy": {"base_price_usd": 480.0, "tick_world_supply": 13.0, "demand_capacity": 188.0}}
+
+    def stand(self, body):
+        self.stands += 1
+        self.cash -= 2000
+        return {"outcome": self.stand_outcome, "diagnostic": "fake"}
+
+    def submit(self, actions, key):
+        if self.cut_before_send > 0:
+            self.cut_before_send -= 1
+            raise ConnectionError("cut before the request arrived")
+        if key in self.keys:
+            return {"ok": True, "queued": 0, "deduplicated": True}
+        self.keys[key] = actions
+        self.tick += 1
+        out = [self._apply(a) for a in actions]
+        if self.lose_receipts > 0:
+            self.lose_receipts -= 1
+        else:
+            self.receipts += out
+        if self.cut_after_send > 0:
+            self.cut_after_send -= 1
+            raise ConnectionError("cut after the request arrived")
+        return {"ok": True, "queued": len(actions), "deduplicated": False}
+
+    # ---- the world
+    def advance(self, n=1):
+        for _ in range(n):
+            self.tick += 1
+            for a in self.asm.values():
+                if a["in_transit"] and self.tick >= a["eta"]:
+                    a["in_transit"] = False
+                    for k in a.pop("kits_aboard"):
+                        self.kits[k]["node_id"] = a["node_id"]
+
+    def _r(self, ok, text, cid=None):
+        self.log.append((ok, text))
+        return {"ok": ok, "summary": text, "created_id": cid, "tick": self.tick}
+
+    def _pay(self, usd):
+        if usd > self.cash:
+            return False
+        self.cash -= usd
+        self.min_cash = min(self.min_cash, self.cash)
+        return True
+
+    def _find(self, ref):
+        return next((a for a in self.asm.values() if ref in (a["assembly_id"], a["label"])), None)
+
+    def _apply(self, a):
+        k = a["kind"]
+        self.n += 1
+        if k == "register_blueprint":
+            self.bps[f"bp-{self.n}"] = {"id": f"bp-{self.n}", "name": a["name"], "import_cost": D.STATIONS[a["name"]]["list_usd"]}
+            return self._r(True, "registered", f"bp-{self.n}")
+        if k == "design_parametric_vehicle":
+            self.bps[f"bp-{self.n}"] = {"id": f"bp-{self.n}", "name": a["name"], "import_cost": 400_000.0}
+            return self._r(True, "designed", f"bp-{self.n}")
+        if k == "upload_flight_software":
+            self.fsw[f"gnc-{self.n}"] = {"name": a["name"]}
+            return self._r(True, "uploaded")
+        if k == "upload_site_autonomy":
+            self.ssw[f"edge-{self.n}"] = {"name": a["name"]}
+            return self._r(True, "uploaded")
+        if k == "build_assembly":
+            bp = next(b for b in self.bps.values() if a["blueprint_id"] in (b["id"], b["name"]))
+            if not self._pay(bp["import_cost"] * (0.84 if a["node_id"] == "earth_jiuquan" else 1.0) * (1.08 if a.get("insured") else 1)):
+                return self._r(False, "insufficient cash")
+            if a.get("packed"):
+                self.kits[f"kit-{self.n}"] = {"kit_id": f"kit-{self.n}", "label": a["label"], "node_id": a["node_id"], "blueprint_id": bp["id"]}
+            else:
+                self.asm[f"asm-{self.n}"] = self._asm(f"asm-{self.n}", a["label"], a["node_id"], bp["id"])
+            return self._r(True, f"built {a['label']}")
+        if k == "spot_trade":
+            q, c = a["delta_tonnes"], a["commodity"]
+            if q > 500 or not self._pay(D.PRICE[c] * 1.07 * math.exp(D.IMPACT[c] * q) * q * 0.88):
+                return self._r(False, "trade refused")
+            self.inv.setdefault(a["node_id"], {}).setdefault(c, 0.0)
+            self.inv[a["node_id"]][c] += q
+            return self._r(True, "bought")
+        if k == "refuel_assembly":
+            r = self._find(a["assembly_id"])
+            for c in ("lox", "lch4", "lh2"):
+                if self.inv.get(r["node_id"], {}).get(c, 0) + 1e-9 < a[f"{c}_tonnes"]:
+                    return self._r(False, f"insufficient {c}")
+            for c in ("lox", "lch4", "lh2"):
+                self.inv[r["node_id"]][c] -= a[f"{c}_tonnes"]
+                r[f"fuel_{c}_t"] += a[f"{c}_tonnes"]
+            return self._r(True, "refueled")
+        if k == "bind_flight_software":
+            self._find(a["assembly_id"])["flight_programs"]["ascent"] = a["program_id"]
+            return self._r(True, "bound")
+        if k == "launch_transit":
+            r = self._find(a["assembly_id"])
+            if not r["fuel_lox_t"] or "ascent" not in r["flight_programs"]:
+                return self._r(False, "not ready")
+            site = r["node_id"]
+            r.update(node_id=a["destination_node"], in_transit=True, eta=self.tick + 2, kits_aboard=a.get("kits", []), fuel_lox_t=12.0, fuel_lch4_t=0.0, fuel_lh2_t=2.0)
+            for kit in a.get("kits", []):
+                self.kits[kit]["node_id"] = "aboard"
+            for c, q in (a.get("cargo") or {}).items():
+                self.inv[site][c] -= q
+                self.inv.setdefault(a["destination_node"], {}).setdefault(c, 0.0)
+                self.inv[a["destination_node"]][c] += q
+            return self._r(True, "ORBIT ACHIEVED")
+        if k == "deploy_kit":
+            kit = next((x for x in self.kits.values() if a["kit_id"] in (x["kit_id"], x["label"])), None)
+            if not kit or kit["node_id"] == "aboard":
+                return self._r(False, "no such kit here")
+            del self.kits[kit["kit_id"]]
+            i = f"asm-{self.n}"
+            self.asm[i] = self._asm(i, a.get("label") or kit["label"], kit["node_id"], kit["blueprint_id"])
+            return self._r(True, "deployed", i)
+        if k == "bind_site_autonomy":
+            t = self._find(a["assembly_id"])
+            if not t:
+                return self._r(False, "no such assembly")
+            t["site_autonomy_program_id"] = next(i for i, p in self.ssw.items() if a["program_id"] in (i, p["name"]))
+            return self._r(True, "bound")
+        if k == "scrap_assembly":
+            t = self.asm.pop(a["assembly_id"], None)
+            if not t:
+                return self._r(False, "gone")
+            inv = self.inv.setdefault(t["node_id"], {})
+            inv["structural_parts"] = inv.get("structural_parts", 0) + 10.0
+            return self._r(True, "scrapped")
+        if k == "repack_assembly":
+            t = self.asm.pop(a["assembly_id"])
+            self.kits[f"kit-{self.n}"] = {"kit_id": f"kit-{self.n}", "label": t["label"], "node_id": t["node_id"], "blueprint_id": t["blueprint_id"]}
+            return self._r(True, "packed")
+        if k == "repair_assembly":
+            t = self._find(a["assembly_id"])
+            t["health"] = min(1.0, t["health"] + 0.25)
+            self.inv[t["node_id"]]["structural_parts"] -= 0.95
+            return self._r(True, "repaired")
+        if k == "set_policy":
+            self._find(a["assembly_id"])["policy"] = {"recipe": a.get("recipe")}
+            return self._r(True, "policy")
+        if k == "build_earth_pad":
+            if not self._pay(900_000):
+                return self._r(False, "insufficient cash")
+            p = self.pads.setdefault(a["spaceport_id"], {"dish_bandwidth_mbps": 0.0, "operational_tick": self.tick + 12, "weather": {"clearance": "clear"}})
+            p["dish_bandwidth_mbps"] += 150.0
+            return self._r(True, "pad")
+        return self._r(False, f"unknown {k}")

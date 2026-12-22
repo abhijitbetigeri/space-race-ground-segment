@@ -1,0 +1,393 @@
+# Operating gates of the space-company agent: pure decisions, no IO.
+#
+# The host gathers facts, calls one function here, and does what the answer
+# says. Each function is a thin outer def that turns numbers into yes/no facts
+# and an inner `*_pick` def that decides on those facts alone. LAWS.bend states
+# what must hold; PROOF.bend proves it for every input.
+#
+# Units: money in whole dollars, health and risk in permille (0..1000), debris
+# in kilograms, temperature in kelvin, time in ticks. Every number is a Nat, so
+# sums and products are exact: nothing wraps around.
+import Base
+
+# Why a request was refused.
+type Reason is Data:
+  CashFloor{}             # cash after the spend would be under the floor
+  Debris{}                # orbit over the debris or risk gate, no repair on site
+  Trial{}                 # orbit already has a unit and its trial has not passed
+  NotApproved{}           # no person approved the loan
+  DebtCap{}               # the loan would take debt past the cap
+  Payback{}               # payback does not fit in the time left
+  UnverifiedDependency{}  # the step it depends on has no confirmed receipt
+  Insufficient{}          # the reservation would take cash under the floor
+
+type Decision is Data:
+  Allow{}
+  Deny{reason: Reason}
+
+# A cash balance. No rule needs to know how far below zero a balance is: an
+# overdrawn balance is under every level.
+type Balance is Data:
+  Funds{dollars: Nat}   # zero or more
+  Overdrawn{}           # below zero
+
+# What made the shelter rule pack.
+type Trigger is Data:
+  Level{}   # debris at or above the pack level
+  Jump{}    # debris rose by the jump amount or more since the last reading
+
+# Why the shelter rule does nothing.
+type HoldReason is Data:
+  NoThreat{}    # deployed, and neither pack trigger is met
+  HealthLow{}   # a pack trigger is met but health is under 50%: the server refuses to pack
+  NotClear{}    # packed, and debris is still at or above the clear level
+  ClearWait{}   # packed, debris is clear, but not for long enough yet
+
+type Shelter is Data:
+  Pack{trigger: Trigger}
+  Deploy{}
+  Hold{why: HoldReason}
+
+# Why the retire rule scraps.
+type Cause is Data:
+  Hot{}    # at or above the retire temperature
+  Worn{}   # under the retire health
+
+type Retire is Data:
+  Stow{}                # pack the unit: it is hot, can pack, and is healthy enough to
+  Scrap{cause: Cause}
+  Keep{}                # leave it running
+
+def allowed(d: Decision) -> Bool:
+  match d:
+    case Allow{}:
+      True{}
+    case Deny{reason}:
+      False{}
+
+def below(balance: Balance, level: Nat) -> Bool:
+  match balance:
+    case Funds{dollars}:
+      Nat.is_lt(dollars, level)
+    case Overdrawn{}:
+      True{}
+
+# ---------------------------------------------------------------------------
+# 1. Launch gate
+# ---------------------------------------------------------------------------
+
+# The orbit is over the debris gate or the risk gate, and the site cannot repair.
+def launch_blocked(debris_kg: Nat, debris_gate_kg: Nat, risk_permille: Nat, risk_gate_permille: Nat, repair_on_site: Bool) -> Bool:
+  Bool.and(Bool.or(Nat.is_ge(debris_kg, debris_gate_kg), Nat.is_ge(risk_permille, risk_gate_permille)), Bool.not(repair_on_site))
+
+# The orbit already holds a unit and that unit's trial has not passed.
+def launch_untried(units_in_orbit: Nat, trial_passed: Bool) -> Bool:
+  Bool.and(Nat.is_ge(units_in_orbit, 1n), Bool.not(trial_passed))
+
+def launch_pick(below_floor: Bool, blocked: Bool, untried: Bool) -> Decision:
+  match below_floor:
+    case True{}:
+      Deny{CashFloor{}}
+    case False{}:
+      match blocked:
+        case True{}:
+          Deny{Debris{}}
+        case False{}:
+          match untried:
+            case True{}:
+              Deny{Trial{}}
+            case False{}:
+              Allow{}
+
+def launch_decision(cash_after: Balance, cash_floor: Nat, debris_kg: Nat, debris_gate_kg: Nat, risk_permille: Nat, risk_gate_permille: Nat, repair_on_site: Bool, units_in_orbit: Nat, trial_passed: Bool) -> Decision:
+  launch_pick(
+    below(cash_after, cash_floor),
+    launch_blocked(debris_kg, debris_gate_kg, risk_permille, risk_gate_permille, repair_on_site),
+    launch_untried(units_in_orbit, trial_passed))
+
+# ---------------------------------------------------------------------------
+# 2. Shelter
+# ---------------------------------------------------------------------------
+
+def pack_if_able(weak: Bool, trigger: Trigger) -> Shelter:
+  match weak:
+    case True{}:
+      Hold{HealthLow{}}
+    case False{}:
+      Pack{trigger}
+
+# A deployed unit.
+def pack_pick(weak: Bool, at_level: Bool, jumped: Bool) -> Shelter:
+  match at_level:
+    case True{}:
+      pack_if_able(weak, Level{})
+    case False{}:
+      match jumped:
+        case True{}:
+          pack_if_able(weak, Jump{})
+        case False{}:
+          Hold{NoThreat{}}
+
+# A packed unit.
+def deploy_pick(dirty: Bool, early: Bool) -> Shelter:
+  match dirty:
+    case True{}:
+      Hold{NotClear{}}
+    case False{}:
+      match early:
+        case True{}:
+          Hold{ClearWait{}}
+        case False{}:
+          Deploy{}
+
+def shelter_pick(packed: Bool, weak: Bool, at_level: Bool, jumped: Bool, dirty: Bool, early: Bool) -> Shelter:
+  match packed:
+    case False{}:
+      pack_pick(weak, at_level, jumped)
+    case True{}:
+      deploy_pick(dirty, early)
+
+# weak     health under 50% (500 permille), below which the server refuses to pack
+# at_level debris at or above the pack level
+# jumped   debris rose by the jump amount or more: debris - prev >= jump,
+#          written as debris >= prev + jump so that no subtraction is needed
+# dirty    debris at or above the clear level
+# early    debris has not been clear for the required number of ticks
+def shelter_decision(health_permille: Nat, +debris_kg: Nat, debris_prev_kg: Nat, packed: Bool, clear_ticks: Nat, pack_at_kg: Nat, debris_jump_kg: Nat, clear_at_kg: Nat, clear_need_ticks: Nat) -> Shelter:
+  shelter_pick(
+    packed,
+    Nat.is_lt(health_permille, 500n),
+    Nat.is_ge(debris_kg, pack_at_kg),
+    Nat.is_ge(debris_kg, Nat.add(debris_prev_kg, debris_jump_kg)),
+    Nat.is_ge(debris_kg, clear_at_kg),
+    Nat.is_lt(clear_ticks, clear_need_ticks))
+
+def is_pack(s: Shelter) -> Bool:
+  match s:
+    case Pack{trigger}:
+      True{}
+    case Deploy{}:
+      False{}
+    case Hold{why}:
+      False{}
+
+def is_deploy(s: Shelter) -> Bool:
+  match s:
+    case Pack{trigger}:
+      False{}
+    case Deploy{}:
+      True{}
+    case Hold{why}:
+      False{}
+
+# ---------------------------------------------------------------------------
+# 3. Borrowing
+# ---------------------------------------------------------------------------
+
+def borrow_pick(approved: Bool, over_cap: Bool, too_slow: Bool) -> Decision:
+  match approved:
+    case False{}:
+      Deny{NotApproved{}}
+    case True{}:
+      match over_cap:
+        case True{}:
+          Deny{DebtCap{}}
+        case False{}:
+          match too_slow:
+            case True{}:
+              Deny{Payback{}}
+            case False{}:
+              Allow{}
+
+# over_cap  debt + amount > debt_cap
+# too_slow  payback_ticks * safety_num > ticks_left * safety_den
+#           (with 2/1: payback must fit in half the time left)
+def borrow_decision(amount: Nat, debt: Nat, debt_cap: Nat, payback_ticks: Nat, ticks_left: Nat, safety_num: Nat, safety_den: Nat, human_approved: Bool) -> Decision:
+  borrow_pick(
+    human_approved,
+    Nat.is_gt(Nat.add(debt, amount), debt_cap),
+    Nat.is_gt(Nat.mul(payback_ticks, safety_num), Nat.mul(ticks_left, safety_den)))
+
+# ---------------------------------------------------------------------------
+# 4. Irreversible steps (scrap, sell, launch)
+# ---------------------------------------------------------------------------
+
+def irreversible_decision(depends_on_step: Bool, dependency_verified: Bool) -> Decision:
+  match depends_on_step:
+    case False{}:
+      Allow{}
+    case True{}:
+      match dependency_verified:
+        case True{}:
+          Allow{}
+        case False{}:
+          Deny{UnverifiedDependency{}}
+
+# ---------------------------------------------------------------------------
+# 5. Spend reservation
+# ---------------------------------------------------------------------------
+
+def reserve_pick(short: Bool) -> Decision:
+  match short:
+    case True{}:
+      Deny{Insufficient{}}
+    case False{}:
+      Allow{}
+
+# short  cash - reserved - cost < cash_floor, written as
+#        cash < (reserved + cost) + cash_floor so that no subtraction is needed
+def reserve_decision(cash: Balance, reserved: Nat, cost: Nat, cash_floor: Nat) -> Decision:
+  reserve_pick(below(cash, Nat.add(Nat.add(reserved, cost), cash_floor)))
+
+# ---------------------------------------------------------------------------
+# 6. Retire
+# ---------------------------------------------------------------------------
+
+def retire_pick(hot: Bool, can_pack: Bool, weak: Bool, worn: Bool) -> Retire:
+  match hot:
+    case True{}:
+      match can_pack:
+        case True{}:
+          match weak:
+            case False{}:
+              Stow{}
+            case True{}:
+              Scrap{Hot{}}
+        case False{}:
+          Scrap{Hot{}}
+    case False{}:
+      match worn:
+        case True{}:
+          Scrap{Worn{}}
+        case False{}:
+          Keep{}
+
+# hot   at or above the retire temperature
+# weak  health under 50% (500 permille): the server refuses to pack
+# worn  health under the retire health
+def retire_decision(+health_permille: Nat, temp_k: Nat, can_pack: Bool, retire_health_permille: Nat, retire_temp_k: Nat) -> Retire:
+  retire_pick(
+    Nat.is_ge(temp_k, retire_temp_k),
+    can_pack,
+    Nat.is_lt(health_permille, 500n),
+    Nat.is_lt(health_permille, retire_health_permille))
+
+def is_keep(r: Retire) -> Bool:
+  match r:
+    case Stow{}:
+      False{}
+    case Scrap{cause}:
+      False{}
+    case Keep{}:
+      True{}
+
+def is_stow(r: Retire) -> Bool:
+  match r:
+    case Stow{}:
+      True{}
+    case Scrap{cause}:
+      False{}
+    case Keep{}:
+      False{}
+
+# ---------------------------------------------------------------------------
+# The answers each rule may give, and their wire text ("<action> <reason>")
+# ---------------------------------------------------------------------------
+
+def launch_answer(d: Decision) -> Bool:
+  match d:
+    case Allow{}:
+      True{}
+    case Deny{CashFloor{}}:
+      True{}
+    case Deny{Debris{}}:
+      True{}
+    case Deny{Trial{}}:
+      True{}
+    case Deny{other}:
+      False{}
+
+def borrow_answer(d: Decision) -> Bool:
+  match d:
+    case Allow{}:
+      True{}
+    case Deny{NotApproved{}}:
+      True{}
+    case Deny{DebtCap{}}:
+      True{}
+    case Deny{Payback{}}:
+      True{}
+    case Deny{other}:
+      False{}
+
+def irreversible_answer(d: Decision) -> Bool:
+  match d:
+    case Allow{}:
+      True{}
+    case Deny{UnverifiedDependency{}}:
+      True{}
+    case Deny{other}:
+      False{}
+
+def reserve_answer(d: Decision) -> Bool:
+  match d:
+    case Allow{}:
+      True{}
+    case Deny{Insufficient{}}:
+      True{}
+    case Deny{other}:
+      False{}
+
+def reason_text(r: Reason) -> String:
+  match r:
+    case CashFloor{}:
+      "cash_floor"
+    case Debris{}:
+      "debris"
+    case Trial{}:
+      "trial"
+    case NotApproved{}:
+      "not_approved"
+    case DebtCap{}:
+      "debt_cap"
+    case Payback{}:
+      "payback"
+    case UnverifiedDependency{}:
+      "unverified_dependency"
+    case Insufficient{}:
+      "insufficient"
+
+def decision_text(d: Decision) -> String:
+  match d:
+    case Allow{}:
+      "allow ok"
+    case Deny{reason}:
+      "deny " ++ reason_text(reason)
+
+def shelter_text(s: Shelter) -> String:
+  match s:
+    case Pack{Level{}}:
+      "pack debris_level"
+    case Pack{Jump{}}:
+      "pack debris_jump"
+    case Deploy{}:
+      "deploy clear"
+    case Hold{NoThreat{}}:
+      "hold no_threat"
+    case Hold{HealthLow{}}:
+      "hold health_low"
+    case Hold{NotClear{}}:
+      "hold debris_not_clear"
+    case Hold{ClearWait{}}:
+      "hold clear_wait"
+
+def retire_text(r: Retire) -> String:
+  match r:
+    case Stow{}:
+      "pack temp_high"
+    case Scrap{Hot{}}:
+      "scrap temp_high"
+    case Scrap{Worn{}}:
+      "scrap health_low"
+    case Keep{}:
+      "hold within_limits"

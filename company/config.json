@@ -1,0 +1,29 @@
+{
+  "borrowing_approved": false,
+  "second_port": "earth_cape_canaveral",
+  "trial_ticks": 40,
+  "dish_pflop_per_150mbps": 125.0,
+  "single_dish_contact": 0.66,
+  "max_payback_ticks": 4000,
+  "repair_below": 0.8,
+  "avionics_target_t": 2.5,
+  "insure_kits": false,
+  "hubs": [
+    {
+      "node": "leo_freeflyer",
+      "port": "earth_cape_canaveral",
+      "azimuth_deg": 90.0,
+      "max_stations": 60
+    },
+    {
+      "node": "leo_return",
+      "port": "earth_jiuquan",
+      "azimuth_deg": 55.27,
+      "max_stations": 60
+    }
+  ],
+  "max_share_per_hub": 0.65,
+  "silicon_target_t": 4.0,
+  "parts_per_station_tick": 0.04,
+  "supply_horizon_ticks": 170
+}

@@ -1,0 +1,14 @@
+# Manual samples of GET /v1/market/macro (tick, sector, clearing_price_usd, tick_world_supply, demand_capacity). Blank = not recorded.
+tick,sector,price_usd,world_supply,demand_capacity
+2784,beamed_energy,397.9,40.5,127.7
+2784,orbital_compute,225.0,271.3,100.4
+4061,beamed_energy,223.4,236.0,133.5
+4103,beamed_energy,197.8,293.6,
+5702,beamed_energy,244.6,208.8,
+6005,beamed_energy,232.2,233.9,
+6113,beamed_energy,182.5,358.5,142.9
+6205,beamed_energy,163.0,428.7,
+6385,beamed_energy,172,395,
+6385,orbital_compute,141,593,
+8310,beamed_energy,119,708,152
+8310,orbital_compute,52,1996,121

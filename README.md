@@ -36,7 +36,7 @@ All components share one SQLite database. Control decisions are made only from p
 | `tools/sweep.py` | Dispersion sweep over atmosphere, thrust, wind, payload and mass uncertainty |
 | `tools/lint_vm.py` | Static linter for the onboard Python subset |
 | `flight_sw/ascent_v1.py` | Ascent guidance program |
-| `flight_sw/site_fdir_v2.py` | Station fault detection, isolation and recovery program |
+| `flight_sw/site_fdir_v4.py` | Station fault detection, isolation and recovery program; earlier versions are kept beside it |
 | `flight_sw/site_carrier_v1.py` | Controller for a fuelled upper stage waiting in a staging orbit |
 | `ground_segment/ingestor.py` | Stream ingestor with cursor tracking and HTTP backfill |
 | `ground_segment/db.py`, `schema.sql` | Storage schema and query helpers |
@@ -46,6 +46,40 @@ All components share one SQLite database. Control decisions are made only from p
 | `ground_segment/geo_reinvest.py` | Two-leg mission loop for geostationary stations, with credit repayment when a new station cannot repay itself |
 | `ground_segment/status.py` | Read-only `GET /status` endpoint |
 | `ground_segment/dashboard.py` | Operations dashboard: one page and a JSON endpoint over the SQLite store |
+| `company/service.py` | Main loop: look, reconcile open orders, upkeep, flight in progress, growth |
+| `company/dispatcher.py`, `ledger.py` | Budget reservations, durable orders, receipts and recovery |
+| `company/planners.py`, `designs.py` | Flight, maintenance and growth planners; station and rocket designs |
+| `rules/` | Decision rules with machine-checked proofs |
+| `replay/` | Recorded run evaluated against the rules |
+
+## Company service
+
+`python -m company.service` operates the whole company unattended. `--dry-run` looks, decides and prints without sending anything.
+
+```
+growth planner ─┐
+flight planner ─┼─▶ dispatcher ──▶ order written to ledger ──▶ API ──▶ receipt ──▶ order settled
+maintenance    ─┘       │
+                        └── rules/ (cash floor, debt cap, launch gate, shelter, retirement)
+```
+
+- **One budget.** Planners only propose. A single dispatcher checks each proposal against cash minus the money already promised to open missions, so two planners cannot spend the same dollar.
+- **Written before sent.** Every order is stored with its idempotency key before the request leaves. After a crash or a lost response it is matched against receipts, or resent under the same key.
+- **Unresolved orders block spending.** While the outcome of an order is unknown, no new investment starts.
+- **The world outranks the ledger.** Each step of a flight is chosen from what telemetry shows, so a restored, out-of-date ledger cannot repeat a launch.
+- **Unknown is not zero.** Station health reads null out of ground contact and is skipped, not treated as a failure.
+- **Upkeep.** Stations are repaired below 80% health, retired below 25%, and packed into kits when debris passes the shelter limit. A supply flight is sent before an orbit runs out of repair parts.
+- **Growth.** Station flights, dishes and new ground stations are ranked by measured payback time. A new orbit starts with one trial flight.
+
+The ledger is backed up to a private Hugging Face dataset when `OPS_REPO` and `HF_TOKEN` are set. A `control.json` there with `{"hold": true}` pauses new investment while upkeep continues. Run only one instance at a time.
+
+Settings are in `company/config.json`; safety limits are in `rules/limits.json`.
+
+## Operating rules
+
+`rules/` holds the decision rules in Bend. The laws are stated in `LAWS.bend`, proved in `PROOF.bend`, and called from Python through `rules/bridge.py`. See `rules/README.md`.
+
+`replay/` walks a recorded run decision by decision and reports what the rules would have said at each one (`python -m replay.run`). The result is in `replay/out/report.md`.
 
 ## Flight twin
 
@@ -126,6 +160,9 @@ cp .env.example .env                               # set SPACERACE_API_URL and S
 ```bash
 .venv/bin/python -m pytest tests/test_ingestor.py -q     # 34 tests against a local mock server
 .venv/bin/python -m unittest tests/test_twin.py          # 12 twin sanity tests
+.venv/bin/python -m pytest tests/test_company.py -q      # 69 service tests: lost messages and crashes at every step
+.venv/bin/python -m pytest tests/test_rules_bridge.py -q # 122 rule tests (needs the Bend compiler for the native engine)
+.venv/bin/python -m pytest tests/test_replay_engine.py tests/test_replay_data.py -q
 ```
 
 ## Validation

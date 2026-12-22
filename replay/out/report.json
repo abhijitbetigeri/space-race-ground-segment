@@ -1,0 +1,5323 @@
+{
+  "meta": {
+    "what": "replay of the recorded match against the operating rules",
+    "params": {
+      "match_end_tick": 10080,
+      "seconds_per_tick": 2.5,
+      "interest_per_tick": 0.00015,
+      "phase_orbit": {
+        "leo": "leo_freeflyer",
+        "geo": "geo_ring"
+      },
+      "repair_on_site": {
+        "leo_freeflyer": [
+          [
+            3479,
+            4488
+          ]
+        ]
+      },
+      "non_earning_units": [
+        "yard1"
+      ],
+      "launch_kinds": [
+        "build",
+        "launch",
+        "deploy"
+      ],
+      "batch_window_ticks": 8,
+      "cash_log_tolerance": 0.05,
+      "irreversible_steps": {
+        "5828": {
+          "depends_on_step": true,
+          "dependency_verified": false,
+          "follow_on_ticks": [
+            5862
+          ]
+        }
+      },
+      "human_approved": null,
+      "can_pack": null,
+      "runaway_temp_k": 395.0,
+      "shatter_debris_t": 8.0
+    },
+    "limits": {
+      "cash_floor": 150000,
+      "debt_cap": 600000,
+      "debris_gate_kg": 5000,
+      "risk_gate_permille": 500,
+      "trial_ticks": 40,
+      "pack_at_kg": 5000,
+      "debris_jump_kg": 3000,
+      "clear_at_kg": 2000,
+      "clear_ticks": 30,
+      "payback_safety_num": 2,
+      "payback_safety_den": 1,
+      "retire_health_permille": 250,
+      "retire_temp_k": 345,
+      "engine": "bend"
+    },
+    "coverage": {
+      "timeline": {
+        "rows": 2005,
+        "first_tick": 3180,
+        "last_tick": 8821,
+        "sources": {
+          "local_db": {
+            "rows": 1706,
+            "first_tick": 3180,
+            "last_tick": 4888
+          },
+          "hub_snapshot": {
+            "rows": 299,
+            "first_tick": 4854,
+            "last_tick": 8821
+          }
+        },
+        "largest_gaps": [
+          {
+            "ticks_missing": 24,
+            "after_tick": 7966,
+            "before_tick": 7991
+          },
+          {
+            "ticks_missing": 24,
+            "after_tick": 7563,
+            "before_tick": 7588
+          },
+          {
+            "ticks_missing": 24,
+            "after_tick": 6337,
+            "before_tick": 6362
+          }
+        ],
+        "median_step_by_source": {
+          "local_db": 1,
+          "hub_snapshot": 12
+        },
+        "ticks_without_data_to_match_end": 1259,
+        "debt_recorded_until_tick": 4888
+      },
+      "stations": {
+        "beam1": {
+          "samples": 591,
+          "first_tick": 3856,
+          "last_tick": 4446
+        },
+        "beam_c3": {
+          "samples": 516,
+          "first_tick": 4027,
+          "last_tick": 4542
+        },
+        "beam_c4": {
+          "samples": 401,
+          "first_tick": 4031,
+          "last_tick": 4431
+        },
+        "beam_c5": {
+          "samples": 433,
+          "first_tick": 4035,
+          "last_tick": 4467
+        },
+        "beam_c6": {
+          "samples": 399,
+          "first_tick": 4039,
+          "last_tick": 4437
+        },
+        "beam_c7": {
+          "samples": 517,
+          "first_tick": 4043,
+          "last_tick": 4559
+        },
+        "geo1": {
+          "samples": 39,
+          "first_tick": 5886,
+          "last_tick": 6398
+        },
+        "geo2": {
+          "samples": 36,
+          "first_tick": 5947,
+          "last_tick": 6423
+        },
+        "geo3": {
+          "samples": 38,
+          "first_tick": 5960,
+          "last_tick": 6453
+        },
+        "yard1": {
+          "samples": 1010,
+          "first_tick": 3479,
+          "last_tick": 4488
+        }
+      },
+      "debris_samples": {
+        "geo_ring": [
+          3407,
+          4386,
+          5702,
+          5849,
+          6005,
+          6287,
+          6385,
+          8268,
+          8409,
+          8421,
+          8433,
+          8445,
+          8457,
+          8469,
+          8481,
+          8493,
+          8506,
+          8530,
+          8542,
+          8554,
+          8566,
+          8578,
+          8590,
+          8602,
+          8614,
+          8626,
+          8638,
+          8650,
+          8662,
+          8675,
+          8687,
+          8699,
+          8711,
+          8723,
+          8735,
+          8747,
+          8759,
+          8771,
+          8783,
+          8795,
+          8807
+        ],
+        "leo_freeflyer": [
+          2772,
+          3407,
+          4301,
+          4325,
+          4370,
+          4386,
+          5702,
+          6385,
+          8409,
+          8421,
+          8433,
+          8445,
+          8457,
+          8469,
+          8481,
+          8493,
+          8506,
+          8530,
+          8542,
+          8554,
+          8566,
+          8578,
+          8590,
+          8602,
+          8614,
+          8626,
+          8638,
+          8650,
+          8662,
+          8675,
+          8687,
+          8699,
+          8711,
+          8723,
+          8735,
+          8747,
+          8759,
+          8771,
+          8783,
+          8795,
+          8807
+        ]
+      },
+      "debris_sample_sources": {
+        "geo_ring": {
+          "manual": {
+            "samples": 8,
+            "first_tick": 3407,
+            "last_tick": 8268
+          },
+          "recorder": {
+            "samples": 33,
+            "first_tick": 8409,
+            "last_tick": 8807
+          }
+        },
+        "leo_freeflyer": {
+          "manual": {
+            "samples": 8,
+            "first_tick": 2772,
+            "last_tick": 6385
+          },
+          "recorder": {
+            "samples": 33,
+            "first_tick": 8409,
+            "last_tick": 8807
+          }
+        }
+      },
+      "decisions": 42
+    },
+    "revenue": {
+      "known": true,
+      "first_tick": 3180,
+      "last_tick": 8821,
+      "unattributed_usd": 2441,
+      "apportioned_usd": 1237706
+    },
+    "rule_evaluations": 2026
+  },
+  "units": [
+    {
+      "label": "yard1",
+      "node": "leo_freeflyer",
+      "deploy_tick": 3479,
+      "end_tick": 4488,
+      "end_kind": "lost",
+      "end_source": "decision log",
+      "death_tick": 4488,
+      "death_source": "lost (decision log)",
+      "runaway_tick": 4488,
+      "runaway_source": "lost row (runaway not seen in the samples; no later than this tick)",
+      "earning": false,
+      "revenue_apportioned_usd": null,
+      "earning_ticks": null,
+      "realised_rev_per_tick": null,
+      "mission_spend_usd": 284120
+    },
+    {
+      "label": "beam1",
+      "node": "leo_freeflyer",
+      "deploy_tick": 3856,
+      "end_tick": 4446,
+      "end_kind": "lost",
+      "end_source": "decision log",
+      "death_tick": 4430,
+      "death_source": "first health sample at zero",
+      "runaway_tick": 4430,
+      "runaway_source": "first sample above 395 K",
+      "earning": true,
+      "revenue_apportioned_usd": 128988,
+      "earning_ticks": 574,
+      "realised_rev_per_tick": 224.72,
+      "mission_spend_usd": 520122
+    },
+    {
+      "label": "beam_c3",
+      "node": "leo_freeflyer",
+      "deploy_tick": 4027,
+      "end_tick": 4542,
+      "end_kind": "lost",
+      "end_source": "decision log",
+      "death_tick": 4430,
+      "death_source": "first health sample at zero",
+      "runaway_tick": 4430,
+      "runaway_source": "decision log note",
+      "earning": true,
+      "revenue_apportioned_usd": 73014,
+      "earning_ticks": 403,
+      "realised_rev_per_tick": 181.18,
+      "mission_spend_usd": 525000
+    },
+    {
+      "label": "beam_c4",
+      "node": "leo_freeflyer",
+      "deploy_tick": 4031,
+      "end_tick": 4431,
+      "end_kind": "lost",
+      "end_source": "decision log",
+      "death_tick": 4431,
+      "death_source": "first health sample at zero",
+      "runaway_tick": 4431,
+      "runaway_source": "first sample above 395 K",
+      "earning": true,
+      "revenue_apportioned_usd": 71769,
+      "earning_ticks": 400,
+      "realised_rev_per_tick": 179.42,
+      "mission_spend_usd": 525000
+    },
+    {
+      "label": "beam_c5",
+      "node": "leo_freeflyer",
+      "deploy_tick": 4035,
+      "end_tick": 4467,
+      "end_kind": "lost",
+      "end_source": "decision log",
+      "death_tick": 4409,
+      "death_source": "first health sample at zero",
+      "runaway_tick": 4409,
+      "runaway_source": "first sample above 395 K",
+      "earning": true,
+      "revenue_apportioned_usd": 69083,
+      "earning_ticks": 374,
+      "realised_rev_per_tick": 184.71,
+      "mission_spend_usd": 525000
+    },
+    {
+      "label": "beam_c6",
+      "node": "leo_freeflyer",
+      "deploy_tick": 4039,
+      "end_tick": 4437,
+      "end_kind": "lost",
+      "end_source": "decision log",
+      "death_tick": 4407,
+      "death_source": "first health sample at zero",
+      "runaway_tick": 4407,
+      "runaway_source": "first sample above 395 K",
+      "earning": true,
+      "revenue_apportioned_usd": 67679,
+      "earning_ticks": 368,
+      "realised_rev_per_tick": 183.91,
+      "mission_spend_usd": 525000
+    },
+    {
+      "label": "beam_c7",
+      "node": "leo_freeflyer",
+      "deploy_tick": 4043,
+      "end_tick": 4559,
+      "end_kind": "lost",
+      "end_source": "decision log",
+      "death_tick": 4409,
+      "death_source": "first health sample at zero",
+      "runaway_tick": 4409,
+      "runaway_source": "first sample above 395 K",
+      "earning": true,
+      "revenue_apportioned_usd": 66611,
+      "earning_ticks": 366,
+      "realised_rev_per_tick": 182.0,
+      "mission_spend_usd": 525000
+    },
+    {
+      "label": "geo1",
+      "node": "geo_ring",
+      "deploy_tick": 5881,
+      "end_tick": 6402,
+      "end_kind": "scrapped",
+      "end_source": "decision log",
+      "death_tick": 6402,
+      "death_source": "scrapped (decision log)",
+      "runaway_tick": null,
+      "runaway_source": null,
+      "earning": true,
+      "revenue_apportioned_usd": 286249,
+      "earning_ticks": 521,
+      "realised_rev_per_tick": 549.42,
+      "mission_spend_usd": 1336904
+    },
+    {
+      "label": "geo2",
+      "node": "geo_ring",
+      "deploy_tick": 5937,
+      "end_tick": 6428,
+      "end_kind": "lost",
+      "end_source": "decision log",
+      "death_tick": 6428,
+      "death_source": "lost (decision log)",
+      "runaway_tick": 6427,
+      "runaway_source": "decision log note",
+      "earning": true,
+      "revenue_apportioned_usd": 246019,
+      "earning_ticks": 491,
+      "realised_rev_per_tick": 501.06,
+      "mission_spend_usd": 959183
+    },
+    {
+      "label": "geo3",
+      "node": "geo_ring",
+      "deploy_tick": 5960,
+      "end_tick": 6465,
+      "end_kind": "lost",
+      "end_source": "decision log",
+      "death_tick": 6432,
+      "death_source": "first health sample at zero",
+      "runaway_tick": 6429,
+      "runaway_source": "decision log note",
+      "earning": true,
+      "revenue_apportioned_usd": 228294,
+      "earning_ticks": 472,
+      "realised_rev_per_tick": 483.67,
+      "mission_spend_usd": 555677
+    }
+  ],
+  "launch_gate": [
+    {
+      "decision": {
+        "id": 2,
+        "tick": 3464,
+        "phase": "leo",
+        "kind": "build",
+        "item": "kit yard1 (shipyard station)",
+        "node": "earth_malindi",
+        "cash_usd": -153600,
+        "note": "9.9 t",
+        "mission": "yard1"
+      },
+      "orbit": "leo_freeflyer",
+      "inputs": {
+        "cash_after": 3715880,
+        "cash_sample_tick": 3464,
+        "repair_on_site": false,
+        "units_in_orbit": 0,
+        "units": [],
+        "first_unit_tick": null,
+        "first_unit_observed_ticks": null,
+        "trial_passed": false
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 3407,
+            "age_ticks": 57,
+            "debris_kg": 0,
+            "risk_permille": 159,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 3407,
+            "age_ticks": 57,
+            "debris_kg": 0,
+            "risk_permille": 159,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 4301,
+        "age_ticks": -837,
+        "debris_kg": 21700,
+        "risk_permille": 1000,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 3,
+        "tick": 3473,
+        "phase": "leo",
+        "kind": "launch",
+        "item": "starter lifter + yard1",
+        "node": "leo_freeflyer",
+        "cash_usd": 0,
+        "note": "first orbit flt-40034",
+        "mission": "yard1"
+      },
+      "orbit": "leo_freeflyer",
+      "inputs": {
+        "cash_after": 3715880,
+        "cash_sample_tick": 3473,
+        "repair_on_site": false,
+        "units_in_orbit": 0,
+        "units": [],
+        "first_unit_tick": null,
+        "first_unit_observed_ticks": null,
+        "trial_passed": false
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 3407,
+            "age_ticks": 66,
+            "debris_kg": 0,
+            "risk_permille": 159,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 3407,
+            "age_ticks": 66,
+            "debris_kg": 0,
+            "risk_permille": 159,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 4301,
+        "age_ticks": -828,
+        "debris_kg": 21700,
+        "risk_permille": 1000,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 4,
+        "tick": 3479,
+        "phase": "leo",
+        "kind": "deploy",
+        "item": "yard1",
+        "node": "leo_freeflyer",
+        "cash_usd": 0,
+        "note": "spent stage left in orbit",
+        "mission": "yard1"
+      },
+      "orbit": "leo_freeflyer",
+      "inputs": {
+        "cash_after": 3715840,
+        "cash_sample_tick": 3479,
+        "repair_on_site": true,
+        "units_in_orbit": 0,
+        "units": [],
+        "first_unit_tick": null,
+        "first_unit_observed_ticks": null,
+        "trial_passed": false
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 3407,
+            "age_ticks": 72,
+            "debris_kg": 0,
+            "risk_permille": 159,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 3407,
+            "age_ticks": 72,
+            "debris_kg": 0,
+            "risk_permille": 159,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 4301,
+        "age_ticks": -822,
+        "debris_kg": 21700,
+        "risk_permille": 1000,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 5,
+        "tick": 3848,
+        "phase": "leo",
+        "kind": "build",
+        "item": "kit beam1 + rocket lifter2 + fuel",
+        "node": "earth_malindi",
+        "cash_usd": -520122,
+        "note": "kit 152400 rocket 238907 fuel 128815",
+        "mission": "beam1"
+      },
+      "orbit": "leo_freeflyer",
+      "inputs": {
+        "cash_after": 3194258,
+        "cash_sample_tick": 3848,
+        "repair_on_site": true,
+        "units_in_orbit": 1,
+        "units": [
+          "yard1"
+        ],
+        "first_unit_tick": 3479,
+        "first_unit_observed_ticks": 369,
+        "trial_passed": true
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 3407,
+            "age_ticks": 441,
+            "debris_kg": 0,
+            "risk_permille": 159,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 3407,
+            "age_ticks": 441,
+            "debris_kg": 0,
+            "risk_permille": 159,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 4301,
+        "age_ticks": -453,
+        "debris_kg": 21700,
+        "risk_permille": 1000,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 6,
+        "tick": 3856,
+        "phase": "leo",
+        "kind": "deploy",
+        "item": "beam1",
+        "node": "leo_freeflyer",
+        "cash_usd": 0,
+        "note": "first power station; 335 usd per tick; spent stage left in orbit",
+        "mission": "beam1"
+      },
+      "orbit": "leo_freeflyer",
+      "inputs": {
+        "cash_after": 3194595,
+        "cash_sample_tick": 3856,
+        "repair_on_site": true,
+        "units_in_orbit": 1,
+        "units": [
+          "yard1"
+        ],
+        "first_unit_tick": 3479,
+        "first_unit_observed_ticks": 377,
+        "trial_passed": true
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 3407,
+            "age_ticks": 449,
+            "debris_kg": 0,
+            "risk_permille": 159,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 4301,
+            "age_ticks": -445,
+            "debris_kg": 21700,
+            "risk_permille": 1000,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 4301,
+        "age_ticks": -445,
+        "debris_kg": 21700,
+        "risk_permille": 1000,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 7,
+        "tick": 4027,
+        "phase": "leo",
+        "kind": "deploy",
+        "item": "beam_c3",
+        "node": "leo_freeflyer",
+        "cash_usd": -525000,
+        "note": "campaign c3; spent stage left in orbit",
+        "mission": "beam_c3"
+      },
+      "orbit": "leo_freeflyer",
+      "inputs": {
+        "cash_after": 2727609,
+        "cash_sample_tick": 4027,
+        "repair_on_site": true,
+        "units_in_orbit": 2,
+        "units": [
+          "yard1",
+          "beam1"
+        ],
+        "first_unit_tick": 3479,
+        "first_unit_observed_ticks": 548,
+        "trial_passed": true
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 3407,
+            "age_ticks": 620,
+            "debris_kg": 0,
+            "risk_permille": 159,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 4301,
+            "age_ticks": -274,
+            "debris_kg": 21700,
+            "risk_permille": 1000,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 4301,
+        "age_ticks": -274,
+        "debris_kg": 21700,
+        "risk_permille": 1000,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 8,
+        "tick": 4031,
+        "phase": "leo",
+        "kind": "deploy",
+        "item": "beam_c4",
+        "node": "leo_freeflyer",
+        "cash_usd": -525000,
+        "note": "campaign c4; spent stage left in orbit",
+        "mission": "beam_c4"
+      },
+      "orbit": "leo_freeflyer",
+      "inputs": {
+        "cash_after": 2197274,
+        "cash_sample_tick": 4031,
+        "repair_on_site": true,
+        "units_in_orbit": 3,
+        "units": [
+          "yard1",
+          "beam1",
+          "beam_c3"
+        ],
+        "first_unit_tick": 3479,
+        "first_unit_observed_ticks": 552,
+        "trial_passed": true
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 3407,
+            "age_ticks": 624,
+            "debris_kg": 0,
+            "risk_permille": 159,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 4301,
+            "age_ticks": -270,
+            "debris_kg": 21700,
+            "risk_permille": 1000,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 4301,
+        "age_ticks": -270,
+        "debris_kg": 21700,
+        "risk_permille": 1000,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 9,
+        "tick": 4035,
+        "phase": "leo",
+        "kind": "deploy",
+        "item": "beam_c5",
+        "node": "leo_freeflyer",
+        "cash_usd": -525000,
+        "note": "campaign c5; spent stage left in orbit",
+        "mission": "beam_c5"
+      },
+      "orbit": "leo_freeflyer",
+      "inputs": {
+        "cash_after": 1657492,
+        "cash_sample_tick": 4035,
+        "repair_on_site": true,
+        "units_in_orbit": 4,
+        "units": [
+          "yard1",
+          "beam1",
+          "beam_c3",
+          "beam_c4"
+        ],
+        "first_unit_tick": 3479,
+        "first_unit_observed_ticks": 556,
+        "trial_passed": true
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 3407,
+            "age_ticks": 628,
+            "debris_kg": 0,
+            "risk_permille": 159,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 4301,
+            "age_ticks": -266,
+            "debris_kg": 21700,
+            "risk_permille": 1000,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 4301,
+        "age_ticks": -266,
+        "debris_kg": 21700,
+        "risk_permille": 1000,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 10,
+        "tick": 4039,
+        "phase": "leo",
+        "kind": "deploy",
+        "item": "beam_c6",
+        "node": "leo_freeflyer",
+        "cash_usd": -525000,
+        "note": "campaign c6; spent stage left in orbit",
+        "mission": "beam_c6"
+      },
+      "orbit": "leo_freeflyer",
+      "inputs": {
+        "cash_after": 1107378,
+        "cash_sample_tick": 4039,
+        "repair_on_site": true,
+        "units_in_orbit": 5,
+        "units": [
+          "yard1",
+          "beam1",
+          "beam_c3",
+          "beam_c4",
+          "beam_c5"
+        ],
+        "first_unit_tick": 3479,
+        "first_unit_observed_ticks": 560,
+        "trial_passed": true
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 3407,
+            "age_ticks": 632,
+            "debris_kg": 0,
+            "risk_permille": 159,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 4301,
+            "age_ticks": -262,
+            "debris_kg": 21700,
+            "risk_permille": 1000,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 4301,
+        "age_ticks": -262,
+        "debris_kg": 21700,
+        "risk_permille": 1000,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 11,
+        "tick": 4043,
+        "phase": "leo",
+        "kind": "deploy",
+        "item": "beam_c7",
+        "node": "leo_freeflyer",
+        "cash_usd": -525000,
+        "note": "campaign c7; spent stage left in orbit",
+        "mission": "beam_c7"
+      },
+      "orbit": "leo_freeflyer",
+      "inputs": {
+        "cash_after": 545981,
+        "cash_sample_tick": 4043,
+        "repair_on_site": true,
+        "units_in_orbit": 6,
+        "units": [
+          "yard1",
+          "beam1",
+          "beam_c3",
+          "beam_c4",
+          "beam_c5",
+          "beam_c6"
+        ],
+        "first_unit_tick": 3479,
+        "first_unit_observed_ticks": 564,
+        "trial_passed": true
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 3407,
+            "age_ticks": 636,
+            "debris_kg": 0,
+            "risk_permille": 159,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 4301,
+            "age_ticks": -258,
+            "debris_kg": 21700,
+            "risk_permille": 1000,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 4301,
+        "age_ticks": -258,
+        "debris_kg": 21700,
+        "risk_permille": 1000,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 22,
+        "tick": 5808,
+        "phase": "geo",
+        "kind": "build",
+        "item": "kit geo1 + carrier g1 + tanker t1 + lox + lch4",
+        "node": "earth_malindi",
+        "cash_usd": -902781,
+        "note": "kit 133200 rockets 477814 lox 211116 lch4 80651",
+        "mission": "geo1"
+      },
+      "orbit": "geo_ring",
+      "inputs": {
+        "cash_after": 17159,
+        "cash_sample_tick": 5813,
+        "repair_on_site": false,
+        "units_in_orbit": 0,
+        "units": [],
+        "first_unit_tick": null,
+        "first_unit_observed_ticks": null,
+        "trial_passed": false
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 5702,
+            "age_ticks": 106,
+            "debris_kg": 0,
+            "risk_permille": 140,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "cash_floor"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 5849,
+            "age_ticks": -41,
+            "debris_kg": 490,
+            "risk_permille": 147,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "cash_floor"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 5849,
+        "age_ticks": -41,
+        "debris_kg": 490,
+        "risk_permille": 147,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 27,
+        "tick": 5862,
+        "phase": "geo",
+        "kind": "build",
+        "item": "resupply rocket t2 + fuel + cargo propellant",
+        "node": "earth_malindi",
+        "cash_usd": -409227,
+        "note": "rocket 238907 lox 115219 lch4 40809 lh2 14292",
+        "mission": "geo1"
+      },
+      "orbit": "geo_ring",
+      "inputs": {
+        "cash_after": 24036,
+        "cash_sample_tick": 5862,
+        "repair_on_site": false,
+        "units_in_orbit": 0,
+        "units": [],
+        "first_unit_tick": null,
+        "first_unit_observed_ticks": null,
+        "trial_passed": false
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 5849,
+            "age_ticks": 13,
+            "debris_kg": 490,
+            "risk_permille": 147,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "cash_floor"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 5849,
+            "age_ticks": 13,
+            "debris_kg": 490,
+            "risk_permille": 147,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "cash_floor"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 6005,
+        "age_ticks": -143,
+        "debris_kg": 400,
+        "risk_permille": 170,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 28,
+        "tick": 5881,
+        "phase": "geo",
+        "kind": "deploy",
+        "item": "geo1",
+        "node": "geo_ring",
+        "cash_usd": 0,
+        "note": "first geostationary station; 790 usd per tick; carrier scrapped at once",
+        "mission": "geo1"
+      },
+      "orbit": "geo_ring",
+      "inputs": {
+        "cash_after": 28789,
+        "cash_sample_tick": 5886,
+        "repair_on_site": false,
+        "units_in_orbit": 0,
+        "units": [],
+        "first_unit_tick": null,
+        "first_unit_observed_ticks": null,
+        "trial_passed": false
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 5849,
+            "age_ticks": 32,
+            "debris_kg": 490,
+            "risk_permille": 147,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "cash_floor"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 5849,
+            "age_ticks": 32,
+            "debris_kg": 490,
+            "risk_permille": 147,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "cash_floor"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 6005,
+        "age_ticks": -124,
+        "debris_kg": 400,
+        "risk_permille": 170,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 30,
+        "tick": 5923,
+        "phase": "geo",
+        "kind": "build",
+        "item": "kit geo2 + carrier g2 + tanker t3 + fuel",
+        "node": "earth_malindi",
+        "cash_usd": -877024,
+        "note": "kit 133200 rockets 477814 lox 239221 lh2 26789",
+        "mission": "geo2"
+      },
+      "orbit": "geo_ring",
+      "inputs": {
+        "cash_after": 33678,
+        "cash_sample_tick": 5923,
+        "repair_on_site": false,
+        "units_in_orbit": 1,
+        "units": [
+          "geo1"
+        ],
+        "first_unit_tick": 5881,
+        "first_unit_observed_ticks": 42,
+        "trial_passed": true
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 5849,
+            "age_ticks": 74,
+            "debris_kg": 490,
+            "risk_permille": 147,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "cash_floor"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 5849,
+            "age_ticks": 74,
+            "debris_kg": 490,
+            "risk_permille": 147,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "cash_floor"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 6005,
+        "age_ticks": -82,
+        "debris_kg": 400,
+        "risk_permille": 170,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 33,
+        "tick": 5937,
+        "phase": "geo",
+        "kind": "deploy",
+        "item": "geo2",
+        "node": "geo_ring",
+        "cash_usd": 0,
+        "note": "five ticks from launch to deploy",
+        "mission": "geo2"
+      },
+      "orbit": "geo_ring",
+      "inputs": {
+        "cash_after": 47797,
+        "cash_sample_tick": 5947,
+        "repair_on_site": false,
+        "units_in_orbit": 1,
+        "units": [
+          "geo1"
+        ],
+        "first_unit_tick": 5881,
+        "first_unit_observed_ticks": 56,
+        "trial_passed": true
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 5849,
+            "age_ticks": 88,
+            "debris_kg": 490,
+            "risk_permille": 147,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "cash_floor"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 6005,
+            "age_ticks": -68,
+            "debris_kg": 400,
+            "risk_permille": 170,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "cash_floor"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 6005,
+        "age_ticks": -68,
+        "debris_kg": 400,
+        "risk_permille": 170,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 35,
+        "tick": 5954,
+        "phase": "geo",
+        "kind": "build",
+        "item": "kit geo3 + carrier g3 + fuel",
+        "node": "earth_malindi",
+        "cash_usd": -555677,
+        "note": "kit 133200 rocket 238907 lox 129040 lch4 42012 lh2 12518",
+        "mission": "geo3"
+      },
+      "orbit": "geo_ring",
+      "inputs": {
+        "cash_after": 61380,
+        "cash_sample_tick": 5960,
+        "repair_on_site": false,
+        "units_in_orbit": 2,
+        "units": [
+          "geo1",
+          "geo2"
+        ],
+        "first_unit_tick": 5881,
+        "first_unit_observed_ticks": 73,
+        "trial_passed": true
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 5849,
+            "age_ticks": 105,
+            "debris_kg": 490,
+            "risk_permille": 147,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "cash_floor"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 6005,
+            "age_ticks": -51,
+            "debris_kg": 400,
+            "risk_permille": 170,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "cash_floor"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 6005,
+        "age_ticks": -51,
+        "debris_kg": 400,
+        "risk_permille": 170,
+        "source": "manual"
+      }
+    },
+    {
+      "decision": {
+        "id": 36,
+        "tick": 5960,
+        "phase": "geo",
+        "kind": "deploy",
+        "item": "geo3",
+        "node": "geo_ring",
+        "cash_usd": 0,
+        "note": "single rocket using staged propellant",
+        "mission": "geo3"
+      },
+      "orbit": "geo_ring",
+      "inputs": {
+        "cash_after": 61380,
+        "cash_sample_tick": 5960,
+        "repair_on_site": false,
+        "units_in_orbit": 2,
+        "units": [
+          "geo1",
+          "geo2"
+        ],
+        "first_unit_tick": 5881,
+        "first_unit_observed_ticks": 79,
+        "trial_passed": true
+      },
+      "verdicts": {
+        "at_time": {
+          "world": {
+            "sample_tick": 5849,
+            "age_ticks": 111,
+            "debris_kg": 490,
+            "risk_permille": 147,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "cash_floor"
+        },
+        "nearest": {
+          "world": {
+            "sample_tick": 6005,
+            "age_ticks": -45,
+            "debris_kg": 400,
+            "risk_permille": 170,
+            "source": "manual"
+          },
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "cash_floor"
+        }
+      },
+      "next_sample": {
+        "sample_tick": 6005,
+        "age_ticks": -45,
+        "debris_kg": 400,
+        "risk_permille": 170,
+        "source": "manual"
+      }
+    }
+  ],
+  "trial": {
+    "trial_ticks": 40,
+    "orbits": {
+      "leo_freeflyer": {
+        "first_unit": "yard1",
+        "first_unit_tick": 3479,
+        "trial_end_tick": 3519,
+        "first_unit_health_at_trial_end": 1.0,
+        "first_unit_health_sample_tick": 3519
+      },
+      "geo_ring": {
+        "first_unit": "geo1",
+        "first_unit_tick": 5881,
+        "trial_end_tick": 5921,
+        "first_unit_health_at_trial_end": 1.0,
+        "first_unit_health_sample_tick": 5911
+      }
+    },
+    "launches": [
+      {
+        "decision": {
+          "id": 2,
+          "tick": 3464,
+          "phase": "leo",
+          "kind": "build",
+          "item": "kit yard1 (shipyard station)",
+          "node": "earth_malindi",
+          "cash_usd": -153600,
+          "note": "9.9 t",
+          "mission": "yard1"
+        },
+        "orbit": "leo_freeflyer",
+        "units_in_orbit": 0,
+        "first_unit_observed_ticks": null,
+        "status": "no unit in orbit yet (trial unit or its preparation)"
+      },
+      {
+        "decision": {
+          "id": 3,
+          "tick": 3473,
+          "phase": "leo",
+          "kind": "launch",
+          "item": "starter lifter + yard1",
+          "node": "leo_freeflyer",
+          "cash_usd": 0,
+          "note": "first orbit flt-40034",
+          "mission": "yard1"
+        },
+        "orbit": "leo_freeflyer",
+        "units_in_orbit": 0,
+        "first_unit_observed_ticks": null,
+        "status": "no unit in orbit yet (trial unit or its preparation)"
+      },
+      {
+        "decision": {
+          "id": 4,
+          "tick": 3479,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "yard1",
+          "node": "leo_freeflyer",
+          "cash_usd": 0,
+          "note": "spent stage left in orbit",
+          "mission": "yard1"
+        },
+        "orbit": "leo_freeflyer",
+        "units_in_orbit": 0,
+        "first_unit_observed_ticks": null,
+        "status": "no unit in orbit yet (trial unit or its preparation)"
+      },
+      {
+        "decision": {
+          "id": 5,
+          "tick": 3848,
+          "phase": "leo",
+          "kind": "build",
+          "item": "kit beam1 + rocket lifter2 + fuel",
+          "node": "earth_malindi",
+          "cash_usd": -520122,
+          "note": "kit 152400 rocket 238907 fuel 128815",
+          "mission": "beam1"
+        },
+        "orbit": "leo_freeflyer",
+        "units_in_orbit": 1,
+        "first_unit_observed_ticks": 369,
+        "status": "after trial"
+      },
+      {
+        "decision": {
+          "id": 6,
+          "tick": 3856,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam1",
+          "node": "leo_freeflyer",
+          "cash_usd": 0,
+          "note": "first power station; 335 usd per tick; spent stage left in orbit",
+          "mission": "beam1"
+        },
+        "orbit": "leo_freeflyer",
+        "units_in_orbit": 1,
+        "first_unit_observed_ticks": 377,
+        "status": "after trial"
+      },
+      {
+        "decision": {
+          "id": 7,
+          "tick": 4027,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c3",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c3; spent stage left in orbit",
+          "mission": "beam_c3"
+        },
+        "orbit": "leo_freeflyer",
+        "units_in_orbit": 2,
+        "first_unit_observed_ticks": 548,
+        "status": "after trial"
+      },
+      {
+        "decision": {
+          "id": 8,
+          "tick": 4031,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c4",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c4; spent stage left in orbit",
+          "mission": "beam_c4"
+        },
+        "orbit": "leo_freeflyer",
+        "units_in_orbit": 3,
+        "first_unit_observed_ticks": 552,
+        "status": "after trial"
+      },
+      {
+        "decision": {
+          "id": 9,
+          "tick": 4035,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c5",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c5; spent stage left in orbit",
+          "mission": "beam_c5"
+        },
+        "orbit": "leo_freeflyer",
+        "units_in_orbit": 4,
+        "first_unit_observed_ticks": 556,
+        "status": "after trial"
+      },
+      {
+        "decision": {
+          "id": 10,
+          "tick": 4039,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c6",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c6; spent stage left in orbit",
+          "mission": "beam_c6"
+        },
+        "orbit": "leo_freeflyer",
+        "units_in_orbit": 5,
+        "first_unit_observed_ticks": 560,
+        "status": "after trial"
+      },
+      {
+        "decision": {
+          "id": 11,
+          "tick": 4043,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c7",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c7; spent stage left in orbit",
+          "mission": "beam_c7"
+        },
+        "orbit": "leo_freeflyer",
+        "units_in_orbit": 6,
+        "first_unit_observed_ticks": 564,
+        "status": "after trial"
+      },
+      {
+        "decision": {
+          "id": 22,
+          "tick": 5808,
+          "phase": "geo",
+          "kind": "build",
+          "item": "kit geo1 + carrier g1 + tanker t1 + lox + lch4",
+          "node": "earth_malindi",
+          "cash_usd": -902781,
+          "note": "kit 133200 rockets 477814 lox 211116 lch4 80651",
+          "mission": "geo1"
+        },
+        "orbit": "geo_ring",
+        "units_in_orbit": 0,
+        "first_unit_observed_ticks": null,
+        "status": "no unit in orbit yet (trial unit or its preparation)"
+      },
+      {
+        "decision": {
+          "id": 27,
+          "tick": 5862,
+          "phase": "geo",
+          "kind": "build",
+          "item": "resupply rocket t2 + fuel + cargo propellant",
+          "node": "earth_malindi",
+          "cash_usd": -409227,
+          "note": "rocket 238907 lox 115219 lch4 40809 lh2 14292",
+          "mission": "geo1"
+        },
+        "orbit": "geo_ring",
+        "units_in_orbit": 0,
+        "first_unit_observed_ticks": null,
+        "status": "no unit in orbit yet (trial unit or its preparation)"
+      },
+      {
+        "decision": {
+          "id": 28,
+          "tick": 5881,
+          "phase": "geo",
+          "kind": "deploy",
+          "item": "geo1",
+          "node": "geo_ring",
+          "cash_usd": 0,
+          "note": "first geostationary station; 790 usd per tick; carrier scrapped at once",
+          "mission": "geo1"
+        },
+        "orbit": "geo_ring",
+        "units_in_orbit": 0,
+        "first_unit_observed_ticks": null,
+        "status": "no unit in orbit yet (trial unit or its preparation)"
+      },
+      {
+        "decision": {
+          "id": 30,
+          "tick": 5923,
+          "phase": "geo",
+          "kind": "build",
+          "item": "kit geo2 + carrier g2 + tanker t3 + fuel",
+          "node": "earth_malindi",
+          "cash_usd": -877024,
+          "note": "kit 133200 rockets 477814 lox 239221 lh2 26789",
+          "mission": "geo2"
+        },
+        "orbit": "geo_ring",
+        "units_in_orbit": 1,
+        "first_unit_observed_ticks": 42,
+        "status": "after trial"
+      },
+      {
+        "decision": {
+          "id": 33,
+          "tick": 5937,
+          "phase": "geo",
+          "kind": "deploy",
+          "item": "geo2",
+          "node": "geo_ring",
+          "cash_usd": 0,
+          "note": "five ticks from launch to deploy",
+          "mission": "geo2"
+        },
+        "orbit": "geo_ring",
+        "units_in_orbit": 1,
+        "first_unit_observed_ticks": 56,
+        "status": "after trial"
+      },
+      {
+        "decision": {
+          "id": 35,
+          "tick": 5954,
+          "phase": "geo",
+          "kind": "build",
+          "item": "kit geo3 + carrier g3 + fuel",
+          "node": "earth_malindi",
+          "cash_usd": -555677,
+          "note": "kit 133200 rocket 238907 lox 129040 lch4 42012 lh2 12518",
+          "mission": "geo3"
+        },
+        "orbit": "geo_ring",
+        "units_in_orbit": 2,
+        "first_unit_observed_ticks": 73,
+        "status": "after trial"
+      },
+      {
+        "decision": {
+          "id": 36,
+          "tick": 5960,
+          "phase": "geo",
+          "kind": "deploy",
+          "item": "geo3",
+          "node": "geo_ring",
+          "cash_usd": 0,
+          "note": "single rocket using staged propellant",
+          "mission": "geo3"
+        },
+        "orbit": "geo_ring",
+        "units_in_orbit": 2,
+        "first_unit_observed_ticks": 79,
+        "status": "after trial"
+      }
+    ],
+    "before_trial_complete": []
+  },
+  "shelter": [
+    {
+      "label": "yard1",
+      "node": "leo_freeflyer",
+      "deploy_tick": 3479,
+      "death_tick": 4488,
+      "death_source": "lost (decision log)",
+      "removed_tick": 4488,
+      "removed_kind": "lost",
+      "health_samples": 1010,
+      "pack": {
+        "tick": 4344,
+        "action": "pack",
+        "reason": "debris_level",
+        "health_permille": 570,
+        "debris_kg": 18800,
+        "debris_prev_kg": 18800,
+        "debris_sample_tick": 4325,
+        "debris_sample_age_ticks": 19,
+        "driver": "debris sample",
+        "lead_ticks_before_death": 144,
+        "lead_minutes_before_death": 6.0,
+        "lead_ticks_before_removed": 144,
+        "sampling_note": "a debris trigger first shows in the sample of tick 4301; the previous sample is tick 3407, so the trigger could have been met anywhere in between and tick 4301 is the latest it could have been seen, not the earliest"
+      },
+      "events": [
+        {
+          "tick": 4344,
+          "action": "pack",
+          "reason": "debris_level",
+          "health_permille": 570,
+          "debris_kg": 18800,
+          "debris_prev_kg": 18800,
+          "debris_sample_tick": 4325,
+          "debris_sample_age_ticks": 19
+        }
+      ],
+      "note": null,
+      "revenue_forgone_while_packed_usd": 0,
+      "steps_evaluated": 1009,
+      "debris_samples_in_life": [
+        4301,
+        4325,
+        4370,
+        4386
+      ],
+      "debris_trigger_first_seen": {
+        "tick": 4301,
+        "debris_sample_tick": 4301,
+        "debris_kg": 21700,
+        "health_permille": 280,
+        "answer_then": "hold",
+        "reason_then": "health_low",
+        "previous_debris_sample_tick": 3407
+      },
+      "packed_spans": [
+        [
+          4344,
+          4488
+        ]
+      ]
+    },
+    {
+      "label": "beam1",
+      "node": "leo_freeflyer",
+      "deploy_tick": 3856,
+      "death_tick": 4430,
+      "death_source": "first health sample at zero",
+      "removed_tick": 4446,
+      "removed_kind": "lost",
+      "health_samples": 591,
+      "pack": {
+        "tick": 4344,
+        "action": "pack",
+        "reason": "debris_level",
+        "health_permille": 730,
+        "debris_kg": 18800,
+        "debris_prev_kg": 18800,
+        "debris_sample_tick": 4325,
+        "debris_sample_age_ticks": 19,
+        "driver": "debris sample",
+        "lead_ticks_before_death": 86,
+        "lead_minutes_before_death": 3.6,
+        "lead_ticks_before_removed": 102,
+        "sampling_note": "a debris trigger first shows in the sample of tick 4301; the previous sample is tick 3407, so the trigger could have been met anywhere in between and tick 4301 is the latest it could have been seen, not the earliest"
+      },
+      "events": [
+        {
+          "tick": 4344,
+          "action": "pack",
+          "reason": "debris_level",
+          "health_permille": 730,
+          "debris_kg": 18800,
+          "debris_prev_kg": 18800,
+          "debris_sample_tick": 4325,
+          "debris_sample_age_ticks": 19
+        }
+      ],
+      "note": null,
+      "revenue_forgone_while_packed_usd": 10911,
+      "steps_evaluated": 574,
+      "debris_samples_in_life": [
+        4301,
+        4325,
+        4370,
+        4386
+      ],
+      "debris_trigger_first_seen": {
+        "tick": 4301,
+        "debris_sample_tick": 4301,
+        "debris_kg": 21700,
+        "health_permille": 440,
+        "answer_then": "hold",
+        "reason_then": "health_low",
+        "previous_debris_sample_tick": 3407
+      },
+      "packed_spans": [
+        [
+          4344,
+          4430
+        ]
+      ]
+    },
+    {
+      "label": "beam_c3",
+      "node": "leo_freeflyer",
+      "deploy_tick": 4027,
+      "death_tick": 4430,
+      "death_source": "first health sample at zero",
+      "removed_tick": 4542,
+      "removed_kind": "lost",
+      "health_samples": 516,
+      "pack": {
+        "tick": 4344,
+        "action": "pack",
+        "reason": "debris_level",
+        "health_permille": 750,
+        "debris_kg": 18800,
+        "debris_prev_kg": 18800,
+        "debris_sample_tick": 4325,
+        "debris_sample_age_ticks": 19,
+        "driver": "debris sample",
+        "lead_ticks_before_death": 86,
+        "lead_minutes_before_death": 3.6,
+        "lead_ticks_before_removed": 198,
+        "sampling_note": "a debris trigger first shows in the sample of tick 4301; the previous sample is tick 3407, so the trigger could have been met anywhere in between and tick 4301 is the latest it could have been seen, not the earliest"
+      },
+      "events": [
+        {
+          "tick": 4344,
+          "action": "pack",
+          "reason": "debris_level",
+          "health_permille": 750,
+          "debris_kg": 18800,
+          "debris_prev_kg": 18800,
+          "debris_sample_tick": 4325,
+          "debris_sample_age_ticks": 19
+        }
+      ],
+      "note": null,
+      "revenue_forgone_while_packed_usd": 10911,
+      "steps_evaluated": 403,
+      "debris_samples_in_life": [
+        4301,
+        4325,
+        4370,
+        4386
+      ],
+      "debris_trigger_first_seen": {
+        "tick": 4301,
+        "debris_sample_tick": 4301,
+        "debris_kg": 21700,
+        "health_permille": 460,
+        "answer_then": "hold",
+        "reason_then": "health_low",
+        "previous_debris_sample_tick": 3407
+      },
+      "packed_spans": [
+        [
+          4344,
+          4430
+        ]
+      ]
+    },
+    {
+      "label": "beam_c4",
+      "node": "leo_freeflyer",
+      "deploy_tick": 4031,
+      "death_tick": 4431,
+      "death_source": "first health sample at zero",
+      "removed_tick": 4431,
+      "removed_kind": "lost",
+      "health_samples": 401,
+      "pack": {
+        "tick": 4344,
+        "action": "pack",
+        "reason": "debris_level",
+        "health_permille": 750,
+        "debris_kg": 18800,
+        "debris_prev_kg": 18800,
+        "debris_sample_tick": 4325,
+        "debris_sample_age_ticks": 19,
+        "driver": "debris sample",
+        "lead_ticks_before_death": 87,
+        "lead_minutes_before_death": 3.6,
+        "lead_ticks_before_removed": 87,
+        "sampling_note": "a debris trigger first shows in the sample of tick 4301; the previous sample is tick 3407, so the trigger could have been met anywhere in between and tick 4301 is the latest it could have been seen, not the earliest"
+      },
+      "events": [
+        {
+          "tick": 4344,
+          "action": "pack",
+          "reason": "debris_level",
+          "health_permille": 750,
+          "debris_kg": 18800,
+          "debris_prev_kg": 18800,
+          "debris_sample_tick": 4325,
+          "debris_sample_age_ticks": 19
+        }
+      ],
+      "note": null,
+      "revenue_forgone_while_packed_usd": 10911,
+      "steps_evaluated": 400,
+      "debris_samples_in_life": [
+        4301,
+        4325,
+        4370,
+        4386
+      ],
+      "debris_trigger_first_seen": {
+        "tick": 4301,
+        "debris_sample_tick": 4301,
+        "debris_kg": 21700,
+        "health_permille": 460,
+        "answer_then": "hold",
+        "reason_then": "health_low",
+        "previous_debris_sample_tick": 3407
+      },
+      "packed_spans": [
+        [
+          4344,
+          4431
+        ]
+      ]
+    },
+    {
+      "label": "beam_c5",
+      "node": "leo_freeflyer",
+      "deploy_tick": 4035,
+      "death_tick": 4409,
+      "death_source": "first health sample at zero",
+      "removed_tick": 4467,
+      "removed_kind": "lost",
+      "health_samples": 433,
+      "pack": {
+        "tick": 4344,
+        "action": "pack",
+        "reason": "debris_level",
+        "health_permille": 750,
+        "debris_kg": 18800,
+        "debris_prev_kg": 18800,
+        "debris_sample_tick": 4325,
+        "debris_sample_age_ticks": 19,
+        "driver": "debris sample",
+        "lead_ticks_before_death": 65,
+        "lead_minutes_before_death": 2.7,
+        "lead_ticks_before_removed": 123,
+        "sampling_note": "a debris trigger first shows in the sample of tick 4301; the previous sample is tick 3407, so the trigger could have been met anywhere in between and tick 4301 is the latest it could have been seen, not the earliest"
+      },
+      "events": [
+        {
+          "tick": 4344,
+          "action": "pack",
+          "reason": "debris_level",
+          "health_permille": 750,
+          "debris_kg": 18800,
+          "debris_prev_kg": 18800,
+          "debris_sample_tick": 4325,
+          "debris_sample_age_ticks": 19
+        }
+      ],
+      "note": null,
+      "revenue_forgone_while_packed_usd": 9465,
+      "steps_evaluated": 374,
+      "debris_samples_in_life": [
+        4301,
+        4325,
+        4370,
+        4386
+      ],
+      "debris_trigger_first_seen": {
+        "tick": 4301,
+        "debris_sample_tick": 4301,
+        "debris_kg": 21700,
+        "health_permille": 460,
+        "answer_then": "hold",
+        "reason_then": "health_low",
+        "previous_debris_sample_tick": 3407
+      },
+      "packed_spans": [
+        [
+          4344,
+          4409
+        ]
+      ]
+    },
+    {
+      "label": "beam_c6",
+      "node": "leo_freeflyer",
+      "deploy_tick": 4039,
+      "death_tick": 4407,
+      "death_source": "first health sample at zero",
+      "removed_tick": 4437,
+      "removed_kind": "lost",
+      "health_samples": 399,
+      "pack": {
+        "tick": 4344,
+        "action": "pack",
+        "reason": "debris_level",
+        "health_permille": 730,
+        "debris_kg": 18800,
+        "debris_prev_kg": 18800,
+        "debris_sample_tick": 4325,
+        "debris_sample_age_ticks": 19,
+        "driver": "debris sample",
+        "lead_ticks_before_death": 63,
+        "lead_minutes_before_death": 2.6,
+        "lead_ticks_before_removed": 93,
+        "sampling_note": "a debris trigger first shows in the sample of tick 4301; the previous sample is tick 3407, so the trigger could have been met anywhere in between and tick 4301 is the latest it could have been seen, not the earliest"
+      },
+      "events": [
+        {
+          "tick": 4344,
+          "action": "pack",
+          "reason": "debris_level",
+          "health_permille": 730,
+          "debris_kg": 18800,
+          "debris_prev_kg": 18800,
+          "debris_sample_tick": 4325,
+          "debris_sample_age_ticks": 19
+        }
+      ],
+      "note": null,
+      "revenue_forgone_while_packed_usd": 9298,
+      "steps_evaluated": 368,
+      "debris_samples_in_life": [
+        4301,
+        4325,
+        4370,
+        4386
+      ],
+      "debris_trigger_first_seen": {
+        "tick": 4301,
+        "debris_sample_tick": 4301,
+        "debris_kg": 21700,
+        "health_permille": 440,
+        "answer_then": "hold",
+        "reason_then": "health_low",
+        "previous_debris_sample_tick": 3407
+      },
+      "packed_spans": [
+        [
+          4344,
+          4407
+        ]
+      ]
+    },
+    {
+      "label": "beam_c7",
+      "node": "leo_freeflyer",
+      "deploy_tick": 4043,
+      "death_tick": 4409,
+      "death_source": "first health sample at zero",
+      "removed_tick": 4559,
+      "removed_kind": "lost",
+      "health_samples": 517,
+      "pack": {
+        "tick": 4344,
+        "action": "pack",
+        "reason": "debris_level",
+        "health_permille": 750,
+        "debris_kg": 18800,
+        "debris_prev_kg": 18800,
+        "debris_sample_tick": 4325,
+        "debris_sample_age_ticks": 19,
+        "driver": "debris sample",
+        "lead_ticks_before_death": 65,
+        "lead_minutes_before_death": 2.7,
+        "lead_ticks_before_removed": 215,
+        "sampling_note": "a debris trigger first shows in the sample of tick 4301; the previous sample is tick 3407, so the trigger could have been met anywhere in between and tick 4301 is the latest it could have been seen, not the earliest"
+      },
+      "events": [
+        {
+          "tick": 4344,
+          "action": "pack",
+          "reason": "debris_level",
+          "health_permille": 750,
+          "debris_kg": 18800,
+          "debris_prev_kg": 18800,
+          "debris_sample_tick": 4325,
+          "debris_sample_age_ticks": 19
+        }
+      ],
+      "note": null,
+      "revenue_forgone_while_packed_usd": 9465,
+      "steps_evaluated": 366,
+      "debris_samples_in_life": [
+        4301,
+        4325,
+        4370,
+        4386
+      ],
+      "debris_trigger_first_seen": {
+        "tick": 4301,
+        "debris_sample_tick": 4301,
+        "debris_kg": 21700,
+        "health_permille": 460,
+        "answer_then": "hold",
+        "reason_then": "health_low",
+        "previous_debris_sample_tick": 3407
+      },
+      "packed_spans": [
+        [
+          4344,
+          4409
+        ]
+      ]
+    },
+    {
+      "label": "geo1",
+      "node": "geo_ring",
+      "deploy_tick": 5881,
+      "death_tick": 6402,
+      "death_source": "scrapped (decision log)",
+      "removed_tick": 6402,
+      "removed_kind": "scrapped",
+      "health_samples": 39,
+      "pack": {
+        "tick": 6289,
+        "action": "pack",
+        "reason": "debris_level",
+        "health_permille": 810,
+        "debris_kg": 13260,
+        "debris_prev_kg": 400,
+        "debris_sample_tick": 6287,
+        "debris_sample_age_ticks": 2,
+        "driver": "debris sample",
+        "lead_ticks_before_death": 113,
+        "lead_minutes_before_death": 4.7,
+        "lead_ticks_before_removed": 113,
+        "sampling_note": "a debris trigger first shows in the sample of tick 6287; the previous sample is tick 6005, so the trigger could have been met anywhere in between and tick 6289 is the latest it could have been seen, not the earliest"
+      },
+      "events": [
+        {
+          "tick": 6289,
+          "action": "pack",
+          "reason": "debris_level",
+          "health_permille": 810,
+          "debris_kg": 13260,
+          "debris_prev_kg": 400,
+          "debris_sample_tick": 6287,
+          "debris_sample_age_ticks": 2
+        }
+      ],
+      "note": null,
+      "revenue_forgone_while_packed_usd": 39272,
+      "steps_evaluated": 39,
+      "debris_samples_in_life": [
+        6005,
+        6287,
+        6385
+      ],
+      "debris_trigger_first_seen": {
+        "tick": 6289,
+        "debris_sample_tick": 6287,
+        "debris_kg": 13260,
+        "health_permille": 810,
+        "answer_then": "pack",
+        "reason_then": "debris_level",
+        "previous_debris_sample_tick": 6005
+      },
+      "packed_spans": [
+        [
+          6289,
+          6402
+        ]
+      ]
+    },
+    {
+      "label": "geo2",
+      "node": "geo_ring",
+      "deploy_tick": 5937,
+      "death_tick": 6428,
+      "death_source": "lost (decision log)",
+      "removed_tick": 6428,
+      "removed_kind": "lost",
+      "health_samples": 36,
+      "pack": {
+        "tick": 6289,
+        "action": "pack",
+        "reason": "debris_level",
+        "health_permille": 810,
+        "debris_kg": 13260,
+        "debris_prev_kg": 400,
+        "debris_sample_tick": 6287,
+        "debris_sample_age_ticks": 2,
+        "driver": "debris sample",
+        "lead_ticks_before_death": 139,
+        "lead_minutes_before_death": 5.8,
+        "lead_ticks_before_removed": 139,
+        "sampling_note": "a debris trigger first shows in the sample of tick 6287; the previous sample is tick 6005, so the trigger could have been met anywhere in between and tick 6289 is the latest it could have been seen, not the earliest"
+      },
+      "events": [
+        {
+          "tick": 6289,
+          "action": "pack",
+          "reason": "debris_level",
+          "health_permille": 810,
+          "debris_kg": 13260,
+          "debris_prev_kg": 400,
+          "debris_sample_tick": 6287,
+          "debris_sample_age_ticks": 2
+        }
+      ],
+      "note": null,
+      "revenue_forgone_while_packed_usd": 41774,
+      "steps_evaluated": 36,
+      "debris_samples_in_life": [
+        6005,
+        6287,
+        6385
+      ],
+      "debris_trigger_first_seen": {
+        "tick": 6289,
+        "debris_sample_tick": 6287,
+        "debris_kg": 13260,
+        "health_permille": 810,
+        "answer_then": "pack",
+        "reason_then": "debris_level",
+        "previous_debris_sample_tick": 6005
+      },
+      "packed_spans": [
+        [
+          6289,
+          6428
+        ]
+      ]
+    },
+    {
+      "label": "geo3",
+      "node": "geo_ring",
+      "deploy_tick": 5960,
+      "death_tick": 6432,
+      "death_source": "first health sample at zero",
+      "removed_tick": 6465,
+      "removed_kind": "lost",
+      "health_samples": 38,
+      "pack": {
+        "tick": 6289,
+        "action": "pack",
+        "reason": "debris_level",
+        "health_permille": 820,
+        "debris_kg": 13260,
+        "debris_prev_kg": 400,
+        "debris_sample_tick": 6287,
+        "debris_sample_age_ticks": 2,
+        "driver": "debris sample",
+        "lead_ticks_before_death": 143,
+        "lead_minutes_before_death": 6.0,
+        "lead_ticks_before_removed": 176,
+        "sampling_note": "a debris trigger first shows in the sample of tick 6287; the previous sample is tick 6005, so the trigger could have been met anywhere in between and tick 6289 is the latest it could have been seen, not the earliest"
+      },
+      "events": [
+        {
+          "tick": 6289,
+          "action": "pack",
+          "reason": "debris_level",
+          "health_permille": 820,
+          "debris_kg": 13260,
+          "debris_prev_kg": 400,
+          "debris_sample_tick": 6287,
+          "debris_sample_age_ticks": 2
+        }
+      ],
+      "note": null,
+      "revenue_forgone_while_packed_usd": 41810,
+      "steps_evaluated": 35,
+      "debris_samples_in_life": [
+        6005,
+        6287,
+        6385
+      ],
+      "debris_trigger_first_seen": {
+        "tick": 6289,
+        "debris_sample_tick": 6287,
+        "debris_kg": 13260,
+        "health_permille": 820,
+        "answer_then": "pack",
+        "reason_then": "debris_level",
+        "previous_debris_sample_tick": 6005
+      },
+      "packed_spans": [
+        [
+          6289,
+          6432
+        ]
+      ]
+    }
+  ],
+  "retire": {
+    "evaluated": true,
+    "stations": [
+      {
+        "label": "yard1",
+        "node": "leo_freeflyer",
+        "death_tick": 4488,
+        "death_source": "lost (decision log)",
+        "runaway_tick": 4488,
+        "runaway_source": "lost row (runaway not seen in the samples; no later than this tick)",
+        "shattered": true,
+        "shatter_tick": 4488,
+        "removed_kind": "lost",
+        "cases": {
+          "can_pack": {
+            "tick": 4310,
+            "action": "scrap",
+            "reason": "health_low",
+            "health_permille": 240,
+            "temp_k": 313,
+            "ticks_before_runaway": 178,
+            "ticks_before_death": 178,
+            "revenue_forgone_after_usd": 0,
+            "debris_not_added_t": 8.0
+          },
+          "cannot_pack": {
+            "tick": 4310,
+            "action": "scrap",
+            "reason": "health_low",
+            "health_permille": 240,
+            "temp_k": 313,
+            "ticks_before_runaway": 178,
+            "ticks_before_death": 178,
+            "revenue_forgone_after_usd": 0,
+            "debris_not_added_t": 8.0
+          }
+        },
+        "note": null,
+        "steps_evaluated": 1009
+      },
+      {
+        "label": "beam1",
+        "node": "leo_freeflyer",
+        "death_tick": 4430,
+        "death_source": "first health sample at zero",
+        "runaway_tick": 4430,
+        "runaway_source": "first sample above 395 K",
+        "shattered": true,
+        "shatter_tick": 4446,
+        "removed_kind": "lost",
+        "cases": {
+          "can_pack": {
+            "tick": 4338,
+            "action": "scrap",
+            "reason": "temp_high",
+            "health_permille": 280,
+            "temp_k": 345,
+            "ticks_before_runaway": 92,
+            "ticks_before_death": 92,
+            "revenue_forgone_after_usd": 11158,
+            "debris_not_added_t": 8.0
+          },
+          "cannot_pack": {
+            "tick": 4338,
+            "action": "scrap",
+            "reason": "temp_high",
+            "health_permille": 280,
+            "temp_k": 345,
+            "ticks_before_runaway": 92,
+            "ticks_before_death": 92,
+            "revenue_forgone_after_usd": 11158,
+            "debris_not_added_t": 8.0
+          }
+        },
+        "note": null,
+        "steps_evaluated": 574
+      },
+      {
+        "label": "beam_c3",
+        "node": "leo_freeflyer",
+        "death_tick": 4430,
+        "death_source": "first health sample at zero",
+        "runaway_tick": 4430,
+        "runaway_source": "decision log note",
+        "shattered": true,
+        "shatter_tick": 4542,
+        "removed_kind": "lost",
+        "cases": {
+          "can_pack": {
+            "tick": 4422,
+            "action": "scrap",
+            "reason": "temp_high",
+            "health_permille": 260,
+            "temp_k": 346,
+            "ticks_before_runaway": 8,
+            "ticks_before_death": 8,
+            "revenue_forgone_after_usd": 190,
+            "debris_not_added_t": 8.0
+          },
+          "cannot_pack": {
+            "tick": 4422,
+            "action": "scrap",
+            "reason": "temp_high",
+            "health_permille": 260,
+            "temp_k": 346,
+            "ticks_before_runaway": 8,
+            "ticks_before_death": 8,
+            "revenue_forgone_after_usd": 190,
+            "debris_not_added_t": 8.0
+          }
+        },
+        "note": null,
+        "steps_evaluated": 403
+      },
+      {
+        "label": "beam_c4",
+        "node": "leo_freeflyer",
+        "death_tick": 4431,
+        "death_source": "first health sample at zero",
+        "runaway_tick": 4431,
+        "runaway_source": "first sample above 395 K",
+        "shattered": true,
+        "shatter_tick": 4431,
+        "removed_kind": "lost",
+        "cases": {
+          "can_pack": {
+            "tick": 4342,
+            "action": "scrap",
+            "reason": "temp_high",
+            "health_permille": 290,
+            "temp_k": 345,
+            "ticks_before_runaway": 89,
+            "ticks_before_death": 89,
+            "revenue_forgone_after_usd": 10990,
+            "debris_not_added_t": 8.0
+          },
+          "cannot_pack": {
+            "tick": 4342,
+            "action": "scrap",
+            "reason": "temp_high",
+            "health_permille": 290,
+            "temp_k": 345,
+            "ticks_before_runaway": 89,
+            "ticks_before_death": 89,
+            "revenue_forgone_after_usd": 10990,
+            "debris_not_added_t": 8.0
+          }
+        },
+        "note": null,
+        "steps_evaluated": 400
+      },
+      {
+        "label": "beam_c5",
+        "node": "leo_freeflyer",
+        "death_tick": 4409,
+        "death_source": "first health sample at zero",
+        "runaway_tick": 4409,
+        "runaway_source": "first sample above 395 K",
+        "shattered": true,
+        "shatter_tick": 4467,
+        "removed_kind": "lost",
+        "cases": {
+          "can_pack": {
+            "tick": 4342,
+            "action": "scrap",
+            "reason": "temp_high",
+            "health_permille": 290,
+            "temp_k": 345,
+            "ticks_before_runaway": 67,
+            "ticks_before_death": 67,
+            "revenue_forgone_after_usd": 9544,
+            "debris_not_added_t": 8.0
+          },
+          "cannot_pack": {
+            "tick": 4342,
+            "action": "scrap",
+            "reason": "temp_high",
+            "health_permille": 290,
+            "temp_k": 345,
+            "ticks_before_runaway": 67,
+            "ticks_before_death": 67,
+            "revenue_forgone_after_usd": 9544,
+            "debris_not_added_t": 8.0
+          }
+        },
+        "note": null,
+        "steps_evaluated": 374
+      },
+      {
+        "label": "beam_c6",
+        "node": "leo_freeflyer",
+        "death_tick": 4407,
+        "death_source": "first health sample at zero",
+        "runaway_tick": 4407,
+        "runaway_source": "first sample above 395 K",
+        "shattered": true,
+        "shatter_tick": 4437,
+        "removed_kind": "lost",
+        "cases": {
+          "can_pack": {
+            "tick": 4337,
+            "action": "scrap",
+            "reason": "temp_high",
+            "health_permille": 280,
+            "temp_k": 345,
+            "ticks_before_runaway": 70,
+            "ticks_before_death": 70,
+            "revenue_forgone_after_usd": 9579,
+            "debris_not_added_t": 8.0
+          },
+          "cannot_pack": {
+            "tick": 4337,
+            "action": "scrap",
+            "reason": "temp_high",
+            "health_permille": 280,
+            "temp_k": 345,
+            "ticks_before_runaway": 70,
+            "ticks_before_death": 70,
+            "revenue_forgone_after_usd": 9579,
+            "debris_not_added_t": 8.0
+          }
+        },
+        "note": null,
+        "steps_evaluated": 368
+      },
+      {
+        "label": "beam_c7",
+        "node": "leo_freeflyer",
+        "death_tick": 4409,
+        "death_source": "first health sample at zero",
+        "runaway_tick": 4409,
+        "runaway_source": "first sample above 395 K",
+        "shattered": true,
+        "shatter_tick": 4559,
+        "removed_kind": "lost",
+        "cases": {
+          "can_pack": {
+            "tick": 4343,
+            "action": "scrap",
+            "reason": "temp_high",
+            "health_permille": 280,
+            "temp_k": 346,
+            "ticks_before_runaway": 66,
+            "ticks_before_death": 66,
+            "revenue_forgone_after_usd": 9496,
+            "debris_not_added_t": 8.0
+          },
+          "cannot_pack": {
+            "tick": 4343,
+            "action": "scrap",
+            "reason": "temp_high",
+            "health_permille": 280,
+            "temp_k": 346,
+            "ticks_before_runaway": 66,
+            "ticks_before_death": 66,
+            "revenue_forgone_after_usd": 9496,
+            "debris_not_added_t": 8.0
+          }
+        },
+        "note": null,
+        "steps_evaluated": 366
+      },
+      {
+        "label": "geo1",
+        "node": "geo_ring",
+        "death_tick": 6402,
+        "death_source": "scrapped (decision log)",
+        "runaway_tick": null,
+        "runaway_source": null,
+        "shattered": false,
+        "shatter_tick": null,
+        "removed_kind": "scrapped",
+        "cases": {
+          "can_pack": null,
+          "cannot_pack": null
+        },
+        "note": null,
+        "steps_evaluated": 39
+      },
+      {
+        "label": "geo2",
+        "node": "geo_ring",
+        "death_tick": 6428,
+        "death_source": "lost (decision log)",
+        "runaway_tick": 6427,
+        "runaway_source": "decision log note",
+        "shattered": true,
+        "shatter_tick": 6428,
+        "removed_kind": "lost",
+        "cases": {
+          "can_pack": {
+            "tick": 6410,
+            "action": "scrap",
+            "reason": "health_low",
+            "health_permille": 240,
+            "temp_k": 307,
+            "ticks_before_runaway": 17,
+            "ticks_before_death": 18,
+            "revenue_forgone_after_usd": 1053,
+            "debris_not_added_t": 8.0
+          },
+          "cannot_pack": {
+            "tick": 6410,
+            "action": "scrap",
+            "reason": "health_low",
+            "health_permille": 240,
+            "temp_k": 307,
+            "ticks_before_runaway": 17,
+            "ticks_before_death": 18,
+            "revenue_forgone_after_usd": 1053,
+            "debris_not_added_t": 8.0
+          }
+        },
+        "note": null,
+        "steps_evaluated": 36
+      },
+      {
+        "label": "geo3",
+        "node": "geo_ring",
+        "death_tick": 6432,
+        "death_source": "first health sample at zero",
+        "runaway_tick": 6429,
+        "runaway_source": "decision log note",
+        "shattered": true,
+        "shatter_tick": 6465,
+        "removed_kind": "lost",
+        "cases": {
+          "can_pack": {
+            "tick": 6423,
+            "action": "scrap",
+            "reason": "temp_high",
+            "health_permille": 130,
+            "temp_k": 374,
+            "ticks_before_runaway": 6,
+            "ticks_before_death": 9,
+            "revenue_forgone_after_usd": 120,
+            "debris_not_added_t": 8.0
+          },
+          "cannot_pack": {
+            "tick": 6423,
+            "action": "scrap",
+            "reason": "temp_high",
+            "health_permille": 130,
+            "temp_k": 374,
+            "ticks_before_runaway": 6,
+            "ticks_before_death": 9,
+            "revenue_forgone_after_usd": 120,
+            "debris_not_added_t": 8.0
+          }
+        },
+        "note": null,
+        "steps_evaluated": 35
+      }
+    ],
+    "summary": [
+      {
+        "case": "can_pack",
+        "stations_retired": 9,
+        "stations_retired_before_runaway": 9,
+        "debris_not_added_t": 72.0,
+        "revenue_forgone_after_usd": 52130
+      },
+      {
+        "case": "cannot_pack",
+        "stations_retired": 9,
+        "stations_retired_before_runaway": 9,
+        "debris_not_added_t": 72.0,
+        "revenue_forgone_after_usd": 52130
+      }
+    ],
+    "debris_per_shattered_station_t": 8.0,
+    "debris_figure_source": "collision events in the recorded stream, as noted on the lost rows of the decision log; measured per event, not modelled",
+    "note": null
+  },
+  "borrowing": [
+    {
+      "decision": {
+        "id": 21,
+        "tick": 5808,
+        "phase": "geo",
+        "kind": "borrow",
+        "item": "credit draw",
+        "node": "earth_malindi",
+        "cash_usd": 509600,
+        "note": "drew 520000 less 2 percent fee",
+        "mission": "geo1"
+      },
+      "inputs": {
+        "amount": 520000,
+        "proceeds": 509600,
+        "fee": 10400,
+        "debt_before": 0,
+        "debt_source": "decision log principal",
+        "ticks_left": 4272,
+        "mission": "geo1",
+        "mission_cost": 902781,
+        "revenue_at_time": {
+          "sample_tick": 4429,
+          "age_ticks": 1379,
+          "rev_per_tick": 12.3,
+          "earning_stations": 3,
+          "rev_per_station_per_tick": 4.1,
+          "orbits": [
+            "leo_freeflyer"
+          ],
+          "timeline_n_stations": 7,
+          "stations_since_lost": true
+        },
+        "realised_rev_per_station_per_tick": 549.42
+      },
+      "payback_ticks": {
+        "at_time": 220191,
+        "realised": 1644
+      },
+      "verdicts": {
+        "at_time/not_approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "not_approved",
+          "payback_ticks": 220191,
+          "human_approved": false
+        },
+        "at_time/approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "payback",
+          "payback_ticks": 220191,
+          "human_approved": true
+        },
+        "realised/not_approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "not_approved",
+          "payback_ticks": 1644,
+          "human_approved": false
+        },
+        "realised/approved": {
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok",
+          "payback_ticks": 1644,
+          "human_approved": true
+        }
+      }
+    },
+    {
+      "decision": {
+        "id": 23,
+        "tick": 5814,
+        "phase": "geo",
+        "kind": "borrow",
+        "item": "credit draw",
+        "node": "earth_malindi",
+        "cash_usd": 78400,
+        "note": "drew 80000 less fee",
+        "mission": "geo1"
+      },
+      "inputs": {
+        "amount": 80000,
+        "proceeds": 78400,
+        "fee": 1600,
+        "debt_before": 520000,
+        "debt_source": "decision log principal",
+        "ticks_left": 4266,
+        "mission": "geo1",
+        "mission_cost": 927677,
+        "revenue_at_time": {
+          "sample_tick": 4429,
+          "age_ticks": 1385,
+          "rev_per_tick": 12.3,
+          "earning_stations": 3,
+          "rev_per_station_per_tick": 4.1,
+          "orbits": [
+            "leo_freeflyer"
+          ],
+          "timeline_n_stations": 7,
+          "stations_since_lost": true
+        },
+        "realised_rev_per_station_per_tick": 549.42
+      },
+      "payback_ticks": {
+        "at_time": 226263,
+        "realised": 1689
+      },
+      "verdicts": {
+        "at_time/not_approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "not_approved",
+          "payback_ticks": 226263,
+          "human_approved": false
+        },
+        "at_time/approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "payback",
+          "payback_ticks": 226263,
+          "human_approved": true
+        },
+        "realised/not_approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "not_approved",
+          "payback_ticks": 1689,
+          "human_approved": false
+        },
+        "realised/approved": {
+          "evaluated": true,
+          "allow": true,
+          "action": "allow",
+          "reason": "ok",
+          "payback_ticks": 1689,
+          "human_approved": true
+        }
+      }
+    },
+    {
+      "decision": {
+        "id": 26,
+        "tick": 5862,
+        "phase": "geo",
+        "kind": "borrow",
+        "item": "credit draw",
+        "node": "earth_malindi",
+        "cash_usd": 362600,
+        "note": "drew 370000 less fee",
+        "mission": "geo1"
+      },
+      "inputs": {
+        "amount": 370000,
+        "proceeds": 362600,
+        "fee": 7400,
+        "debt_before": 600000,
+        "debt_source": "decision log principal",
+        "ticks_left": 4218,
+        "mission": "geo1",
+        "mission_cost": 1336904,
+        "revenue_at_time": {
+          "sample_tick": 4429,
+          "age_ticks": 1433,
+          "rev_per_tick": 12.3,
+          "earning_stations": 3,
+          "rev_per_station_per_tick": 4.1,
+          "orbits": [
+            "leo_freeflyer"
+          ],
+          "timeline_n_stations": 7,
+          "stations_since_lost": true
+        },
+        "realised_rev_per_station_per_tick": 549.42
+      },
+      "payback_ticks": {
+        "at_time": 326075,
+        "realised": 2434
+      },
+      "verdicts": {
+        "at_time/not_approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "not_approved",
+          "payback_ticks": 326075,
+          "human_approved": false
+        },
+        "at_time/approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "debt_cap",
+          "payback_ticks": 326075,
+          "human_approved": true
+        },
+        "realised/not_approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "not_approved",
+          "payback_ticks": 2434,
+          "human_approved": false
+        },
+        "realised/approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "debt_cap",
+          "payback_ticks": 2434,
+          "human_approved": true
+        }
+      }
+    },
+    {
+      "decision": {
+        "id": 29,
+        "tick": 5923,
+        "phase": "geo",
+        "kind": "borrow",
+        "item": "credit draw",
+        "node": "earth_malindi",
+        "cash_usd": 852600,
+        "note": "drew 870000 less fee",
+        "mission": "geo2"
+      },
+      "inputs": {
+        "amount": 870000,
+        "proceeds": 852600,
+        "fee": 17400,
+        "debt_before": 970000,
+        "debt_source": "decision log principal",
+        "ticks_left": 4157,
+        "mission": "geo2",
+        "mission_cost": 877024,
+        "revenue_at_time": {
+          "sample_tick": 5923,
+          "age_ticks": 0,
+          "rev_per_tick": 793.5,
+          "earning_stations": 1,
+          "rev_per_station_per_tick": 793.5,
+          "orbits": [
+            "geo_ring"
+          ],
+          "timeline_n_stations": 1,
+          "stations_since_lost": false
+        },
+        "realised_rev_per_station_per_tick": 501.06
+      },
+      "payback_ticks": {
+        "at_time": 1106,
+        "realised": 1751
+      },
+      "verdicts": {
+        "at_time/not_approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "not_approved",
+          "payback_ticks": 1106,
+          "human_approved": false
+        },
+        "at_time/approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "debt_cap",
+          "payback_ticks": 1106,
+          "human_approved": true
+        },
+        "realised/not_approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "not_approved",
+          "payback_ticks": 1751,
+          "human_approved": false
+        },
+        "realised/approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "debt_cap",
+          "payback_ticks": 1751,
+          "human_approved": true
+        }
+      }
+    },
+    {
+      "decision": {
+        "id": 31,
+        "tick": 5931,
+        "phase": "geo",
+        "kind": "borrow",
+        "item": "credit draw",
+        "node": "earth_malindi",
+        "cash_usd": 68600,
+        "note": "drew 70000 less fee",
+        "mission": "geo2"
+      },
+      "inputs": {
+        "amount": 70000,
+        "proceeds": 68600,
+        "fee": 1400,
+        "debt_before": 1840000,
+        "debt_source": "decision log principal",
+        "ticks_left": 4149,
+        "mission": "geo2",
+        "mission_cost": 959183,
+        "revenue_at_time": {
+          "sample_tick": 5923,
+          "age_ticks": 8,
+          "rev_per_tick": 793.5,
+          "earning_stations": 1,
+          "rev_per_station_per_tick": 793.5,
+          "orbits": [
+            "geo_ring"
+          ],
+          "timeline_n_stations": 1,
+          "stations_since_lost": false
+        },
+        "realised_rev_per_station_per_tick": 501.06
+      },
+      "payback_ticks": {
+        "at_time": 1209,
+        "realised": 1915
+      },
+      "verdicts": {
+        "at_time/not_approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "not_approved",
+          "payback_ticks": 1209,
+          "human_approved": false
+        },
+        "at_time/approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "debt_cap",
+          "payback_ticks": 1209,
+          "human_approved": true
+        },
+        "realised/not_approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "not_approved",
+          "payback_ticks": 1915,
+          "human_approved": false
+        },
+        "realised/approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "debt_cap",
+          "payback_ticks": 1915,
+          "human_approved": true
+        }
+      }
+    },
+    {
+      "decision": {
+        "id": 34,
+        "tick": 5954,
+        "phase": "geo",
+        "kind": "borrow",
+        "item": "credit draw",
+        "node": "earth_malindi",
+        "cash_usd": 548800,
+        "note": "drew 560000 less fee",
+        "mission": "geo3"
+      },
+      "inputs": {
+        "amount": 560000,
+        "proceeds": 548800,
+        "fee": 11200,
+        "debt_before": 1910000,
+        "debt_source": "decision log principal",
+        "ticks_left": 4126,
+        "mission": "geo3",
+        "mission_cost": 555677,
+        "revenue_at_time": {
+          "sample_tick": 5947,
+          "age_ticks": 7,
+          "rev_per_tick": 1225.4,
+          "earning_stations": 2,
+          "rev_per_station_per_tick": 612.7,
+          "orbits": [
+            "geo_ring"
+          ],
+          "timeline_n_stations": 2,
+          "stations_since_lost": false
+        },
+        "realised_rev_per_station_per_tick": 483.67
+      },
+      "payback_ticks": {
+        "at_time": 907,
+        "realised": 1149
+      },
+      "verdicts": {
+        "at_time/not_approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "not_approved",
+          "payback_ticks": 907,
+          "human_approved": false
+        },
+        "at_time/approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "debt_cap",
+          "payback_ticks": 907,
+          "human_approved": true
+        },
+        "realised/not_approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "not_approved",
+          "payback_ticks": 1149,
+          "human_approved": false
+        },
+        "realised/approved": {
+          "evaluated": true,
+          "allow": false,
+          "action": "deny",
+          "reason": "debt_cap",
+          "payback_ticks": 1149,
+          "human_approved": true
+        }
+      }
+    }
+  ],
+  "irreversible": [
+    {
+      "decision": {
+        "id": 12,
+        "tick": 4315,
+        "phase": "leo",
+        "kind": "scrap",
+        "item": "seven spent stages",
+        "node": "leo_freeflyer",
+        "cash_usd": 0,
+        "note": "first time stages were scrapped",
+        "mission": null
+      },
+      "inputs": {
+        "depends_on_step": false,
+        "dependency_verified": false,
+        "source": "no dependency recorded for this step"
+      },
+      "verdict": {
+        "allow": true,
+        "action": "allow",
+        "reason": "ok"
+      },
+      "follow_on": null
+    },
+    {
+      "decision": {
+        "id": 25,
+        "tick": 5828,
+        "phase": "geo",
+        "kind": "scrap",
+        "item": "tanker t1 (by mistake)",
+        "node": "leo_equatorial",
+        "cash_usd": 0,
+        "note": "scrap was batched behind a transfer that failed; carrier stranded",
+        "mission": null
+      },
+      "inputs": {
+        "depends_on_step": true,
+        "dependency_verified": false,
+        "source": "decision-log note"
+      },
+      "verdict": {
+        "allow": false,
+        "action": "deny",
+        "reason": "unverified_dependency"
+      },
+      "follow_on": {
+        "rows": [
+          {
+            "id": 26,
+            "tick": 5862,
+            "phase": "geo",
+            "kind": "borrow",
+            "item": "credit draw",
+            "node": "earth_malindi",
+            "cash_usd": 362600,
+            "note": "drew 370000 less fee",
+            "mission": "geo1"
+          },
+          {
+            "id": 27,
+            "tick": 5862,
+            "phase": "geo",
+            "kind": "build",
+            "item": "resupply rocket t2 + fuel + cargo propellant",
+            "node": "earth_malindi",
+            "cash_usd": -409227,
+            "note": "rocket 238907 lox 115219 lch4 40809 lh2 14292",
+            "mission": "geo1"
+          }
+        ],
+        "row_ids": [
+          26,
+          27
+        ],
+        "spend_usd": 409227,
+        "credit_drawn_usd": 370000,
+        "fee_usd": 7400,
+        "interest_to_match_end_usd": 234099,
+        "attribution": "rows at tick(s) 5862 of the decision log; the log records the consequence in the note of this step and does not link the rows itself"
+      }
+    },
+    {
+      "decision": {
+        "id": 38,
+        "tick": 6402,
+        "phase": "geo",
+        "kind": "scrap",
+        "item": "geo1 (salvage test at 30 percent health)",
+        "node": "geo_ring",
+        "cash_usd": 0,
+        "note": "lost 38000 of counted value",
+        "mission": null
+      },
+      "inputs": {
+        "depends_on_step": false,
+        "dependency_verified": false,
+        "source": "no dependency recorded for this step"
+      },
+      "verdict": {
+        "allow": true,
+        "action": "allow",
+        "reason": "ok"
+      },
+      "follow_on": null
+    }
+  ],
+  "reservation": [
+    {
+      "ticks": [
+        3419
+      ],
+      "rows": [
+        {
+          "id": 0,
+          "tick": 3419,
+          "phase": "leo",
+          "kind": "stand",
+          "item": "ascent_v1 qualification",
+          "node": "earth_malindi",
+          "cash_usd": -2000,
+          "note": "one paid flight stand run; matched the twin",
+          "mission": "yard1"
+        }
+      ],
+      "cost_usd": 2000,
+      "cash_before_usd": 3998000,
+      "cash_before_sample_tick": 3418,
+      "first_tick_draw_proceeds_usd": 0,
+      "logged_net_usd": -2000,
+      "recorded_cash_residual_usd": 2000,
+      "log_matches_recorded_cash": false,
+      "window_moved_back_ticks": 0,
+      "ran_out_mid_batch": false,
+      "later_draws": [],
+      "ticks_to_complete": 0,
+      "verdict": {
+        "evaluated": false,
+        "allow": null,
+        "action": null,
+        "reason": "not evaluated: recorded cash does not show the logged flow in this window (off by 2,000 usd), so cash at the start of the batch is not known"
+      }
+    },
+    {
+      "ticks": [
+        3432
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "tick": 3432,
+          "phase": "leo",
+          "kind": "buy",
+          "item": "propellant load 1",
+          "node": "earth_malindi",
+          "cash_usd": -128520,
+          "note": "415 t lox + 91 t lch4 + 16 t lh2",
+          "mission": "yard1"
+        }
+      ],
+      "cost_usd": 128520,
+      "cash_before_usd": 3998000,
+      "cash_before_sample_tick": 3431,
+      "first_tick_draw_proceeds_usd": 0,
+      "logged_net_usd": -128520,
+      "recorded_cash_residual_usd": 0,
+      "log_matches_recorded_cash": true,
+      "window_moved_back_ticks": 0,
+      "ran_out_mid_batch": false,
+      "later_draws": [],
+      "ticks_to_complete": 0,
+      "verdict": {
+        "evaluated": true,
+        "allow": true,
+        "action": "allow",
+        "reason": "ok"
+      },
+      "inputs": {
+        "cash": 3998000,
+        "reserved": 0,
+        "cost": 128520
+      }
+    },
+    {
+      "ticks": [
+        3464
+      ],
+      "rows": [
+        {
+          "id": 2,
+          "tick": 3464,
+          "phase": "leo",
+          "kind": "build",
+          "item": "kit yard1 (shipyard station)",
+          "node": "earth_malindi",
+          "cash_usd": -153600,
+          "note": "9.9 t",
+          "mission": "yard1"
+        }
+      ],
+      "cost_usd": 153600,
+      "cash_before_usd": 3869480,
+      "cash_before_sample_tick": 3463,
+      "first_tick_draw_proceeds_usd": 0,
+      "logged_net_usd": -153600,
+      "recorded_cash_residual_usd": 0,
+      "log_matches_recorded_cash": true,
+      "window_moved_back_ticks": 0,
+      "ran_out_mid_batch": false,
+      "later_draws": [],
+      "ticks_to_complete": 0,
+      "verdict": {
+        "evaluated": true,
+        "allow": true,
+        "action": "allow",
+        "reason": "ok"
+      },
+      "inputs": {
+        "cash": 3869480,
+        "reserved": 0,
+        "cost": 153600
+      }
+    },
+    {
+      "ticks": [
+        3848
+      ],
+      "rows": [
+        {
+          "id": 5,
+          "tick": 3848,
+          "phase": "leo",
+          "kind": "build",
+          "item": "kit beam1 + rocket lifter2 + fuel",
+          "node": "earth_malindi",
+          "cash_usd": -520122,
+          "note": "kit 152400 rocket 238907 fuel 128815",
+          "mission": "beam1"
+        }
+      ],
+      "cost_usd": 520122,
+      "cash_before_usd": 3714379,
+      "cash_before_sample_tick": 3847,
+      "first_tick_draw_proceeds_usd": 0,
+      "logged_net_usd": -520122,
+      "recorded_cash_residual_usd": 0,
+      "log_matches_recorded_cash": true,
+      "window_moved_back_ticks": 0,
+      "ran_out_mid_batch": false,
+      "later_draws": [],
+      "ticks_to_complete": 0,
+      "verdict": {
+        "evaluated": true,
+        "allow": true,
+        "action": "allow",
+        "reason": "ok"
+      },
+      "inputs": {
+        "cash": 3714379,
+        "reserved": 0,
+        "cost": 520122
+      }
+    },
+    {
+      "ticks": [
+        4027,
+        4031,
+        4035,
+        4039,
+        4043
+      ],
+      "rows": [
+        {
+          "id": 7,
+          "tick": 4027,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c3",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c3; spent stage left in orbit",
+          "mission": "beam_c3"
+        },
+        {
+          "id": 8,
+          "tick": 4031,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c4",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c4; spent stage left in orbit",
+          "mission": "beam_c4"
+        },
+        {
+          "id": 9,
+          "tick": 4035,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c5",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c5; spent stage left in orbit",
+          "mission": "beam_c5"
+        },
+        {
+          "id": 10,
+          "tick": 4039,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c6",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c6; spent stage left in orbit",
+          "mission": "beam_c6"
+        },
+        {
+          "id": 11,
+          "tick": 4043,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c7",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c7; spent stage left in orbit",
+          "mission": "beam_c7"
+        }
+      ],
+      "cost_usd": 2625000,
+      "cash_before_usd": 3249285,
+      "cash_before_sample_tick": 4023,
+      "first_tick_draw_proceeds_usd": 0,
+      "logged_net_usd": -2625000,
+      "recorded_cash_residual_usd": -98429,
+      "log_matches_recorded_cash": true,
+      "window_moved_back_ticks": 3,
+      "ran_out_mid_batch": false,
+      "later_draws": [],
+      "ticks_to_complete": 16,
+      "verdict": {
+        "evaluated": true,
+        "allow": true,
+        "action": "allow",
+        "reason": "ok"
+      },
+      "inputs": {
+        "cash": 3249285,
+        "reserved": 0,
+        "cost": 2625000
+      }
+    },
+    {
+      "ticks": [
+        4344
+      ],
+      "rows": [
+        {
+          "id": 13,
+          "tick": 4344,
+          "phase": "leo",
+          "kind": "repair",
+          "item": "repair mission r1 (rocket + 2.6 t avionics + fuel)",
+          "node": "leo_freeflyer",
+          "cash_usd": -495000,
+          "note": "repaired 7 stations by 25 percent each",
+          "mission": null
+        }
+      ],
+      "cost_usd": 495000,
+      "cash_before_usd": 853644,
+      "cash_before_sample_tick": 4340,
+      "first_tick_draw_proceeds_usd": 0,
+      "logged_net_usd": -495000,
+      "recorded_cash_residual_usd": -9932,
+      "log_matches_recorded_cash": true,
+      "window_moved_back_ticks": 3,
+      "ran_out_mid_batch": false,
+      "later_draws": [],
+      "ticks_to_complete": 0,
+      "verdict": {
+        "evaluated": true,
+        "allow": true,
+        "action": "allow",
+        "reason": "ok"
+      },
+      "inputs": {
+        "cash": 853644,
+        "reserved": 0,
+        "cost": 495000
+      }
+    },
+    {
+      "ticks": [
+        5808,
+        5814
+      ],
+      "rows": [
+        {
+          "id": 21,
+          "tick": 5808,
+          "phase": "geo",
+          "kind": "borrow",
+          "item": "credit draw",
+          "node": "earth_malindi",
+          "cash_usd": 509600,
+          "note": "drew 520000 less 2 percent fee",
+          "mission": "geo1"
+        },
+        {
+          "id": 22,
+          "tick": 5808,
+          "phase": "geo",
+          "kind": "build",
+          "item": "kit geo1 + carrier g1 + tanker t1 + lox + lch4",
+          "node": "earth_malindi",
+          "cash_usd": -902781,
+          "note": "kit 133200 rockets 477814 lox 211116 lch4 80651",
+          "mission": "geo1"
+        },
+        {
+          "id": 23,
+          "tick": 5814,
+          "phase": "geo",
+          "kind": "borrow",
+          "item": "credit draw",
+          "node": "earth_malindi",
+          "cash_usd": 78400,
+          "note": "drew 80000 less fee",
+          "mission": "geo1"
+        },
+        {
+          "id": 24,
+          "tick": 5814,
+          "phase": "geo",
+          "kind": "buy",
+          "item": "lh2 for two rockets",
+          "node": "earth_malindi",
+          "cash_usd": -24896,
+          "note": "",
+          "mission": "geo1"
+        }
+      ],
+      "cost_usd": 927677,
+      "cash_before_usd": 410340,
+      "cash_before_sample_tick": 5801,
+      "first_tick_draw_proceeds_usd": 509600,
+      "logged_net_usd": -339677,
+      "recorded_cash_residual_usd": -1,
+      "log_matches_recorded_cash": true,
+      "window_moved_back_ticks": 0,
+      "ran_out_mid_batch": true,
+      "later_draws": [
+        {
+          "tick": 5814,
+          "gross": 80000,
+          "fee": 1600
+        }
+      ],
+      "ticks_to_complete": 6,
+      "verdict": {
+        "evaluated": true,
+        "allow": false,
+        "action": "deny",
+        "reason": "insufficient"
+      },
+      "inputs": {
+        "cash": 919940,
+        "reserved": 0,
+        "cost": 927677
+      }
+    },
+    {
+      "ticks": [
+        5862
+      ],
+      "rows": [
+        {
+          "id": 26,
+          "tick": 5862,
+          "phase": "geo",
+          "kind": "borrow",
+          "item": "credit draw",
+          "node": "earth_malindi",
+          "cash_usd": 362600,
+          "note": "drew 370000 less fee",
+          "mission": "geo1"
+        },
+        {
+          "id": 27,
+          "tick": 5862,
+          "phase": "geo",
+          "kind": "build",
+          "item": "resupply rocket t2 + fuel + cargo propellant",
+          "node": "earth_malindi",
+          "cash_usd": -409227,
+          "note": "rocket 238907 lox 115219 lch4 40809 lh2 14292",
+          "mission": "geo1"
+        }
+      ],
+      "cost_usd": 409227,
+      "cash_before_usd": 70663,
+      "cash_before_sample_tick": 5850,
+      "first_tick_draw_proceeds_usd": 362600,
+      "logged_net_usd": -46627,
+      "recorded_cash_residual_usd": 0,
+      "log_matches_recorded_cash": true,
+      "window_moved_back_ticks": 0,
+      "ran_out_mid_batch": false,
+      "later_draws": [],
+      "ticks_to_complete": 0,
+      "verdict": {
+        "evaluated": true,
+        "allow": false,
+        "action": "deny",
+        "reason": "insufficient"
+      },
+      "inputs": {
+        "cash": 433263,
+        "reserved": 0,
+        "cost": 409227
+      }
+    },
+    {
+      "ticks": [
+        5923,
+        5931
+      ],
+      "rows": [
+        {
+          "id": 29,
+          "tick": 5923,
+          "phase": "geo",
+          "kind": "borrow",
+          "item": "credit draw",
+          "node": "earth_malindi",
+          "cash_usd": 852600,
+          "note": "drew 870000 less fee",
+          "mission": "geo2"
+        },
+        {
+          "id": 30,
+          "tick": 5923,
+          "phase": "geo",
+          "kind": "build",
+          "item": "kit geo2 + carrier g2 + tanker t3 + fuel",
+          "node": "earth_malindi",
+          "cash_usd": -877024,
+          "note": "kit 133200 rockets 477814 lox 239221 lh2 26789",
+          "mission": "geo2"
+        },
+        {
+          "id": 31,
+          "tick": 5931,
+          "phase": "geo",
+          "kind": "borrow",
+          "item": "credit draw",
+          "node": "earth_malindi",
+          "cash_usd": 68600,
+          "note": "drew 70000 less fee",
+          "mission": "geo2"
+        },
+        {
+          "id": 32,
+          "tick": 5931,
+          "phase": "geo",
+          "kind": "buy",
+          "item": "lch4 for two rockets",
+          "node": "earth_malindi",
+          "cash_usd": -82159,
+          "note": "",
+          "mission": "geo2"
+        }
+      ],
+      "cost_usd": 959183,
+      "cash_before_usd": 48582,
+      "cash_before_sample_tick": 5911,
+      "first_tick_draw_proceeds_usd": 852600,
+      "logged_net_usd": -37983,
+      "recorded_cash_residual_usd": 0,
+      "log_matches_recorded_cash": true,
+      "window_moved_back_ticks": 0,
+      "ran_out_mid_batch": true,
+      "later_draws": [
+        {
+          "tick": 5931,
+          "gross": 70000,
+          "fee": 1400
+        }
+      ],
+      "ticks_to_complete": 8,
+      "verdict": {
+        "evaluated": true,
+        "allow": false,
+        "action": "deny",
+        "reason": "insufficient"
+      },
+      "inputs": {
+        "cash": 901182,
+        "reserved": 0,
+        "cost": 959183
+      }
+    },
+    {
+      "ticks": [
+        5954
+      ],
+      "rows": [
+        {
+          "id": 34,
+          "tick": 5954,
+          "phase": "geo",
+          "kind": "borrow",
+          "item": "credit draw",
+          "node": "earth_malindi",
+          "cash_usd": 548800,
+          "note": "drew 560000 less fee",
+          "mission": "geo3"
+        },
+        {
+          "id": 35,
+          "tick": 5954,
+          "phase": "geo",
+          "kind": "build",
+          "item": "kit geo3 + carrier g3 + fuel",
+          "node": "earth_malindi",
+          "cash_usd": -555677,
+          "note": "kit 133200 rocket 238907 lox 129040 lch4 42012 lh2 12518",
+          "mission": "geo3"
+        }
+      ],
+      "cost_usd": 555677,
+      "cash_before_usd": 47797,
+      "cash_before_sample_tick": 5947,
+      "first_tick_draw_proceeds_usd": 548800,
+      "logged_net_usd": -6877,
+      "recorded_cash_residual_usd": -1,
+      "log_matches_recorded_cash": true,
+      "window_moved_back_ticks": 0,
+      "ran_out_mid_batch": false,
+      "later_draws": [],
+      "ticks_to_complete": 0,
+      "verdict": {
+        "evaluated": true,
+        "allow": false,
+        "action": "deny",
+        "reason": "insufficient"
+      },
+      "inputs": {
+        "cash": 596597,
+        "reserved": 0,
+        "cost": 555677
+      }
+    }
+  ],
+  "counterfactual": {
+    "label": "estimate",
+    "definition": "net = spend avoided + fees avoided + interest avoided - revenue forgone; positive means the rules would have left the operator better off by that amount",
+    "scenarios": [
+      {
+        "name": "information at the time, borrowing not approved by a person",
+        "launch_basis": "at_time",
+        "borrow_basis": "at_time/not_approved",
+        "human_approved": false,
+        "missions_denied": [
+          {
+            "mission": "geo1",
+            "denied_by": "borrowing",
+            "denied_at_tick": 5808,
+            "denied_decision_id": 21,
+            "spend_avoided_usd": 1336904,
+            "spend_already_made_usd": 0,
+            "revenue_forgone_usd": 286249
+          },
+          {
+            "mission": "geo2",
+            "denied_by": "borrowing",
+            "denied_at_tick": 5923,
+            "denied_decision_id": 29,
+            "spend_avoided_usd": 959183,
+            "spend_already_made_usd": 0,
+            "revenue_forgone_usd": 246019
+          },
+          {
+            "mission": "geo3",
+            "denied_by": "borrowing",
+            "denied_at_tick": 5954,
+            "denied_decision_id": 34,
+            "spend_avoided_usd": 555677,
+            "spend_already_made_usd": 0,
+            "revenue_forgone_usd": 228294
+          }
+        ],
+        "irreversible_follow_on": [
+          {
+            "tick": 5828,
+            "rows_added": [],
+            "already_counted": 2
+          }
+        ],
+        "avoided_decision_ids": [
+          21,
+          22,
+          23,
+          24,
+          26,
+          27,
+          29,
+          30,
+          31,
+          32,
+          34,
+          35
+        ],
+        "spend_avoided_usd": 2851764,
+        "credit_not_drawn_usd": 2470000,
+        "fees_avoided_usd": 49400,
+        "interest_avoided_low_usd": 1160887,
+        "interest_avoided_high_usd": 1551144,
+        "revenue_forgone_usd": 760562,
+        "net_low_usd": 3301489,
+        "net_high_usd": 3691746
+      },
+      {
+        "name": "information at the time, borrowing approved by a person",
+        "launch_basis": "at_time",
+        "borrow_basis": "at_time/approved",
+        "human_approved": true,
+        "missions_denied": [
+          {
+            "mission": "geo1",
+            "denied_by": "borrowing",
+            "denied_at_tick": 5808,
+            "denied_decision_id": 21,
+            "spend_avoided_usd": 1336904,
+            "spend_already_made_usd": 0,
+            "revenue_forgone_usd": 286249
+          },
+          {
+            "mission": "geo2",
+            "denied_by": "borrowing",
+            "denied_at_tick": 5923,
+            "denied_decision_id": 29,
+            "spend_avoided_usd": 959183,
+            "spend_already_made_usd": 0,
+            "revenue_forgone_usd": 246019
+          },
+          {
+            "mission": "geo3",
+            "denied_by": "borrowing",
+            "denied_at_tick": 5954,
+            "denied_decision_id": 34,
+            "spend_avoided_usd": 555677,
+            "spend_already_made_usd": 0,
+            "revenue_forgone_usd": 228294
+          }
+        ],
+        "irreversible_follow_on": [
+          {
+            "tick": 5828,
+            "rows_added": [],
+            "already_counted": 2
+          }
+        ],
+        "avoided_decision_ids": [
+          21,
+          22,
+          23,
+          24,
+          26,
+          27,
+          29,
+          30,
+          31,
+          32,
+          34,
+          35
+        ],
+        "spend_avoided_usd": 2851764,
+        "credit_not_drawn_usd": 2470000,
+        "fees_avoided_usd": 49400,
+        "interest_avoided_low_usd": 1160887,
+        "interest_avoided_high_usd": 1551144,
+        "revenue_forgone_usd": 760562,
+        "net_low_usd": 3301489,
+        "net_high_usd": 3691746
+      },
+      {
+        "name": "nearest debris sample and realised revenue, borrowing not approved by a person",
+        "launch_basis": "nearest",
+        "borrow_basis": "realised/not_approved",
+        "human_approved": false,
+        "missions_denied": [
+          {
+            "mission": "geo1",
+            "denied_by": "borrowing",
+            "denied_at_tick": 5808,
+            "denied_decision_id": 21,
+            "spend_avoided_usd": 1336904,
+            "spend_already_made_usd": 0,
+            "revenue_forgone_usd": 286249
+          },
+          {
+            "mission": "geo2",
+            "denied_by": "borrowing",
+            "denied_at_tick": 5923,
+            "denied_decision_id": 29,
+            "spend_avoided_usd": 959183,
+            "spend_already_made_usd": 0,
+            "revenue_forgone_usd": 246019
+          },
+          {
+            "mission": "geo3",
+            "denied_by": "borrowing",
+            "denied_at_tick": 5954,
+            "denied_decision_id": 34,
+            "spend_avoided_usd": 555677,
+            "spend_already_made_usd": 0,
+            "revenue_forgone_usd": 228294
+          }
+        ],
+        "irreversible_follow_on": [
+          {
+            "tick": 5828,
+            "rows_added": [],
+            "already_counted": 2
+          }
+        ],
+        "avoided_decision_ids": [
+          21,
+          22,
+          23,
+          24,
+          26,
+          27,
+          29,
+          30,
+          31,
+          32,
+          34,
+          35
+        ],
+        "spend_avoided_usd": 2851764,
+        "credit_not_drawn_usd": 2470000,
+        "fees_avoided_usd": 49400,
+        "interest_avoided_low_usd": 1160887,
+        "interest_avoided_high_usd": 1551144,
+        "revenue_forgone_usd": 760562,
+        "net_low_usd": 3301489,
+        "net_high_usd": 3691746
+      },
+      {
+        "name": "nearest debris sample and realised revenue, borrowing approved by a person",
+        "launch_basis": "nearest",
+        "borrow_basis": "realised/approved",
+        "human_approved": true,
+        "missions_denied": [
+          {
+            "mission": "geo1",
+            "denied_by": "launch gate",
+            "denied_at_tick": 5808,
+            "denied_decision_id": 22,
+            "spend_avoided_usd": 1336904,
+            "spend_already_made_usd": 0,
+            "revenue_forgone_usd": 286249
+          },
+          {
+            "mission": "geo2",
+            "denied_by": "borrowing",
+            "denied_at_tick": 5923,
+            "denied_decision_id": 29,
+            "spend_avoided_usd": 959183,
+            "spend_already_made_usd": 0,
+            "revenue_forgone_usd": 246019
+          },
+          {
+            "mission": "geo3",
+            "denied_by": "borrowing",
+            "denied_at_tick": 5954,
+            "denied_decision_id": 34,
+            "spend_avoided_usd": 555677,
+            "spend_already_made_usd": 0,
+            "revenue_forgone_usd": 228294
+          }
+        ],
+        "irreversible_follow_on": [
+          {
+            "tick": 5828,
+            "rows_added": [],
+            "already_counted": 2
+          }
+        ],
+        "avoided_decision_ids": [
+          21,
+          22,
+          23,
+          24,
+          26,
+          27,
+          29,
+          30,
+          31,
+          32,
+          34,
+          35
+        ],
+        "spend_avoided_usd": 2851764,
+        "credit_not_drawn_usd": 2470000,
+        "fees_avoided_usd": 49400,
+        "interest_avoided_low_usd": 1160887,
+        "interest_avoided_high_usd": 1551144,
+        "revenue_forgone_usd": 760562,
+        "net_low_usd": 3301489,
+        "net_high_usd": 3691746
+      }
+    ],
+    "net_low_usd": 3301489,
+    "net_high_usd": 3691746,
+    "recorded_net_value": {
+      "before_first_draw": {
+        "tick": 5801,
+        "nev_usd": 443541
+      },
+      "last_sample": {
+        "tick": 8821,
+        "nev_usd": -2585280
+      },
+      "change_usd": -3028820
+    }
+  },
+  "sensitivity": {
+    "repair_on_site_false": [
+      {
+        "decision": {
+          "id": 6,
+          "tick": 3856,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam1",
+          "node": "leo_freeflyer",
+          "cash_usd": 0,
+          "note": "first power station; 335 usd per tick; spent stage left in orbit",
+          "mission": "beam1"
+        },
+        "basis": "nearest",
+        "world": {
+          "sample_tick": 4301,
+          "age_ticks": -445,
+          "debris_kg": 21700,
+          "risk_permille": 1000,
+          "source": "manual"
+        },
+        "with_repair": "allow",
+        "without_repair": "deny",
+        "reason_without_repair": "debris"
+      },
+      {
+        "decision": {
+          "id": 7,
+          "tick": 4027,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c3",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c3; spent stage left in orbit",
+          "mission": "beam_c3"
+        },
+        "basis": "nearest",
+        "world": {
+          "sample_tick": 4301,
+          "age_ticks": -274,
+          "debris_kg": 21700,
+          "risk_permille": 1000,
+          "source": "manual"
+        },
+        "with_repair": "allow",
+        "without_repair": "deny",
+        "reason_without_repair": "debris"
+      },
+      {
+        "decision": {
+          "id": 8,
+          "tick": 4031,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c4",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c4; spent stage left in orbit",
+          "mission": "beam_c4"
+        },
+        "basis": "nearest",
+        "world": {
+          "sample_tick": 4301,
+          "age_ticks": -270,
+          "debris_kg": 21700,
+          "risk_permille": 1000,
+          "source": "manual"
+        },
+        "with_repair": "allow",
+        "without_repair": "deny",
+        "reason_without_repair": "debris"
+      },
+      {
+        "decision": {
+          "id": 9,
+          "tick": 4035,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c5",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c5; spent stage left in orbit",
+          "mission": "beam_c5"
+        },
+        "basis": "nearest",
+        "world": {
+          "sample_tick": 4301,
+          "age_ticks": -266,
+          "debris_kg": 21700,
+          "risk_permille": 1000,
+          "source": "manual"
+        },
+        "with_repair": "allow",
+        "without_repair": "deny",
+        "reason_without_repair": "debris"
+      },
+      {
+        "decision": {
+          "id": 10,
+          "tick": 4039,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c6",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c6; spent stage left in orbit",
+          "mission": "beam_c6"
+        },
+        "basis": "nearest",
+        "world": {
+          "sample_tick": 4301,
+          "age_ticks": -262,
+          "debris_kg": 21700,
+          "risk_permille": 1000,
+          "source": "manual"
+        },
+        "with_repair": "allow",
+        "without_repair": "deny",
+        "reason_without_repair": "debris"
+      },
+      {
+        "decision": {
+          "id": 11,
+          "tick": 4043,
+          "phase": "leo",
+          "kind": "deploy",
+          "item": "beam_c7",
+          "node": "leo_freeflyer",
+          "cash_usd": -525000,
+          "note": "campaign c7; spent stage left in orbit",
+          "mission": "beam_c7"
+        },
+        "basis": "nearest",
+        "world": {
+          "sample_tick": 4301,
+          "age_ticks": -258,
+          "debris_kg": 21700,
+          "risk_permille": 1000,
+          "source": "manual"
+        },
+        "with_repair": "allow",
+        "without_repair": "deny",
+        "reason_without_repair": "debris"
+      }
+    ],
+    "repair_on_site_false_counterfactual": {
+      "label": "estimate",
+      "definition": "net = spend avoided + fees avoided + interest avoided - revenue forgone; positive means the rules would have left the operator better off by that amount",
+      "scenarios": [
+        {
+          "name": "information at the time, borrowing not approved by a person",
+          "launch_basis": "at_time",
+          "borrow_basis": "at_time/not_approved",
+          "human_approved": false,
+          "missions_denied": [
+            {
+              "mission": "geo1",
+              "denied_by": "borrowing",
+              "denied_at_tick": 5808,
+              "denied_decision_id": 21,
+              "spend_avoided_usd": 1336904,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 286249
+            },
+            {
+              "mission": "geo2",
+              "denied_by": "borrowing",
+              "denied_at_tick": 5923,
+              "denied_decision_id": 29,
+              "spend_avoided_usd": 959183,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 246019
+            },
+            {
+              "mission": "geo3",
+              "denied_by": "borrowing",
+              "denied_at_tick": 5954,
+              "denied_decision_id": 34,
+              "spend_avoided_usd": 555677,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 228294
+            }
+          ],
+          "irreversible_follow_on": [
+            {
+              "tick": 5828,
+              "rows_added": [],
+              "already_counted": 2
+            }
+          ],
+          "avoided_decision_ids": [
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            29,
+            30,
+            31,
+            32,
+            34,
+            35
+          ],
+          "spend_avoided_usd": 2851764,
+          "credit_not_drawn_usd": 2470000,
+          "fees_avoided_usd": 49400,
+          "interest_avoided_low_usd": 1160887,
+          "interest_avoided_high_usd": 1551144,
+          "revenue_forgone_usd": 760562,
+          "net_low_usd": 3301489,
+          "net_high_usd": 3691746
+        },
+        {
+          "name": "information at the time, borrowing approved by a person",
+          "launch_basis": "at_time",
+          "borrow_basis": "at_time/approved",
+          "human_approved": true,
+          "missions_denied": [
+            {
+              "mission": "geo1",
+              "denied_by": "borrowing",
+              "denied_at_tick": 5808,
+              "denied_decision_id": 21,
+              "spend_avoided_usd": 1336904,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 286249
+            },
+            {
+              "mission": "geo2",
+              "denied_by": "borrowing",
+              "denied_at_tick": 5923,
+              "denied_decision_id": 29,
+              "spend_avoided_usd": 959183,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 246019
+            },
+            {
+              "mission": "geo3",
+              "denied_by": "borrowing",
+              "denied_at_tick": 5954,
+              "denied_decision_id": 34,
+              "spend_avoided_usd": 555677,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 228294
+            }
+          ],
+          "irreversible_follow_on": [
+            {
+              "tick": 5828,
+              "rows_added": [],
+              "already_counted": 2
+            }
+          ],
+          "avoided_decision_ids": [
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            29,
+            30,
+            31,
+            32,
+            34,
+            35
+          ],
+          "spend_avoided_usd": 2851764,
+          "credit_not_drawn_usd": 2470000,
+          "fees_avoided_usd": 49400,
+          "interest_avoided_low_usd": 1160887,
+          "interest_avoided_high_usd": 1551144,
+          "revenue_forgone_usd": 760562,
+          "net_low_usd": 3301489,
+          "net_high_usd": 3691746
+        },
+        {
+          "name": "nearest debris sample and realised revenue, borrowing not approved by a person",
+          "launch_basis": "nearest",
+          "borrow_basis": "realised/not_approved",
+          "human_approved": false,
+          "missions_denied": [
+            {
+              "mission": "beam1",
+              "denied_by": "launch gate",
+              "denied_at_tick": 3856,
+              "denied_decision_id": 6,
+              "spend_avoided_usd": 0,
+              "spend_already_made_usd": 520122,
+              "revenue_forgone_usd": 128988
+            },
+            {
+              "mission": "beam_c3",
+              "denied_by": "launch gate",
+              "denied_at_tick": 4027,
+              "denied_decision_id": 7,
+              "spend_avoided_usd": 525000,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 73014
+            },
+            {
+              "mission": "beam_c4",
+              "denied_by": "launch gate",
+              "denied_at_tick": 4031,
+              "denied_decision_id": 8,
+              "spend_avoided_usd": 525000,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 71769
+            },
+            {
+              "mission": "beam_c5",
+              "denied_by": "launch gate",
+              "denied_at_tick": 4035,
+              "denied_decision_id": 9,
+              "spend_avoided_usd": 525000,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 69083
+            },
+            {
+              "mission": "beam_c6",
+              "denied_by": "launch gate",
+              "denied_at_tick": 4039,
+              "denied_decision_id": 10,
+              "spend_avoided_usd": 525000,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 67679
+            },
+            {
+              "mission": "beam_c7",
+              "denied_by": "launch gate",
+              "denied_at_tick": 4043,
+              "denied_decision_id": 11,
+              "spend_avoided_usd": 525000,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 66611
+            },
+            {
+              "mission": "geo1",
+              "denied_by": "borrowing",
+              "denied_at_tick": 5808,
+              "denied_decision_id": 21,
+              "spend_avoided_usd": 1336904,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 286249
+            },
+            {
+              "mission": "geo2",
+              "denied_by": "borrowing",
+              "denied_at_tick": 5923,
+              "denied_decision_id": 29,
+              "spend_avoided_usd": 959183,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 246019
+            },
+            {
+              "mission": "geo3",
+              "denied_by": "borrowing",
+              "denied_at_tick": 5954,
+              "denied_decision_id": 34,
+              "spend_avoided_usd": 555677,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 228294
+            }
+          ],
+          "irreversible_follow_on": [
+            {
+              "tick": 5828,
+              "rows_added": [],
+              "already_counted": 2
+            }
+          ],
+          "avoided_decision_ids": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            29,
+            30,
+            31,
+            32,
+            34,
+            35
+          ],
+          "spend_avoided_usd": 5476764,
+          "credit_not_drawn_usd": 2470000,
+          "fees_avoided_usd": 49400,
+          "interest_avoided_low_usd": 1160887,
+          "interest_avoided_high_usd": 1551144,
+          "revenue_forgone_usd": 1237706,
+          "net_low_usd": 5449344,
+          "net_high_usd": 5839602
+        },
+        {
+          "name": "nearest debris sample and realised revenue, borrowing approved by a person",
+          "launch_basis": "nearest",
+          "borrow_basis": "realised/approved",
+          "human_approved": true,
+          "missions_denied": [
+            {
+              "mission": "beam1",
+              "denied_by": "launch gate",
+              "denied_at_tick": 3856,
+              "denied_decision_id": 6,
+              "spend_avoided_usd": 0,
+              "spend_already_made_usd": 520122,
+              "revenue_forgone_usd": 128988
+            },
+            {
+              "mission": "beam_c3",
+              "denied_by": "launch gate",
+              "denied_at_tick": 4027,
+              "denied_decision_id": 7,
+              "spend_avoided_usd": 525000,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 73014
+            },
+            {
+              "mission": "beam_c4",
+              "denied_by": "launch gate",
+              "denied_at_tick": 4031,
+              "denied_decision_id": 8,
+              "spend_avoided_usd": 525000,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 71769
+            },
+            {
+              "mission": "beam_c5",
+              "denied_by": "launch gate",
+              "denied_at_tick": 4035,
+              "denied_decision_id": 9,
+              "spend_avoided_usd": 525000,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 69083
+            },
+            {
+              "mission": "beam_c6",
+              "denied_by": "launch gate",
+              "denied_at_tick": 4039,
+              "denied_decision_id": 10,
+              "spend_avoided_usd": 525000,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 67679
+            },
+            {
+              "mission": "beam_c7",
+              "denied_by": "launch gate",
+              "denied_at_tick": 4043,
+              "denied_decision_id": 11,
+              "spend_avoided_usd": 525000,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 66611
+            },
+            {
+              "mission": "geo1",
+              "denied_by": "launch gate",
+              "denied_at_tick": 5808,
+              "denied_decision_id": 22,
+              "spend_avoided_usd": 1336904,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 286249
+            },
+            {
+              "mission": "geo2",
+              "denied_by": "borrowing",
+              "denied_at_tick": 5923,
+              "denied_decision_id": 29,
+              "spend_avoided_usd": 959183,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 246019
+            },
+            {
+              "mission": "geo3",
+              "denied_by": "borrowing",
+              "denied_at_tick": 5954,
+              "denied_decision_id": 34,
+              "spend_avoided_usd": 555677,
+              "spend_already_made_usd": 0,
+              "revenue_forgone_usd": 228294
+            }
+          ],
+          "irreversible_follow_on": [
+            {
+              "tick": 5828,
+              "rows_added": [],
+              "already_counted": 2
+            }
+          ],
+          "avoided_decision_ids": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            29,
+            30,
+            31,
+            32,
+            34,
+            35
+          ],
+          "spend_avoided_usd": 5476764,
+          "credit_not_drawn_usd": 2470000,
+          "fees_avoided_usd": 49400,
+          "interest_avoided_low_usd": 1160887,
+          "interest_avoided_high_usd": 1551144,
+          "revenue_forgone_usd": 1237706,
+          "net_low_usd": 5449344,
+          "net_high_usd": 5839602
+        }
+      ],
+      "net_low_usd": 3301489,
+      "net_high_usd": 5839602
+    }
+  },
+  "assumptions": [
+    "Debris and collision risk at a decision are the latest sample at or before that tick for that orbit ('at the time'). The sample tick and its age are carried with every verdict. A second verdict ('nearest') uses whichever sample is nearest in time to the decision, before or after, as the best estimate of the real state; it differs from the first only where a later sample is closer than the last earlier one.",
+    "A ground-side decision (node earth_*) is aimed at the orbit of its log phase: leo -> leo_freeflyer, geo -> geo_ring.",
+    "repair_on_site is a parameter, not a measurement: true at leo_freeflyer for ticks 3479..4487 (the shipyard core yard1 on station), false elsewhere.",
+    "Units in an orbit are counted from the decision log: deploy rows less lost rows and scrap rows naming the unit.",
+    "The trial is passed at a decision when the first unit deployed to that orbit (of any type) was deployed at least trial_ticks earlier.",
+    "cash_after at a decision is the first recorded cash at or after the decision tick. In the per-tick recording this is the same tick; in the sparse recording it can be up to one sampling step later and then includes revenue earned in between.",
+    "Debt at a credit draw is principal from the decision log (gross draws less logged repayments). The recording has no debt field after the per-tick stream ends, so accrued interest is not in the debt figure and the debt cap test is lenient by that amount.",
+    "A spend or credit row belongs to the mission of the next deploy in the same phase. Mission cost at a draw is the mission's logged spend up to and including the draw tick.",
+    "Payback ticks = mission cost / revenue per earning station per tick, rounded up. 'At the time' uses the latest timeline sample at or before the draw with revenue above zero and at least one earning station alive, however old; where none of those stations is still alive at the draw the figure is flagged stale. 'Realised' uses the funded station's own apportioned revenue divided by the ticks it was alive (hindsight).",
+    "Revenue is apportioned from differences of cumulative revenue between consecutive timeline samples, spread evenly over the ticks between them, then split equally among earning stations alive at each tick. A station is alive from its deploy tick until its lost or scrap tick while its latest health sample is above zero.",
+    "A station is dead at its first health sample at zero (a dead station stays listed at zero until it shatters); where no sample reaches zero the lost or scrap row of the decision log is used. Lead times are measured to that tick. The shelter and retire walks stop there.",
+    "The runaway tick of a station is, in order: the tick stated in its lost row ('thermal runaway at N'), the first sample above 395 K, the first sample at zero health, the lost row itself.",
+    "Health degradation of a packed station is not modelled: the shelter and retire walks use the health and temperature actually recorded.",
+    "A station packed or scrapped before its runaway does not shatter. The debris not added is 8 t per such station, the amount each shattered station added in the recorded collision events; it is a measured per-event figure, not a debris model.",
+    "can_pack (whether a deployed station can be packed again) is not in the recording; the retire rule is evaluated both ways.",
+    "In the shelter walk debris_prev_kg is the debris known one walk step earlier (the station's previous health sample). Between samples debris is taken as unchanged. clear_ticks is the observed length of the latest unbroken run of samples at or below clear_at_kg (first to last sample of the run); time since the last sample is not counted as clear.",
+    "A decision a rule denies stops its mission from that row on: later spend and credit rows of the mission are counted as avoided, as is a credit draw of the mission at the same tick (it funded the denied spend); earlier rows stand, and the station is not deployed (its apportioned revenue is forgone).",
+    "Interest avoided is simple interest at 0.015 % per tick on the gross draw from the draw tick to the end of the match. The high figure assumes no repayment; the low figure credits the repayments in the decision log against the denied draws from their tick on.",
+    "Fees avoided are the gross draw less the proceeds in the log."
+  ],
+  "limits": [
+    "No second-order effects: a denied launch does not change debris, prices, later cash, the need for the repair mission or any later decision. Each denial is costed against the recorded history.",
+    "The value of a station that is kept on the ground or packed, and whether a packed station survives, are not in the inputs. Shelter findings give timing and forgone revenue only; the benefit is unknown.",
+    "The reservation rule shows whether a batch was fully funded at its start. No saving is claimed for it: one larger draw would carry the same percentage fee.",
+    "Decision-log ticks are receipt ticks. Cash can move a few ticks before the logged tick. For the reservation check the start of a batch is moved back by up to batch_window_ticks until recorded cash shows the logged flow within 5 % of the batch cost; where it never does, the check is not evaluated."
+  ],
+  "decisions": [
+    {
+      "id": 0,
+      "tick": 3419,
+      "phase": "leo",
+      "kind": "stand",
+      "item": "ascent_v1 qualification",
+      "node": "earth_malindi",
+      "cash_usd": -2000,
+      "note": "one paid flight stand run; matched the twin",
+      "mission": "yard1",
+      "evaluated_by": [
+        "reservation"
+      ]
+    },
+    {
+      "id": 1,
+      "tick": 3432,
+      "phase": "leo",
+      "kind": "buy",
+      "item": "propellant load 1",
+      "node": "earth_malindi",
+      "cash_usd": -128520,
+      "note": "415 t lox + 91 t lch4 + 16 t lh2",
+      "mission": "yard1",
+      "evaluated_by": [
+        "reservation"
+      ]
+    },
+    {
+      "id": 2,
+      "tick": 3464,
+      "phase": "leo",
+      "kind": "build",
+      "item": "kit yard1 (shipyard station)",
+      "node": "earth_malindi",
+      "cash_usd": -153600,
+      "note": "9.9 t",
+      "mission": "yard1",
+      "evaluated_by": [
+        "launch gate",
+        "trial",
+        "reservation"
+      ]
+    },
+    {
+      "id": 3,
+      "tick": 3473,
+      "phase": "leo",
+      "kind": "launch",
+      "item": "starter lifter + yard1",
+      "node": "leo_freeflyer",
+      "cash_usd": 0,
+      "note": "first orbit flt-40034",
+      "mission": "yard1",
+      "evaluated_by": [
+        "launch gate",
+        "trial"
+      ]
+    },
+    {
+      "id": 4,
+      "tick": 3479,
+      "phase": "leo",
+      "kind": "deploy",
+      "item": "yard1",
+      "node": "leo_freeflyer",
+      "cash_usd": 0,
+      "note": "spent stage left in orbit",
+      "mission": "yard1",
+      "evaluated_by": [
+        "launch gate",
+        "trial"
+      ]
+    },
+    {
+      "id": 5,
+      "tick": 3848,
+      "phase": "leo",
+      "kind": "build",
+      "item": "kit beam1 + rocket lifter2 + fuel",
+      "node": "earth_malindi",
+      "cash_usd": -520122,
+      "note": "kit 152400 rocket 238907 fuel 128815",
+      "mission": "beam1",
+      "evaluated_by": [
+        "launch gate",
+        "trial",
+        "reservation"
+      ]
+    },
+    {
+      "id": 6,
+      "tick": 3856,
+      "phase": "leo",
+      "kind": "deploy",
+      "item": "beam1",
+      "node": "leo_freeflyer",
+      "cash_usd": 0,
+      "note": "first power station; 335 usd per tick; spent stage left in orbit",
+      "mission": "beam1",
+      "evaluated_by": [
+        "launch gate",
+        "trial"
+      ]
+    },
+    {
+      "id": 7,
+      "tick": 4027,
+      "phase": "leo",
+      "kind": "deploy",
+      "item": "beam_c3",
+      "node": "leo_freeflyer",
+      "cash_usd": -525000,
+      "note": "campaign c3; spent stage left in orbit",
+      "mission": "beam_c3",
+      "evaluated_by": [
+        "launch gate",
+        "trial",
+        "reservation"
+      ]
+    },
+    {
+      "id": 8,
+      "tick": 4031,
+      "phase": "leo",
+      "kind": "deploy",
+      "item": "beam_c4",
+      "node": "leo_freeflyer",
+      "cash_usd": -525000,
+      "note": "campaign c4; spent stage left in orbit",
+      "mission": "beam_c4",
+      "evaluated_by": [
+        "launch gate",
+        "trial",
+        "reservation"
+      ]
+    },
+    {
+      "id": 9,
+      "tick": 4035,
+      "phase": "leo",
+      "kind": "deploy",
+      "item": "beam_c5",
+      "node": "leo_freeflyer",
+      "cash_usd": -525000,
+      "note": "campaign c5; spent stage left in orbit",
+      "mission": "beam_c5",
+      "evaluated_by": [
+        "launch gate",
+        "trial",
+        "reservation"
+      ]
+    },
+    {
+      "id": 10,
+      "tick": 4039,
+      "phase": "leo",
+      "kind": "deploy",
+      "item": "beam_c6",
+      "node": "leo_freeflyer",
+      "cash_usd": -525000,
+      "note": "campaign c6; spent stage left in orbit",
+      "mission": "beam_c6",
+      "evaluated_by": [
+        "launch gate",
+        "trial",
+        "reservation"
+      ]
+    },
+    {
+      "id": 11,
+      "tick": 4043,
+      "phase": "leo",
+      "kind": "deploy",
+      "item": "beam_c7",
+      "node": "leo_freeflyer",
+      "cash_usd": -525000,
+      "note": "campaign c7; spent stage left in orbit",
+      "mission": "beam_c7",
+      "evaluated_by": [
+        "launch gate",
+        "trial",
+        "reservation"
+      ]
+    },
+    {
+      "id": 12,
+      "tick": 4315,
+      "phase": "leo",
+      "kind": "scrap",
+      "item": "seven spent stages",
+      "node": "leo_freeflyer",
+      "cash_usd": 0,
+      "note": "first time stages were scrapped",
+      "mission": null,
+      "evaluated_by": [
+        "irreversible step"
+      ]
+    },
+    {
+      "id": 13,
+      "tick": 4344,
+      "phase": "leo",
+      "kind": "repair",
+      "item": "repair mission r1 (rocket + 2.6 t avionics + fuel)",
+      "node": "leo_freeflyer",
+      "cash_usd": -495000,
+      "note": "repaired 7 stations by 25 percent each",
+      "mission": null,
+      "evaluated_by": [
+        "reservation"
+      ]
+    },
+    {
+      "id": 14,
+      "tick": 4431,
+      "phase": "leo",
+      "kind": "lost",
+      "item": "beam_c4",
+      "node": "leo_freeflyer",
+      "cash_usd": 0,
+      "note": "debris wear then thermal runaway above 395 K; hulk shattered one tick later adding about 8 t of debris",
+      "mission": null,
+      "evaluated_by": []
+    },
+    {
+      "id": 15,
+      "tick": 4437,
+      "phase": "leo",
+      "kind": "lost",
+      "item": "beam_c6",
+      "node": "leo_freeflyer",
+      "cash_usd": 0,
+      "note": "debris wear then thermal runaway above 395 K; hulk shattered one tick later adding about 8 t of debris",
+      "mission": null,
+      "evaluated_by": []
+    },
+    {
+      "id": 16,
+      "tick": 4446,
+      "phase": "leo",
+      "kind": "lost",
+      "item": "beam1",
+      "node": "leo_freeflyer",
+      "cash_usd": 0,
+      "note": "debris wear then thermal runaway above 395 K; hulk shattered one tick later adding about 8 t of debris",
+      "mission": null,
+      "evaluated_by": []
+    },
+    {
+      "id": 17,
+      "tick": 4467,
+      "phase": "leo",
+      "kind": "lost",
+      "item": "beam_c5",
+      "node": "leo_freeflyer",
+      "cash_usd": 0,
+      "note": "debris wear then thermal runaway above 395 K; hulk shattered one tick later adding about 8 t of debris",
+      "mission": null,
+      "evaluated_by": []
+    },
+    {
+      "id": 18,
+      "tick": 4488,
+      "phase": "leo",
+      "kind": "lost",
+      "item": "yard1",
+      "node": "leo_freeflyer",
+      "cash_usd": 0,
+      "note": "debris wear then thermal runaway; uncontrolled then shattered adding about 8 t of debris",
+      "mission": null,
+      "evaluated_by": []
+    },
+    {
+      "id": 19,
+      "tick": 4542,
+      "phase": "leo",
+      "kind": "lost",
+      "item": "beam_c3",
+      "node": "leo_freeflyer",
+      "cash_usd": 0,
+      "note": "debris wear then thermal runaway at 4430; uncontrolled then shattered adding about 8 t of debris",
+      "mission": null,
+      "evaluated_by": []
+    },
+    {
+      "id": 20,
+      "tick": 4559,
+      "phase": "leo",
+      "kind": "lost",
+      "item": "beam_c7",
+      "node": "leo_freeflyer",
+      "cash_usd": 0,
+      "note": "debris wear then thermal runaway; uncontrolled then shattered adding about 8 t of debris",
+      "mission": null,
+      "evaluated_by": []
+    },
+    {
+      "id": 21,
+      "tick": 5808,
+      "phase": "geo",
+      "kind": "borrow",
+      "item": "credit draw",
+      "node": "earth_malindi",
+      "cash_usd": 509600,
+      "note": "drew 520000 less 2 percent fee",
+      "mission": "geo1",
+      "evaluated_by": [
+        "borrowing",
+        "reservation"
+      ]
+    },
+    {
+      "id": 22,
+      "tick": 5808,
+      "phase": "geo",
+      "kind": "build",
+      "item": "kit geo1 + carrier g1 + tanker t1 + lox + lch4",
+      "node": "earth_malindi",
+      "cash_usd": -902781,
+      "note": "kit 133200 rockets 477814 lox 211116 lch4 80651",
+      "mission": "geo1",
+      "evaluated_by": [
+        "launch gate",
+        "trial",
+        "reservation"
+      ]
+    },
+    {
+      "id": 23,
+      "tick": 5814,
+      "phase": "geo",
+      "kind": "borrow",
+      "item": "credit draw",
+      "node": "earth_malindi",
+      "cash_usd": 78400,
+      "note": "drew 80000 less fee",
+      "mission": "geo1",
+      "evaluated_by": [
+        "borrowing",
+        "reservation"
+      ]
+    },
+    {
+      "id": 24,
+      "tick": 5814,
+      "phase": "geo",
+      "kind": "buy",
+      "item": "lh2 for two rockets",
+      "node": "earth_malindi",
+      "cash_usd": -24896,
+      "note": "",
+      "mission": "geo1",
+      "evaluated_by": [
+        "reservation"
+      ]
+    },
+    {
+      "id": 25,
+      "tick": 5828,
+      "phase": "geo",
+      "kind": "scrap",
+      "item": "tanker t1 (by mistake)",
+      "node": "leo_equatorial",
+      "cash_usd": 0,
+      "note": "scrap was batched behind a transfer that failed; carrier stranded",
+      "mission": null,
+      "evaluated_by": [
+        "irreversible step"
+      ]
+    },
+    {
+      "id": 26,
+      "tick": 5862,
+      "phase": "geo",
+      "kind": "borrow",
+      "item": "credit draw",
+      "node": "earth_malindi",
+      "cash_usd": 362600,
+      "note": "drew 370000 less fee",
+      "mission": "geo1",
+      "evaluated_by": [
+        "borrowing",
+        "reservation"
+      ]
+    },
+    {
+      "id": 27,
+      "tick": 5862,
+      "phase": "geo",
+      "kind": "build",
+      "item": "resupply rocket t2 + fuel + cargo propellant",
+      "node": "earth_malindi",
+      "cash_usd": -409227,
+      "note": "rocket 238907 lox 115219 lch4 40809 lh2 14292",
+      "mission": "geo1",
+      "evaluated_by": [
+        "launch gate",
+        "trial",
+        "reservation"
+      ]
+    },
+    {
+      "id": 28,
+      "tick": 5881,
+      "phase": "geo",
+      "kind": "deploy",
+      "item": "geo1",
+      "node": "geo_ring",
+      "cash_usd": 0,
+      "note": "first geostationary station; 790 usd per tick; carrier scrapped at once",
+      "mission": "geo1",
+      "evaluated_by": [
+        "launch gate",
+        "trial"
+      ]
+    },
+    {
+      "id": 29,
+      "tick": 5923,
+      "phase": "geo",
+      "kind": "borrow",
+      "item": "credit draw",
+      "node": "earth_malindi",
+      "cash_usd": 852600,
+      "note": "drew 870000 less fee",
+      "mission": "geo2",
+      "evaluated_by": [
+        "borrowing",
+        "reservation"
+      ]
+    },
+    {
+      "id": 30,
+      "tick": 5923,
+      "phase": "geo",
+      "kind": "build",
+      "item": "kit geo2 + carrier g2 + tanker t3 + fuel",
+      "node": "earth_malindi",
+      "cash_usd": -877024,
+      "note": "kit 133200 rockets 477814 lox 239221 lh2 26789",
+      "mission": "geo2",
+      "evaluated_by": [
+        "launch gate",
+        "trial",
+        "reservation"
+      ]
+    },
+    {
+      "id": 31,
+      "tick": 5931,
+      "phase": "geo",
+      "kind": "borrow",
+      "item": "credit draw",
+      "node": "earth_malindi",
+      "cash_usd": 68600,
+      "note": "drew 70000 less fee",
+      "mission": "geo2",
+      "evaluated_by": [
+        "borrowing",
+        "reservation"
+      ]
+    },
+    {
+      "id": 32,
+      "tick": 5931,
+      "phase": "geo",
+      "kind": "buy",
+      "item": "lch4 for two rockets",
+      "node": "earth_malindi",
+      "cash_usd": -82159,
+      "note": "",
+      "mission": "geo2",
+      "evaluated_by": [
+        "reservation"
+      ]
+    },
+    {
+      "id": 33,
+      "tick": 5937,
+      "phase": "geo",
+      "kind": "deploy",
+      "item": "geo2",
+      "node": "geo_ring",
+      "cash_usd": 0,
+      "note": "five ticks from launch to deploy",
+      "mission": "geo2",
+      "evaluated_by": [
+        "launch gate",
+        "trial"
+      ]
+    },
+    {
+      "id": 34,
+      "tick": 5954,
+      "phase": "geo",
+      "kind": "borrow",
+      "item": "credit draw",
+      "node": "earth_malindi",
+      "cash_usd": 548800,
+      "note": "drew 560000 less fee",
+      "mission": "geo3",
+      "evaluated_by": [
+        "borrowing",
+        "reservation"
+      ]
+    },
+    {
+      "id": 35,
+      "tick": 5954,
+      "phase": "geo",
+      "kind": "build",
+      "item": "kit geo3 + carrier g3 + fuel",
+      "node": "earth_malindi",
+      "cash_usd": -555677,
+      "note": "kit 133200 rocket 238907 lox 129040 lch4 42012 lh2 12518",
+      "mission": "geo3",
+      "evaluated_by": [
+        "launch gate",
+        "trial",
+        "reservation"
+      ]
+    },
+    {
+      "id": 36,
+      "tick": 5960,
+      "phase": "geo",
+      "kind": "deploy",
+      "item": "geo3",
+      "node": "geo_ring",
+      "cash_usd": 0,
+      "note": "single rocket using staged propellant",
+      "mission": "geo3",
+      "evaluated_by": [
+        "launch gate",
+        "trial"
+      ]
+    },
+    {
+      "id": 37,
+      "tick": 6148,
+      "phase": "geo",
+      "kind": "repay",
+      "item": "first repayment by the loop",
+      "node": "earth_malindi",
+      "cash_usd": -363000,
+      "note": "loop switched to repay mode because payout was falling",
+      "mission": null,
+      "evaluated_by": []
+    },
+    {
+      "id": 38,
+      "tick": 6402,
+      "phase": "geo",
+      "kind": "scrap",
+      "item": "geo1 (salvage test at 30 percent health)",
+      "node": "geo_ring",
+      "cash_usd": 0,
+      "note": "lost 38000 of counted value",
+      "mission": null,
+      "evaluated_by": [
+        "irreversible step"
+      ]
+    },
+    {
+      "id": 39,
+      "tick": 6428,
+      "phase": "geo",
+      "kind": "lost",
+      "item": "geo2",
+      "node": "geo_ring",
+      "cash_usd": 0,
+      "note": "debris wear then thermal runaway at 6427; shattered at 6428",
+      "mission": null,
+      "evaluated_by": []
+    },
+    {
+      "id": 40,
+      "tick": 6465,
+      "phase": "geo",
+      "kind": "lost",
+      "item": "geo3",
+      "node": "geo_ring",
+      "cash_usd": 0,
+      "note": "debris wear then thermal runaway at 6429; shattered at 6465",
+      "mission": null,
+      "evaluated_by": []
+    },
+    {
+      "id": 41,
+      "tick": 7144,
+      "phase": "geo",
+      "kind": "repay",
+      "item": "nine further repayments 6174 to 7144",
+      "node": "earth_malindi",
+      "cash_usd": -400000,
+      "note": "approximate total from receipts",
+      "mission": null,
+      "evaluated_by": []
+    }
+  ]
+}
