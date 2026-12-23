@@ -1,5 +1,11 @@
 # Industry handoff for agents
 
+## Spending approval for the second-place effort
+
+No new spending is approved. Use free observations and offline trials first. If a paid action could improve our chance of reaching second, propose the smallest useful test and wait for explicit user approval before committing resources. Include the maximum total spend, expected incremental NEV after costs, downside, payback horizon and stop condition. Distinguish simulation currency from any real charges. Do not extend approval to retries, recurring costs or follow-on actions outside its scope.
+
+The local monitor is read-only. This handoff does not pause the separate live controller or cancel existing commitments.
+
 [Second-place plan](second-place.md) covers the moving NEV target, resupply receipt audit and 6,000-tick lunar expansion scenarios.
 
 [Orbital upkeep and replacement mission](priority-watch.md) covers free pulse monitoring, the held lunar plan, oxygen staging and the 984-case load comparison.
