@@ -7,10 +7,10 @@ import sqlite3
 import subprocess
 import time
 
-from company import astro, designs, expedition, fuel
+from company import astro, designs, expedition, fuel, depot
 from company.capital import compare
 from tools.export_settlement import reconcile
-from tools import lunar_review, race_intel, lunar_production, priority_watch, podium, free_research
+from tools import lunar_review, race_intel, lunar_production, priority_watch, podium, podium_trials, free_research
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/industry"
@@ -66,6 +66,15 @@ def refresh(directory):
     return failed
 
 
+def count_tankers(db, mission):
+    if not mission:
+        return
+    row = db.execute("select v from kv where k='stored'").fetchone()
+    ahead = (json.loads(row[0]) or {}).get(mission["name"], 0) if row else 0
+    mission["ahead"] = ahead
+    mission["tankers"] = mission.get("tankers", 0) + ahead
+
+
 def ledger(path=None):
     if path is None:
         backups = (Path.home()/".cache/huggingface/hub").glob(
@@ -79,6 +88,7 @@ def ledger(path=None):
         row = db.execute("select v from kv where k='expeditions'").fetchone()
         spec,_=lunar_production.selected(read(ROOT/"company/config.json"))
         mine = next((e for e in json.loads(row[0]) if e["name"]==spec["name"]), {}) if row and spec else {}
+        count_tankers(db, mine)
         mine["evidence"] = lunar_review.evidence(db,mine)
         mine["builds"] = lunar_production.builds(db,mine)
         units = 0
@@ -198,8 +208,10 @@ def snapshot(directory, failed=(), backup=None):
     if mission.get("name")!=spec["name"]:
         mission={}
 
-    flight = {k:mission.get(k) for k in ("fuel_tick","fuel_state","short","tankers","window")}
+    flight = {k:mission.get(k) for k in ("fuel_tick","fuel_state","short","tankers","ahead","window")}
     flight.update(name=spec["name"],phase=phase,limit=spec.get("max_tankers",0), cap=fuel.CAP, landed=bool(mission.get("site")))
+    if flight["short"] and flight["tankers"] is not None:
+        flight["min_lifts"] = depot.trips(flight["short"], {})
     inventory = directory/"lunar-stock.json"
     flight["review"] = lunar_review.review(cat,spec,mission,max(ticks.values()),
                                           read(inventory) if inventory.exists() else None)
@@ -212,8 +224,13 @@ def snapshot(directory, failed=(), backup=None):
             and flight["tankers"] is not None and flight["fuel_tick"]==max(ticks.values())
             and not holds and flight["review"].get("choices")
             and mission.get("evidence",{}).get("last_load")!="Unresolved"):
-        flight["status"], flight["dispatch"] = fuel.supply_schedule(
-            flight["short"], max(ticks.values()), flight["window"][1], flight["limit"]-flight["tankers"])
+        if flight["min_lifts"] > flight["limit"] - flight["tankers"]:
+            flight["status"], flight["dispatch"] = "Tanker limit with reserves", []
+        elif flight["min_lifts"] > math.ceil(sum(flight["short"].values()) / fuel.TANKER_LOAD):
+            flight["status"], flight["dispatch"] = "Replan timing with reserves", []
+        else:
+            flight["status"], flight["dispatch"] = fuel.supply_schedule(
+                flight["short"], max(ticks.values()), flight["window"][1], flight["limit"]-flight["tankers"])
     flight["scan"] = (alternatives(cat,spec,flight,max(ticks.values()))
                       if phase=="Active plan" and flight["review"].get("choices") and not flight["review"]["measured"]
                       and not holds and 0 <= max(ticks.values())-(flight["fuel_tick"] or 0) <= 32 else None)
@@ -248,7 +265,7 @@ def snapshot(directory, failed=(), backup=None):
     if phase!="Active plan":
         watch["reasons"].insert(0,phase+" · "+spec["name"])
     race = race_intel.track(directory,ranks,cfg["company_id"])
-    trials=read(ROOT/("plan/podium-trials.json" if race["remaining"]>=6000 else "plan/podium-5000.json"))
+    trials=podium_trials.select_trials(read(ROOT/"plan/podium-manifest.json"), spec, race["remaining"])
     hurdles={k:podium.hurdle(v,race["remaining"],trials) for k,v in race["windows"].items()}
     yards=directory/"yard-counts.json"
     research=free_research.scope(b,cat,cfg,audit,read(yards) if yards.exists() and not holds else None)

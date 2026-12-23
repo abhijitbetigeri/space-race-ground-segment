@@ -717,7 +717,7 @@ class GrowthPlanner:
                 continue
             spec = next((s for s in v.cfg.get("expeditions") or [] if s["name"] == e["name"]), {})
             if depot.sent(self.l, e) >= spec.get("max_tankers", MAX_TANKERS):
-                self.l.note(v.tick, self.name, "stuck", f"{e['name']}: still short of fuel after {e['tankers']} tankers")
+                self.l.note(v.tick, self.name, "stuck", f"{e['name']}: still short of fuel after {depot.sent(self.l, e)} tankers")
                 continue
             if not e.get("window") or e.get("fuel_tick") != v.tick:
                 continue
@@ -791,6 +791,7 @@ class GrowthPlanner:
         cargo = {c: q for c, q in cargo.items() if q > 0.2}
         cost = rocket_cost(v, D.HEAVY, port) + D.fuel_cost(D.HEAVY, v.fuel_mult(port)) + sum(D.buy_cost(c, q, v.mfg(port)) for c, q in cargo.items())
         plan = self._flight(hub, D.HEAVY, [], cargo, cost, 1.0, "")
+        plan["repair_supply"] = True
         plan["reason"] = f"Supply flight to {hub['node']}: repair parts last {left:.0f} more ticks; ${cost:,.0f}"
         return plan
 

@@ -29,7 +29,7 @@ class Clock:
 def make(world, path, one_flight=False):
     led, clk = Ledger(path), Clock()
     quiet = lambda *a, **k: None
-    c = Company(world, led, dict(CFG, trial_ticks=10**9, expeditions=[], experiment=None, probe=None) if one_flight else dict(CFG, expeditions=[], experiment=None, probe=None), log=quiet, dispatcher=Dispatcher(world, led, quiet, sleep=clk.sleep, clock=clk))
+    c = Company(world, led, dict(CFG, trial_ticks=10**9, expeditions=[], experiment=None, probe=None) if one_flight else dict(CFG, expeditions=[], experiment=None, probe=None), review_growth=False, log=quiet, dispatcher=Dispatcher(world, led, quiet, sleep=clk.sleep, clock=clk))
     return c, led
 
 

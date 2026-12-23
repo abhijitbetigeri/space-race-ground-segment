@@ -17,7 +17,7 @@ from pathlib import Path
 
 from rules import bridge
 
-from . import board, designs as D
+from . import board, designs as D, growth_review
 from .dispatcher import Dispatcher
 from .expedition import LANDING_SHARE, ExpeditionPlanner
 from .experiment import Experiment, Probe
@@ -35,7 +35,8 @@ def log(event, **kw):
 
 
 class Company:
-    def __init__(self, api, ledger, cfg, *, log=log, dispatcher=None):
+    def __init__(self, api, ledger, cfg, *, log=log, dispatcher=None, review_growth=True):
+        self.review_growth = review_growth
         self.api, self.ledger, self.cfg, self.log = api, ledger, cfg, log
         self.d = dispatcher or Dispatcher(api, ledger, log)
         self.flight = FlightPlanner(ledger, self.d, log, self._qualified)
@@ -114,6 +115,9 @@ class Company:
         if not ok:
             if self.ledger.note(v.tick, "growth", "saving", f"next: {plan['reason'].split(':')[0]}"):
                 self.log("saving", need=round(plan["cost"]), cash=round(v.cash), why=why, next=plan["reason"])
+            return
+        if self.review_growth and not growth_review.allowed(
+                self.ledger, plan, v.tick, self.cfg.get("growth_approval")):
             return
         if "ground" in plan:
             n = self.ledger.get("ground_n", 0) + 1

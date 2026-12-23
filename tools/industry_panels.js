@@ -22,13 +22,13 @@ function drawRace(label){
     'At the lower standard 2% rate for the modeled period, '+money(remainder)+' per tick would still need to come from elsewhere. Landing delay and transport costs excluded.'
  }else $('contribution').textContent=''
  const hurdle=s.hurdles?.[label]
- const duration=race.remaining>=6000?"6,000":"5,000"
+ const duration=hurdle?.scenarios[0]?.ticks?.toLocaleString()
  const netLabel=x=>x==null?'Insufficient time':money(Math.abs(x))+(x>0?' behind':x<0?' ahead':' tied')
  $('hurdles').innerHTML=hurdle?'<div class="two">'+line('Pace to pass '+esc(hurdle.target),money(hurdle.target_rate)+' / tick')+
   line('Projected at epoch end',netLabel(hurdle.residual),hurdle.residual>0?'warn':'up')+'</div>'+
-  '<details class="line"><summary><b>Lunar scenarios</b><span></span><span></span><small>'+duration+' ticks</small><i>+</i></summary>'+
-  '<small>Only if '+duration+' post-landing ticks remain. Assumes 2% grade, 500,000 t shared reserves, 75% salvage, material appraisal and a 24.9 t payload. Excludes mission cost. Each model replaces the other lunar estimate.</small>'+
-  hurdle.scenarios.map(r=>line('One build opportunity per '+r.cadence+(r.cadence===1?' tick':' ticks'),netLabel(r.after))).join('')+'</details>':''
+  (duration?'<details class="line"><summary><b>Lunar scenarios</b><span></span><span></span><small>'+duration+' ticks</small><i>+</i></summary>'+
+  '<small>Only if '+duration+' post-landing ticks remain. Assumes 2% grade, 500,000 t shared reserves, 75% salvage, material appraisal and the configured 26.2 t payload. Leaves at least 200 ticks for setup. Excludes mission cost. Each model replaces the other lunar estimate.</small>'+
+  hurdle.scenarios.map(r=>line('One build opportunity per '+r.cadence+(r.cadence===1?' tick':' ticks'),netLabel(r.after))).join('')+'</details>':'<small>No matching lunar trial fits the remaining time and manifest.</small>'):''
  if(s.audit?.matched) $('hurdles').innerHTML+='<small>Resupply · '+s.audit.matched+' matched closed flights started in '+s.audit.span+' ticks through '+s.audit.end+' · '+money(s.audit.recorded)+' in receipts vs '+money(s.audit.estimated)+' estimated · '+s.audit.excluded+' excluded</small>'
  const sampled=label==='Epoch'?race.windows[windows[1]]:view
  const pair=sampled&&target?[ours,target].map(r=>sampled.rows.find(e=>e.key===r.key)):[]

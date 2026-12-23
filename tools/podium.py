@@ -52,6 +52,6 @@ def hurdle(view, remaining, cases):
     return dict(target=target["name"],our_rate=ours["rate"],their_rate=target["rate"],
                 target_rate=math.floor(target["rate"]+target["gap"]/remaining)+1,
                 closing=target["closing"],residual=residual,
-                scenarios=[dict(cadence=c["cadence"],start_slack_ticks=remaining-c["ticks"],
+                scenarios=[dict(ticks=c["ticks"],cadence=c["cadence"],start_slack_ticks=remaining-c["ticks"],
                                 after=residual-c["delta"]["bom"] if c["ticks"]<=remaining else None)
                            for c in cases if c["grade"]=="medium" and c["reserves"]==500000])

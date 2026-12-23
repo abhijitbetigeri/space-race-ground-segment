@@ -1,0 +1,513 @@
+{
+  "cargo": {
+    "structural_parts": 3.0,
+    "silicon": 3.0,
+    "avionics": 4.5
+  },
+  "cases": [
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 500,
+      "mined": 342.84,
+      "sets": 1,
+      "first": 496,
+      "delta": {
+        "zero": -16797,
+        "bom": 316767,
+        "import": 500203
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 500,
+      "mined": 327.18,
+      "sets": 1,
+      "first": 498,
+      "delta": {
+        "zero": -17632,
+        "bom": 315932,
+        "import": 499368
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 500,
+      "mined": 296.02,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": -13942,
+        "bom": 209732,
+        "import": 343558
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 500,
+      "mined": 5302.79,
+      "sets": 13,
+      "first": 133,
+      "delta": {
+        "zero": 250212,
+        "bom": 4705212,
+        "import": 7156012
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 500,
+      "mined": 5299.4,
+      "sets": 13,
+      "first": 136,
+      "delta": {
+        "zero": 249952,
+        "bom": 4586284,
+        "import": 6970952
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 500,
+      "mined": 4575.59,
+      "sets": 13,
+      "first": 140,
+      "delta": {
+        "zero": 214697,
+        "bom": 4551029,
+        "import": 6935697
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 1000,
+      "mined": 1393.88,
+      "sets": 3,
+      "first": 496,
+      "delta": {
+        "zero": 47744,
+        "bom": 1048436,
+        "import": 1598744
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 1000,
+      "mined": 1406.15,
+      "sets": 3,
+      "first": 498,
+      "delta": {
+        "zero": 49800,
+        "bom": 1050492,
+        "import": 1600800
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 1000,
+      "mined": 1405.26,
+      "sets": 3,
+      "first": 504,
+      "delta": {
+        "zero": 50273,
+        "bom": 1050965,
+        "import": 1601273
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 1000,
+      "mined": 60282.34,
+      "sets": 154,
+      "first": 133,
+      "delta": {
+        "zero": 5192640,
+        "bom": 56561496,
+        "import": 84810640
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 1000,
+      "mined": 36680.61,
+      "sets": 93,
+      "first": 136,
+      "delta": {
+        "zero": 3604364,
+        "bom": 34625816,
+        "import": 51685364
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 1000,
+      "mined": 23519.87,
+      "sets": 54,
+      "first": 140,
+      "delta": {
+        "zero": 2492820,
+        "bom": 20728950,
+        "import": 30768320
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 2000,
+      "mined": 12100.7,
+      "sets": 33,
+      "first": 496,
+      "delta": {
+        "zero": 614322,
+        "bom": 11621934,
+        "import": 17675322
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 2000,
+      "mined": 12070.44,
+      "sets": 32,
+      "first": 498,
+      "delta": {
+        "zero": 599508,
+        "bom": 11497230,
+        "import": 17501008
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 2000,
+      "mined": 11829.18,
+      "sets": 31,
+      "first": 504,
+      "delta": {
+        "zero": 612381,
+        "bom": 11071533,
+        "import": 16824181
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 2000,
+      "mined": 222976.79,
+      "sets": 487,
+      "first": 133,
+      "delta": {
+        "zero": 29111321,
+        "bom": 191675657,
+        "import": 281075121
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 2000,
+      "mined": 123563.73,
+      "sets": 259,
+      "first": 136,
+      "delta": {
+        "zero": 16086866,
+        "bom": 102703616,
+        "import": 150347366
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 2000,
+      "mined": 64361.1,
+      "sets": 138,
+      "first": 140,
+      "delta": {
+        "zero": 8171537,
+        "bom": 54203369,
+        "import": 79517537
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 3000,
+      "mined": 87680.43,
+      "sets": 230,
+      "first": 496,
+      "delta": {
+        "zero": 5064151,
+        "bom": 81902539,
+        "import": 124158951
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 3000,
+      "mined": 66011.89,
+      "sets": 171,
+      "first": 498,
+      "delta": {
+        "zero": 4311573,
+        "bom": 61469685,
+        "import": 92903373
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 3000,
+      "mined": 44347.72,
+      "sets": 113,
+      "first": 504,
+      "delta": {
+        "zero": 3190381,
+        "bom": 40883113,
+        "import": 61611381
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 3000,
+      "mined": 389306.41,
+      "sets": 820,
+      "first": 133,
+      "delta": {
+        "zero": 51422602,
+        "bom": 325168756,
+        "import": 475720102
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 3000,
+      "mined": 199984.45,
+      "sets": 426,
+      "first": 136,
+      "delta": {
+        "zero": 26045441,
+        "bom": 168262373,
+        "import": 246472241
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 3000,
+      "mined": 104774.52,
+      "sets": 221,
+      "first": 140,
+      "delta": {
+        "zero": 13842555,
+        "bom": 87678867,
+        "import": 128284355
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 4000,
+      "mined": 221235.06,
+      "sets": 563,
+      "first": 496,
+      "delta": {
+        "zero": 18195337,
+        "bom": 206215543,
+        "import": 309623837
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 4000,
+      "mined": 132097.08,
+      "sets": 338,
+      "first": 498,
+      "delta": {
+        "zero": 12143087,
+        "bom": 124887719,
+        "import": 186889087
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 4000,
+      "mined": 79318.08,
+      "sets": 196,
+      "first": 504,
+      "delta": {
+        "zero": 7856508,
+        "bom": 73353720,
+        "import": 109373308
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 4000,
+      "mined": 500000.0,
+      "sets": 1154,
+      "first": 133,
+      "delta": {
+        "zero": 70059251,
+        "bom": 454992107,
+        "import": 666677251
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 4000,
+      "mined": 274845.63,
+      "sets": 593,
+      "first": 136,
+      "delta": {
+        "zero": 36299962,
+        "bom": 234103414,
+        "import": 342880962
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 4000,
+      "mined": 142363.75,
+      "sets": 304,
+      "first": 140,
+      "delta": {
+        "zero": 19194403,
+        "bom": 120821533,
+        "import": 176719903
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 4500,
+      "mined": 292708.91,
+      "sets": 730,
+      "first": 496,
+      "delta": {
+        "zero": 27791075,
+        "bom": 271411463,
+        "import": 405385875
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 4500,
+      "mined": 169665.83,
+      "sets": 421,
+      "first": 498,
+      "delta": {
+        "zero": 17609616,
+        "bom": 158158728,
+        "import": 235451416
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 4500,
+      "mined": 101238.33,
+      "sets": 238,
+      "first": 504,
+      "delta": {
+        "zero": 11095296,
+        "bom": 90483528,
+        "import": 134141296
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 4500,
+      "mined": 500000.0,
+      "sets": 1320,
+      "first": 133,
+      "delta": {
+        "zero": 67933272,
+        "bom": 508461426,
+        "import": 750730772
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 4500,
+      "mined": 311860.29,
+      "sets": 676,
+      "first": 136,
+      "delta": {
+        "zero": 40774084,
+        "bom": 266382016,
+        "import": 390450884
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 4500,
+      "mined": 159164.77,
+      "sets": 346,
+      "first": 140,
+      "delta": {
+        "zero": 20905646,
+        "bom": 136437458,
+        "import": 199972446
+      }
+    }
+  ]
+}

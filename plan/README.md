@@ -1,5 +1,6 @@
 # Industry handoff for agents
 
+[Second-place operating review and approval scope](growth-review.md)
 ## Spending approval for the second-place effort
 
 No new spending is approved. Use free observations and offline trials first. If a paid action could improve our chance of reaching second, propose the smallest useful test and wait for explicit user approval before committing resources. Include the maximum total spend, expected incremental NEV after costs, downside, payback horizon and stop condition. Distinguish simulation currency from any real charges. Do not extend approval to retries, recurring costs or follow-on actions outside its scope.
