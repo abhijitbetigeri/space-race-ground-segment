@@ -7,15 +7,17 @@ import sqlite3
 import subprocess
 import time
 
-from company import astro, designs, expedition, fuel
+from company import astro, designs, expedition, fuel, depot
 from company.capital import compare
 from tools.export_settlement import reconcile
-from tools import lunar_review, race_intel, lunar_production, priority_watch, podium, free_research
+from tools import chase_review, ice_review, solar, orbital_p0, mission_watch, lunar_review, race_intel, lunar_production, priority_watch, podium, podium_trials, free_research
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/industry"
 OPS = "abhijitbetigeri/space-race-ops"
-URLS = dict(board="https://huggingface.co/datasets/abhijitbetigeri/space-race-ground-segment-live/resolve/main/status.json",
+URLS = dict(megastructures="https://space-race.durableintel.com/v1/megastructures",
+            book="https://space-race.durableintel.com/v1/market/orderbook",
+            rfps="https://space-race.durableintel.com/v1/rfps",board="https://huggingface.co/datasets/abhijitbetigeri/space-race-ground-segment-live/resolve/main/status.json",
             ranks="https://space-race.durableintel.com/v1/leaderboard",
             catalog="https://space-race.durableintel.com/v1/catalog")
 
@@ -34,13 +36,27 @@ def refresh_pulses(directory):
     from ground_segment.client import SpaceRaceClient
     cfg=read(ROOT/"company/config.json")
     with SpaceRaceClient() as client:
-        sample=priority_watch.stream(client,cfg["company_id"],ledger()[1],cfg["hubs"])
+        mission=ledger()[1]
+        spec,_=lunar_production.selected(cfg)
+        if spec and mission.get("name")==spec["name"]:
+            try:
+                if mission.get("sent") and not mission.get("site") and spec.get("dest")==ice_review.SITE:
+                    mission=dict(mission,site=ice_review.SITE)
+                mission_watch.record(directory,client,cfg["company_id"],mission,spec,save)
+            except Exception as exc:
+                print("Free theater unavailable",type(exc).__name__,flush=True)
+        sample=priority_watch.stream(client,cfg["company_id"],mission,cfg["hubs"])
         try:
-            counts=free_research.yards(client,cfg)
+            observations=[]
+            counts=free_research.yards(client,cfg,observations)
         except Exception as error:
             print("Free yard observations unavailable",type(error).__name__,flush=True)
             counts={}
+            observations=[]
+        save(directory/"orbital-inputs.json",json.dumps(observations,allow_nan=False))
         save(directory/"yard-counts.json",json.dumps(counts,allow_nan=False))
+    if sample.get("ice_assay"):
+        save(directory/"ice-assay.json",json.dumps(sample["ice_assay"],allow_nan=False))
     save(directory/"fleet-pulse.json",json.dumps(sample,allow_nan=False))
     return sample
 
@@ -54,16 +70,26 @@ def refresh(directory):
             path = directory/(key+".json")
             if not path.exists() or obj["tick"] >= read(path)["tick"]:
                 save(path, raw.decode())
-            else:
+            elif key not in ("rfps","book","megastructures"):
                 failed.append(key)
         except (OSError, subprocess.SubprocessError, ValueError, KeyError):
-            failed.append(key)
+            if key not in ("rfps","book","megastructures"):
+                failed.append(key)
     try:
         subprocess.run(["hf","download",OPS,"company.db","--repo-type","dataset","--quiet"],
                        timeout=45, check=True, capture_output=True)
     except (OSError, subprocess.SubprocessError):
         failed.append("ledger")
     return failed
+
+
+def count_tankers(db, mission):
+    if not mission:
+        return
+    row = db.execute("select v from kv where k='stored'").fetchone()
+    ahead = (json.loads(row[0]) or {}).get(mission["name"], 0) if row else 0
+    mission["ahead"] = ahead
+    mission["tankers"] = mission.get("tankers", 0) + ahead
 
 
 def ledger(path=None):
@@ -79,6 +105,13 @@ def ledger(path=None):
         row = db.execute("select v from kv where k='expeditions'").fetchone()
         spec,_=lunar_production.selected(read(ROOT/"company/config.json"))
         mine = next((e for e in json.loads(row[0]) if e["name"]==spec["name"]), {}) if row and spec else {}
+        survey=db.execute("select v from kv where k='geoscan'").fetchone()
+        if survey:
+            try:
+                mine["nearby_ice"]=ice_review.nearest(json.loads(survey[0]))
+            except (ValueError, TypeError, AttributeError):
+                pass
+        count_tankers(db, mine)
         mine["evidence"] = lunar_review.evidence(db,mine)
         mine["builds"] = lunar_production.builds(db,mine)
         units = 0
@@ -94,6 +127,7 @@ def ledger(path=None):
                         units += 1
         if series:
             mine["supply_audit"]=podium.supply_audit(db,series[0][0])
+            mine["repair_audit"]=mission_watch.repair_audit(db,series[0][0])
         return series[::-1], mine, units
     finally:
         db.close()
@@ -198,11 +232,35 @@ def snapshot(directory, failed=(), backup=None):
     if mission.get("name")!=spec["name"]:
         mission={}
 
-    flight = {k:mission.get(k) for k in ("fuel_tick","fuel_state","short","tankers","window")}
+    flight = {k:mission.get(k) for k in ("fuel_tick","fuel_state","short","tankers","ahead","window")}
     flight.update(name=spec["name"],phase=phase,limit=spec.get("max_tankers",0), cap=fuel.CAP, landed=bool(mission.get("site")))
+    if flight["short"] and flight["tankers"] is not None:
+        flight["min_lifts"] = depot.trips(flight["short"], {})
     inventory = directory/"lunar-stock.json"
-    flight["review"] = lunar_review.review(cat,spec,mission,max(ticks.values()),
-                                          read(inventory) if inventory.exists() else None)
+    path=directory/"mission-observation.json"
+    obs=read(path) if path.exists() else None
+    if (obs and obs.get("rocket")==mission.get("rocket") and "aboard" in obs
+            and 0 <= obs["tick"]-max(ticks.values()) <= 32):
+        ticks["theater"]=obs["tick"]
+        if max(ticks.values())-min(ticks.values())>32 and not holds:
+            holds.append("Theater out of sync")
+    measured=read(inventory) if inventory.exists() else None
+    if "theater" in ticks:
+        measured=obs
+    flight["review"] = lunar_review.review(cat,spec,mission,max(ticks.values()),measured)
+    cautions=mission_watch.diagnose(obs,mission,max(ticks.values()))
+    if cautions and obs.get("aboard"):
+        flight["review"]["warning"]="Hold departure · "+" · ".join(cautions)
+    if "theater" in ticks:
+        flight["observed"]=dict(tick=obs["tick"], interval=obs.get("interval"))
+        if flight["review"].get("choices") and flight["review"]["measured"]:
+            stress=mission_watch.last_lift(obs,flight["review"]["choices"][0])
+            if stress:
+                flight["late_lift"]=stress
+                normal,high=stress["cases"]
+                cautions.append(f'Late supply to tick {stress["departure"]} without depot credit · {normal["tonnes"]} t at current loss · {high["tonnes"]} t at +25% loss · {fuel.TANKER_LOAD} t per lift')
+    if (flight["window"] and flight["window"][1]<spec.get("not_before_tick",0)):
+        cautions.append("Ledger window precedes local departure limit")
     if phase!="No lunar plan" and not mission.get("rocket") and cat.get("nodes"):
         flight["review"]=dict(receipts={},message=phase+" · no matched ship · scenario only",
                               **lunar_review.scan(cat,spec,max(ticks.values())))
@@ -210,10 +268,15 @@ def snapshot(directory, failed=(), backup=None):
         holds.append("Ledger and configured payload differ")
     if (phase=="Active plan" and flight["fuel_state"]=="supply" and flight["window"] and flight["short"]
             and flight["tankers"] is not None and flight["fuel_tick"]==max(ticks.values())
-            and not holds and flight["review"].get("choices")
+            and not holds and not cautions and flight["review"].get("choices")
             and mission.get("evidence",{}).get("last_load")!="Unresolved"):
-        flight["status"], flight["dispatch"] = fuel.supply_schedule(
-            flight["short"], max(ticks.values()), flight["window"][1], flight["limit"]-flight["tankers"])
+        if flight["min_lifts"] > flight["limit"] - flight["tankers"]:
+            flight["status"], flight["dispatch"] = "Tanker limit with reserves", []
+        elif flight["min_lifts"] > math.ceil(sum(flight["short"].values()) / fuel.TANKER_LOAD):
+            flight["status"], flight["dispatch"] = "Replan timing with reserves", []
+        else:
+            flight["status"], flight["dispatch"] = fuel.supply_schedule(
+                flight["short"], max(ticks.values()), flight["window"][1], flight["limit"]-flight["tankers"])
     flight["scan"] = (alternatives(cat,spec,flight,max(ticks.values()))
                       if phase=="Active plan" and flight["review"].get("choices") and not flight["review"]["measured"]
                       and not holds and 0 <= max(ticks.values())-(flight["fuel_tick"] or 0) <= 32 else None)
@@ -245,13 +308,50 @@ def snapshot(directory, failed=(), backup=None):
             basis="Post-landing only · local inputs · material credit vs lowest zero-credit scenario"))
         portfolio["ranked"].sort(key=lambda x:x["rate"],reverse=True)
     watch=priority_watch.priorities(cat,b,cfg,spec,mission,max(ticks.values()),pulse,flight["review"],holds)
+    for h in watch["maintenance"]:
+        if h["runway"] is not None and h["gap"]<0:
+            watch["reasons"].append(f'{h["node"]} needs {-h["gap"]:.1f} t parts to restore reserve')
     if phase!="Active plan":
         watch["reasons"].insert(0,phase+" · "+spec["name"])
+    watch["repair_audit"]=mission.get("repair_audit")
+    watch["reasons"][:0]=cautions
+    feed=directory/"rfps.json"
+    if feed.exists():
+        watch["bids"]=mission_watch.calls_for_bids(read(feed),max(ticks.values()))
     race = race_intel.track(directory,ranks,cfg["company_id"])
-    trials=read(ROOT/("plan/podium-trials.json" if race["remaining"]>=6000 else "plan/podium-5000.json"))
+    trials=podium_trials.select_trials(read(ROOT/"plan/podium-manifest.json"), spec, race["remaining"])
     hurdles={k:podium.hurdle(v,race["remaining"],trials) for k,v in race["windows"].items()}
     yards=directory/"yard-counts.json"
     research=free_research.scope(b,cat,cfg,audit,read(yards) if yards.exists() and not holds else None)
+    inputs, book = directory/"orbital-inputs.json", directory/"book.json"
+    if inputs.exists() and book.exists():
+        try:
+            observed=read(inputs)
+            if ({h["node"] for h in observed}=={h["node"] for h in cfg["hubs"]}
+                    and all(abs(h["tick"]-max(ticks.values()))<=2 for h in observed)):
+                study=orbital_p0.analyze(cat,read(book),observed,cfg["company_id"],
+                                         cfg["upkeep_usd_per_station_tick"])
+                research["orbital"]=dict(study, holds=holds)
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            print("Orbital study unavailable",type(exc).__name__,flush=True)
+    try:
+        research["solar"]=solar.study(solar.capture(directory))
+    except (ValueError, KeyError, TypeError, OSError, ArithmeticError, StopIteration) as exc:
+        research["solar_error"]=type(exc).__name__
+    try:
+        research["ice"]=ice_review.review(ice_review.capture(directory,mission,cfg))
+    except (ValueError, KeyError, TypeError, OSError, ArithmeticError, StopIteration) as exc:
+        research["ice_error"]=type(exc).__name__
+    if obs and mission.get("rocket") and mission["rocket"]==obs.get("rocket"):
+        try:
+            research["repair_power"]=chase_review.power_check(
+                obs, read(feed) if feed.exists() else None, max(ticks.values()))
+        except (OSError, ValueError, TypeError, KeyError):
+            research["repair_power"]=None
+    try:
+        research["chase"]=chase_review.benchmark(directory)
+    except (ValueError, KeyError, TypeError, OSError, ArithmeticError, sqlite3.Error) as exc:
+        research["chase_error"]=type(exc).__name__
     return dict(research=research,hurdles=hurdles,audit=audit,watch=watch,production=production,race=race,ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
                 belt=ours["score"]["belt_tonnage_extracted"], history=history, holds=holds,
                 flight=flight, units=units, actual=actual, **portfolio)
@@ -272,6 +372,8 @@ def publish(directory, state):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--swarm", action="store_true",help="Run three offline audits on the current snapshots")
+    parser.add_argument("--rescan", action="store_true",help="Refresh offline asteroid trajectories before expiry")
     parser.add_argument("--stream",action="store_true",help="Read free event stream for health and income")
     parser.add_argument("--watch", type=int, metavar="SECONDS")
     parser.add_argument("--backup", type=Path)
@@ -289,6 +391,22 @@ if __name__=="__main__":
                     print("Free stream unavailable",type(exc).__name__,flush=True)
                     failed.append("stream")
             state = snapshot(DATA, failed, args.backup)
+            if args.rescan:
+                try:
+                    chase_review.refresh(DATA,save)
+                    state["research"]["chase"]=chase_review.benchmark(DATA)
+                    state["research"].pop("chase_error",None)
+                except Exception as error:
+                    print("Trajectory refresh unavailable",type(error).__name__,flush=True)
+            if args.swarm:
+                try:
+                    from tools import swarm_review
+                    report=swarm_review.run(DATA,state,args.backup)
+                    save(DATA/"swarm-review.json", json.dumps(report,allow_nan=False))
+                    state["research"]["swarm"]=report["summary"]
+                except Exception as error:
+                    print("Offline audits unavailable",type(error).__name__,flush=True)
+                    state["research"]["swarm_error"]=type(error).__name__
             publish(DATA,state)
             print(state["ticks"],state["pick"],state["holds"],flush=True)
         except Exception as error:

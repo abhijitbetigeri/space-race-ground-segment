@@ -9,18 +9,25 @@ from company import astro, designs as D, fuel
 from tests import test_company as harness
 from tests.fake_world import FakeWorld
 
-DV = 3.9259748584190755
+DV = 4.567397                # low orbit to the Moon in 120 h or slower
 EMPTY = dict(lox=0, lh2=0)
 STOCK = dict(lox=220, lh2=54)
 
 
+@pytest.fixture(autouse=True)
+def measured_factor(monkeypatch):
+    monkeypatch.setattr(D, "DV_FACTOR", 1.01)
+
+
 def test_failed_window_replay():
+    """The 96 h flight planned for tick 120990 never fitted the tank; 120 h does."""
     cat = json.loads((Path(__file__).parent/"fixtures/nodes.json").read_text())
-    assert astro.transfer(cat, "leo_freeflyer", "llo_depot", 120990, 96).dv_total == pytest.approx(DV)
-    # Approximate starting inventory, with the actual rejection ticks.
+    fast, slow = (astro.transfer(cat, "leo_freeflyer", "llo_depot", 120990, h).dv_total for h in (96, 120))
+    assert slow == pytest.approx(DV) and fast == pytest.approx(5.298, abs=1e-3)
     for tick in [120878,120882,120884,120887,120890,120893,120896,120900,120901,120903,120906,120907]:
-        r = fuel.plan(36, True, DV, 120990-tick, dict(lox=36.8, lh2=5.68), STOCK)
-        assert r.earliest_lead == 36
+        ship = dict(lox=36.8, lh2=5.68)
+        assert fuel.plan(36, True, fast, 120990-tick, ship, STOCK).state == "infeasible"
+        r = fuel.plan(36, True, slow, 120990-tick, ship, STOCK)
         assert r.target["lh2"] > 34.32
         assert r.state == "wait" and not r.load and not r.short
 
@@ -128,6 +135,6 @@ def test_shared_depot_cannot_fuel_two_ships_with_one_load(tmp_path):
 
 def test_replay_never_counts_missing_depot_fuel():
     from tools.fuel_replay import replay
-    r = replay(120878,120990,96,36,EMPTY,EMPTY)
+    r = replay(120878,120990,120,36,EMPTY,EMPTY)
     assert not r["fuel_ready"] and not r["modeled_loads"]
     assert r["transitions"][0]["state"] == "supply"

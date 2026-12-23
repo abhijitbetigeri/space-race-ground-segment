@@ -1,0 +1,154 @@
+{
+  "candidate": {
+    "site": "nea_bennu",
+    "depart": 136150,
+    "arrival": 136734,
+    "cost": 4892278,
+    "delta": {
+      "import_cost": 458720509.30526334,
+      "materials": 261043912.7052633,
+      "zero": -435390.69473670144
+    }
+  },
+  "tick": 136003,
+  "remaining": 5117,
+  "target": "swarmy",
+  "gap": 2706864687.4117656,
+  "rank": 3,
+  "sites": 7,
+  "scenarios": {
+    "stress": {
+      "first": 136150,
+      "count": 1,
+      "expired": false,
+      "cost": 4892278,
+      "delta": -247338
+    },
+    "shared": {
+      "first": 136150,
+      "count": 2,
+      "expired": false,
+      "cost": 9784556,
+      "delta": 271316137
+    },
+    "independent": {
+      "first": 136050,
+      "count": 7,
+      "expired": false,
+      "cost": 33925946,
+      "delta": 1486376542
+    },
+    "independent_x2": {
+      "first": 136050,
+      "count": 7,
+      "expired": false,
+      "cost": 33925946,
+      "delta": 2792874856
+    },
+    "independent_x4": {
+      "first": 136050,
+      "count": 7,
+      "expired": false,
+      "cost": 33925946,
+      "delta": 4120893842
+    },
+    "independent_x16": {
+      "first": 136050,
+      "count": 7,
+      "expired": false,
+      "cost": 33925946,
+      "delta": 4387812493
+    },
+    "independent_x8": {
+      "first": 136050,
+      "count": 7,
+      "expired": false,
+      "cost": 33925946,
+      "delta": 4387812493
+    }
+  },
+  "rates": {
+    "recent": {
+      "span": 232,
+      "coverage": "sampled",
+      "required": 1997904,
+      "us": 92238.98709578555,
+      "rival": 1468909.1667320316,
+      "gap": 9751285997,
+      "physical": 1235780.789796718,
+      "belt": 1359.4565655324225,
+      "after": {
+        "stress": {
+          "shortfall": 9751533335,
+          "extra": 1905713
+        },
+        "shared": {
+          "shortfall": 9479969860,
+          "extra": 1852643
+        },
+        "independent": {
+          "shortfall": 8264909455,
+          "extra": 1615187
+        },
+        "independent_x2": {
+          "shortfall": 6958411141,
+          "extra": 1359862
+        },
+        "independent_x4": {
+          "shortfall": 5630392155,
+          "extra": 1100331
+        },
+        "independent_x16": {
+          "shortfall": 5363473504,
+          "extra": 1048168
+        },
+        "independent_x8": {
+          "shortfall": 5363473504,
+          "extra": 1048168
+        }
+      }
+    },
+    "baseline": {
+      "span": 981,
+      "coverage": "sampled",
+      "required": 1223126,
+      "us": 87187.62341832143,
+      "rival": 694131.1949233765,
+      "gap": 5812594943,
+      "physical": 458006.3197498252,
+      "belt": 588.4908291802994,
+      "after": {
+        "stress": {
+          "shortfall": 5812842281,
+          "extra": 1135987
+        },
+        "shared": {
+          "shortfall": 5541278806,
+          "extra": 1082916
+        },
+        "independent": {
+          "shortfall": 4326218401,
+          "extra": 845460
+        },
+        "independent_x2": {
+          "shortfall": 3019720087,
+          "extra": 590135
+        },
+        "independent_x4": {
+          "shortfall": 1691701101,
+          "extra": 330605
+        },
+        "independent_x16": {
+          "shortfall": 1424782450,
+          "extra": 278441
+        },
+        "independent_x8": {
+          "shortfall": 1424782450,
+          "extra": 278441
+        }
+      }
+    }
+  },
+  "decision": "hold",
+  "approved_usd": 0
+}

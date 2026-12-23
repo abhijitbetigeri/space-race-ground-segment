@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 HUB_COMPUTE, HUB_POWER, YARD, SCOUT, BANK = "station_compute_v1", "station_power_v1", "station_yard_v1", "scout_survey_v1", "solar_bank_v1"
-MINE_KIT = "mn_factory_s_v2"
+MINE_KIT = "mn_seed_v3"
 STARTER_BP, HEAVY = "bp_starter_lifter_mk1", "lifter_heavy_v1"
 
 # modules; mass in tonnes; output per tick in low orbit at full health
@@ -19,8 +19,8 @@ STATIONS = {
            "bom": {"structural_parts": 8.3, "avionics": 1.67}},
     "mn_factory_s_v1": {"frame": "frame_static", "modules": ["fabricator"] * 2 + ["solar_array"] * 2 + ["radiator", "battery_bank"],
                "mass": 15.7, "list_usd": 145_000, "pflop": 0.0, "mwh": 0.0, "prefix": "mnkit"},
-    MINE_KIT: {"frame": "frame_static", "modules": ["fabricator"] * 2 + ["solar_array"] * 2 + ["radiator"] + ["battery_bank"] * 2,
-               "mass": 17.7, "list_usd": 157_000, "pflop": 0.0, "mwh": 0.0, "prefix": "mnkit"},
+    MINE_KIT: {"frame": "frame_static", "modules": ["fabricator", "solar_array", "radiator"] + ["battery_bank"] * 3,
+               "mass": 15.35, "list_usd": 126_000, "pflop": 0.0, "mwh": 0.0, "prefix": "mnkit", "bom": {"structural_parts": 11.0, "avionics": 1.69}},
     SCOUT: {"modules": ["sensor_suite", "solar_array", "battery_bank", "radiator"],
             "mass": 7.65, "list_usd": 89_000, "pflop": 0.0, "mwh": 0.0, "prefix": "sc"},
 }
@@ -48,7 +48,7 @@ def _return_spec(name, shield_m):
 PROTOTYPES = [_return_spec(RETURN, 9.0), _return_spec("lifter_return_7m_v1", 7.0)]
 
 STAGE_DRY_T, STAGE_VE = 31.2, 4.548      # the heavy upper stage as the server counts it in orbit; exhaust speed in km/s
-DV_FACTOR = 1.2                          # charged over the Lambert figure; the scout's real departure burned 1.167
+DV_FACTOR = 1.01                         # over astro.transfer; the charges on record are within 0.3% of it
 LH2_BOILOFF = 0.0023                     # per tick, a little above the published 0.0022
 HYDROLOX = {"lox": 0.857, "lh2": 0.143}
 

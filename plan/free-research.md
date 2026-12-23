@@ -19,7 +19,7 @@ These are simulation dollars. The optimization compares a 54.3 t reference load 
 
 Run `.venv/bin/python -m tools.landing_research` to reproduce [384 local descent trials](landing-research.json). Both 24.9 t and 30.8 t payloads passed 64 seeded perturbations at each of three fuel shares, 0.51, 0.53 and 0.55 times combined stage dry mass and payload. The smallest modeled remaining fuel was 0.82 t. This does not qualify ascent, transfer, landing or actual surface operations. No paid flight stand was used.
 
-[5,000-tick comparisons](podium-5000.json) use tools.podium_trials.compare with ticks=5000, 500,000 t pooled reserves, 75% salvage, the 24.9 t payload and one build opportunity every two or four ticks. At 2% rare grade, material appraisal adds approximately $300M or $154M before mission costs. At 0.4% it adds $193M or $107M. Recompute with a shorter horizon if less time remains after setup. The dashboard no longer counts a run that cannot finish by the epoch boundary.
+[5,000-tick comparisons](podium-5000.json) use tools.podium_trials.compare with ticks=5000, 500,000 t pooled reserves, 75% salvage, the 24.9 t payload and one build opportunity every two or four ticks. **Corrected 2026-12-23:** with real nights, a drill at 71% of its clean rate and three-battery machines, no case completes an additional set or adds anything. The former $300M, $154M, $193M and $107M are superseded. Recompute with a shorter horizon if less time remains after setup. The dashboard no longer counts a run that cannot finish by the epoch boundary.
 
 ## Approval boundary
 

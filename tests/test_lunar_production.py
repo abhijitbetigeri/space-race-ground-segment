@@ -9,8 +9,8 @@ CARGO = dict(structural_parts=6.0, silicon=4.0, avionics=5.1)
 
 def test_mass_and_energy_and_sensitivity():
     model=lp.forecast(json.dumps(CARGO))
-    assert model["missing"]=={"structural_parts":24.3,"avionics":0}
-    assert model["copy"]=={"structural_parts":43.2,"avionics":6.35}
+    assert model["missing"]=={"structural_parts":27.1,"avionics":0}
+    assert model["copy"]=={"structural_parts":47.4,"avionics":6.89}
     assert model["cases"][0]["growth"]["units"]==1
     assert model["cases"][0]["delta"]["import"]==0
     for row in model["cases"]:
@@ -21,6 +21,8 @@ def test_mass_and_energy_and_sensitivity():
                 assert run["made"].get(c,0)+1e-6>=t*run["copies"]
         assert row["base"]["copies"]==0
         assert row["delta"]["bom"]==round(row["growth"]["values"]["bom"]-row["base"]["values"]["bom"],2)
+    dark=[r for r in model["cases"] if r["phase"]==54]
+    assert len(dark)==6 and all(r["growth"]["units"]==1 and not r["growth"]["made"] for r in dark)      # landing at nightfall kills the factory
     medium=next(r for r in model["cases"] if r["grade"]=="medium" and r["salvage"])
     assert medium["growth"]["copies"]>0
     assert medium["growth"]["milestones"]["copy"]>medium["growth"]["milestones"]["avionics"]

@@ -93,8 +93,11 @@ def lots(data, case, lines=1):
 
 
 def surface(case, cargo):
-    recipe = mine.REC["refine_rare_earths"]
-    batches = math.ceil(cargo["refined_rare"] / recipe["outputs"]["refined_rare"] - 1e-9)
+    product = "thorium_isotopes" if cargo.get("thorium_isotopes") else "refined_rare"
+    if product == "thorium_isotopes" and cargo.get("refined_rare"):
+        raise Hold("mixed refining unsupported")
+    recipe = mine.REC["enrich_thorium_fuel" if product == "thorium_isotopes" else "refine_rare_earths"]
+    batches = math.ceil(cargo[product] / recipe["outputs"][product] - 1e-9)
     ore = batches * recipe["inputs"]["rare_earths"]
     ice = cargo["water_ice"]
     if ore > case.rare_reserve_t or ice > case.ice_reserve_t:
@@ -106,6 +109,12 @@ def surface(case, cargo):
     # Shared diggers mine one commodity at a time. Refining and dispatch follow.
     rate = mine.MOD["extractor"]["extraction_rate_t"] * case.extractors * case.surface_duty
     dig = math.ceil(ore / (rate * case.rare_grade))
+    regolith = batches * recipe["inputs"].get("regolith", 0)
+    if regolith:
+        # Assume 91% regolith, conservatively charge the same pooled reserve.
+        if ore + regolith > case.rare_reserve_t:
+            raise Hold("deposit exhausted")
+        dig += math.ceil(regolith / (rate * .91))
     if ice:
         dig += math.ceil(ice / (rate * case.ice_grade))
     refine = math.ceil(batches / (mine.MOD["processor"]["process_rate"] * case.processors * case.surface_duty))
@@ -124,9 +133,10 @@ def surface(case, cargo):
             break
     if remaining > 1e-8:
         raise Hold("surface horizon")
-    return dict(raw_rare_t=ore, ice_t=ice, dig_ticks=dig, refine_ticks=refine,
+    return dict(**(dict(regolith_t=regolith) if regolith else {}), raw_rare_t=ore, ice_t=ice, dig_ticks=dig, refine_ticks=refine,
                 refining_batches=batches, retained_metals_t=batches*recipe["outputs"]["metals"],
-                retained_refined_t=max(0,batches*recipe["outputs"]["refined_rare"]-cargo["refined_rare"]),
+                **{("retained_thorium_t" if regolith else "retained_refined_t"):
+                   max(0, batches*recipe["outputs"][product]-cargo[product])},
                 shots=shots, depot_tick=shots[-1]["tick"]+1)
 
 
@@ -193,6 +203,8 @@ def campaign(data, hub, case, jobs):
         raise Hold("return vehicle or yard capacity")
     cargo = Counter()
     for job in jobs:
+        if job["inputs_t"].get("thorium_isotopes"):
+            cargo["thorium_isotopes"] += job["inputs_t"]["thorium_isotopes"]
         for name in ("refined_rare","water_ice"):
             cargo[name] += job["inputs_t"].get(name,0)
     if sum(cargo.values()) > case.tug_t + 1e-8:

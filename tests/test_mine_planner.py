@@ -33,8 +33,8 @@ class Server:
 
     unit_cap = 10_000
 
-    def __init__(self, site, law="sum", ships=6, every=80, scrap=True, manifest=P.SHIPS):
-        self.cx = M.Complex(site, {}, bank=BPS["mn_bank_v2"], law=law, cash=0.0)
+    def __init__(self, site, law="sum", ships=6, every=80, scrap=True, manifest=P.SHIPS, **physics):
+        self.cx = M.Complex(site, {}, bank=BPS["mn_bank_v3"], law=law, cash=0.0, **physics)
         self.kits, self.refusals, self.asked, self.over = [], [], 0, 0
         self.ships, self.every, self.scrap = [manifest[i] for i in range(ships)], every, scrap
         self.duplicates = self.made = self.hulls = 0
@@ -157,7 +157,7 @@ def reference(grade="medium", ships=6, model="linear", goal=GOAL, scrap=True, al
     """The simulator's own planner on the same ships. It knows the true grade law and acts every tick."""
     site = M.make_site("ridge", grade, model)
     lib = M.search(site)[1]
-    kit = BPS["mn_factory_s_v2"]
+    kit = BPS["mn_factory_s_v3"]
     cargo = [([(kit, "parts", 1)] if s["kits"] else [], s["cargo"]) for s in (ALONE if alone else P.SHIPS[:ships])]
     return M.run(site, lib, cargo, target=goal, cash=0.0, limit=2500, scrap=scrap)[0]
 
@@ -237,8 +237,8 @@ class Cap(unittest.TestCase):
         def units(acts):
             return sum(a.get("add_units", 1) for a in acts if a["kind"] in ("expand_facility", "build_assembly"))
         view = {"light": {"flux": 1.0}, "tick": 10, "inventory": {"structural_parts": 1e5, "avionics": 1e4}, "programs": {}, "assemblies": [
-            {"assembly_id": "a", "label": "mn-parts-f-1", "unit_count": 2, "health": 1.0, "blueprint": "mn_factory_v2",
-             "site_autonomy_program_id": "mine_parts_v1"}]}
+            {"assembly_id": "a", "label": "mn-parts-f-1", "unit_count": 2, "health": 1.0, "blueprint": "mn_factory_v3",
+             "site_autonomy_program_id": "mine_parts_v2"}]}
         batches, _ = P.plan({"node": "site", "dark_ticks": 28}, view)
         self.assertTrue(0 < sum(units(a) for a, _ in batches) <= 10)
 
@@ -266,7 +266,7 @@ class Robust(unittest.TestCase):
         self.assertIn("no fabricator", mem["alarms"][0])
 
     def test_wrecks_are_not_expanded_and_their_label_is_not_reused(self):
-        good = {"assembly_id": "b", "label": "mn-parts-f-1", "unit_count": 1, "health": 1.0, "site_autonomy_program_id": "mine_parts_v1"}
+        good = {"assembly_id": "b", "label": "mn-parts-f-1", "unit_count": 1, "health": 1.0, "site_autonomy_program_id": "mine_parts_v2"}
         view = {"light": {"flux": 1.0}, "tick": 5, "inventory": {"structural_parts": 60.0, "avionics": 20.0}, "kits": [],
                 "assemblies": [dict(good, assembly_id="w", label="mn-ore-f-1", health=0.03), good]}
         acts = [a for b, _ in P.plan({"node": "site", "dark_ticks": 28}, view)[0] for a in b]
@@ -312,11 +312,11 @@ class Data(unittest.TestCase):
     def test_ships_carry_no_more_than_36_t(self):
         for s in P.SHIPS:
             self.assertLessEqual(sum(s["cargo"].values()) + sum(k["mass_t"] for k in s["kits"]), 36.0 + 1e-9)
-        self.assertAlmostEqual(BPS["mn_factory_s_v2"].mass, P.FACTORY_KIT["mass_t"], places=1)
+        self.assertAlmostEqual(BPS["mn_factory_s_v3"].mass, P.FACTORY_KIT["mass_t"], places=1)
 
     def test_setup_is_idempotent(self):
         acts = P.setup_actions((), ())
-        self.assertEqual(len(acts), 21)
+        self.assertEqual(len(acts), len(P.BLUEPRINTS) + 7)
         self.assertEqual(P.setup_actions(P.BLUEPRINTS, P.PROGRAMS), [])
 
 
@@ -350,7 +350,7 @@ def test_a_landing_at_any_hour_survives_two_nights():
 
 def test_no_machine_freezes_while_the_mine_grows():
     """Building through the night, the same mine lost almost everything after its first thousand machines."""
-    assert lone(60, 330) > 500
+    assert lone(60, 390) > 1000
 
 
 def test_nothing_is_unpacked_or_built_without_enough_daylight():
@@ -391,9 +391,43 @@ if __name__ == "__main__":
 def test_a_lower_unit_limit_is_learned_from_the_first_refusal():
     """The docs allow 10,000 units, but a live refusal once said 500: the mine must keep growing either way."""
     site = M.make_site("ridge", "high")
-    free, srv, mem = play(site, goal=2e9, ticks=600)
+    many = {"night_units": 10_000}
+    free, srv, mem = play(site, goal=2e9, ticks=600, plan_site=many)
     with patch.object(Server, "unit_cap", 500):
-        tight, small, learned = play(site, goal=2e9, ticks=600)
+        tight, small, learned = play(site, goal=2e9, ticks=600, plan_site=many)
     assert mem["unit_cap"] == 10_000 and learned["unit_cap"] == 500
     assert free and tight and 0.98 * free <= tight <= 1.5 * free
     assert max(a.units for a in small.cx.asms) <= 500
+
+
+STOCK = {"metals": 33.3, "structural_parts": 25.2, "avionics": 4.8, "silicon": 3.0}        # beside the factory lost at the site
+
+
+def fourth(phase, stock=1.0, hull=1.0, flux=1.0, ticks=250):
+    """(units alive, units lost, lowest charge at night) of moon-mine-4 as configured, landed `phase` ticks after sunrise."""
+    spec = next(e for e in json.loads((ROOT / "company/config.json").read_text())["expeditions"] if e["name"] == "moon-mine-4")
+    site = M.make_site("ridge", {"regolith": 0.87, "rare_earths": 0.23})
+    light, whole = site.light, {n: b.batt for n, b in BPS.items()}
+    site.light = lambda t: light(t) * flux
+    ship = [{"kits": [dict(P.SEED_KIT, blueprint=k, label=spec["labels"][k]) for k in spec["kits"]], "cargo": spec["cargo"]}]
+    with patch.object(M, "SCRAP", {c: q * max(hull, 1e-6) for c, q in SALVAGE.items()}):
+        srv, mem, low = Server(site, ships=1, manifest=ship), {}, 1.0
+        srv.cx.tick = srv.cx.landed = phase
+        for c, q in STOCK.items():
+            srv.cx.inv[c] = srv.cx.inv.get(c, 0.0) + q * stock
+        for i in range(ticks):
+            srv.arrive(i)
+            batches, mem = P.plan({"node": "site", "grades": site.grades, "dark_ticks": 28}, srv.view(), mem)
+            for acts, _ in batches:
+                srv.apply(acts)
+            srv.cx.step()
+            if site.light(srv.cx.tick) <= 0:
+                low = min([low] + [a.batt / whole[a.bp.name] for a in srv.cx.asms if a.health > 0.05 and a.bp.name in whole])
+    return sum(a.units for a in srv.cx.asms if a.health > 0.05), sum(a.units for a in srv.cx.asms if a.health <= 0.05), low
+
+
+def test_the_fourth_mission_grows_from_every_landing_it_is_allowed():
+    """The controller lands it 5 to 14 ticks after sunrise. Either source of parts may be missing, and the sun a quarter weaker."""
+    for phase, stock, hull, flux in [(p, 1.0, 1.0, 1.0) for p in range(5, 15, 3)] + [(5, 0.0, 1.0, 0.75), (14, 0.0, 1.0, 0.75), (14, 1.0, 0.0, 0.75)]:
+        alive, lost, low = fourth(phase, stock, hull, flux)
+        assert alive > 20 and lost == 0 and low > 0.1, (phase, stock, hull, flux, alive, lost, low)

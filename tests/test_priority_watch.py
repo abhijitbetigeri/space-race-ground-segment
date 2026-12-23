@@ -44,27 +44,33 @@ def test_repair_stock():
 def test_held_plan_without_previous_fuel(monkeypatch):
     spec=dict(name="moon-mine-2",body="moon",mine={},dest="malapert_ridge",land=True,
               kits=["mn_factory_s_v1"],max_dv_km_s=4.1,max_stores=3,max_tankers=2,
-              cargo=dict(structural_parts=6.,silicon=4.,avionics=5.1))
+              cargo=dict(structural_parts=6.,silicon=4.,avionics=5.1),orbit="llo_depot",**{"from":"leo_freeflyer"})
+    cat=watch.read(watch.ROOT/"tests/fixtures/nodes.json")
+    assert pw.lunar_review.scan(cat,spec,1)["count"]==0         # the cheapest flight costs 4.57 km/s: under the old limit there is none
+    spec["max_dv_km_s"]=4.6
+    assert pw.lunar_review.scan(cat,spec,1)["count"]>0
     monkeypatch.setattr(pw.lunar_review,"scan",lambda *args:dict(choices=[],count=0,
                         minimum_burn=None,payload=30.8))
     monkeypatch.setattr(pw,"productivity",lambda c:{})
     rows=pw.compare_loads({},spec,{},1,None,dict(first=4))
     assert rows[0]["minimum"] is None and rows[0]["ship_gap"] is None
     assert rows[0]["staging"]["stores"]==3
-    assert rows[0]["staging"]["tolerance"]==pytest.approx(.215,abs=.001)
-    assert rows[0]["staging"]["headroom"]<0
+    assert rows[0]["staging"]["tolerance"]==pytest.approx(3.32,abs=.001)
+    assert rows[0]["staging"]["headroom"]>0         # was negative while each km/s was charged 1.2 times
 
 
 def test_saved_sweep():
     rows=json.loads((watch.ROOT/"plan/lunar-stress.json").read_text())
-    robust=[r for r in rows if r["cargo"]==pw.ROBUST_LOAD]
-    assert len(robust)==4 and all(r["success"]==82 and r["min_sets"]>=7 for r in robust)
+    light=[r for r in rows if r["cargo"] in (pw.ROBUST_LOAD,pw.SILICON_LOAD)]
+    full=[r for r in rows if r not in light]
+    assert len(light)==8 and all(r["starts"]==82 and r["success"]==r["max_sets"]==0 for r in light)     # 3.8 t of avionics: the miner and refinery need 4.38
+    assert len(full)==4 and all((r["success"],r["min_sets"],r["max_sets"])==(48,0,2) for r in full)
     assert lp.trial(pw.ROBUST_LOAD,"medium",True,True,yield_fraction=.75)["copies"]==0       # 7 before nights had their real cold and repairs needed power: this load is not robust
     assert lp.trial(pw.SILICON_LOAD,"medium",True,True,yield_fraction=.85)["copies"]==0
 
 
 def test_staging_protects_dry_goods():
     spec=dict(max_stores=3,keep=dict(avionics=5,silicon=8))
-    check=pw.staging_check(pw.fuel.departure_fuel(24.9,True,4.1),pw.ROBUST_LOAD,spec)
-    assert check["stores"]==3 and check["headroom"]==pytest.approx(17.535,abs=.001)
-    assert check["supply_lifts"]==2 and check["dry_credit"]==pytest.approx(4.675,abs=.001)
+    check=pw.staging_check(pw.fuel.departure_fuel(24.9,True,4.6),pw.ROBUST_LOAD,spec)
+    assert check["stores"]==3 and check["headroom"]==pytest.approx(20.345,abs=.001)
+    assert check["supply_lifts"]==2 and check["dry_credit"]==pytest.approx(4.135,abs=.001)

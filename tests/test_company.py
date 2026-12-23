@@ -547,7 +547,7 @@ def test_the_window_search_finds_the_cheap_departure():
     cat = json.loads((pathlib.Path(__file__).parent / "fixtures" / "nodes.json").read_text())
     v = type("V", (), {"nodes": {n["id"]: n for n in cat["nodes"]}})()
     dv, tick, tof = ExpeditionPlanner(None, None, None, None).window(v, "leo_freeflyer", "llo_depot", 119_731)
-    assert dv < 4.2 and dv == pytest.approx(astro.transfer(cat, "leo_freeflyer", "llo_depot", tick, tof).dv_total)
+    assert dv < 4.6 and dv == pytest.approx(astro.transfer(cat, "leo_freeflyer", "llo_depot", tick, tof).dv_total)
 
 
 @pytest.mark.parametrize("kind", [None, "lose_receipts", "cut_after_send", "cut_before_send"])
@@ -739,7 +739,7 @@ def test_a_second_ship_brings_only_cargo(w, tmp_path):
     e = finish(c, led)
     ground = w.inv["malapert_ridge"]
     assert e["done"] and len(w.departures) == 1 and w.departures[0][1] == "malapert_ridge"
-    assert ground["avionics"] >= 18.0 - 1e-6 and ground["structural_parts"] >= 18.0 - 1e-6
+    assert ground["avionics"] >= 13.5 - 1e-6 and ground["structural_parts"] >= 22.5 - 1e-6
 
 
 def test_a_ship_that_never_arrives_is_given_up(w, tmp_path):
@@ -754,7 +754,7 @@ def test_a_ship_that_never_arrives_is_given_up(w, tmp_path):
 # ---- the second attempt: a fresh ship first, then tankers that load at once
 SECOND = {"name": "moon-mine-2", "evidence": "test", "kits": [D.MINE_KIT], "labels": {D.MINE_KIT: "mn-parts-s-1"}, "from": "leo_freeflyer", "dest": "malapert_ridge",
           "orbit": "llo_depot", "land": True, "body": "moon", "cargo": {"structural_parts": 3.0, "silicon": 3.0, "avionics": 4.5},
-          "keep": {"avionics": 5.0, "silicon": 1.0}, "cap_usd": 4_000_000, "max_tankers": 5, "max_dv_km_s": 4.1,
+          "keep": {"avionics": 5.0, "silicon": 1.0}, "cap_usd": 4_000_000, "max_tankers": 5, "max_dv_km_s": 4.6,
           "mine": {"grades": {"regolith": 0.87, "rare_earths": 0.23}, "dark_ticks": 28}}
 
 
@@ -765,7 +765,8 @@ def second(w, tmp_path, monkeypatch, wear=0.0005, dodging=0.43):
     from company.expedition import ExpeditionPlanner
     cat = json.loads((Path(__file__).parent / "fixtures/nodes.json").read_text())
     nodes = {n["id"]: n for n in cat["nodes"]}
-    real, near = lambda v: SimpleNamespace(nodes=nodes, tick=v.tick), depot.window_near
+    ridge = lambda v: {"malapert_ridge": dict(nodes["malapert_ridge"], **(v.nodes.get("malapert_ridge") or {}))}
+    real, near = lambda v: SimpleNamespace(nodes=dict(nodes, **ridge(v)), tick=v.tick), depot.window_near
     monkeypatch.setattr(depot, "window_near", lambda v, spec, tofs: near(real(v), spec, tofs))
     c, led = landing(w, tmp_path)
     c.expedition.window = lambda v, *a, **k: ExpeditionPlanner.window(c.expedition, real(v), *a, **k)
@@ -905,3 +906,56 @@ def test_a_ship_that_lands_in_the_dark_keeps_its_machines_packed_until_sunrise(w
     run(c, 40)
     assert any(str(a["label"]).startswith("mn-") for a in ground()) and not any(D.is_rocket(a["label"]) for a in ground())
     assert led.get("expeditions")[0]["done"]
+
+
+FOURTH = next(e for e in CFG["expeditions"] if e["name"] == "moon-mine-4")
+
+
+def test_the_fourth_mission_waits_for_a_person(w, tmp_path):
+    """Four assumptions nobody could measure, and no money approved: either alone keeps the ship on the ground."""
+    from company import evidence
+    ok, why = evidence.ready(FOURTH, {"solar_flux": 0.5})
+    assert not ok and "guessed" in why and "rosier" not in why
+    assert "moon-mine-4" not in CFG["approved_missions"]
+
+
+@pytest.mark.parametrize("first,wear,kind", [(0, 0.0005, None), (27, 0.0005, "lose_receipts"), (55, 0.0022, None), (70, 0.0005, "cut_after_send")])
+def test_the_fourth_mission_as_configured_lands_by_day_and_starts_a_mine(w, tmp_path, monkeypatch, first, wear, kind):
+    """The mission from config.json with a real day at the site, whatever the hour when it begins, on top of the old wreck."""
+    c, led = second(w, tmp_path, monkeypatch, wear)
+    w.sunrise = w.tick + first
+    c.cfg = dict(c.cfg, expeditions=[dict(FOURTH, evidence="test")], abandoned=[])
+    w.inv["malapert_ridge"] = {"metals": 33.3, "structural_parts": 25.2, "avionics": 4.8, "silicon": 3.0}
+    if kind:
+        run(c, 60)
+        setattr(w, kind, 2)
+    e = None
+    for _ in range(12):
+        e = (led.get("expeditions") or [None])[0]
+        if e and e.get("done"):
+            break
+        run(c, 60)
+    assert e["done"] and not e.get("lost") and len(w.departures) == 1 and e["tankers"] <= 5
+    assert 0 <= (e["down"] - w.sunrise) % 82 <= 14          # daylight, with at least 40 ticks of it ahead
+    run(c, 60)
+    site = {a["label"] for a in w.asm.values() if a["node_id"] == "malapert_ridge"}
+    assert "mn-parts-s-2" in site and {x.split("-")[1] for x in site} >= {"parts", "ore", "smelt"}
+
+
+def test_one_seed_factory_is_built_in_orbit_and_the_rate_is_asked_once(w, tmp_path):
+    """The trial as configured: one unit from stock with its controller, no second one, then one request too large on purpose."""
+    c, led = trade(w, tmp_path, product=None)
+    c.growth.best = lambda v: {"wait": "test"}
+    c.cfg = dict(c.cfg, experiment=CFG["experiment"], probe=CFG["probe"])
+    w.inv["leo_freeflyer"] = {"structural_parts": 1700.0, "avionics": 72.0}
+    sent, real = [], c.d.send
+    c.d.send = lambda **k: (sent.append((k["key"], k["actions"])), real(**k))[1]
+    run(c, 4)
+    i, bank = "asm-bank", D.BANK
+    w.asm[i] = w._asm(i, "sb-1", "leo_freeflyer", next(n for n, b in w.bps.items() if b["name"] == bank))
+    run(c, 90)
+    units = [a for a in w.asm.values() if a["label"] == "sd-1"]
+    assert len(units) == 1 and units[0].get("unit_count", 1) == 1 and units[0]["site_autonomy_program_id"]
+    assert led.get("experiment:seed-in-orbit")["phase"] == "done"
+    keys = [k for k, _ in sent if k.startswith(("exp-", "probe-"))]
+    assert [k for k in keys if "build" in k] == ["exp-seed-in-orbit-build-0"] and [k for k in keys if k.startswith("probe-")] == ["probe-fabricator-rate-0"] == keys[-1:]

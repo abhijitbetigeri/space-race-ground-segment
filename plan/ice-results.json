@@ -1,0 +1,185 @@
+{
+  "tick": 135903,
+  "decision": "hold",
+  "approved_usd": 0,
+  "survey": {
+    "cell": "moon:-85.0:0.0",
+    "distance_deg": 1.025,
+    "raw_ice": 2.19,
+    "sigma": 0.14
+  },
+  "site": {
+    "recovery": {
+      "wrecks": 1,
+      "factories": 0,
+      "thermal": [
+        {
+          "since": 135845,
+          "temp": 201.14128019979717,
+          "heater": 20.0,
+          "power_ratio": 0.0
+        }
+      ],
+      "parts_gap": {
+        "structural_parts": 0,
+        "avionics": 0
+      },
+      "flux": 0.5939000468460981,
+      "light_change": 10,
+      "startup_light": false,
+      "heater_ticks": 4.19,
+      "local_build_blocked": true
+    },
+    "tick": 135903,
+    "units": 0,
+    "ice": null,
+    "net_ice_rate": null
+  },
+  "direct": null,
+  "measured_yield": null,
+  "ceiling": 7234.28,
+  "routes": [
+    {
+      "shared_per_t": 18867,
+      "shared_fuel_ceiling": 1446.52,
+      "factor": 0.05,
+      "dig_ticks": 29,
+      "ready": 135945,
+      "depart": 135945,
+      "arrival": 135959,
+      "dv": 4.5674,
+      "fuel_t": 103.607,
+      "delivered_t": 27.0,
+      "surface_cost": 126000,
+      "total": 1374853,
+      "per_t": 50920,
+      "margin": -1179527,
+      "fuel_limit_free_tug": 669.12
+    },
+    {
+      "shared_per_t": 18867,
+      "shared_fuel_ceiling": 1446.52,
+      "factor": 0.18,
+      "dig_ticks": 9,
+      "ready": 135945,
+      "depart": 135945,
+      "arrival": 135959,
+      "dv": 4.5674,
+      "fuel_t": 103.607,
+      "delivered_t": 27.0,
+      "surface_cost": 126000,
+      "total": 1374853,
+      "per_t": 50920,
+      "margin": -1179527,
+      "fuel_limit_free_tug": 669.12
+    },
+    {
+      "shared_per_t": 14867,
+      "shared_fuel_ceiling": 3700.01,
+      "factor": 1,
+      "dig_ticks": 2,
+      "ready": 135909,
+      "depart": 135909,
+      "arrival": 135923,
+      "dv": 4.5674,
+      "fuel_t": 103.607,
+      "delivered_t": 27.0,
+      "surface_cost": 18000,
+      "total": 1266853,
+      "per_t": 46920,
+      "margin": -1071527,
+      "fuel_limit_free_tug": 1711.53
+    },
+    {
+      "shared_per_t": 20963,
+      "shared_fuel_ceiling": 1038.96,
+      "factor": 0.18,
+      "dig_ticks": 9,
+      "ready": 135945,
+      "depart": 135945,
+      "arrival": 135959,
+      "dv": 4.5674,
+      "fuel_t": 103.607,
+      "delivered_t": 24.3,
+      "surface_cost": 126000,
+      "total": 1374853,
+      "per_t": 56578,
+      "margin": -1199060,
+      "fuel_limit_free_tug": 480.6
+    }
+  ],
+  "existing": [
+    {
+      "node": "leo_freeflyer",
+      "plan": {
+        "net": 197127.0,
+        "banks": 27,
+        "yards": 0,
+        "elapsed": 3,
+        "schedule": [
+          {
+            "tick": 1,
+            "yards": 0,
+            "banks": 12,
+            "capacity": 12
+          },
+          {
+            "tick": 2,
+            "yards": 0,
+            "banks": 12,
+            "capacity": 12
+          },
+          {
+            "tick": 3,
+            "yards": 0,
+            "banks": 3,
+            "capacity": 12
+          }
+        ],
+        "consumed": {
+          "structural_parts": 224.1,
+          "avionics": 45.09
+        },
+        "extra_reserve": 226.8,
+        "material_caps": {
+          "solar_bank_v1": 27,
+          "station_yard_v1": 17,
+          "station_power_v1": 0,
+          "station_compute_v1": 0
+        },
+        "blocked": false
+      },
+      "sensitivity": {
+        "0": -2000673.0,
+        "50": 197127.0,
+        "100": 2394927.0
+      },
+      "new_stations": 0
+    },
+    {
+      "node": "leo_return",
+      "plan": {
+        "net": 0,
+        "banks": 0,
+        "yards": 0,
+        "elapsed": 0,
+        "schedule": [],
+        "consumed": {},
+        "extra_reserve": 0,
+        "material_caps": {
+          "solar_bank_v1": 0,
+          "station_yard_v1": 21,
+          "station_power_v1": 0,
+          "station_compute_v1": 0
+        },
+        "blocked": false
+      },
+      "sensitivity": {
+        "0": 0.0,
+        "50": 0.0,
+        "100": 0.0
+      },
+      "new_stations": 0
+    }
+  ]
+}

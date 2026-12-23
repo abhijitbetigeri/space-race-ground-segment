@@ -1,5 +1,7 @@
 # Lunar supply and orbital exports
 
+*Recomputed 2026-12-23 with the corrected physics: the ranking and the hold are unchanged. The return leg to Freeflyer costs 4.57 km/s at 120 h whenever it leaves, with a 1% margin in place of 20%, so campaigns are shorter and cheaper.*
+
 [Campaign search](../tools/export_chain.py) · [Settlement checker](../tools/export_settlement.py) · [Full schedule](export-chain.json) · [Sensitivity results](export-sensitivity.json) · [Survey evidence](lunar-survey.json)
 
 ## Decision for the next agent
@@ -8,21 +10,21 @@ Keep this offline. Hold the current five-tonne return plan. The strongest scenar
 
 | Single campaign scenario | Lines | Duration in ticks | Expected cash change |
 |---|---:|---:|---:|
-| Five-tonne return limit, smallest loss | 1 | 222 | −$1,024,883 |
-| Nearby survey, 25 t per return allowed | 3 | 211 | +$4,254,007 |
-| Lower grades of 0.02 rare and 0.05 ice | 2 | 480 | +$1,777,077 |
-| Slower production and weaker sales, smallest loss | 1 | 250 | −$1,000,628 |
-| $5M setup charged once, smallest loss | 3 | 252 | −$331,626 |
+| Five-tonne return limit, smallest loss | 4 | 94 | −$970,902 |
+| Nearby survey, 25 t per return allowed | 3 | 206 | +$4,715,409 |
+| Lower grades of 0.02 rare and 0.05 ice | 2 | 465 | +$2,074,083 |
+| Slower production and weaker sales, smallest loss | 1 | 110 | −$955,385 |
+| $5M setup charged once, smallest loss | 3 | 206 | −$284,591 |
 
-The positive case assumes an already equipped mine and vehicles available for the quoted costs. The best modeled $20,161 per tick is a single campaign average. It excludes gaps between campaigns and any impact on existing revenue. No increase in leaderboard score has been measured.
+The positive case assumes an already equipped mine and vehicles available for the quoted costs. The best modeled $22,890 per tick is a single campaign average. It excludes gaps between campaigns and any impact on existing revenue. No increase in leaderboard score has been measured.
 
 ## What one campaign requires
 
 1. At Malapert Ridge, mine 180.8 t of rare earths. Run 113 refinery batches. Keep 33.9 t of coproduct metals and 0.24 t of refined surplus on the surface.
 2. Fire 54 t of refined material into lunar orbit over five firing ticks with two assumed drivers. The model charges about 35.1 MWh of shot energy. The catch at llo_depot must work.
-3. Load one 54 t shipment at the depot. The selected historic window departs at 121035 and reaches leo_freeflyer at 121049. The model calls for 209.21 t of hydrolox, including an allowance for waiting. The quoted delivered fuel price is $8,000/t. At this window the campaign breaks even around $28,334/t with the other assumptions fixed.
+3. Load one 54 t shipment at the depot. The selected flight departs at 121030, as soon as the shipment is there, and reaches leo_freeflyer at 121044. The model calls for 151.53 t of hydrolox. The quoted delivered fuel price is $8,000/t. The campaign breaks even around $39,118/t with the other assumptions fixed.
 4. Use three independent Earth vehicles. Each supplies 28 t silicon, pairs it with 18 t refined rare material and returns 24 t of fiber from 40 batches. All three lines share a quiet interval without modeled arrival or departure maneuvers. The waits use the full 40-tick allowance. A delay can invalidate the schedule.
-5. Require traced Earth returns and sale receipts for each vehicle. The model quotes $4.715M of costs against $8.969M of probability-weighted proceeds. It charges the shared shipment once and the three Earth vehicles individually.
+5. Require traced Earth returns and sale receipts for each vehicle. The model quotes $4.253M of costs against $8.969M of probability-weighted proceeds. It charges the shared shipment once and the three Earth vehicles individually.
 
 ## Observed data and assumptions
 

@@ -11,7 +11,7 @@
       "drivers": 2,
       "lines": 4,
       "returns": 4,
-      "return_t": 5,
+      "return_t": 5.0,
       "tug_t": 54.5,
       "propellant_t": 240.0,
       "rare_reserve_t": 500.0,
@@ -41,10 +41,10 @@
             11
           ]
         ],
-        "ticks": 222,
-        "cost_usd": 1878414,
-        "net_usd": -1024883,
-        "net_per_tick": -4617
+        "ticks": 82,
+        "cost_usd": 1830842,
+        "net_usd": -977311,
+        "net_per_tick": -11918
       },
       {
         "lines": 2,
@@ -58,10 +58,10 @@
             11
           ]
         ],
-        "ticks": 224,
-        "cost_usd": 2741909,
-        "net_usd": -1034847,
-        "net_per_tick": -4620
+        "ticks": 86,
+        "cost_usd": 2682236,
+        "net_usd": -975174,
+        "net_per_tick": -11339
       },
       {
         "lines": 3,
@@ -79,10 +79,10 @@
             11
           ]
         ],
-        "ticks": 226,
-        "cost_usd": 3605103,
-        "net_usd": -1044510,
-        "net_per_tick": -4622
+        "ticks": 90,
+        "cost_usd": 3533631,
+        "net_usd": -973038,
+        "net_per_tick": -10812
       },
       {
         "lines": 4,
@@ -104,10 +104,10 @@
             11
           ]
         ],
-        "ticks": 228,
-        "cost_usd": 4467999,
-        "net_usd": -1053875,
-        "net_per_tick": -4622
+        "ticks": 94,
+        "cost_usd": 4385025,
+        "net_usd": -970902,
+        "net_per_tick": -10329
       }
     ]
   },
@@ -123,7 +123,7 @@
       "drivers": 2,
       "lines": 4,
       "returns": 4,
-      "return_t": 25,
+      "return_t": 25.0,
       "tug_t": 54.5,
       "propellant_t": 240.0,
       "rare_reserve_t": 500.0,
@@ -153,10 +153,10 @@
             41
           ]
         ],
-        "ticks": 135,
-        "cost_usd": 2302495,
-        "net_usd": 761673,
-        "net_per_tick": 5642
+        "ticks": 116,
+        "cost_usd": 2009849,
+        "net_usd": 1054318,
+        "net_per_tick": 9089
       },
       {
         "lines": 2,
@@ -170,10 +170,10 @@
             30
           ]
         ],
-        "ticks": 172,
-        "cost_usd": 3202068,
-        "net_usd": 2105592,
-        "net_per_tick": 12242
+        "ticks": 151,
+        "cost_usd": 3023658,
+        "net_usd": 2284001,
+        "net_per_tick": 15126
       },
       {
         "lines": 3,
@@ -191,10 +191,10 @@
             40
           ]
         ],
-        "ticks": 211,
-        "cost_usd": 4714803,
-        "net_usd": 4254007,
-        "net_per_tick": 20161
+        "ticks": 206,
+        "cost_usd": 4253401,
+        "net_usd": 4715409,
+        "net_per_tick": 22890
       },
       {
         "lines": 4,
@@ -216,10 +216,10 @@
             30
           ]
         ],
-        "ticks": 245,
-        "cost_usd": 4973719,
-        "net_usd": 4000250,
-        "net_per_tick": 16328
+        "ticks": 199,
+        "cost_usd": 4926684,
+        "net_usd": 4047286,
+        "net_per_tick": 20338
       }
     ]
   },
@@ -235,7 +235,7 @@
       "drivers": 2,
       "lines": 4,
       "returns": 4,
-      "return_t": 25,
+      "return_t": 25.0,
       "tug_t": 54.5,
       "propellant_t": 240.0,
       "rare_reserve_t": 500.0,
@@ -265,10 +265,10 @@
             42
           ]
         ],
-        "ticks": 250,
-        "cost_usd": 2676867,
-        "net_usd": 577710,
-        "net_per_tick": 2311
+        "ticks": 222,
+        "cost_usd": 2642371,
+        "net_usd": 612207,
+        "net_per_tick": 2758
       },
       {
         "lines": 2,
@@ -282,31 +282,31 @@
             41
           ]
         ],
-        "ticks": 480,
-        "cost_usd": 4351257,
-        "net_usd": 1777077,
-        "net_per_tick": 3702
+        "ticks": 465,
+        "cost_usd": 4054252,
+        "net_usd": 2074083,
+        "net_per_tick": 4460
       },
       {
         "lines": 3,
         "products": [
           [
             "zblan_fiber",
-            30
+            40
           ],
           [
             "zblan_fiber",
             30
           ],
           [
-            "zblan_fiber",
+            "zero_g_semiconductors",
             20
           ]
         ],
-        "ticks": 472,
-        "cost_usd": 4976738,
-        "net_usd": 1006770,
-        "net_per_tick": 2133
+        "ticks": 487,
+        "cost_usd": 4836147,
+        "net_usd": 1476472,
+        "net_per_tick": 3032
       },
       {
         "lines": 4,
@@ -317,7 +317,7 @@
           ],
           [
             "zblan_fiber",
-            10
+            20
           ],
           [
             "zblan_fiber",
@@ -328,10 +328,10 @@
             10
           ]
         ],
-        "ticks": 351,
-        "cost_usd": 4825182,
-        "net_usd": -1082583,
-        "net_per_tick": -3084
+        "ticks": 348,
+        "cost_usd": 4922338,
+        "net_usd": -431909,
+        "net_per_tick": -1241
       }
     ]
   },
@@ -347,7 +347,7 @@
       "drivers": 2,
       "lines": 4,
       "returns": 4,
-      "return_t": 25,
+      "return_t": 25.0,
       "tug_t": 54.5,
       "propellant_t": 240.0,
       "rare_reserve_t": 500.0,
@@ -377,10 +377,10 @@
             21
           ]
         ],
-        "ticks": 250,
-        "cost_usd": 1873549,
-        "net_usd": -1000628,
-        "net_per_tick": -4003
+        "ticks": 110,
+        "cost_usd": 1828306,
+        "net_usd": -955385,
+        "net_per_tick": -8685
       },
       {
         "lines": 2,
@@ -394,10 +394,10 @@
             20
           ]
         ],
-        "ticks": 250,
-        "cost_usd": 2728702,
-        "net_usd": -1065900,
-        "net_per_tick": -4264
+        "ticks": 117,
+        "cost_usd": 2676235,
+        "net_usd": -1013432,
+        "net_per_tick": -8662
       },
       {
         "lines": 3,
@@ -415,10 +415,10 @@
             20
           ]
         ],
-        "ticks": 252,
-        "cost_usd": 3631036,
-        "net_usd": -1136832,
-        "net_per_tick": -4511
+        "ticks": 141,
+        "cost_usd": 3577129,
+        "net_usd": -1082925,
+        "net_per_tick": -7680
       },
       {
         "lines": 4,
@@ -440,10 +440,10 @@
             19
           ]
         ],
-        "ticks": 252,
-        "cost_usd": 4490219,
-        "net_usd": -1330712,
-        "net_per_tick": -5281
+        "ticks": 160,
+        "cost_usd": 4437184,
+        "net_usd": -1277677,
+        "net_per_tick": -7985
       }
     ]
   },
@@ -459,7 +459,7 @@
       "drivers": 2,
       "lines": 4,
       "returns": 4,
-      "return_t": 25,
+      "return_t": 25.0,
       "tug_t": 54.5,
       "propellant_t": 240.0,
       "rare_reserve_t": 500.0,
@@ -489,10 +489,10 @@
             41
           ]
         ],
-        "ticks": 249,
-        "cost_usd": 7062795,
-        "net_usd": -3998628,
-        "net_per_tick": -16059
+        "ticks": 116,
+        "cost_usd": 7009849,
+        "net_usd": -3945682,
+        "net_per_tick": -34015
       },
       {
         "lines": 2,
@@ -506,10 +506,10 @@
             41
           ]
         ],
-        "ticks": 251,
-        "cost_usd": 8288156,
-        "net_usd": -2159822,
-        "net_per_tick": -8605
+        "ticks": 196,
+        "cost_usd": 8247252,
+        "net_usd": -2118917,
+        "net_per_tick": -10811
       },
       {
         "lines": 3,
@@ -527,10 +527,10 @@
             40
           ]
         ],
-        "ticks": 252,
-        "cost_usd": 9300436,
-        "net_usd": -331626,
-        "net_per_tick": -1316
+        "ticks": 206,
+        "cost_usd": 9253401,
+        "net_usd": -284591,
+        "net_per_tick": -1382
       },
       {
         "lines": 4,
@@ -552,10 +552,10 @@
             30
           ]
         ],
-        "ticks": 245,
-        "cost_usd": 9973719,
-        "net_usd": -999750,
-        "net_per_tick": -4081
+        "ticks": 199,
+        "cost_usd": 9926684,
+        "net_usd": -952714,
+        "net_per_tick": -4788
       }
     ]
   }

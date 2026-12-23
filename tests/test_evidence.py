@@ -15,7 +15,10 @@ RIDGE = M.make_site("ridge")
 USED = {
     "battery at unpacking, percent": lambda: unpacked().batt,
     "health lost per frozen tick, permille": lambda: 1000 * M.FREEZE,
-    "unheated machine at night, kelvin": lambda: M.NIGHT_K,
+    "surroundings of a machine at night, kelvin": lambda: M.DARK_K,
+    "share of a clean drill that comes up on average, permille": lambda: 1000 * M.DUG,
+    "charge a battery gives back, permille of what went in and out, one way": lambda: int(1000 * M.ONE_WAY),
+    "score of a unit built in orbit, permille of list": lambda: 1000 * M.INFRA,
     "longest night, ticks": lambda: sum(RIDGE.light(t) <= 0 for t in range(RIDGE.cycle)),
     "power for one repair, kWh": lambda: M.REPAIR_KWH,
     "parts from the hull, kg": lambda: 1000 * M.SCRAP["structural_parts"],
@@ -57,7 +60,7 @@ def test_every_fact_has_a_source_or_says_what_is_open():
 
 def test_the_mission_as_it_stands_is_held_and_says_why():
     ok, why = evidence.ready(LANDER, NODE)
-    assert not ok and "departure cost over the planned delta-v, permille (rosier)" in why and "score of a unit built on the surface (guessed)" in why
+    assert not ok and "rosier" not in why and "score of a unit built on the surface (guessed)" in why
 
 
 def test_with_everything_measured_or_accepted_it_may_leave():
@@ -66,11 +69,13 @@ def test_with_everything_measured_or_accepted_it_may_leave():
 
 def test_the_third_mission_would_not_have_left():
     """Each error of its simulation holds it alone, with everything else in order."""
-    for name, was in (("battery at unpacking, percent", 90), ("health lost per frozen tick, permille", 20), ("unheated machine at night, kelvin", 220)):
+    for name, was in (("battery at unpacking, percent", 90), ("health lost per frozen tick, permille", 20), ("surroundings of a machine at night, kelvin", 220),
+                      ("departure cost over the planned delta-v, permille", 709)):
         book = sound()
         book["missions"]["lunar-mine"][name]["model"] = was
         assert evidence.ready(LANDER, NODE, book) == (False, f"not ready to leave: {name} (rosier)")
-    assert "would not outlast" in evidence.ready(dict(LANDER, kits=["mn_factory_s_v1"]), NODE, sound())[1]
+    for kit in ("mn_factory_s_v1", "mn_factory_s_v2"):
+        assert "would not outlast" in evidence.ready(dict(LANDER, kits=[kit]), NODE, sound())[1]
     assert "not known" in evidence.ready(dict(LANDER, mine={}), NODE, sound())[1]
 
 

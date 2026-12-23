@@ -1,0 +1,1838 @@
+{
+  "operations": {
+    "gross": {
+      "compute": 132625.04166666666,
+      "power": 27309.888333340485
+    },
+    "repairs": [
+      {
+        "node": "leo_return",
+        "alerts": [
+          "Protect repair stock"
+        ],
+        "runway": 162,
+        "due": 40
+      },
+      {
+        "node": "leo_freeflyer",
+        "alerts": [],
+        "runway": 180,
+        "due": 0
+      }
+    ],
+    "mixes": [
+      {
+        "node": "leo_freeflyer",
+        "savings_per_tick": 9074.23130574684,
+        "stress_per_tick": -6697.78975047344,
+        "conservative_savings": 0.0
+      },
+      {
+        "node": "leo_return",
+        "savings_per_tick": 569.2871022031776,
+        "stress_per_tick": -937.8209141224445,
+        "conservative_savings": 0.0
+      }
+    ],
+    "gross_change_by_percent": {
+      "compute": {
+        "-10": -56,
+        "-5": 183,
+        "0": 0,
+        "5": -541,
+        "10": -1384
+      },
+      "power": {
+        "-10": -2275,
+        "-5": -1126,
+        "0": 0,
+        "5": 1102,
+        "10": 2181
+      }
+    }
+  },
+  "replication": [
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 4000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 4000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 4000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 4000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 4000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 4000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    }
+  ],
+  "decision": "offline only",
+  "approved_usd": 0,
+  "ticks": {
+    "catalog": 126376,
+    "book": 126384,
+    "fleet": 126362,
+    "standings": 126375
+  },
+  "race": {
+    "remaining": 4665,
+    "rank": 3,
+    "gap": 950116117.1055555,
+    "span": 976,
+    "ours": {
+      "nev": 103475.10037404299,
+      "infra": 156578.34773434527
+    },
+    "second": {
+      "nev": 219498.81608779484,
+      "infra": 214510.5127985966
+    },
+    "required_increment": 319693,
+    "after_replication_per_tick": 319693
+  },
+  "holds": {
+    "leo_freeflyer": [],
+    "leo_return": []
+  },
+  "orders": 0,
+  "recent_trades": 0,
+  "orbital_sale_credit": 0,
+  "lunar": {
+    "configured": [
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "refined_rare",
+        "price": 58500.0,
+        "tested": 3,
+        "rejected": {
+          "campaign budget": 1
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 5,
+          "ticks": 88,
+          "lines": [
+            {
+              "line": 1,
+              "product": "refined_rare",
+              "output_t": 5,
+              "sale": 126672
+            }
+          ],
+          "cargo": {
+            "refined_rare": 5,
+            "water_ice": 0
+          },
+          "ore": 17.6,
+          "regolith": 0,
+          "tug_fuel": 64.55601319293106,
+          "departure": 126642,
+          "final_sale": 126672,
+          "cost": 1952519,
+          "sales": 213178,
+          "net": -1739340,
+          "net_per_tick": -19765.23,
+          "no_sale_loss": 1952519
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "thorium_isotopes",
+        "price": 92000.0,
+        "tested": 3,
+        "rejected": {
+          "campaign budget": 1
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 5,
+          "ticks": 126,
+          "lines": [
+            {
+              "line": 1,
+              "product": "thorium_isotopes",
+              "output_t": 5,
+              "sale": 126710
+            }
+          ],
+          "cargo": {
+            "thorium_isotopes": 5,
+            "refined_rare": 0,
+            "water_ice": 0
+          },
+          "ore": 30.0,
+          "regolith": 22.5,
+          "tug_fuel": 64.55601319293106,
+          "departure": 126680,
+          "final_sale": 126710,
+          "cost": 2066519,
+          "sales": 335254,
+          "net": -1731264,
+          "net_per_tick": -13740.19,
+          "no_sale_loss": 2066519
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "zblan_fiber",
+        "price": 175000.0,
+        "tested": 8,
+        "rejected": {},
+        "best": {
+          "returns": 1,
+          "tonnes": 4.2,
+          "ticks": 76,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zblan_fiber",
+              "output_t": 4.2,
+              "sale": 126660
+            }
+          ],
+          "cargo": {
+            "refined_rare": 3.15,
+            "water_ice": 0
+          },
+          "ore": 11.200000000000001,
+          "regolith": 0,
+          "tug_fuel": 61.272211413734304,
+          "departure": 126621,
+          "final_sale": 126660,
+          "cost": 1875859,
+          "sales": 535600,
+          "net": -1340258,
+          "net_per_tick": -17634.97,
+          "no_sale_loss": 1875859
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "zero_g_biopharma",
+        "price": 241800.00000000003,
+        "tested": 7,
+        "rejected": {
+          "campaign budget": 1
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 4.95,
+          "ticks": 85,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_biopharma",
+              "output_t": 4.95,
+              "sale": 126669
+            }
+          ],
+          "cargo": {
+            "refined_rare": 2.75,
+            "water_ice": 8.8
+          },
+          "ore": 9.600000000000001,
+          "regolith": 0,
+          "tug_fuel": 76.18244651927631,
+          "departure": 126627,
+          "final_sale": 126669,
+          "cost": 2006152,
+          "sales": 872136,
+          "net": -1134016,
+          "net_per_tick": -13341.36,
+          "no_sale_loss": 2006152
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "zero_g_semiconductors",
+        "price": 137700.0,
+        "tested": 8,
+        "rejected": {},
+        "best": {
+          "returns": 1,
+          "tonnes": 4.95,
+          "ticks": 77,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_semiconductors",
+              "output_t": 4.95,
+              "sale": 126661
+            }
+          ],
+          "cargo": {
+            "refined_rare": 3.15,
+            "water_ice": 0
+          },
+          "ore": 11.200000000000001,
+          "regolith": 0,
+          "tug_fuel": 61.272211413734304,
+          "departure": 126621,
+          "final_sale": 126661,
+          "cost": 1884269,
+          "sales": 496663,
+          "net": -1387606,
+          "net_per_tick": -18020.85,
+          "no_sale_loss": 1884269
+        },
+        "cheapest_positive": null
+      }
+    ],
+    "larger": [
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "refined_rare",
+        "price": 58500.0,
+        "tested": 12,
+        "rejected": {
+          "campaign budget": 4
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 5,
+          "ticks": 88,
+          "lines": [
+            {
+              "line": 1,
+              "product": "refined_rare",
+              "output_t": 5,
+              "sale": 126672
+            }
+          ],
+          "cargo": {
+            "refined_rare": 5,
+            "water_ice": 0
+          },
+          "ore": 17.6,
+          "regolith": 0,
+          "tug_fuel": 64.55601319293106,
+          "departure": 126642,
+          "final_sale": 126672,
+          "cost": 1952519,
+          "sales": 213178,
+          "net": -1739340,
+          "net_per_tick": -19765.23,
+          "no_sale_loss": 1952519
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "thorium_isotopes",
+        "price": 92000.0,
+        "tested": 9,
+        "rejected": {
+          "campaign budget": 4,
+          "deposit exhausted": 2,
+          "surface horizon": 1
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 10,
+          "ticks": 212,
+          "lines": [
+            {
+              "line": 1,
+              "product": "thorium_isotopes",
+              "output_t": 10,
+              "sale": 126796
+            }
+          ],
+          "cargo": {
+            "thorium_isotopes": 10,
+            "refined_rare": 0,
+            "water_ice": 0
+          },
+          "ore": 58.0,
+          "regolith": 43.5,
+          "tug_fuel": 73.43115313670607,
+          "departure": 126766,
+          "final_sale": 126796,
+          "cost": 2395520,
+          "sales": 670338,
+          "net": -1725182,
+          "net_per_tick": -8137.65,
+          "no_sale_loss": 2395520
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [
+          {
+            "sale": 127079,
+            "net": 1759133
+          },
+          {
+            "sale": 127571,
+            "net": 1771133
+          },
+          {
+            "sale": 128063,
+            "net": 1771133
+          },
+          {
+            "sale": 128555,
+            "net": 1771133
+          }
+        ],
+        "repeated_net": 7072532,
+        "repeated_first_lot": {
+          "returns": 2,
+          "tonnes": 49.2,
+          "ticks": 495,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zblan_fiber",
+              "output_t": 24.6,
+              "sale": 127078
+            },
+            {
+              "line": 2,
+              "product": "zblan_fiber",
+              "output_t": 24.6,
+              "sale": 127079
+            }
+          ],
+          "cargo": {
+            "refined_rare": 36.9,
+            "water_ice": 0
+          },
+          "ore": 123.2,
+          "regolith": 0,
+          "tug_fuel": 121.17940603421559,
+          "departure": 127008,
+          "final_sale": 127079,
+          "cost": 4502869,
+          "sales": 6262001,
+          "net": 1759133,
+          "net_per_tick": 3553.8,
+          "no_sale_loss": 4502869
+        },
+        "product": "zblan_fiber",
+        "price": 175000.0,
+        "tested": 10,
+        "rejected": {
+          "campaign budget": 5,
+          "tug cargo": 1
+        },
+        "best": {
+          "returns": 2,
+          "tonnes": 49.2,
+          "ticks": 495,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zblan_fiber",
+              "output_t": 24.6,
+              "sale": 127078
+            },
+            {
+              "line": 2,
+              "product": "zblan_fiber",
+              "output_t": 24.6,
+              "sale": 127079
+            }
+          ],
+          "cargo": {
+            "refined_rare": 36.9,
+            "water_ice": 0
+          },
+          "ore": 123.2,
+          "regolith": 0,
+          "tug_fuel": 121.17940603421559,
+          "departure": 127008,
+          "final_sale": 127079,
+          "cost": 4502869,
+          "sales": 6262001,
+          "net": 1759133,
+          "net_per_tick": 3553.8,
+          "no_sale_loss": 4502869
+        },
+        "cheapest_positive": 2645158
+      },
+      {
+        "repeated_sales": [
+          {
+            "sale": 126833,
+            "net": 432988
+          },
+          {
+            "sale": 127079,
+            "net": 444988
+          },
+          {
+            "sale": 127325,
+            "net": 444988
+          },
+          {
+            "sale": 127571,
+            "net": 444988
+          },
+          {
+            "sale": 127817,
+            "net": 444988
+          },
+          {
+            "sale": 128063,
+            "net": 444988
+          },
+          {
+            "sale": 128309,
+            "net": 444988
+          },
+          {
+            "sale": 128555,
+            "net": 444988
+          },
+          {
+            "sale": 128801,
+            "net": 444988
+          },
+          {
+            "sale": 129047,
+            "net": 444988
+          },
+          {
+            "sale": 129293,
+            "net": 444988
+          },
+          {
+            "sale": 129539,
+            "net": 444988
+          },
+          {
+            "sale": 129785,
+            "net": 444988
+          },
+          {
+            "sale": 130031,
+            "net": 444988
+          }
+        ],
+        "repeated_net": 6217832,
+        "repeated_first_lot": {
+          "returns": 1,
+          "tonnes": 18.9,
+          "ticks": 249,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_biopharma",
+              "output_t": 18.9,
+              "sale": 126833
+            }
+          ],
+          "cargo": {
+            "refined_rare": 10.5,
+            "water_ice": 33.6
+          },
+          "ore": 35.2,
+          "regolith": 0,
+          "tug_fuel": 133.95960755325163,
+          "departure": 126763,
+          "final_sale": 126833,
+          "cost": 2892564,
+          "sales": 3325551,
+          "net": 432988,
+          "net_per_tick": 1738.91,
+          "no_sale_loss": 2892564
+        },
+        "product": "zero_g_biopharma",
+        "price": 241800.00000000003,
+        "tested": 7,
+        "rejected": {
+          "tug cargo": 8,
+          "campaign budget": 1
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 18.9,
+          "ticks": 249,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_biopharma",
+              "output_t": 18.9,
+              "sale": 126833
+            }
+          ],
+          "cargo": {
+            "refined_rare": 10.5,
+            "water_ice": 33.6
+          },
+          "ore": 35.2,
+          "regolith": 0,
+          "tug_fuel": 133.95960755325163,
+          "departure": 126763,
+          "final_sale": 126833,
+          "cost": 2892564,
+          "sales": 3325551,
+          "net": 432988,
+          "net_per_tick": 1738.91,
+          "no_sale_loss": 2892564
+        },
+        "cheapest_positive": 2892564
+      },
+      {
+        "repeated_sales": [
+          {
+            "sale": 126994,
+            "net": 336723
+          },
+          {
+            "sale": 127405,
+            "net": 336723
+          },
+          {
+            "sale": 127815,
+            "net": 339723
+          },
+          {
+            "sale": 128225,
+            "net": 339723
+          },
+          {
+            "sale": 128635,
+            "net": 339723
+          }
+        ],
+        "repeated_net": 1692615,
+        "repeated_first_lot": {
+          "returns": 2,
+          "tonnes": 45.1,
+          "ticks": 410,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_semiconductors",
+              "output_t": 22.55,
+              "sale": 126993
+            },
+            {
+              "line": 2,
+              "product": "zero_g_semiconductors",
+              "output_t": 22.55,
+              "sale": 126994
+            }
+          ],
+          "cargo": {
+            "refined_rare": 28.7,
+            "water_ice": 0
+          },
+          "ore": 96.0,
+          "regolith": 0,
+          "tug_fuel": 106.62417652642459,
+          "departure": 126923,
+          "final_sale": 126994,
+          "cost": 4180851,
+          "sales": 4517573,
+          "net": 336723,
+          "net_per_tick": 821.27,
+          "no_sale_loss": 4180851
+        },
+        "product": "zero_g_semiconductors",
+        "price": 137700.0,
+        "tested": 10,
+        "rejected": {
+          "campaign budget": 5,
+          "tug cargo": 1
+        },
+        "best": {
+          "returns": 2,
+          "tonnes": 45.1,
+          "ticks": 410,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_semiconductors",
+              "output_t": 22.55,
+              "sale": 126993
+            },
+            {
+              "line": 2,
+              "product": "zero_g_semiconductors",
+              "output_t": 22.55,
+              "sale": 126994
+            }
+          ],
+          "cargo": {
+            "refined_rare": 28.7,
+            "water_ice": 0
+          },
+          "ore": 96.0,
+          "regolith": 0,
+          "tug_fuel": 106.62417652642459,
+          "departure": 126923,
+          "final_sale": 126994,
+          "cost": 4180851,
+          "sales": 4517573,
+          "net": 336723,
+          "net_per_tick": 821.27,
+          "no_sale_loss": 4180851
+        },
+        "cheapest_positive": 4180851
+      }
+    ],
+    "nearby": [
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "refined_rare",
+        "price": 58500.0,
+        "tested": 14,
+        "rejected": {
+          "campaign budget": 2
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 25,
+          "ticks": 125,
+          "lines": [
+            {
+              "line": 1,
+              "product": "refined_rare",
+              "output_t": 25,
+              "sale": 126709
+            }
+          ],
+          "cargo": {
+            "refined_rare": 25,
+            "water_ice": 0
+          },
+          "ore": 84.80000000000001,
+          "regolith": 0,
+          "tug_fuel": 100.05657296803109,
+          "departure": 126679,
+          "final_sale": 126709,
+          "cost": 2347523,
+          "sales": 1064803,
+          "net": -1282720,
+          "net_per_tick": -10261.76,
+          "no_sale_loss": 2347523
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "thorium_isotopes",
+        "price": 92000.0,
+        "tested": 13,
+        "rejected": {
+          "deposit exhausted": 2,
+          "campaign budget": 1
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 25,
+          "ticks": 130,
+          "lines": [
+            {
+              "line": 1,
+              "product": "thorium_isotopes",
+              "output_t": 25,
+              "sale": 126714
+            }
+          ],
+          "cargo": {
+            "thorium_isotopes": 25,
+            "refined_rare": 0,
+            "water_ice": 0
+          },
+          "ore": 144.0,
+          "regolith": 108.0,
+          "tug_fuel": 100.05657296803109,
+          "departure": 126684,
+          "final_sale": 126714,
+          "cost": 2362523,
+          "sales": 1674562,
+          "net": -687961,
+          "net_per_tick": -5292.01,
+          "no_sale_loss": 2362523
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [
+          {
+            "sale": 126751,
+            "net": 2743133
+          },
+          {
+            "sale": 126917,
+            "net": 2749133
+          },
+          {
+            "sale": 127083,
+            "net": 2749133
+          },
+          {
+            "sale": 127248,
+            "net": 2752133
+          }
+        ],
+        "repeated_net": 10993532,
+        "repeated_first_lot": {
+          "returns": 2,
+          "tonnes": 49.2,
+          "ticks": 167,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zblan_fiber",
+              "output_t": 24.6,
+              "sale": 126750
+            },
+            {
+              "line": 2,
+              "product": "zblan_fiber",
+              "output_t": 24.6,
+              "sale": 126751
+            }
+          ],
+          "cargo": {
+            "refined_rare": 36.9,
+            "water_ice": 0
+          },
+          "ore": 123.2,
+          "regolith": 0,
+          "tug_fuel": 121.17940603421559,
+          "departure": 126680,
+          "final_sale": 126751,
+          "cost": 3518869,
+          "sales": 6262001,
+          "net": 2743133,
+          "net_per_tick": 16425.95,
+          "no_sale_loss": 3518869
+        },
+        "product": "zblan_fiber",
+        "price": 175000.0,
+        "tested": 13,
+        "rejected": {
+          "campaign budget": 2,
+          "tug cargo": 1
+        },
+        "best": {
+          "returns": 3,
+          "tonnes": 72.0,
+          "ticks": 206,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zblan_fiber",
+              "output_t": 24.0,
+              "sale": 126788
+            },
+            {
+              "line": 2,
+              "product": "zblan_fiber",
+              "output_t": 24.0,
+              "sale": 126789
+            },
+            {
+              "line": 3,
+              "product": "zblan_fiber",
+              "output_t": 24.0,
+              "sale": 126790
+            }
+          ],
+          "cargo": {
+            "refined_rare": 54.0,
+            "water_ice": 0
+          },
+          "ore": 180.8,
+          "regolith": 0,
+          "tug_fuel": 151.53238464192614,
+          "departure": 126718,
+          "final_sale": 126790,
+          "cost": 4790226,
+          "sales": 9164427,
+          "net": 4374202,
+          "net_per_tick": 21233.99,
+          "no_sale_loss": 4790226
+        },
+        "cheapest_positive": 2063602
+      },
+      {
+        "repeated_sales": [
+          {
+            "sale": 126694,
+            "net": 849988
+          },
+          {
+            "sale": 126833,
+            "net": 765988
+          },
+          {
+            "sale": 126944,
+            "net": 849988
+          },
+          {
+            "sale": 127079,
+            "net": 777988
+          },
+          {
+            "sale": 127190,
+            "net": 849988
+          },
+          {
+            "sale": 127325,
+            "net": 777988
+          },
+          {
+            "sale": 127436,
+            "net": 849988
+          },
+          {
+            "sale": 127571,
+            "net": 777988
+          },
+          {
+            "sale": 127682,
+            "net": 849988
+          },
+          {
+            "sale": 127817,
+            "net": 777988
+          },
+          {
+            "sale": 127928,
+            "net": 849988
+          },
+          {
+            "sale": 128063,
+            "net": 777988
+          },
+          {
+            "sale": 128174,
+            "net": 849988
+          },
+          {
+            "sale": 128309,
+            "net": 777988
+          }
+        ],
+        "repeated_net": 11383832,
+        "repeated_first_lot": {
+          "returns": 1,
+          "tonnes": 18.9,
+          "ticks": 110,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_biopharma",
+              "output_t": 18.9,
+              "sale": 126694
+            }
+          ],
+          "cargo": {
+            "refined_rare": 10.5,
+            "water_ice": 33.6
+          },
+          "ore": 35.2,
+          "regolith": 0,
+          "tug_fuel": 133.95960755325163,
+          "departure": 126624,
+          "final_sale": 126694,
+          "cost": 2475564,
+          "sales": 3325551,
+          "net": 849988,
+          "net_per_tick": 7727.16,
+          "no_sale_loss": 2475564
+        },
+        "product": "zero_g_biopharma",
+        "price": 241800.00000000003,
+        "tested": 8,
+        "rejected": {
+          "tug cargo": 8
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 18.9,
+          "ticks": 110,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_biopharma",
+              "output_t": 18.9,
+              "sale": 126694
+            }
+          ],
+          "cargo": {
+            "refined_rare": 10.5,
+            "water_ice": 33.6
+          },
+          "ore": 35.2,
+          "regolith": 0,
+          "tug_fuel": 133.95960755325163,
+          "departure": 126624,
+          "final_sale": 126694,
+          "cost": 2475564,
+          "sales": 3325551,
+          "net": 849988,
+          "net_per_tick": 7727.16,
+          "no_sale_loss": 2475564
+        },
+        "cheapest_positive": 2260310
+      },
+      {
+        "repeated_sales": [
+          {
+            "sale": 126761,
+            "net": 2006579
+          },
+          {
+            "sale": 126939,
+            "net": 2006579
+          },
+          {
+            "sale": 127117,
+            "net": 2006579
+          }
+        ],
+        "repeated_net": 6019737,
+        "repeated_first_lot": {
+          "returns": 3,
+          "tonnes": 66.0,
+          "ticks": 177,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_semiconductors",
+              "output_t": 22.0,
+              "sale": 126759
+            },
+            {
+              "line": 2,
+              "product": "zero_g_semiconductors",
+              "output_t": 22.0,
+              "sale": 126760
+            },
+            {
+              "line": 3,
+              "product": "zero_g_semiconductors",
+              "output_t": 22.0,
+              "sale": 126761
+            }
+          ],
+          "cargo": {
+            "refined_rare": 42.0,
+            "water_ice": 0
+          },
+          "ore": 140.8,
+          "regolith": 0,
+          "tug_fuel": 130.23204877686612,
+          "departure": 126689,
+          "final_sale": 126761,
+          "cost": 4604850,
+          "sales": 6611428,
+          "net": 2006579,
+          "net_per_tick": 11336.6,
+          "no_sale_loss": 4604850
+        },
+        "product": "zero_g_semiconductors",
+        "price": 137700.0,
+        "tested": 13,
+        "rejected": {
+          "campaign budget": 2,
+          "tug cargo": 1
+        },
+        "best": {
+          "returns": 3,
+          "tonnes": 66.0,
+          "ticks": 177,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_semiconductors",
+              "output_t": 22.0,
+              "sale": 126759
+            },
+            {
+              "line": 2,
+              "product": "zero_g_semiconductors",
+              "output_t": 22.0,
+              "sale": 126760
+            },
+            {
+              "line": 3,
+              "product": "zero_g_semiconductors",
+              "output_t": 22.0,
+              "sale": 126761
+            }
+          ],
+          "cargo": {
+            "refined_rare": 42.0,
+            "water_ice": 0
+          },
+          "ore": 140.8,
+          "regolith": 0,
+          "tug_fuel": 130.23204877686612,
+          "departure": 126689,
+          "final_sale": 126761,
+          "cost": 4604850,
+          "sales": 6611428,
+          "net": 2006579,
+          "net_per_tick": 11336.6,
+          "no_sale_loss": 4604850
+        },
+        "cheapest_positive": 2136396
+      }
+    ],
+    "stress": [
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "refined_rare",
+        "price": 58500.0,
+        "tested": 4,
+        "rejected": {
+          "surface horizon": 11,
+          "campaign budget": 1
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 5,
+          "ticks": 285,
+          "lines": [
+            {
+              "line": 1,
+              "product": "refined_rare",
+              "output_t": 5,
+              "sale": 126869
+            }
+          ],
+          "cargo": {
+            "refined_rare": 5,
+            "water_ice": 0
+          },
+          "ore": 17.6,
+          "regolith": 0,
+          "tug_fuel": 64.55601319293106,
+          "departure": 126839,
+          "final_sale": 126869,
+          "cost": 2543519,
+          "sales": 118432,
+          "net": -2425086,
+          "net_per_tick": -8509.07,
+          "no_sale_loss": 2543519
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "thorium_isotopes",
+        "price": 92000.0,
+        "tested": 1,
+        "rejected": {
+          "surface horizon": 13,
+          "deposit exhausted": 2
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 5,
+          "ticks": 449,
+          "lines": [
+            {
+              "line": 1,
+              "product": "thorium_isotopes",
+              "output_t": 5,
+              "sale": 127033
+            }
+          ],
+          "cargo": {
+            "thorium_isotopes": 5,
+            "refined_rare": 0,
+            "water_ice": 0
+          },
+          "ore": 30.0,
+          "regolith": 22.5,
+          "tug_fuel": 64.55601319293106,
+          "departure": 127003,
+          "final_sale": 127033,
+          "cost": 3035519,
+          "sales": 186252,
+          "net": -2849266,
+          "net_per_tick": -6345.8,
+          "no_sale_loss": 3035519
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "zblan_fiber",
+        "price": 175000.0,
+        "tested": 4,
+        "rejected": {
+          "surface horizon": 4,
+          "campaign budget": 1
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 6.0,
+          "ticks": 273,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zblan_fiber",
+              "output_t": 6.0,
+              "sale": 126857
+            }
+          ],
+          "cargo": {
+            "refined_rare": 4.5,
+            "water_ice": 0
+          },
+          "ore": 16.0,
+          "regolith": 0,
+          "tug_fuel": 63.668499198553555,
+          "departure": 126807,
+          "final_sale": 126857,
+          "cost": 2458532,
+          "sales": 425007,
+          "net": -2033525,
+          "net_per_tick": -7448.81,
+          "no_sale_loss": 2458532
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "zero_g_biopharma",
+        "price": 241800.00000000003,
+        "tested": 5,
+        "rejected": {
+          "campaign budget": 2,
+          "tug cargo": 2
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 9.45,
+          "ticks": 335,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_biopharma",
+              "output_t": 9.45,
+              "sale": 126919
+            }
+          ],
+          "cargo": {
+            "refined_rare": 5.25,
+            "water_ice": 16.8
+          },
+          "ore": 17.6,
+          "regolith": 0,
+          "tug_fuel": 94.82024040120383,
+          "departure": 126849,
+          "final_sale": 126919,
+          "cost": 2826422,
+          "sales": 924596,
+          "net": -1901825,
+          "net_per_tick": -5677.09,
+          "no_sale_loss": 2826422
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "zero_g_semiconductors",
+        "price": 137700.0,
+        "tested": 5,
+        "rejected": {
+          "campaign budget": 2,
+          "surface horizon": 2
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 5.5,
+          "ticks": 229,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_semiconductors",
+              "output_t": 5.5,
+              "sale": 126813
+            }
+          ],
+          "cargo": {
+            "refined_rare": 3.5,
+            "water_ice": 0
+          },
+          "ore": 12.8,
+          "regolith": 0,
+          "tug_fuel": 61.893471209798555,
+          "departure": 126763,
+          "final_sale": 126813,
+          "cost": 2317630,
+          "sales": 306566,
+          "net": -2011063,
+          "net_per_tick": -8781.94,
+          "no_sale_loss": 2317630
+        },
+        "cheapest_positive": null
+      }
+    ],
+    "setup": [
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "refined_rare",
+        "price": 58500.0,
+        "tested": 16,
+        "rejected": {},
+        "best": {
+          "returns": 1,
+          "tonnes": 5,
+          "ticks": 88,
+          "lines": [
+            {
+              "line": 1,
+              "product": "refined_rare",
+              "output_t": 5,
+              "sale": 126672
+            }
+          ],
+          "cargo": {
+            "refined_rare": 5,
+            "water_ice": 0
+          },
+          "ore": 17.6,
+          "regolith": 0,
+          "tug_fuel": 64.55601319293106,
+          "departure": 126642,
+          "final_sale": 126672,
+          "cost": 6952519,
+          "sales": 213178,
+          "net": -6739340,
+          "net_per_tick": -76583.41,
+          "no_sale_loss": 6952519
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "thorium_isotopes",
+        "price": 92000.0,
+        "tested": 12,
+        "rejected": {
+          "deposit exhausted": 2,
+          "surface horizon": 1,
+          "campaign budget": 1
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 10,
+          "ticks": 212,
+          "lines": [
+            {
+              "line": 1,
+              "product": "thorium_isotopes",
+              "output_t": 10,
+              "sale": 126796
+            }
+          ],
+          "cargo": {
+            "thorium_isotopes": 10,
+            "refined_rare": 0,
+            "water_ice": 0
+          },
+          "ore": 58.0,
+          "regolith": 43.5,
+          "tug_fuel": 73.43115313670607,
+          "departure": 126766,
+          "final_sale": 126796,
+          "cost": 7395520,
+          "sales": 670338,
+          "net": -6725182,
+          "net_per_tick": -31722.55,
+          "no_sale_loss": 7395520
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [
+          {
+            "sale": 127079,
+            "net": -3240867
+          },
+          {
+            "sale": 127571,
+            "net": 1771133
+          },
+          {
+            "sale": 128063,
+            "net": 1771133
+          },
+          {
+            "sale": 128555,
+            "net": 1771133
+          }
+        ],
+        "repeated_net": 2072532,
+        "repeated_first_lot": {
+          "returns": 2,
+          "tonnes": 49.2,
+          "ticks": 495,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zblan_fiber",
+              "output_t": 24.6,
+              "sale": 127078
+            },
+            {
+              "line": 2,
+              "product": "zblan_fiber",
+              "output_t": 24.6,
+              "sale": 127079
+            }
+          ],
+          "cargo": {
+            "refined_rare": 36.9,
+            "water_ice": 0
+          },
+          "ore": 123.2,
+          "regolith": 0,
+          "tug_fuel": 121.17940603421559,
+          "departure": 127008,
+          "final_sale": 127079,
+          "cost": 9502869,
+          "sales": 6262001,
+          "net": -3240867,
+          "net_per_tick": -6547.21,
+          "no_sale_loss": 9502869
+        },
+        "product": "zblan_fiber",
+        "price": 175000.0,
+        "tested": 15,
+        "rejected": {
+          "tug cargo": 1
+        },
+        "best": {
+          "returns": 3,
+          "tonnes": 72.0,
+          "ticks": 662,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zblan_fiber",
+              "output_t": 24.0,
+              "sale": 127244
+            },
+            {
+              "line": 2,
+              "product": "zblan_fiber",
+              "output_t": 24.0,
+              "sale": 127245
+            },
+            {
+              "line": 3,
+              "product": "zblan_fiber",
+              "output_t": 24.0,
+              "sale": 127246
+            }
+          ],
+          "cargo": {
+            "refined_rare": 54.0,
+            "water_ice": 0
+          },
+          "ore": 180.8,
+          "regolith": 0,
+          "tug_fuel": 151.53238464192614,
+          "departure": 127174,
+          "final_sale": 127246,
+          "cost": 11158226,
+          "sales": 9164427,
+          "net": -1993798,
+          "net_per_tick": -3011.78,
+          "no_sale_loss": 11158226
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [
+          {
+            "sale": 126833,
+            "net": -4567012
+          },
+          {
+            "sale": 127079,
+            "net": 444988
+          },
+          {
+            "sale": 127325,
+            "net": 444988
+          },
+          {
+            "sale": 127571,
+            "net": 444988
+          },
+          {
+            "sale": 127817,
+            "net": 444988
+          },
+          {
+            "sale": 128063,
+            "net": 444988
+          },
+          {
+            "sale": 128309,
+            "net": 444988
+          },
+          {
+            "sale": 128555,
+            "net": 444988
+          },
+          {
+            "sale": 128801,
+            "net": 444988
+          },
+          {
+            "sale": 129047,
+            "net": 444988
+          },
+          {
+            "sale": 129293,
+            "net": 444988
+          },
+          {
+            "sale": 129539,
+            "net": 444988
+          },
+          {
+            "sale": 129785,
+            "net": 444988
+          },
+          {
+            "sale": 130031,
+            "net": 444988
+          }
+        ],
+        "repeated_net": 1217832,
+        "repeated_first_lot": {
+          "returns": 1,
+          "tonnes": 18.9,
+          "ticks": 249,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_biopharma",
+              "output_t": 18.9,
+              "sale": 126833
+            }
+          ],
+          "cargo": {
+            "refined_rare": 10.5,
+            "water_ice": 33.6
+          },
+          "ore": 35.2,
+          "regolith": 0,
+          "tug_fuel": 133.95960755325163,
+          "departure": 126763,
+          "final_sale": 126833,
+          "cost": 7892564,
+          "sales": 3325551,
+          "net": -4567012,
+          "net_per_tick": -18341.41,
+          "no_sale_loss": 7892564
+        },
+        "product": "zero_g_biopharma",
+        "price": 241800.00000000003,
+        "tested": 8,
+        "rejected": {
+          "tug cargo": 8
+        },
+        "best": {
+          "returns": 1,
+          "tonnes": 18.9,
+          "ticks": 249,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_biopharma",
+              "output_t": 18.9,
+              "sale": 126833
+            }
+          ],
+          "cargo": {
+            "refined_rare": 10.5,
+            "water_ice": 33.6
+          },
+          "ore": 35.2,
+          "regolith": 0,
+          "tug_fuel": 133.95960755325163,
+          "departure": 126763,
+          "final_sale": 126833,
+          "cost": 7892564,
+          "sales": 3325551,
+          "net": -4567012,
+          "net_per_tick": -18341.41,
+          "no_sale_loss": 7892564
+        },
+        "cheapest_positive": null
+      },
+      {
+        "repeated_sales": [],
+        "repeated_net": 0,
+        "repeated_first_lot": null,
+        "product": "zero_g_semiconductors",
+        "price": 137700.0,
+        "tested": 15,
+        "rejected": {
+          "tug cargo": 1
+        },
+        "best": {
+          "returns": 3,
+          "tonnes": 66.0,
+          "ticks": 521,
+          "lines": [
+            {
+              "line": 1,
+              "product": "zero_g_semiconductors",
+              "output_t": 22.0,
+              "sale": 127103
+            },
+            {
+              "line": 2,
+              "product": "zero_g_semiconductors",
+              "output_t": 22.0,
+              "sale": 127104
+            },
+            {
+              "line": 3,
+              "product": "zero_g_semiconductors",
+              "output_t": 22.0,
+              "sale": 127105
+            }
+          ],
+          "cargo": {
+            "refined_rare": 42.0,
+            "water_ice": 0
+          },
+          "ore": 140.8,
+          "regolith": 0,
+          "tug_fuel": 130.23204877686612,
+          "departure": 127033,
+          "final_sale": 127105,
+          "cost": 10636850,
+          "sales": 6611428,
+          "net": -4025421,
+          "net_per_tick": -7726.34,
+          "no_sale_loss": 10636850
+        },
+        "cheapest_positive": null
+      }
+    ]
+  },
+  "asteroid": [
+    {
+      "site": "belt_psyche",
+      "grade": 0.02,
+      "seed_and_support_t": 24.0,
+      "max_outbound_t": 15.476051791614257,
+      "production_ticks": 46,
+      "outbound": 0,
+      "routes": 0,
+      "earliest": null,
+      "gross_5t": 525000.0,
+      "verified_pgm_deposit": false,
+      "credited_revenue": 0
+    },
+    {
+      "site": "belt_psyche",
+      "grade": 0.08,
+      "seed_and_support_t": 24.0,
+      "max_outbound_t": 15.476051791614257,
+      "production_ticks": 25,
+      "outbound": 0,
+      "routes": 0,
+      "earliest": null,
+      "gross_5t": 525000.0,
+      "verified_pgm_deposit": false,
+      "credited_revenue": 0
+    },
+    {
+      "site": "belt_vesta",
+      "grade": 0.02,
+      "seed_and_support_t": 24.0,
+      "max_outbound_t": 18.545863144742146,
+      "production_ticks": 46,
+      "outbound": 0,
+      "routes": 0,
+      "earliest": null,
+      "gross_5t": 525000.0,
+      "verified_pgm_deposit": false,
+      "credited_revenue": 0
+    },
+    {
+      "site": "belt_vesta",
+      "grade": 0.08,
+      "seed_and_support_t": 24.0,
+      "max_outbound_t": 18.545863144742146,
+      "production_ticks": 25,
+      "outbound": 0,
+      "routes": 0,
+      "earliest": null,
+      "gross_5t": 525000.0,
+      "verified_pgm_deposit": false,
+      "credited_revenue": 0
+    },
+    {
+      "site": "belt_ceres",
+      "grade": 0.02,
+      "seed_and_support_t": 24.0,
+      "max_outbound_t": 15.520626995484779,
+      "production_ticks": 46,
+      "outbound": 0,
+      "routes": 0,
+      "earliest": null,
+      "gross_5t": 525000.0,
+      "verified_pgm_deposit": false,
+      "credited_revenue": 0
+    },
+    {
+      "site": "belt_ceres",
+      "grade": 0.08,
+      "seed_and_support_t": 24.0,
+      "max_outbound_t": 15.520626995484779,
+      "production_ticks": 25,
+      "outbound": 0,
+      "routes": 0,
+      "earliest": null,
+      "gross_5t": 525000.0,
+      "verified_pgm_deposit": false,
+      "credited_revenue": 0
+    },
+    {
+      "site": "belt_pallas",
+      "grade": 0.02,
+      "seed_and_support_t": 24.0,
+      "max_outbound_t": 1.2738255543154544,
+      "production_ticks": 46,
+      "outbound": 0,
+      "routes": 0,
+      "earliest": null,
+      "gross_5t": 525000.0,
+      "verified_pgm_deposit": false,
+      "credited_revenue": 0
+    },
+    {
+      "site": "belt_pallas",
+      "grade": 0.08,
+      "seed_and_support_t": 24.0,
+      "max_outbound_t": 1.2738255543154544,
+      "production_ticks": 25,
+      "outbound": 0,
+      "routes": 0,
+      "earliest": null,
+      "gross_5t": 525000.0,
+      "verified_pgm_deposit": false,
+      "credited_revenue": 0
+    }
+  ]
+}

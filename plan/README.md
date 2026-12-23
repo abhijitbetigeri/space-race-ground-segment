@@ -1,7 +1,20 @@
 # Industry handoff for agents
 
+[Start here · automatic swarm, decisions and next checks](swarm-review.md)
+
+[Second-place decision, power recovery and rolling asteroid search](chase-review.md)
+
+[Malapert failure, delivery costs and existing station capacity](ice-review.md)
+
+[Solar power, lunar ice break-even and replay](solar.md)
+
+[Orbital P0 findings, replay and next measurements](orbital-p0.md)
+[Flight recovery, repair receipts and multi-site replication](mission-handoff.md)
+[Export optimizer, evidence and next agent assignments](export-handoff.md)
+
 [Growth proposal: Moon attempt, denser power stations, market limits](growth-proposal.md)
 
+[Second-place operating review and approval scope](growth-review.md)
 ## Spending approval for the second-place effort
 
 No new spending is approved. Use free observations and offline trials first. If a paid action could improve our chance of reaching second, propose the smallest useful test and wait for explicit user approval before committing resources. Include the maximum total spend, expected incremental NEV after costs, downside, payback horizon and stop condition. Distinguish simulation currency from any real charges. Do not extend approval to retries, recurring costs or follow-on actions outside its scope.

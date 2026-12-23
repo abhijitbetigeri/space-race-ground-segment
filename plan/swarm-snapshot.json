@@ -1,0 +1,204 @@
+{
+  "swarm": {
+    "tick": 136204,
+    "decision": "hold",
+    "approved_usd": 0,
+    "issues": [],
+    "site": {
+      "tick": 136204,
+      "battery": 0.0,
+      "required": 15.0,
+      "deficit": 15.0,
+      "kits": 0,
+      "listings": 0,
+      "wrecks": 1,
+      "active": 0
+    },
+    "beam": {
+      "source_kwh": 18.2927,
+      "source_kw_one_tick": 2.1172,
+      "rated_kw": 140.0,
+      "efficiency": 0.82,
+      "confirmed_provider": null,
+      "confirmed_grid_energy": null
+    },
+    "asteroid": {
+      "accepted_receipts": 0,
+      "peak_units_per_tick": null,
+      "simultaneous_sites": 0,
+      "measured_appraisals": 0
+    },
+    "ledger_tick": 136198,
+    "workers": [
+      "recovery",
+      "construction",
+      "capacity"
+    ],
+    "batch": {
+      "count": 6,
+      "first": 136300,
+      "cost": 28841668,
+      "materials": 6866089240,
+      "zero": -18181472,
+      "uplift": 1377599503,
+      "shortfall": {
+        "recent": 3775160957,
+        "baseline": 357444898
+      }
+    }
+  },
+  "race": {
+    "candidate": {
+      "site": "nea_ryugu",
+      "depart": 136350,
+      "arrival": 136767,
+      "cost": 4892278,
+      "delta": {
+        "import_cost": 630963696.5052632,
+        "materials": 359312228.5052633,
+        "zero": -18303.494736691006
+      }
+    },
+    "tick": 136204,
+    "remaining": 4916,
+    "target": "swarmy",
+    "gap": 2992410437.900492,
+    "rank": 3,
+    "sites": 6,
+    "scenarios": {
+      "stress": {
+        "first": 136300,
+        "count": 3,
+        "expired": false,
+        "cost": 14484834,
+        "delta": 5262733
+      },
+      "shared": {
+        "first": 136350,
+        "count": 2,
+        "expired": false,
+        "cost": 9784556,
+        "delta": 374760043
+      },
+      "independent": {
+        "first": 136300,
+        "count": 6,
+        "expired": false,
+        "cost": 28841668,
+        "delta": 1582250469
+      },
+      "independent_x2": {
+        "first": 136300,
+        "count": 6,
+        "expired": false,
+        "cost": 28841668,
+        "delta": 2971391101
+      },
+      "independent_x4": {
+        "first": 136300,
+        "count": 6,
+        "expired": false,
+        "cost": 28841668,
+        "delta": 4581487691
+      },
+      "independent_x8": {
+        "first": 136300,
+        "count": 6,
+        "expired": false,
+        "cost": 28841668,
+        "delta": 5488489737
+      },
+      "independent_x16": {
+        "first": 136300,
+        "count": 6,
+        "expired": false,
+        "cost": 28841668,
+        "delta": 5608418726
+      }
+    },
+    "rates": {
+      "recent": {
+        "span": 226,
+        "coverage": "sampled",
+        "required": 2257634,
+        "us": 93017.77899031513,
+        "rival": 1648924.9716447308,
+        "gap": 10641250197,
+        "physical": 1420820.5356091296,
+        "belt": 2416.5490027206015,
+        "after": {
+          "stress": {
+            "shortfall": 10635987464,
+            "extra": 2163546
+          },
+          "shared": {
+            "shortfall": 10266490154,
+            "extra": 2088383
+          },
+          "independent": {
+            "shortfall": 9058999728,
+            "extra": 1842759
+          },
+          "independent_x2": {
+            "shortfall": 7669859096,
+            "extra": 1560183
+          },
+          "independent_x4": {
+            "shortfall": 6059762506,
+            "extra": 1232662
+          },
+          "independent_x8": {
+            "shortfall": 5152760460,
+            "extra": 1048162
+          },
+          "independent_x16": {
+            "shortfall": 5032831471,
+            "extra": 1023766
+          }
+        }
+      },
+      "baseline": {
+        "span": 981,
+        "coverage": "sampled",
+        "required": 1557914,
+        "us": 88521.23659693064,
+        "rival": 949205.4717531685,
+        "gap": 7223534138,
+        "physical": 716089.8716628762,
+        "belt": 1068.4297038749376,
+        "after": {
+          "stress": {
+            "shortfall": 7218271405,
+            "extra": 1468323
+          },
+          "shared": {
+            "shortfall": 6848774095,
+            "extra": 1393160
+          },
+          "independent": {
+            "shortfall": 5641283669,
+            "extra": 1147536
+          },
+          "independent_x2": {
+            "shortfall": 4252143037,
+            "extra": 864960
+          },
+          "independent_x4": {
+            "shortfall": 2642046447,
+            "extra": 537439
+          },
+          "independent_x8": {
+            "shortfall": 1735044401,
+            "extra": 352939
+          },
+          "independent_x16": {
+            "shortfall": 1615115412,
+            "extra": 328543
+          }
+        }
+      }
+    },
+    "decision": "hold",
+    "approved_usd": 0
+  }
+}

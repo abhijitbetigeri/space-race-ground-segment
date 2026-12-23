@@ -50,7 +50,7 @@ def scan(cat, spec, now, measurement=None):
     # Invalid observations must never become a zero-need trajectory.
     fuel.plan(payload,spec["land"],4,10,ship,stock)
     candidates = []
-    first = now+fuel.MIN_LEAD
+    first = max(now+fuel.MIN_LEAD,spec.get("not_before_tick",0))
     for tick in range(first,first+expedition.LOOK_TICKS):
         for hours in expedition.TOFS:
             try:

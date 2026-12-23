@@ -49,9 +49,13 @@ class Experiment:
             elif r.state == "failed":
                 st["tries"] += 1
             return
+        keeper = (v.site_sw.get(spec.get("program")) or {}).get("id")
+        if keeper and unit is not None and unit.get("site_autonomy_program_id") != keeper and v.in_contact(spec["node"]):
+            self.d.send(key=f"exp-{spec['name']}-bind-{v.tick}", planner=self.name, tick=v.tick, reason=f"Experiment {spec['name']}: give {spec['label']} its controller",
+                        actions=[{"kind": "bind_site_autonomy", "assembly_id": aid(unit), "program_id": spec["program"]}])
         self.log("experiment_value", phase=st["phase"], tick=v.tick, worth=worth, units=(unit or {}).get("unit_count"), cost_basis=(unit or {}).get("cost_basis"))
         if v.tick - st["at"] >= WATCH_TICKS:
-            st.update(phase="expand" if st["phase"] == "watch" else "done", at=v.tick - WATCH_TICKS)
+            st.update(phase="expand" if st["phase"] == "watch" and spec.get("expand") else "done", at=v.tick - WATCH_TICKS)
 
 
 class Probe:
@@ -80,6 +84,8 @@ class Probe:
     def step(self, v):
         spec = v.cfg.get("probe")
         if not spec:
+            return
+        if spec.get("after") and (self.l.get(f"experiment:{spec['after']}") or {}).get("phase") != "done":
             return
         i = self.l.get(f"probe:{spec['name']}") or 0
         if i >= len(spec["steps"]) or not v.in_contact(spec["node"]):

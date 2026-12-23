@@ -80,3 +80,12 @@ def test_one_tanker_is_enough_for_the_light_cargo_from_a_leaking_ship():
                 ship = {"lox": ship["lox"] * 0.9993, "lh2": ship["lh2"] * 0.9958}
                 stock["lh2"] *= 0.975
             assert p.state == "ready", (lead, flight, wait, ship, stock)
+
+
+def test_dry_cargo_never_misses_the_last_tanker():
+    """In rehearsal a full ship waited 280 ticks: its silicon was left for a tanker that nobody needed any more."""
+    lack = {"silicon": 4.0}
+    assert depot.tanker({"lox": 34.0, "lh2": 8.0}, 33, lack, last=False)["silicon"] == 4.0        # this one may be the last
+    assert depot.tanker({}, 4, lack, last=False) == lack                                          # the tanks are full already
+    assert depot.tanker({}, 4, {}) == {} and depot.tanker({}, 4, {"silicon": 99.0}) == {}
+    assert "silicon" not in depot.tanker({"lox": 120.0, "lh2": 25.0}, 60, lack, last=False)       # two more will come

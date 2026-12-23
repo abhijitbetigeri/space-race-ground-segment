@@ -1,0 +1,622 @@
+{
+  "tick": 135730,
+  "remaining": 5390,
+  "approved_usd": 0,
+  "dispatch": false,
+  "farms": [
+    {
+      "node": "leo_freeflyer",
+      "designs": 85,
+      "dv": 0,
+      "blocks": [
+        "No free station slots"
+      ],
+      "best": {
+        "transmitters": 6,
+        "radiators": 1,
+        "units": 2,
+        "mass": 53.6,
+        "temperature": 325.0,
+        "mwh": 15.601,
+        "capex": 1671636,
+        "rate": 1678.44,
+        "stress_rate": 522.67,
+        "wait": 14,
+        "propellant": 0.0,
+        "tankers": 0,
+        "lift_cost": 769636,
+        "payback": 1010,
+        "net": 7351667,
+        "stress_net": 1138242
+      },
+      "per_transmitter_mwh": 1.369,
+      "portfolio": {
+        "lifts": 17,
+        "cost": 28417812,
+        "rate": 16221,
+        "net": 57436061,
+        "stress_net": -8832561
+      },
+      "robust": {
+        "lifts": 5,
+        "cost": 8358180,
+        "rate": 7345,
+        "net": 30937349,
+        "stress_net": 3250551
+      }
+    },
+    {
+      "node": "leo_return",
+      "designs": 85,
+      "dv": 0,
+      "blocks": [
+        "No free station slots"
+      ],
+      "best": {
+        "transmitters": 6,
+        "radiators": 1,
+        "units": 2,
+        "mass": 53.6,
+        "temperature": 326.3,
+        "mwh": 17.027,
+        "capex": 1386579,
+        "rate": 1874.05,
+        "stress_rate": 615.71,
+        "wait": 14,
+        "propellant": 0.0,
+        "tankers": 0,
+        "lift_cost": 628899,
+        "payback": 754,
+        "net": 8688334,
+        "stress_net": 1923473
+      },
+      "per_transmitter_mwh": 1.488,
+      "portfolio": {
+        "lifts": 18,
+        "cost": 24958422,
+        "rate": 17779,
+        "net": 69133079,
+        "stress_net": -1899654
+      },
+      "robust": {
+        "lifts": 8,
+        "cost": 11092632,
+        "rate": 11654,
+        "net": 51056152,
+        "stress_net": 7658121
+      }
+    },
+    {
+      "node": "sso_polar",
+      "designs": 0,
+      "dv": 10.432,
+      "blocks": [
+        "No confirmed receiving yard",
+        "Unqualified transfer and depot",
+        "No design fits transport and thermal limits"
+      ],
+      "best": null,
+      "per_transmitter_mwh": 2.785,
+      "portfolio": null,
+      "robust": null
+    },
+    {
+      "node": "meo_ring",
+      "designs": 85,
+      "dv": 5.596,
+      "blocks": [
+        "No confirmed receiving yard",
+        "Unqualified transfer and depot"
+      ],
+      "best": {
+        "transmitters": 6,
+        "radiators": 1,
+        "units": 2,
+        "mass": 53.6,
+        "temperature": 322.9,
+        "mwh": 31.851,
+        "capex": 4794175,
+        "rate": 3853.24,
+        "stress_rate": 1559.76,
+        "wait": 70,
+        "propellant": 211.104,
+        "tankers": 4,
+        "lift_cost": 3892175,
+        "payback": 1315,
+        "net": 15705045,
+        "stress_net": 3503770
+      },
+      "per_transmitter_mwh": 2.752,
+      "portfolio": {
+        "lifts": 9,
+        "cost": 43147575,
+        "rate": 21506,
+        "net": 66638053,
+        "stress_net": 142849
+      },
+      "robust": {
+        "lifts": 4,
+        "cost": 19176700,
+        "rate": 12922,
+        "net": 48353756,
+        "stress_net": 7933207
+      }
+    },
+    {
+      "node": "geo_ring",
+      "designs": 85,
+      "dv": 4.172,
+      "blocks": [
+        "No confirmed receiving yard",
+        "Debris or collision limit",
+        "Unqualified transfer and depot"
+      ],
+      "best": {
+        "transmitters": 6,
+        "radiators": 1,
+        "units": 2,
+        "mass": 53.6,
+        "temperature": 322.7,
+        "mwh": 40.579,
+        "capex": 4007774,
+        "rate": 4974.18,
+        "stress_rate": 2096.81,
+        "wait": 56,
+        "propellant": 130.661,
+        "tankers": 3,
+        "lift_cost": 3105774,
+        "payback": 862,
+        "net": 22524513,
+        "stress_net": 7176617
+      },
+      "per_transmitter_mwh": 3.493,
+      "portfolio": {
+        "lifts": 9,
+        "cost": 36069966,
+        "rate": 24834,
+        "net": 92468304,
+        "stress_net": 17908731
+      },
+      "robust": {
+        "lifts": 6,
+        "cost": 24046644,
+        "rate": 20692,
+        "net": 83986930,
+        "stress_net": 21472099
+      }
+    }
+  ],
+  "depots": [
+    {
+      "feasible": true,
+      "arrays": 1,
+      "radiators": 1,
+      "capital": 903136,
+      "mass": 12.85,
+      "initial_ice": 27.0,
+      "water_left": 0,
+      "fuel": {
+        "lh2": 2.9999999999999996,
+        "lox": 23.999999999999996
+      },
+      "usable": 20.979020979020977,
+      "vented": 0.0,
+      "peak_k": 282.78,
+      "cooling_peak_kw": 6.89,
+      "battery": 900.0,
+      "curtailed_kwh": 7430.7594842921535,
+      "service_kwh": 0.0,
+      "service_gross": 0.0,
+      "avoided_delivery": 303376,
+      "max_delivered_ice_price": 10850.96,
+      "ten_batch_ice_limit": 7506.02,
+      "free_ice_payback_batches": 4,
+      "earth_ice_margin": -94677,
+      "energy_error": 9.094947017729282e-13
+    },
+    {
+      "feasible": true,
+      "arrays": 1,
+      "radiators": 2,
+      "capital": 912136,
+      "mass": 13.85,
+      "initial_ice": 27.0,
+      "water_left": 0,
+      "fuel": {
+        "lh2": 3.0,
+        "lox": 24.0
+      },
+      "usable": 20.97902097902098,
+      "vented": 0.0,
+      "peak_k": 276.41,
+      "cooling_peak_kw": 6.79,
+      "battery": 900.0,
+      "curtailed_kwh": 6983.5272616225775,
+      "service_kwh": 0.0,
+      "service_gross": 0.0,
+      "avoided_delivery": 303376,
+      "max_delivered_ice_price": 10850.96,
+      "ten_batch_ice_limit": 7472.68,
+      "free_ice_payback_batches": 4,
+      "earth_ice_margin": -94677,
+      "energy_error": 8.970602038971265e-14
+    },
+    {
+      "feasible": true,
+      "arrays": 1,
+      "radiators": 3,
+      "capital": 921136,
+      "mass": 14.85,
+      "initial_ice": 27.0,
+      "water_left": 0,
+      "fuel": {
+        "lh2": 2.9999999999999996,
+        "lox": 23.999999999999996
+      },
+      "usable": 20.979020979020977,
+      "vented": 0.0,
+      "peak_k": 273.87,
+      "cooling_peak_kw": 6.7,
+      "battery": 900.0,
+      "curtailed_kwh": 6518.170854604467,
+      "service_kwh": 0.0,
+      "service_gross": 0.0,
+      "avoided_delivery": 303376,
+      "max_delivered_ice_price": 10850.96,
+      "ten_batch_ice_limit": 7439.35,
+      "free_ice_payback_batches": 4,
+      "earth_ice_margin": -94677,
+      "energy_error": 1.3322676295501878e-13
+    },
+    {
+      "feasible": true,
+      "arrays": 2,
+      "radiators": 1,
+      "capital": 918136,
+      "mass": 13.7,
+      "initial_ice": 27.0,
+      "water_left": 0,
+      "fuel": {
+        "lh2": 2.9999999999999996,
+        "lox": 23.999999999999996
+      },
+      "usable": 20.979020979020977,
+      "vented": 0.0,
+      "peak_k": 287.84,
+      "cooling_peak_kw": 6.96,
+      "battery": 900.0,
+      "curtailed_kwh": 31902.917720552796,
+      "service_kwh": 0.0,
+      "service_gross": 0.0,
+      "avoided_delivery": 303376,
+      "max_delivered_ice_price": 10850.96,
+      "ten_batch_ice_limit": 7450.46,
+      "free_ice_payback_batches": 4,
+      "earth_ice_margin": -94677,
+      "energy_error": 7.069900220812997e-13
+    },
+    {
+      "feasible": true,
+      "arrays": 2,
+      "radiators": 2,
+      "capital": 927136,
+      "mass": 14.7,
+      "initial_ice": 27.0,
+      "water_left": 0,
+      "fuel": {
+        "lh2": 2.9999999999999996,
+        "lox": 23.999999999999996
+      },
+      "usable": 20.979020979020977,
+      "vented": 0.0,
+      "peak_k": 278.87,
+      "cooling_peak_kw": 6.77,
+      "battery": 900.0,
+      "curtailed_kwh": 31422.06946696574,
+      "service_kwh": 0.0,
+      "service_gross": 0.0,
+      "avoided_delivery": 303376,
+      "max_delivered_ice_price": 10850.96,
+      "ten_batch_ice_limit": 7417.13,
+      "free_ice_payback_batches": 4,
+      "earth_ice_margin": -94677,
+      "energy_error": 1.0178524689763435e-12
+    },
+    {
+      "feasible": true,
+      "arrays": 3,
+      "radiators": 1,
+      "capital": 933136,
+      "mass": 14.55,
+      "initial_ice": 27.0,
+      "water_left": 0,
+      "fuel": {
+        "lh2": 2.9999999999999996,
+        "lox": 23.999999999999996
+      },
+      "usable": 20.979020979020977,
+      "vented": 0.0,
+      "peak_k": 289.92,
+      "cooling_peak_kw": 7.01,
+      "battery": 900.0,
+      "curtailed_kwh": 57135.0577988532,
+      "service_kwh": 0.0,
+      "service_gross": 0.0,
+      "avoided_delivery": 303376,
+      "max_delivered_ice_price": 10850.96,
+      "ten_batch_ice_limit": 7394.91,
+      "free_ice_payback_batches": 4,
+      "earth_ice_margin": -94677,
+      "energy_error": 9.237055564881302e-12
+    }
+  ],
+  "preferred_depot": {
+    "feasible": true,
+    "arrays": 1,
+    "radiators": 1,
+    "capital": 903136,
+    "mass": 12.85,
+    "initial_ice": 27.0,
+    "water_left": 0,
+    "fuel": {
+      "lh2": 2.9999999999999996,
+      "lox": 23.999999999999996
+    },
+    "usable": 20.979020979020977,
+    "vented": 0.0,
+    "peak_k": 282.78,
+    "cooling_peak_kw": 6.89,
+    "battery": 900.0,
+    "curtailed_kwh": 7430.7594842921535,
+    "service_kwh": 0.0,
+    "service_gross": 0.0,
+    "avoided_delivery": 303376,
+    "max_delivered_ice_price": 10850.96,
+    "ten_batch_ice_limit": 7506.02,
+    "free_ice_payback_batches": 4,
+    "earth_ice_margin": -94677,
+    "energy_error": 9.094947017729282e-13
+  },
+  "cases": {
+    "dim": {
+      "feasible": true,
+      "arrays": 1,
+      "radiators": 1,
+      "capital": 903136,
+      "mass": 12.85,
+      "initial_ice": 27.0,
+      "water_left": 2.1809522185624712,
+      "fuel": {
+        "lh2": 2.7576719757152826,
+        "lox": 22.06137580572226
+      },
+      "usable": 19.28441941059638,
+      "vented": 0.0,
+      "peak_k": 279.57,
+      "cooling_peak_kw": 6.19,
+      "battery": 180.0,
+      "curtailed_kwh": 0.0,
+      "service_kwh": 0.0,
+      "service_gross": 0.0,
+      "avoided_delivery": 278871,
+      "max_delivered_ice_price": 9943.35,
+      "ten_batch_ice_limit": 6598.41,
+      "free_ice_payback_batches": 4,
+      "earth_ice_margin": -119182,
+      "energy_error": 2.2168933355715126e-12
+    },
+    "uncooled": {
+      "feasible": true,
+      "arrays": 1,
+      "radiators": 1,
+      "capital": 903136,
+      "mass": 12.85,
+      "initial_ice": 27.0,
+      "water_left": 0,
+      "fuel": {
+        "lh2": 2.743261207075469,
+        "lox": 23.666779177769325
+      },
+      "usable": 19.183644804723563,
+      "vented": 0.5899596151552096,
+      "peak_k": 282.33,
+      "cooling_peak_kw": 6.73,
+      "battery": 900.0,
+      "curtailed_kwh": 9068.704111062472,
+      "service_kwh": 0.0,
+      "service_gross": 0.0,
+      "avoided_delivery": 277413,
+      "max_delivered_ice_price": 9889.38,
+      "ten_batch_ice_limit": 6544.43,
+      "free_ice_payback_batches": 4,
+      "earth_ice_margin": -120640,
+      "energy_error": 8.881784197001252e-14
+    },
+    "service_example": {
+      "feasible": true,
+      "arrays": 1,
+      "radiators": 1,
+      "capital": 903136,
+      "mass": 12.85,
+      "initial_ice": 27.0,
+      "water_left": 0,
+      "fuel": {
+        "lh2": 2.9999999999999996,
+        "lox": 23.999999999999996
+      },
+      "usable": 20.979020979020977,
+      "vented": 0.0,
+      "peak_k": 282.78,
+      "cooling_peak_kw": 6.89,
+      "battery": 180.0,
+      "curtailed_kwh": 0.0,
+      "service_kwh": 6734.961907554347,
+      "service_gross": 673.5,
+      "avoided_delivery": 303376,
+      "max_delivered_ice_price": 10850.96,
+      "ten_batch_ice_limit": 7506.02,
+      "free_ice_payback_batches": 4,
+      "earth_ice_margin": -94677,
+      "energy_error": 2.842170943040401e-14
+    },
+    "no_water": {
+      "feasible": true,
+      "arrays": 1,
+      "radiators": 1,
+      "capital": 903136,
+      "mass": 12.85,
+      "initial_ice": 0,
+      "water_left": 0,
+      "fuel": {
+        "lh2": 0.0,
+        "lox": 0.0
+      },
+      "usable": 0.0,
+      "vented": 0.0,
+      "peak_k": 275.17,
+      "cooling_peak_kw": 0.0,
+      "battery": 900.0,
+      "curtailed_kwh": 19941.090285986822,
+      "service_kwh": 0.0,
+      "service_gross": 0.0,
+      "avoided_delivery": 0,
+      "max_delivered_ice_price": null,
+      "ten_batch_ice_limit": null,
+      "free_ice_payback_batches": null,
+      "earth_ice_margin": -10400,
+      "energy_error": 8.526512829121202e-14
+    }
+  },
+  "replication": {
+    "leo_freeflyer": {
+      "bom": {
+        "structural_parts": 11.0,
+        "avionics": 2.67
+      },
+      "reserved_parts": 151.20000000000002,
+      "trial_upkeep": 187200,
+      "units": 19,
+      "events": [
+        {
+          "tick": 1,
+          "added": 3
+        },
+        {
+          "tick": 2,
+          "added": 12
+        },
+        {
+          "tick": 3,
+          "added": 3
+        }
+      ],
+      "remaining": {
+        "avionics": 0.940000000000003,
+        "metals": 1000,
+        "structural_parts": 193.80000000000004
+      },
+      "draw_kw": 1472.5,
+      "generation_kw": 2775.1601386313005,
+      "missing_next": {
+        "avionics": 1.7299999999999969
+      }
+    },
+    "leo_return": {
+      "bom": {
+        "structural_parts": 11.0,
+        "avionics": 2.67
+      },
+      "reserved_parts": 168.0,
+      "trial_upkeep": 208000,
+      "units": 21,
+      "events": [
+        {
+          "tick": 1,
+          "added": 3
+        },
+        {
+          "tick": 2,
+          "added": 12
+        },
+        {
+          "tick": 3,
+          "added": 5
+        }
+      ],
+      "remaining": {
+        "avionics": 2.600000000000003,
+        "metals": 1000,
+        "structural_parts": 612.0
+      },
+      "draw_kw": 1627.5,
+      "generation_kw": 3333.6551919518665,
+      "missing_next": {
+        "avionics": 0.06999999999999673
+      }
+    }
+  },
+  "mining": [
+    {
+      "grade": 0.05,
+      "ice_per_tick": 1.44,
+      "ticks": 19,
+      "draw_kw": 336.0,
+      "heat_kw": 264.0,
+      "mass": 30.0,
+      "energy_kwh": 54432.0
+    },
+    {
+      "grade": 0.18,
+      "ice_per_tick": 5.183999999999999,
+      "ticks": 6,
+      "draw_kw": 336.0,
+      "heat_kw": 264.0,
+      "mass": 30.0,
+      "energy_kwh": 15120.000000000002
+    },
+    {
+      "grade": 0.65,
+      "ice_per_tick": 18.72,
+      "ticks": 2,
+      "draw_kw": 336.0,
+      "heat_kw": 264.0,
+      "mass": 30.0,
+      "energy_kwh": 4187.076923076924
+    }
+  ],
+  "commercial": {
+    "example": {
+      "sales": {
+        "depot": 400,
+        "mining": 420.0
+      },
+      "sent": 1000.0000000000001,
+      "gross": 82.0
+    },
+    "listings": 0,
+    "confirmed_demand_kw": 0,
+    "credited_income": 0
+  },
+  "swarm": [
+    {
+      "tonnes": 80000.0,
+      "rate": 25,
+      "materials_proxy": 1427791508,
+      "threshold": 1056,
+      "completion": 3200,
+      "full_mwh": 4752.0,
+      "full_increment": 1238,
+      "ideal_revenue_proxy": 149683407
+    },
+    {
+      "tonnes": 80000.0,
+      "rate": 100,
+      "materials_proxy": 1427791508,
+      "threshold": 264,
+      "completion": 800,
+      "full_mwh": 4752.0,
+      "full_increment": 1238,
+      "ideal_revenue_proxy": 177036720
+    }
+  ]
+}

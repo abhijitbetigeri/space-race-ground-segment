@@ -20,6 +20,9 @@ Model (docs-v2/physics.md section 3)
     asteroid) uses its body's state for the arc and pays the Oberth burn
     sqrt(v_inf^2 + v_esc^2) - v_circ from a circular orbit of the node's radius.
     An end that orbits the common parent directly pays the vector difference.
+  * That holds between planets and asteroids. Inside one planet's system (low orbit
+    to geostationary, to the Moon) the server's charges do not depend on where the
+    nodes stand; see `_Hop`, which reproduces seven receipts within 0.5%.
   * Zero-revolution, prograde arcs only.
 """
 from __future__ import annotations
@@ -348,7 +351,7 @@ class Transfer:
     depart_tick: int
     tof_hours: float
     arrive_tick: int       # first whole tick at or after arrival, as in the server's ETA
-    v_inf_dep: float       # km/s, relative to the body (or node) left behind
+    v_inf_dep: float       # km/s, relative to the body (or node) left behind; inside one system, the Hohmann burn
     v_inf_arr: float
     dv_dep: float          # km/s
     dv_arr: float
@@ -411,10 +414,53 @@ class _End:
     def state(self, t_hours):
         return body_rel_state(self.body, t_hours) if self.body else rel_state(self.node, t_hours)
 
+    def orbit(self):
+        """(mean radius, unit normal) of this end's path around the common parent."""
+        el, k = BODIES.get(self.body), 1.0
+        if el is None:
+            el = self.node["orbital_elements"]
+            if el["parent"] in LAGRANGE:
+                _, body, k, _ = LAGRANGE[el["parent"]]
+                el = BODIES[body]
+        h = _cross(*self.state(0.0))
+        return el["a"] * k, tuple(x / _norm(h) for x in h)
+
     def burn(self, v_inf):
         for mu, r in self.wells:
             v_inf = oberth(v_inf, mu, r)
         return v_inf
+
+
+# Extra cost of a hop flown faster than its Hohmann time. Fitted: two charges for the
+# same route at 84 h and 108 h give 0.649 to 0.651.
+FAST_PENALTY = 0.65
+
+
+class _Hop:
+    """Transfer inside one planet's system, as the server charges it.
+
+    Hohmann between the two mean radii, the plane change combined with the burn at the
+    outer one, plus v_esc - v_circ for each body climbed out of or into. A flight
+    shorter than the Hohmann time costs 1 + 0.65 * (hohmann / tof - 1) times that. The
+    departure tick does not enter. Flights longer than the Hohmann time are taken to
+    cost the base; the longest one seen was 120 h against 119.6 h.
+    """
+
+    def __init__(self, a, b, mu):
+        (r1, n1), (r2, n2) = a.orbit(), b.orbit()
+        cos = max(-1.0, min(1.0, _dot(n1, n2)))
+        lo, hi = min(r1, r2), max(r1, r2)
+        am = 0.5 * (lo + hi)
+        inner = math.sqrt(mu * (2.0 / lo - 1.0 / am)) - math.sqrt(mu / lo)
+        va, vc = math.sqrt(mu * (2.0 / hi - 1.0 / am)), math.sqrt(mu / hi)
+        outer = math.sqrt(max(0.0, va * va + vc * vc - 2.0 * va * vc * cos))
+        self.v = (inner, outer) if r1 <= r2 else (outer, inner)
+        self.burns = [v + sum((math.sqrt(2.0) - 1.0) * math.sqrt(m / r) for m, r in end.wells)
+                      for v, end in zip(self.v, (a, b))]
+        self.hours = math.pi * math.sqrt(am ** 3 / mu) / 3600.0
+
+    def factor(self, tof):
+        return 1.0 + FAST_PENALTY * max(0.0, self.hours / tof - 1.0)
 
 
 class _Route:
@@ -429,6 +475,7 @@ class _Route:
         self.a, self.b = _End(a, self.common), _End(b, self.common)
         if self.a.body is None and _is_ground(a) or self.b.body is None and _is_ground(b):
             raise ValueError("surface to orbit around the same body is a launch or landing, not a transfer")
+        self.hop = _Hop(self.a, self.b, self.mu) if self.common != "sun" else None
 
     def vectors(self, tick, tof, dep=None):
         t = tick * TICK_H
@@ -438,6 +485,8 @@ class _Route:
         return _sub(w1, v1), _sub(w2, v2)
 
     def cost(self, tick, tof, dep=None):
+        if self.hop:
+            return sum(self.hop.burns) * self.hop.factor(tof)
         try:
             i, o = self.vectors(tick, tof, dep)
         except LambertError:
@@ -445,6 +494,10 @@ class _Route:
         return self.a.burn(_norm(i)) + self.b.burn(_norm(o))
 
     def solve(self, tick, tof):
+        if self.hop:
+            f = self.hop.factor(tof)
+            return Transfer(*self.names, tick, tof, tick + math.ceil(tof / TICK_H - 1e-9),
+                            *self.hop.v, *(f * x for x in self.hop.burns), 0.0)
         i, o = self.vectors(tick, tof)
         vi, vo = _norm(i), _norm(o)
         off = 0.0
@@ -463,29 +516,18 @@ class _Route:
 
 
 def transfer(cat, origin, dest, depart_tick, tof_hours):
-    """Patched-conic Lambert transfer leaving at depart_tick * 8.64 h."""
+    """Transfer leaving at depart_tick * 8.64 h, which is the tick of the receipt, not of the order."""
     if not TOF_MIN_H <= tof_hours <= TOF_MAX_H:
         raise ValueError(f"tof_hours must be within {TOF_MIN_H}..{TOF_MAX_H}")
     return _Route(cat, origin, dest).solve(depart_tick, tof_hours)
 
 
 def unphased_estimate(cat, origin, dest):
-    """Total dv (km/s) for two circular orbits of one body, ignoring where each node is.
-
-    Hohmann, with the inclination change taken at the origin's orbital speed and
-    added in quadrature. Empirical: the server charged leo_equatorial -> geo_ring
-    3867 m/s at three unrelated phases, so it does not phase such hops; this form
-    gives 3866.4. That is one data point, not a confirmed formula.
-    """
+    """Total dv (km/s) between two orbits of one body, flown in the Hohmann time or slower."""
     a, b = get_node(cat, origin), get_node(cat, dest)
     if _center(a) != _center(b) or _center(a) == "sun":
         raise ValueError("only for two orbits of the same planet or moon")
-    mu, r1, r2 = MU[_center(a)], a["orbital_elements"]["a"], b["orbital_elements"]["a"]
-    h1, h2 = (_cross(*rel_state(n, 0.0)) for n in (a, b))
-    tilt = math.acos(max(-1.0, min(1.0, _dot(h1, h2) / (_norm(h1) * _norm(h2)))))
-    am = 0.5 * (r1 + r2)
-    hop = sum(abs(math.sqrt(mu * (2.0 / r - 1.0 / am)) - math.sqrt(mu / r)) for r in (r1, r2))
-    return math.hypot(hop, 2.0 * math.sqrt(mu / r1) * math.sin(tilt / 2.0))
+    return sum(_Route(cat, origin, dest).hop.burns)
 
 
 @dataclass(frozen=True)
@@ -521,7 +563,9 @@ def best_windows(cat, origin, dest, from_tick, horizon_ticks, tof_range=None,
         raise ValueError("empty search range")
     end = from_tick + horizon_ticks
     ticks = list(range(from_tick, end + 1, tick_step))
-    if ticks[-1] != end:
+    if route.hop:              # costs the same at every tick
+        ticks = [from_tick]
+    elif ticks[-1] != end:
         ticks.append(end)
     ratio = (hi / lo) ** (1.0 / (tof_steps - 1))
     tofs = [lo * ratio ** j for j in range(tof_steps - 1)] + [hi]

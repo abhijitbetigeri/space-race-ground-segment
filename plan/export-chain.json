@@ -34,7 +34,7 @@
   "holds": [],
   "rejected": {
     "tug cargo": 869,
-    "campaign budget": 9
+    "campaign budget": 2
   },
   "by_line_count": [
     {
@@ -65,13 +65,13 @@
         "depot_tick": 120943
       },
       "tug": {
-        "depart": 120960,
-        "arrival": 120976,
-        "hours": 132,
-        "dv_kms": 4.718397755402261,
-        "propellant_t": 125.01080542889781,
+        "depart": 120943,
+        "arrival": 120957,
+        "hours": 120,
+        "dv_kms": 4.5673969601688995,
+        "propellant_t": 88.43013964168583,
         "cargo_t": 18.45,
-        "cost_usd": 1420086.4434311825
+        "cost_usd": 1127441.1171334866
       },
       "lines": [
         {
@@ -84,23 +84,23 @@
           },
           "ticks": 39,
           "line": 1,
-          "launch": 120976,
-          "sale": 121031,
+          "launch": 120957,
+          "sale": 121012,
           "vehicle_and_silicon_usd": 741408.1992946616,
           "gross_usd": 3782922.536789658,
-          "production_start": 120984,
-          "production_end": 121023,
-          "return_departure": 121023
+          "production_start": 120965,
+          "production_end": 121004,
+          "return_departure": 121004
         }
       ],
-      "elapsed_ticks": 135,
+      "elapsed_ticks": 116,
       "surface_usd": 141000,
       "setup_usd": 0,
-      "total_cost_usd": 2302494.642725844,
+      "total_cost_usd": 2009849.3164281482,
       "expected_sales_usd": 3064167.254799623,
-      "expected_net_usd": 761672.6120737791,
-      "net_per_tick": 5642.01934869466,
-      "break_even_depot_fuel_usd_t": 14092.85420936668
+      "expected_net_usd": 1054317.9383714749,
+      "net_per_tick": 9088.94774458168,
+      "break_even_depot_fuel_usd_t": 19922.608543235536
     },
     {
       "lunar_cargo_t": {
@@ -135,13 +135,13 @@
         "depot_tick": 120976
       },
       "tug": {
-        "depart": 121002,
-        "arrival": 121011,
-        "hours": 72,
-        "dv_kms": 4.274118982464958,
-        "propellant_t": 134.6941717686625,
+        "depart": 120976,
+        "arrival": 120990,
+        "hours": 120,
+        "dv_kms": 4.5673969601688995,
+        "propellant_t": 112.39301748987835,
         "cargo_t": 31.95,
-        "cost_usd": 1497553.3741493
+        "cost_usd": 1319144.1399190268
       },
       "lines": [
         {
@@ -154,13 +154,13 @@
           },
           "ticks": 39,
           "line": 1,
-          "launch": 121011,
-          "sale": 121067,
+          "launch": 120990,
+          "sale": 121046,
           "vehicle_and_silicon_usd": 741408.1992946616,
           "gross_usd": 3782922.536789658,
-          "production_start": 121020,
-          "production_end": 121059,
-          "return_departure": 121059
+          "production_start": 120999,
+          "production_end": 121038,
+          "return_departure": 121038
         },
         {
           "product": "zblan_fiber",
@@ -172,23 +172,23 @@
           },
           "ticks": 29,
           "line": 2,
-          "launch": 121012,
-          "sale": 121068,
+          "launch": 120991,
+          "sale": 121047,
           "vehicle_and_silicon_usd": 723106.1439817555,
           "gross_usd": 2769743.6027429863,
-          "production_start": 121020,
-          "production_end": 121049,
-          "return_departure": 121060
+          "production_start": 120999,
+          "production_end": 121028,
+          "return_departure": 121039
         }
       ],
-      "elapsed_ticks": 172,
+      "elapsed_ticks": 151,
       "surface_usd": 240000,
       "setup_usd": 0,
-      "total_cost_usd": 3202067.717425717,
+      "total_cost_usd": 3023658.4831954436,
       "expected_sales_usd": 5307659.573021442,
-      "expected_net_usd": 2105591.8555957247,
-      "net_per_tick": 12241.813113928632,
-      "break_even_depot_fuel_usd_t": 23632.390235949355
+      "expected_net_usd": 2284001.089825998,
+      "net_per_tick": 15125.835031960252,
+      "break_even_depot_fuel_usd_t": 28321.55680873757
     },
     {
       "lunar_cargo_t": {
@@ -233,13 +233,13 @@
         "depot_tick": 121030
       },
       "tug": {
-        "depart": 121035,
-        "arrival": 121049,
+        "depart": 121030,
+        "arrival": 121044,
         "hours": 120,
-        "dv_kms": 4.664410205854647,
-        "propellant_t": 209.20770212644078,
+        "dv_kms": 4.5673969601688995,
+        "propellant_t": 151.53238464192614,
         "cargo_t": 54.0,
-        "cost_usd": 2093661.6170115261
+        "cost_usd": 1632259.0771354092
       },
       "lines": [
         {
@@ -252,13 +252,13 @@
           },
           "ticks": 38,
           "line": 1,
-          "launch": 121049,
-          "sale": 121105,
+          "launch": 121044,
+          "sale": 121100,
           "vehicle_and_silicon_usd": 739713.9295043822,
           "gross_usd": 3690868.314748856,
-          "production_start": 121059,
-          "production_end": 121097,
-          "return_departure": 121097
+          "production_start": 121054,
+          "production_end": 121092,
+          "return_departure": 121092
         },
         {
           "product": "zblan_fiber",
@@ -270,13 +270,13 @@
           },
           "ticks": 38,
           "line": 2,
-          "launch": 121050,
-          "sale": 121106,
+          "launch": 121045,
+          "sale": 121101,
           "vehicle_and_silicon_usd": 739713.9295043822,
           "gross_usd": 3690868.314748856,
-          "production_start": 121059,
-          "production_end": 121097,
-          "return_departure": 121098
+          "production_start": 121054,
+          "production_end": 121092,
+          "return_departure": 121093
         },
         {
           "product": "zblan_fiber",
@@ -288,23 +288,23 @@
           },
           "ticks": 38,
           "line": 3,
-          "launch": 121051,
-          "sale": 121107,
+          "launch": 121046,
+          "sale": 121102,
           "vehicle_and_silicon_usd": 739713.9295043822,
           "gross_usd": 3690868.314748856,
-          "production_start": 121059,
-          "production_end": 121097,
-          "return_departure": 121099
+          "production_start": 121054,
+          "production_end": 121092,
+          "return_departure": 121094
         }
       ],
-      "elapsed_ticks": 211,
+      "elapsed_ticks": 206,
       "surface_usd": 402000,
       "setup_usd": 0,
-      "total_cost_usd": 4714803.405524673,
+      "total_cost_usd": 4253400.865648556,
       "expected_sales_usd": 8968810.00483972,
-      "expected_net_usd": 4254006.599315047,
-      "net_per_tick": 20161.168717132925,
-      "break_even_depot_fuel_usd_t": 28333.890942236987
+      "expected_net_usd": 4715409.139191165,
+      "net_per_tick": 22890.335627141576,
+      "break_even_depot_fuel_usd_t": 39118.160981454654
     },
     {
       "lunar_cargo_t": {
@@ -349,13 +349,13 @@
         "depot_tick": 121030
       },
       "tug": {
-        "depart": 121077,
-        "arrival": 121090,
-        "hours": 108,
-        "dv_kms": 3.8973742340306243,
-        "propellant_t": 157.41177852367198,
+        "depart": 121030,
+        "arrival": 121044,
+        "hours": 120,
+        "dv_kms": 4.5673969601688995,
+        "propellant_t": 151.53238464192614,
         "cargo_t": 54.0,
-        "cost_usd": 1679294.228189376
+        "cost_usd": 1632259.0771354092
       },
       "lines": [
         {
@@ -368,13 +368,13 @@
           },
           "ticks": 29,
           "line": 1,
-          "launch": 121090,
-          "sale": 121138,
+          "launch": 121044,
+          "sale": 121092,
           "vehicle_and_silicon_usd": 723106.1439817555,
           "gross_usd": 2769743.6027429863,
-          "production_start": 121101,
-          "production_end": 121130,
-          "return_departure": 121130
+          "production_start": 121055,
+          "production_end": 121084,
+          "return_departure": 121084
         },
         {
           "product": "zblan_fiber",
@@ -386,13 +386,13 @@
           },
           "ticks": 29,
           "line": 2,
-          "launch": 121091,
-          "sale": 121139,
+          "launch": 121045,
+          "sale": 121093,
           "vehicle_and_silicon_usd": 723106.1439817555,
           "gross_usd": 2769743.6027429863,
-          "production_start": 121101,
-          "production_end": 121130,
-          "return_departure": 121131
+          "production_start": 121055,
+          "production_end": 121084,
+          "return_departure": 121085
         },
         {
           "product": "zblan_fiber",
@@ -404,13 +404,13 @@
           },
           "ticks": 29,
           "line": 3,
-          "launch": 121092,
-          "sale": 121140,
+          "launch": 121046,
+          "sale": 121094,
           "vehicle_and_silicon_usd": 723106.1439817555,
           "gross_usd": 2769743.6027429863,
-          "production_start": 121101,
-          "production_end": 121130,
-          "return_departure": 121132
+          "production_start": 121055,
+          "production_end": 121084,
+          "return_departure": 121086
         },
         {
           "product": "zblan_fiber",
@@ -422,23 +422,23 @@
           },
           "ticks": 29,
           "line": 4,
-          "launch": 121093,
-          "sale": 121141,
+          "launch": 121047,
+          "sale": 121095,
           "vehicle_and_silicon_usd": 723106.1439817555,
           "gross_usd": 2769743.6027429863,
-          "production_start": 121101,
-          "production_end": 121130,
-          "return_departure": 121133
+          "production_start": 121055,
+          "production_end": 121084,
+          "return_departure": 121087
         }
       ],
-      "elapsed_ticks": 245,
+      "elapsed_ticks": 199,
       "surface_usd": 402000,
       "setup_usd": 0,
-      "total_cost_usd": 4973718.804116398,
+      "total_cost_usd": 4926683.653062431,
       "expected_sales_usd": 8973969.272887276,
-      "expected_net_usd": 4000250.4687708784,
-      "net_per_tick": 16327.552933758687,
-      "break_even_depot_fuel_usd_t": 33412.65022407018
+      "expected_net_usd": 4047285.6198248453,
+      "net_per_tick": 20338.118692587163,
+      "break_even_depot_fuel_usd_t": 34709.047240222986
     }
   ],
   "decision": "research only",

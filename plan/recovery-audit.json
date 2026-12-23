@@ -1,0 +1,44 @@
+{
+  "tick": 136090,
+  "decision": "hold",
+  "approved_usd": 0,
+  "stale": [],
+  "receipts": {
+    "order_cutoff": 136063,
+    "parsed_successes": 61469,
+    "lowest_inferred_percent": 42,
+    "unparsed": 0,
+    "unmatched_batches": 0,
+    "rejected": 1,
+    "malapert_power_failures": [
+      {
+        "order": 135849,
+        "receipt": 135850,
+        "required": 15.0,
+        "battery": 0.0,
+        "grid": 0.0
+      }
+    ],
+    "last_success_after_failure_tick": null,
+    "successful_power_related_actions": 0,
+    "zero_health_eligible": null
+  },
+  "site": {
+    "tick": 136090,
+    "battery": 0.0,
+    "required": 15.0,
+    "deficit": 15.0,
+    "kits": 0,
+    "listings": 0,
+    "wrecks": 1,
+    "active": 0
+  },
+  "beam_scenario": {
+    "source_kwh": 18.2927,
+    "source_kw_one_tick": 2.1172,
+    "rated_kw": 140.0,
+    "efficiency": 0.82,
+    "confirmed_provider": null,
+    "confirmed_grid_energy": null
+  }
+}

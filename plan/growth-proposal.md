@@ -1,8 +1,37 @@
-# Growth proposal, tick 126,870
+# Growth proposal, tick 136,900
 
-Nothing is approved now. A was approved, flown and lost. Simulation dollars throughout.
+Nothing is approved now. A was approved, flown and lost. C is the current proposal. Everything below C is older and kept for its evidence.
 
-**Result of A, tick 135,870.** The ship reached Malapert Ridge at tick 135,836, booked at $2.89M with three tankers. The factory was unpacked in the dark with an empty battery, about 14 ticks before sunrise, and froze. Hull salvage worked: 33 t of metals and 22 t of parts are on the site. The simulator had assumed charged batteries, mild nights and slow freezing damage. With those corrected it reproduces the loss. Unpacking now waits for 10 ticks of light and construction for 18. Every mine design now carries two batteries, because one lasts at most 28 ticks and the night is 28. A new mission is held until its assumptions are measured or accepted by name (`company/evidence.json`).
+## C. Fourth lunar mission, in two steps
+
+**Step 1. Orbital trial.** Build one seed factory at `leo_freeflyer` from parts already there: 11 t of parts and 1.7 t of avionics out of 1,678 t and 72 t, no cash. Then ask for 20 more solar units, more than any fitted law allows. The refusal states the build limit, which separates the laws that still fit: 12 a fabricator adds nothing beside a shipyard, 13 it adds one, 15 it adds three. The standings show what a static-frame unit scores. If the request were accepted in full it would use 166 t of parts and 34 t of avionics.
+
+**Step 2. The mission.** `moon-mine-4` in `company/config.json`: the 15.35 t seed factory with 3 t of parts, 5 t of avionics and 3 t of silicon to `malapert_ridge`.
+
+* Cost: one ship and four tankers, about $3.6M at the prices of the last mission. Ceiling $4.6M with a fifth tanker.
+* Departure: 120 h flights at 4.57 km/s. The departure tick is chosen so that the ship lands 5 to 14 ticks after sunrise, with at least 40 ticks of light ahead. Such departures repeat every 82 ticks.
+* Upside, simulated only: $9M to $10M at 200 ticks after landing, $45M to $53M at 300, $267M to $276M at 400, $1.9B to $2.2B at 500, $4B at about 570. With half the hull and half the stock on site: $4B at 579.
+* If the site never builds more than 3 units a tick: $125M at 1,000 ticks, $554M at 4,000.
+* Downside: the whole amount.
+* The mine starts from either of two sources of parts: the stock beside the lost factory (33 t metals, 25 t parts, 4.8 t avionics, 3 t silicon, still there at tick 136,675) or the hull of the new ship. It stalls at two machines if both are mostly unusable, for example 60% of the hull and none of the stock. Without silicon aboard it needs the stock.
+* Stop: no departure within 250 ticks of docking, or five tankers used, or the approved amount reached.
+
+**What nobody has measured.** Each of these holds the mission until a person accepts it by name in `company/evidence.json`:
+
+| Assumption | What the simulation takes | If it is wrong |
+|---|---|---|
+| Yield follows the ore grade | grade x catalogue rate x 0.71 | slower or faster growth; the planner corrects itself from the stock |
+| Build rate on the surface | 1 per fabricator per tick | see the 3 per tick case; step 1 measures it in orbit |
+| Solar power on the surface | 120 kW per array at full sun | slower growth, longer charging; 25% less was simulated |
+| Score of a surface unit | 0.79 of list, as in orbit | the mine may grow and count for less |
+| Heat loss of many units | assemblies stop at 50 units | larger assemblies would freeze |
+| Departure tick does not matter | true on another route | the order is refused and the ship stays in orbit |
+
+## Result of A
+
+A was approved, flown and lost. Simulation dollars throughout.
+
+**Result of A, tick 135,870.** The ship reached Malapert Ridge at tick 135,836, booked at $2.89M with three tankers. The factory was unpacked in the dark with an empty battery, about 14 ticks before sunrise, and froze. Hull salvage worked: 33 t of metals and 22 t of parts are on the site. The simulator had assumed charged batteries, mild nights and slow freezing damage. With those corrected it reproduces the loss. Unpacking now waits for 10 ticks of light and construction for 18. Every mine design now carries three batteries: heating comes on top of the idle draw, and two were not enough for both. A new mission is held until its assumptions are measured or accepted by name (`company/evidence.json`).
 
 **Update, tick 135,570.** The compute price fell from about $205 to $116 between ticks 126,500 and 128,500 as others added supply. Our income fell from $141k to $98k per tick. Supply flights cost $10,274 per tick over ticks 126,860-135,500, against $43,900 before stations got propellant. The two companies ahead now both grow by mining: the leader is at $48.0B, second place at $4.44B and gaining about $680k per tick. The figures in the table and in B predate this and need a fresh run before any use.
 
@@ -20,7 +49,7 @@ The second-placed company earns about $199k per tick. Fitted to prices, that is 
 ## A. Third Moon attempt (flown, lost)
 
 * Cost: one ship and four tankers, about $3.7M at current receipts. Ceiling $4.6M with a fifth tanker.
-* Upside, simulated only, with real nights and two batteries: $1.8M to $2.5M at 100 ticks after landing, $12M to $53M at 200, $146M to $474M at 300, $2B at 352 to 399. The range is the phase of the day at landing. At rare earth grade 0.05 in place of 0.23, $2B takes 439 ticks. Digging, surface build rate and appraisal are unmeasured.
+* Upside: see C, which uses later measurements.
 * Downside: the whole amount.
 * Stop: no departure within 250 ticks of docking, or five tankers used. Both are enforced by the service.
 * Rehearsal for the departures at ticks 135,790 and 135,823: 8 of 8 leave, four of them at 50% higher losses.

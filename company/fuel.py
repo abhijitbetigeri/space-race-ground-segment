@@ -4,7 +4,8 @@ from dataclasses import dataclass
 
 from . import designs as D
 
-LANDING_SHARE = 0.51
+LANDING_SHARE = 0.51        # what our descent program burns, per tonne landed
+RESERVE_SHARE = 0.584       # what the server holds back for it: 33.5 t for the stage and 26.2 t, refusal at tick 135790
 TANK = D.HEAVY_SPEC["stages"][1]["propellant_mass_t"]
 CAP = {c: round(TANK * ratio, 3) for c, ratio in D.HYDROLOX.items()}
 TANKER_LOAD = D.ROCKETS[D.HEAVY]["payload"] - 0.5
@@ -26,7 +27,7 @@ def ceil_kg(value):
 def departure_fuel(payload, landing, dv):
     """Unclipped requirement. A full tank is not a substitute for a feasible trajectory."""
     mass = D.STAGE_DRY_T + payload
-    reserve = LANDING_SHARE * mass if landing else 0.0
+    reserve = RESERVE_SHARE * mass if landing else 0.0
     return reserve + 1.01 * (mass + reserve) * math.expm1(D.DV_FACTOR * dv / D.STAGE_VE) + 0.3
 
 

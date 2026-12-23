@@ -1,0 +1,2391 @@
+{
+  "start": 136050,
+  "end": 141120,
+  "approved_usd": 0,
+  "cases": [
+    {
+      "site": "belt_ceres",
+      "arrays": 1,
+      "staged": false,
+      "seed_t": 15.05,
+      "max_payload": 5.793621629388671,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_ceres",
+      "arrays": 1,
+      "staged": true,
+      "seed_t": 15.05,
+      "max_payload": 5.793621629388671,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_ceres",
+      "arrays": 2,
+      "staged": false,
+      "seed_t": 15.9,
+      "max_payload": 5.793621629388671,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_ceres",
+      "arrays": 2,
+      "staged": true,
+      "seed_t": 15.9,
+      "max_payload": 5.793621629388671,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_ceres",
+      "arrays": 4,
+      "staged": false,
+      "seed_t": 17.6,
+      "max_payload": 5.793621629388671,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_ceres",
+      "arrays": 4,
+      "staged": true,
+      "seed_t": 17.6,
+      "max_payload": 5.793621629388671,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_ceres",
+      "arrays": 8,
+      "staged": false,
+      "seed_t": 21.0,
+      "max_payload": 5.793621629388671,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_ceres",
+      "arrays": 8,
+      "staged": true,
+      "seed_t": 21.0,
+      "max_payload": 5.793621629388671,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_pallas",
+      "arrays": 1,
+      "staged": false,
+      "seed_t": 15.05,
+      "max_payload": 0,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_pallas",
+      "arrays": 1,
+      "staged": true,
+      "seed_t": 15.05,
+      "max_payload": 0,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_pallas",
+      "arrays": 2,
+      "staged": false,
+      "seed_t": 15.9,
+      "max_payload": 0,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_pallas",
+      "arrays": 2,
+      "staged": true,
+      "seed_t": 15.9,
+      "max_payload": 0,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_pallas",
+      "arrays": 4,
+      "staged": false,
+      "seed_t": 17.6,
+      "max_payload": 0,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_pallas",
+      "arrays": 4,
+      "staged": true,
+      "seed_t": 17.6,
+      "max_payload": 0,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_pallas",
+      "arrays": 8,
+      "staged": false,
+      "seed_t": 21.0,
+      "max_payload": 0,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_pallas",
+      "arrays": 8,
+      "staged": true,
+      "seed_t": 21.0,
+      "max_payload": 0,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_psyche",
+      "arrays": 1,
+      "staged": false,
+      "seed_t": 15.05,
+      "max_payload": 15.31597412704335,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_psyche",
+      "arrays": 1,
+      "staged": true,
+      "seed_t": 15.05,
+      "max_payload": 15.31597412704335,
+      "depart": 136100,
+      "hours": 10740,
+      "support": [
+        136150,
+        7860
+      ],
+      "arrival": 137344,
+      "cost": 8850556,
+      "units": 358,
+      "first": 137633,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 27613701.01052632,
+        "materials": 17810338.210526317,
+        "zero": -7640048.989473683
+      }
+    },
+    {
+      "site": "belt_psyche",
+      "arrays": 2,
+      "staged": false,
+      "seed_t": 15.9,
+      "max_payload": 15.31597412704335,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_psyche",
+      "arrays": 2,
+      "staged": true,
+      "seed_t": 15.9,
+      "max_payload": 15.31597412704335,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_psyche",
+      "arrays": 4,
+      "staged": false,
+      "seed_t": 17.6,
+      "max_payload": 15.31597412704335,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_psyche",
+      "arrays": 4,
+      "staged": true,
+      "seed_t": 17.6,
+      "max_payload": 15.31597412704335,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_psyche",
+      "arrays": 8,
+      "staged": false,
+      "seed_t": 21.0,
+      "max_payload": 15.31597412704335,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_psyche",
+      "arrays": 8,
+      "staged": true,
+      "seed_t": 21.0,
+      "max_payload": 15.31597412704335,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_vesta",
+      "arrays": 1,
+      "staged": false,
+      "seed_t": 15.05,
+      "max_payload": 12.634135018509259,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_vesta",
+      "arrays": 1,
+      "staged": true,
+      "seed_t": 15.05,
+      "max_payload": 12.634135018509259,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_vesta",
+      "arrays": 2,
+      "staged": false,
+      "seed_t": 15.9,
+      "max_payload": 12.634135018509259,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_vesta",
+      "arrays": 2,
+      "staged": true,
+      "seed_t": 15.9,
+      "max_payload": 12.634135018509259,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_vesta",
+      "arrays": 4,
+      "staged": false,
+      "seed_t": 17.6,
+      "max_payload": 12.634135018509259,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_vesta",
+      "arrays": 4,
+      "staged": true,
+      "seed_t": 17.6,
+      "max_payload": 12.634135018509259,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_vesta",
+      "arrays": 8,
+      "staged": false,
+      "seed_t": 21.0,
+      "max_payload": 12.634135018509259,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "belt_vesta",
+      "arrays": 8,
+      "staged": true,
+      "seed_t": 21.0,
+      "max_payload": 12.634135018509259,
+      "stop": "no matching transfer"
+    },
+    {
+      "site": "nea_1986da",
+      "arrays": 1,
+      "staged": false,
+      "seed_t": 15.05,
+      "max_payload": 25.385857494043425,
+      "depart": 136300,
+      "hours": 15120,
+      "support": null,
+      "arrival": 138050,
+      "cost": 4668278,
+      "units": 256,
+      "first": 138180,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 21346804.15299893,
+        "materials": 14344402.152998932,
+        "zero": -3834445.8470010674
+      }
+    },
+    {
+      "site": "nea_1986da",
+      "arrays": 1,
+      "staged": true,
+      "seed_t": 15.05,
+      "max_payload": 25.385857494043425,
+      "depart": 136350,
+      "hours": 14640,
+      "support": [
+        136300,
+        12720
+      ],
+      "arrival": 138045,
+      "cost": 8850556,
+      "units": 256,
+      "first": 138175,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 17262607.66637914,
+        "materials": 10260205.666379137,
+        "zero": -7918642.333620862
+      }
+    },
+    {
+      "site": "nea_1986da",
+      "arrays": 2,
+      "staged": false,
+      "seed_t": 15.9,
+      "max_payload": 25.385857494043425,
+      "depart": 136350,
+      "hours": 15120,
+      "support": null,
+      "arrival": 138100,
+      "cost": 4700278,
+      "units": 1024,
+      "first": 138225,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 109154456.61634322,
+        "materials": 73643466.81634322,
+        "zero": -3989343.383656783
+      }
+    },
+    {
+      "site": "nea_1986da",
+      "arrays": 2,
+      "staged": true,
+      "seed_t": 15.9,
+      "max_payload": 25.385857494043425,
+      "depart": 136350,
+      "hours": 14640,
+      "support": [
+        136300,
+        12720
+      ],
+      "arrival": 138045,
+      "cost": 8882556,
+      "units": 1024,
+      "first": 138170,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 105824332.06338437,
+        "materials": 70313342.26338437,
+        "zero": -7319467.93661563
+      }
+    },
+    {
+      "site": "nea_1986da",
+      "arrays": 4,
+      "staged": false,
+      "seed_t": 17.6,
+      "max_payload": 25.385857494043425,
+      "depart": 136300,
+      "hours": 15600,
+      "support": null,
+      "arrival": 138106,
+      "cost": 4764278,
+      "units": 1263,
+      "first": 138245,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 171525406.1052632,
+        "materials": 109413552.10526322,
+        "zero": 2038806.10526321
+      }
+    },
+    {
+      "site": "nea_1986da",
+      "arrays": 4,
+      "staged": true,
+      "seed_t": 17.6,
+      "max_payload": 25.385857494043425,
+      "depart": 136300,
+      "hours": 15120,
+      "support": [
+        136350,
+        12240
+      ],
+      "arrival": 138050,
+      "cost": 8946556,
+      "units": 1338,
+      "first": 138189,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 176769428.21052638,
+        "materials": 110966299.21052638,
+        "zero": -2789671.789473626
+      }
+    },
+    {
+      "site": "nea_1986da",
+      "arrays": 8,
+      "staged": false,
+      "seed_t": 21.0,
+      "max_payload": 25.385857494043425,
+      "depart": 136300,
+      "hours": 16080,
+      "support": null,
+      "arrival": 138162,
+      "cost": 4892278,
+      "units": 1192,
+      "first": 138329,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 216084571.70526305,
+        "materials": 122917643.90526307,
+        "zero": -320128.2947369376
+      }
+    },
+    {
+      "site": "nea_1986da",
+      "arrays": 8,
+      "staged": true,
+      "seed_t": 21.0,
+      "max_payload": 25.385857494043425,
+      "depart": 136300,
+      "hours": 15600,
+      "support": [
+        136350,
+        12240
+      ],
+      "arrival": 138106,
+      "cost": 9074556,
+      "units": 1254,
+      "first": 138273,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 222518033.0105262,
+        "materials": 124501105.61052622,
+        "zero": -5152066.989473793
+      }
+    },
+    {
+      "site": "nea_apophis",
+      "arrays": 1,
+      "staged": false,
+      "seed_t": 15.05,
+      "max_payload": 26.926585422693055,
+      "depart": 136350,
+      "hours": 10320,
+      "support": null,
+      "arrival": 137545,
+      "cost": 4668278,
+      "units": 2160,
+      "first": 137664,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 222608093.30526307,
+        "materials": 163321089.70526308,
+        "zero": 9406843.30526309
+      }
+    },
+    {
+      "site": "nea_apophis",
+      "arrays": 1,
+      "staged": true,
+      "seed_t": 15.05,
+      "max_payload": 26.926585422693055,
+      "depart": 136250,
+      "hours": 10800,
+      "support": [
+        136050,
+        10320
+      ],
+      "arrival": 137500,
+      "cost": 8850556,
+      "units": 2205,
+      "first": 137619,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 222544701.41052622,
+        "materials": 162021979.81052622,
+        "zero": 4899701.41052622
+      }
+    },
+    {
+      "site": "nea_apophis",
+      "arrays": 2,
+      "staged": false,
+      "seed_t": 15.9,
+      "max_payload": 26.926585422693055,
+      "depart": 136300,
+      "hours": 10800,
+      "support": null,
+      "arrival": 137550,
+      "cost": 4700278,
+      "units": 2083,
+      "first": 137675,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 241149024.50526312,
+        "materials": 168877391.30526313,
+        "zero": 10879824.505263135
+      }
+    },
+    {
+      "site": "nea_apophis",
+      "arrays": 2,
+      "staged": true,
+      "seed_t": 15.9,
+      "max_payload": 26.926585422693055,
+      "depart": 136350,
+      "hours": 10320,
+      "support": [
+        136250,
+        4560
+      ],
+      "arrival": 137545,
+      "cost": 8882556,
+      "units": 2088,
+      "first": 137670,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 237481322.6105263,
+        "materials": 165036126.4105263,
+        "zero": 6659122.610526292
+      }
+    },
+    {
+      "site": "nea_apophis",
+      "arrays": 4,
+      "staged": false,
+      "seed_t": 17.6,
+      "max_payload": 26.926585422693055,
+      "depart": 136400,
+      "hours": 10320,
+      "support": null,
+      "arrival": 137595,
+      "cost": 4764278,
+      "units": 2008,
+      "first": 137734,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 265159986.10526314,
+        "materials": 166381467.10526317,
+        "zero": -4380113.894736816
+      }
+    },
+    {
+      "site": "nea_apophis",
+      "arrays": 4,
+      "staged": true,
+      "seed_t": 17.6,
+      "max_payload": 26.926585422693055,
+      "depart": 136350,
+      "hours": 10320,
+      "support": [
+        136250,
+        4560
+      ],
+      "arrival": 137545,
+      "cost": 8946556,
+      "units": 2037,
+      "first": 137684,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 265312451.6665264,
+        "materials": 165106639.66652638,
+        "zero": -8122348.333473613
+      }
+    },
+    {
+      "site": "nea_apophis",
+      "arrays": 8,
+      "staged": false,
+      "seed_t": 21.0,
+      "max_payload": 26.926585422693055,
+      "depart": 136350,
+      "hours": 10800,
+      "support": null,
+      "arrival": 137600,
+      "cost": 4892278,
+      "units": 1662,
+      "first": 137767,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 310442603.7052632,
+        "materials": 180509549.90526322,
+        "zero": 8638903.705263197
+      }
+    },
+    {
+      "site": "nea_apophis",
+      "arrays": 8,
+      "staged": true,
+      "seed_t": 21.0,
+      "max_payload": 26.926585422693055,
+      "depart": 136400,
+      "hours": 10320,
+      "support": [
+        136250,
+        4560
+      ],
+      "arrival": 137595,
+      "cost": 9074556,
+      "units": 1667,
+      "first": 137762,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 307116433.8105263,
+        "materials": 176792251.0105264,
+        "zero": 4404233.810526358
+      }
+    },
+    {
+      "site": "nea_bennu",
+      "arrays": 1,
+      "staged": false,
+      "seed_t": 15.05,
+      "max_payload": 64.97142343891778,
+      "depart": 136150,
+      "hours": 4560,
+      "support": null,
+      "arrival": 136678,
+      "cost": 4668278,
+      "units": 3006,
+      "first": 136797,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 300043150.10526264,
+        "materials": 217524648.1052626,
+        "zero": 3299400.105262609
+      }
+    },
+    {
+      "site": "nea_bennu",
+      "arrays": 1,
+      "staged": true,
+      "seed_t": 15.05,
+      "max_payload": 64.97142343891778,
+      "depart": 136250,
+      "hours": 3600,
+      "support": [
+        136150,
+        3600
+      ],
+      "arrival": 136667,
+      "cost": 8850556,
+      "units": 3018,
+      "first": 136786,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 296959241.8105257,
+        "materials": 214111215.0105258,
+        "zero": -969508.1894742344
+      }
+    },
+    {
+      "site": "nea_bennu",
+      "arrays": 2,
+      "staged": false,
+      "seed_t": 15.9,
+      "max_payload": 64.97142343891778,
+      "depart": 136150,
+      "hours": 4560,
+      "support": null,
+      "arrival": 136678,
+      "cost": 4700278,
+      "units": 2955,
+      "first": 136803,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 330891078.90526277,
+        "materials": 228350058.50526273,
+        "zero": 4178678.905262732
+      }
+    },
+    {
+      "site": "nea_bennu",
+      "arrays": 2,
+      "staged": true,
+      "seed_t": 15.9,
+      "max_payload": 64.97142343891778,
+      "depart": 136200,
+      "hours": 4080,
+      "support": [
+        136150,
+        3600
+      ],
+      "arrival": 136673,
+      "cost": 8882556,
+      "units": 2960,
+      "first": 136798,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 327223377.0105259,
+        "materials": 224508793.6105259,
+        "zero": -42022.989474110305
+      }
+    },
+    {
+      "site": "nea_bennu",
+      "arrays": 4,
+      "staged": false,
+      "seed_t": 17.6,
+      "max_payload": 64.97142343891778,
+      "depart": 136100,
+      "hours": 5040,
+      "support": null,
+      "arrival": 136684,
+      "cost": 4764278,
+      "units": 2781,
+      "first": 136823,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 379804198.1052636,
+        "materials": 242980938.10526353,
+        "zero": 6450198.105263549
+      }
+    },
+    {
+      "site": "nea_bennu",
+      "arrays": 4,
+      "staged": true,
+      "seed_t": 17.6,
+      "max_payload": 64.97142343891778,
+      "depart": 136150,
+      "hours": 4560,
+      "support": [
+        136300,
+        2640
+      ],
+      "arrival": 136678,
+      "cost": 8946556,
+      "units": 2787,
+      "first": 136817,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 376376024.2105267,
+        "materials": 239257462.2105267,
+        "zero": 2216224.2105267085
+      }
+    },
+    {
+      "site": "nea_bennu",
+      "arrays": 8,
+      "staged": false,
+      "seed_t": 21.0,
+      "max_payload": 64.97142343891778,
+      "depart": 136150,
+      "hours": 5040,
+      "support": null,
+      "arrival": 136734,
+      "cost": 4892278,
+      "units": 2528,
+      "first": 136901,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 458720509.30526334,
+        "materials": 261043912.7052633,
+        "zero": -435390.69473670144
+      }
+    },
+    {
+      "site": "nea_bennu",
+      "arrays": 8,
+      "staged": true,
+      "seed_t": 21.0,
+      "max_payload": 64.97142343891778,
+      "depart": 136050,
+      "hours": 5520,
+      "support": [
+        136150,
+        3600
+      ],
+      "arrival": 136689,
+      "cost": 9074556,
+      "units": 2573,
+      "first": 136856,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 462243203.4105264,
+        "materials": 261046445.81052646,
+        "zero": -5089196.589473553
+      }
+    },
+    {
+      "site": "nea_didymos",
+      "arrays": 1,
+      "staged": false,
+      "seed_t": 15.05,
+      "max_payload": 53.80072125640717,
+      "depart": 136800,
+      "hours": 8880,
+      "support": null,
+      "arrival": 137828,
+      "cost": 4668278,
+      "units": 1745,
+      "first": 137983,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 169837889.70526317,
+        "materials": 121946952.10526319,
+        "zero": -2382110.2947368245
+      }
+    },
+    {
+      "site": "nea_didymos",
+      "arrays": 1,
+      "staged": true,
+      "seed_t": 15.05,
+      "max_payload": 53.80072125640717,
+      "depart": 136950,
+      "hours": 7440,
+      "support": [
+        136650,
+        7920
+      ],
+      "arrival": 137812,
+      "cost": 8850556,
+      "units": 1759,
+      "first": 137970,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 166937043.01052633,
+        "materials": 118661659.81052636,
+        "zero": -6665456.989473665
+      }
+    },
+    {
+      "site": "nea_didymos",
+      "arrays": 2,
+      "staged": false,
+      "seed_t": 15.9,
+      "max_payload": 53.80072125640717,
+      "depart": 136900,
+      "hours": 8400,
+      "support": null,
+      "arrival": 137873,
+      "cost": 4700278,
+      "units": 1843,
+      "first": 138004,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 200710906.10526317,
+        "materials": 136770296.9052632,
+        "zero": -3014293.8947368124
+      }
+    },
+    {
+      "site": "nea_didymos",
+      "arrays": 2,
+      "staged": true,
+      "seed_t": 15.9,
+      "max_payload": 53.80072125640717,
+      "depart": 136900,
+      "hours": 7920,
+      "support": [
+        136650,
+        7920
+      ],
+      "arrival": 137817,
+      "cost": 8882556,
+      "units": 1899,
+      "first": 137949,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 202291879.41052634,
+        "materials": 136407364.61052635,
+        "zero": -7626920.589473658
+      }
+    },
+    {
+      "site": "nea_didymos",
+      "arrays": 4,
+      "staged": false,
+      "seed_t": 17.6,
+      "max_payload": 53.80072125640717,
+      "depart": 136900,
+      "hours": 8400,
+      "support": null,
+      "arrival": 137873,
+      "cost": 4764278,
+      "units": 1730,
+      "first": 138012,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 230219834.10526317,
+        "materials": 145123641.10526317,
+        "zero": -1984865.8947368073
+      }
+    },
+    {
+      "site": "nea_didymos",
+      "arrays": 4,
+      "staged": true,
+      "seed_t": 17.6,
+      "max_payload": 53.80072125640717,
+      "depart": 136900,
+      "hours": 7920,
+      "support": [
+        136650,
+        7920
+      ],
+      "arrival": 137817,
+      "cost": 8946556,
+      "units": 1786,
+      "first": 137956,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 233075860.21052635,
+        "materials": 145223515.21052635,
+        "zero": -6649639.789473649
+      }
+    },
+    {
+      "site": "nea_didymos",
+      "arrays": 8,
+      "staged": false,
+      "seed_t": 21.0,
+      "max_payload": 53.80072125640717,
+      "depart": 136850,
+      "hours": 9360,
+      "support": null,
+      "arrival": 137934,
+      "cost": 4892278,
+      "units": 1467,
+      "first": 138101,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 263170511.70526302,
+        "materials": 148491488.90526304,
+        "zero": -3201688.2947369544
+      }
+    },
+    {
+      "site": "nea_didymos",
+      "arrays": 8,
+      "staged": true,
+      "seed_t": 21.0,
+      "max_payload": 53.80072125640717,
+      "depart": 136900,
+      "hours": 8400,
+      "support": [
+        136650,
+        7920
+      ],
+      "arrival": 137873,
+      "cost": 9074556,
+      "units": 1528,
+      "first": 138040,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 269432751.41052616,
+        "materials": 149981954.81052622,
+        "zero": -8023148.589473793
+      }
+    },
+    {
+      "site": "nea_eros",
+      "arrays": 1,
+      "staged": false,
+      "seed_t": 15.05,
+      "max_payload": 26.54546137928141,
+      "depart": 136050,
+      "hours": 7920,
+      "support": null,
+      "arrival": 136967,
+      "cost": 4668278,
+      "units": 2629,
+      "first": 137089,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 265536038.50526282,
+        "materials": 193370107.3052628,
+        "zero": 6021038.505262812
+      }
+    },
+    {
+      "site": "nea_eros",
+      "arrays": 1,
+      "staged": true,
+      "seed_t": 15.05,
+      "max_payload": 26.54546137928141,
+      "depart": 136050,
+      "hours": 7920,
+      "support": [
+        136100,
+        6480
+      ],
+      "arrival": 136967,
+      "cost": 8850556,
+      "units": 2629,
+      "first": 137089,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 261353760.610526,
+        "materials": 189187829.41052598,
+        "zero": 1838760.6105259694
+      }
+    },
+    {
+      "site": "nea_eros",
+      "arrays": 2,
+      "staged": false,
+      "seed_t": 15.9,
+      "max_payload": 26.54546137928141,
+      "depart": 136050,
+      "hours": 7920,
+      "support": null,
+      "arrival": 136967,
+      "cost": 4700278,
+      "units": 2658,
+      "first": 137092,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 300325264.5052628,
+        "materials": 208093886.30526277,
+        "zero": 6461064.505262774
+      }
+    },
+    {
+      "site": "nea_eros",
+      "arrays": 2,
+      "staged": true,
+      "seed_t": 15.9,
+      "max_payload": 26.54546137928141,
+      "depart": 136050,
+      "hours": 7920,
+      "support": [
+        136100,
+        6480
+      ],
+      "arrival": 136967,
+      "cost": 8882556,
+      "units": 2658,
+      "first": 137092,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 296142986.6105259,
+        "materials": 203911608.41052595,
+        "zero": 2278786.610525932
+      }
+    },
+    {
+      "site": "nea_eros",
+      "arrays": 4,
+      "staged": false,
+      "seed_t": 17.6,
+      "max_payload": 26.54546137928141,
+      "depart": 136050,
+      "hours": 8400,
+      "support": null,
+      "arrival": 137023,
+      "cost": 4764278,
+      "units": 2442,
+      "first": 137162,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 337197322.1052634,
+        "materials": 217058625.10526335,
+        "zero": 9371022.105263371
+      }
+    },
+    {
+      "site": "nea_eros",
+      "arrays": 4,
+      "staged": true,
+      "seed_t": 17.6,
+      "max_payload": 26.54546137928141,
+      "depart": 136050,
+      "hours": 7920,
+      "support": [
+        136100,
+        6480
+      ],
+      "arrival": 136967,
+      "cost": 8946556,
+      "units": 2498,
+      "first": 137106,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 340053348.2105265,
+        "materials": 217158499.21052656,
+        "zero": 4706248.2105265595
+      }
+    },
+    {
+      "site": "nea_eros",
+      "arrays": 8,
+      "staged": false,
+      "seed_t": 21.0,
+      "max_payload": 26.54546137928141,
+      "depart": 136100,
+      "hours": 8400,
+      "support": null,
+      "arrival": 137073,
+      "cost": 4892278,
+      "units": 2189,
+      "first": 137240,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 400676386.9052634,
+        "materials": 229518336.50526342,
+        "zero": 3116786.9052634044
+      }
+    },
+    {
+      "site": "nea_eros",
+      "arrays": 8,
+      "staged": true,
+      "seed_t": 21.0,
+      "max_payload": 26.54546137928141,
+      "depart": 136050,
+      "hours": 8400,
+      "support": [
+        136100,
+        6480
+      ],
+      "arrival": 137023,
+      "cost": 9074556,
+      "units": 2239,
+      "first": 137190,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 405055189.01052654,
+        "materials": 229985848.61052656,
+        "zero": -1589410.9894734528
+      }
+    },
+    {
+      "site": "nea_itokawa",
+      "arrays": 1,
+      "staged": false,
+      "seed_t": 15.05,
+      "max_payload": 57.37935719205524,
+      "depart": 136250,
+      "hours": 9360,
+      "support": null,
+      "arrival": 137334,
+      "cost": 4668278,
+      "units": 2275,
+      "first": 137472,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 233134135.305263,
+        "materials": 170689185.70526302,
+        "zero": 8576635.305263024
+      }
+    },
+    {
+      "site": "nea_itokawa",
+      "arrays": 1,
+      "staged": true,
+      "seed_t": 15.05,
+      "max_payload": 57.37935719205524,
+      "depart": 136200,
+      "hours": 9360,
+      "support": [
+        136100,
+        7920
+      ],
+      "arrival": 137284,
+      "cost": 8850556,
+      "units": 2317,
+      "first": 137423,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 232796151.01052615,
+        "materials": 169197864.61052614,
+        "zero": 4091151.010526156
+      }
+    },
+    {
+      "site": "nea_itokawa",
+      "arrays": 2,
+      "staged": false,
+      "seed_t": 15.9,
+      "max_payload": 57.37935719205524,
+      "depart": 136200,
+      "hours": 9840,
+      "support": null,
+      "arrival": 137339,
+      "cost": 4700278,
+      "units": 2289,
+      "first": 137466,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 262349555.705263,
+        "materials": 182927126.905263,
+        "zero": 9296755.705263004
+      }
+    },
+    {
+      "site": "nea_itokawa",
+      "arrays": 2,
+      "staged": true,
+      "seed_t": 15.9,
+      "max_payload": 57.37935719205524,
+      "depart": 136200,
+      "hours": 9360,
+      "support": [
+        136100,
+        7920
+      ],
+      "arrival": 137284,
+      "cost": 8882556,
+      "units": 2343,
+      "first": 137411,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 263724698.6105261,
+        "materials": 182427789.41052616,
+        "zero": 4699498.61052613
+      }
+    },
+    {
+      "site": "nea_itokawa",
+      "arrays": 4,
+      "staged": false,
+      "seed_t": 17.6,
+      "max_payload": 57.37935719205524,
+      "depart": 136250,
+      "hours": 9840,
+      "support": null,
+      "arrival": 137389,
+      "cost": 4764278,
+      "units": 2076,
+      "first": 137528,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 291196978.1052632,
+        "materials": 189071703.10526317,
+        "zero": 12524478.105263181
+      }
+    },
+    {
+      "site": "nea_itokawa",
+      "arrays": 4,
+      "staged": true,
+      "seed_t": 17.6,
+      "max_payload": 57.37935719205524,
+      "depart": 136250,
+      "hours": 9360,
+      "support": [
+        136100,
+        7920
+      ],
+      "arrival": 137334,
+      "cost": 8946556,
+      "units": 2131,
+      "first": 137473,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 293927320.21052635,
+        "materials": 189095110.21052638,
+        "zero": 7868320.210526368
+      }
+    },
+    {
+      "site": "nea_itokawa",
+      "arrays": 8,
+      "staged": false,
+      "seed_t": 21.0,
+      "max_payload": 57.37935719205524,
+      "depart": 136250,
+      "hours": 10320,
+      "support": null,
+      "arrival": 137445,
+      "cost": 4892278,
+      "units": 1817,
+      "first": 137612,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 336981951.7052633,
+        "materials": 194923898.9052633,
+        "zero": 7014751.70526331
+      }
+    },
+    {
+      "site": "nea_itokawa",
+      "arrays": 8,
+      "staged": true,
+      "seed_t": 21.0,
+      "max_payload": 57.37935719205524,
+      "depart": 136250,
+      "hours": 9840,
+      "support": [
+        136100,
+        7920
+      ],
+      "arrival": 137389,
+      "cost": 9074556,
+      "units": 1873,
+      "first": 137556,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 342388083.41052645,
+        "materials": 195949385.81052652,
+        "zero": 2245683.4105265085
+      }
+    },
+    {
+      "site": "nea_kamooalewa",
+      "arrays": 1,
+      "staged": false,
+      "seed_t": 15.05,
+      "max_payload": 52.09799296270835,
+      "depart": 136050,
+      "hours": 7440,
+      "support": null,
+      "arrival": 136912,
+      "cost": 4668278,
+      "units": 2793,
+      "first": 137031,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 280547089.7052627,
+        "materials": 203877652.9052627,
+        "zero": 4837089.705262716
+      }
+    },
+    {
+      "site": "nea_kamooalewa",
+      "arrays": 1,
+      "staged": true,
+      "seed_t": 15.05,
+      "max_payload": 52.09799296270835,
+      "depart": 136050,
+      "hours": 7440,
+      "support": [
+        136100,
+        6480
+      ],
+      "arrival": 136912,
+      "cost": 8850556,
+      "units": 2793,
+      "first": 137031,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 276364811.81052583,
+        "materials": 199695375.01052588,
+        "zero": 654811.8105258737
+      }
+    },
+    {
+      "site": "nea_kamooalewa",
+      "arrays": 2,
+      "staged": false,
+      "seed_t": 15.9,
+      "max_payload": 52.09799296270835,
+      "depart": 136050,
+      "hours": 7440,
+      "support": null,
+      "arrival": 136912,
+      "cost": 4700278,
+      "units": 2721,
+      "first": 137037,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 306808922.10526276,
+        "materials": 212390650.10526273,
+        "zero": 5976922.105262737
+      }
+    },
+    {
+      "site": "nea_kamooalewa",
+      "arrays": 2,
+      "staged": true,
+      "seed_t": 15.9,
+      "max_payload": 52.09799296270835,
+      "depart": 136050,
+      "hours": 7440,
+      "support": [
+        136100,
+        6480
+      ],
+      "arrival": 136912,
+      "cost": 8882556,
+      "units": 2721,
+      "first": 137037,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 302626644.2105259,
+        "materials": 208208372.2105259,
+        "zero": 1794644.2105258945
+      }
+    },
+    {
+      "site": "nea_kamooalewa",
+      "arrays": 4,
+      "staged": false,
+      "seed_t": 17.6,
+      "max_payload": 52.09799296270835,
+      "depart": 136050,
+      "hours": 7440,
+      "support": null,
+      "arrival": 136912,
+      "cost": 4764278,
+      "units": 2553,
+      "first": 137051,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 351148246.1052635,
+        "materials": 225546462.1052634,
+        "zero": 8414646.10526343
+      }
+    },
+    {
+      "site": "nea_kamooalewa",
+      "arrays": 4,
+      "staged": true,
+      "seed_t": 17.6,
+      "max_payload": 52.09799296270835,
+      "depart": 136050,
+      "hours": 7440,
+      "support": [
+        136100,
+        6480
+      ],
+      "arrival": 136912,
+      "cost": 8946556,
+      "units": 2553,
+      "first": 137051,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 346965968.2105266,
+        "materials": 221364184.2105266,
+        "zero": 4232368.210526587
+      }
+    },
+    {
+      "site": "nea_kamooalewa",
+      "arrays": 8,
+      "staged": false,
+      "seed_t": 21.0,
+      "max_payload": 52.09799296270835,
+      "depart": 136350,
+      "hours": 6960,
+      "support": null,
+      "arrival": 137156,
+      "cost": 4892278,
+      "units": 2106,
+      "first": 137323,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 386464994.1052634,
+        "materials": 221799685.10526338,
+        "zero": 3986494.1052634073
+      }
+    },
+    {
+      "site": "nea_kamooalewa",
+      "arrays": 8,
+      "staged": true,
+      "seed_t": 21.0,
+      "max_payload": 52.09799296270835,
+      "depart": 136050,
+      "hours": 7440,
+      "support": [
+        136100,
+        6480
+      ],
+      "arrival": 136912,
+      "cost": 9074556,
+      "units": 2350,
+      "first": 137079,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 424060786.6105265,
+        "materials": 240308382.4105265,
+        "zero": -2752513.3894734876
+      }
+    },
+    {
+      "site": "nea_ryugu",
+      "arrays": 1,
+      "staged": false,
+      "seed_t": 15.05,
+      "max_payload": 67.6161678707505,
+      "depart": 136350,
+      "hours": 3120,
+      "support": null,
+      "arrival": 136712,
+      "cost": 4668278,
+      "units": 2960,
+      "first": 136833,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 295832733.3052626,
+        "materials": 214577409.7052626,
+        "zero": 3631483.305262617
+      }
+    },
+    {
+      "site": "nea_ryugu",
+      "arrays": 1,
+      "staged": true,
+      "seed_t": 15.05,
+      "max_payload": 67.6161678707505,
+      "depart": 136250,
+      "hours": 3600,
+      "support": [
+        136200,
+        3120
+      ],
+      "arrival": 136667,
+      "cost": 8850556,
+      "units": 3005,
+      "first": 136788,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 295769341.41052574,
+        "materials": 213278299.81052577,
+        "zero": -875658.5894742319
+      }
+    },
+    {
+      "site": "nea_ryugu",
+      "arrays": 2,
+      "staged": false,
+      "seed_t": 15.9,
+      "max_payload": 67.6161678707505,
+      "depart": 136350,
+      "hours": 3120,
+      "support": null,
+      "arrival": 136712,
+      "cost": 4700278,
+      "units": 2921,
+      "first": 136837,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 327391962.10526276,
+        "materials": 226031170.10526273,
+        "zero": 4439962.105262733
+      }
+    },
+    {
+      "site": "nea_ryugu",
+      "arrays": 2,
+      "staged": true,
+      "seed_t": 15.9,
+      "max_payload": 67.6161678707505,
+      "depart": 136350,
+      "hours": 3120,
+      "support": [
+        136200,
+        3120
+      ],
+      "arrival": 136712,
+      "cost": 8882556,
+      "units": 2921,
+      "first": 136837,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 323209684.2105259,
+        "materials": 221848892.2105259,
+        "zero": 257684.2105258908
+      }
+    },
+    {
+      "site": "nea_ryugu",
+      "arrays": 4,
+      "staged": false,
+      "seed_t": 17.6,
+      "max_payload": 67.6161678707505,
+      "depart": 136300,
+      "hours": 3600,
+      "support": null,
+      "arrival": 136717,
+      "cost": 4764278,
+      "units": 2748,
+      "first": 136856,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 375656626.10526353,
+        "materials": 240457527.10526353,
+        "zero": 6734526.105263532
+      }
+    },
+    {
+      "site": "nea_ryugu",
+      "arrays": 4,
+      "staged": true,
+      "seed_t": 17.6,
+      "max_payload": 67.6161678707505,
+      "depart": 136350,
+      "hours": 3120,
+      "support": [
+        136200,
+        3120
+      ],
+      "arrival": 136712,
+      "cost": 8946556,
+      "units": 2753,
+      "first": 136851,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 372102768.21052665,
+        "materials": 236657584.2105267,
+        "zero": 2509168.2105266917
+      }
+    },
+    {
+      "site": "nea_ryugu",
+      "arrays": 8,
+      "staged": false,
+      "seed_t": 21.0,
+      "max_payload": 67.6161678707505,
+      "depart": 136350,
+      "hours": 3600,
+      "support": null,
+      "arrival": 136767,
+      "cost": 4892278,
+      "units": 2495,
+      "first": 136934,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 453070196.5052633,
+        "materials": 257975051.3052633,
+        "zero": -89603.494736691
+      }
+    },
+    {
+      "site": "nea_ryugu",
+      "arrays": 8,
+      "staged": true,
+      "seed_t": 21.0,
+      "max_payload": 67.6161678707505,
+      "depart": 136300,
+      "hours": 3600,
+      "support": [
+        136200,
+        3120
+      ],
+      "arrival": 136717,
+      "cost": 9074556,
+      "units": 2545,
+      "first": 136884,
+      "stop": "horizon",
+      "delta": {
+        "import_cost": 457448998.61052644,
+        "materials": 258442563.41052645,
+        "zero": -4795801.389473549
+      }
+    }
+  ],
+  "portfolio": [
+    {
+      "mode": "independent",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 2528,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 4892278,
+      "delta": {
+        "materials": 261043913,
+        "zero": -435391,
+        "import_cost": 458720509
+      }
+    },
+    {
+      "mode": "shared",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 2528,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 4892278,
+      "delta": {
+        "materials": 261043913,
+        "zero": -435391,
+        "import_cost": 458720509
+      }
+    },
+    {
+      "mode": "stress",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 44,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 4892278,
+      "delta": {
+        "materials": -247338,
+        "zero": -4696728,
+        "import_cost": 3116372
+      }
+    },
+    {
+      "mode": "independent",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 2528,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 2495,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 9784556,
+      "delta": {
+        "materials": 519018964,
+        "zero": -524994,
+        "import_cost": 911790706
+      }
+    },
+    {
+      "mode": "shared",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 1337,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 1321,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 9784556,
+      "delta": {
+        "materials": 271316137,
+        "zero": -3511338,
+        "import_cost": 479083862
+      }
+    },
+    {
+      "mode": "stress",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 44,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 44,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 9784556,
+      "delta": {
+        "materials": -502333,
+        "zero": -9401114,
+        "import_cost": 6225086
+      }
+    },
+    {
+      "mode": "independent",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 2528,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 2495,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 2189,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 14676834,
+      "delta": {
+        "materials": 748537301,
+        "zero": 2591793,
+        "import_cost": 1312467093
+      }
+    },
+    {
+      "mode": "shared",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 892,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 884,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 826,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 14676834,
+      "delta": {
+        "materials": 269671332,
+        "zero": 741886,
+        "import_cost": 472980186
+      }
+    },
+    {
+      "mode": "stress",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 44,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 44,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 24,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 14676834,
+      "delta": {
+        "materials": -2808099,
+        "zero": -14086787,
+        "import_cost": 5718513
+      }
+    },
+    {
+      "mode": "independent",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 2528,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 2495,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 2189,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 2553,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 19441112,
+      "delta": {
+        "materials": 974083763,
+        "zero": 11006439,
+        "import_cost": 1663615339
+      }
+    },
+    {
+      "mode": "shared",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 707,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 699,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 622,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 713,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 19441112,
+      "delta": {
+        "materials": 260536273,
+        "zero": -9578078,
+        "import_cost": 453986022
+      }
+    },
+    {
+      "mode": "stress",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 44,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 44,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 24,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 55,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 19441112,
+      "delta": {
+        "materials": -2772705,
+        "zero": -18645874,
+        "import_cost": 8411626
+      }
+    },
+    {
+      "mode": "independent",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 2528,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 2495,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 2189,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 2553,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_itokawa",
+          "depart": 136250,
+          "units": 1817,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 24333390,
+      "delta": {
+        "materials": 1169007662,
+        "zero": 18021191,
+        "import_cost": 2000597291
+      }
+    },
+    {
+      "mode": "shared",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 568,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 561,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 500,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 572,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_itokawa",
+          "depart": 136250,
+          "units": 453,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 24333390,
+      "delta": {
+        "materials": 255044171,
+        "zero": -8557609,
+        "import_cost": 445700291
+      }
+    },
+    {
+      "mode": "stress",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 44,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 44,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 24,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 45,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_itokawa",
+          "depart": 136250,
+          "units": 24,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 24333390,
+      "delta": {
+        "materials": -5860463,
+        "zero": -23262710,
+        "import_cost": 6630890
+      }
+    },
+    {
+      "mode": "independent",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 2528,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 2495,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 2189,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 2553,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_itokawa",
+          "depart": 136250,
+          "units": 1817,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_apophis",
+          "depart": 136300,
+          "units": 2083,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 29033668,
+      "delta": {
+        "materials": 1337885053,
+        "zero": 28901015,
+        "import_cost": 2241746315
+      }
+    },
+    {
+      "mode": "shared",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 485,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 485,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 438,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 495,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_itokawa",
+          "depart": 136250,
+          "units": 376,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_apophis",
+          "depart": 136300,
+          "units": 416,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 29033668,
+      "delta": {
+        "materials": 232837130,
+        "zero": -24871219,
+        "import_cost": 410797981
+      }
+    },
+    {
+      "mode": "stress",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 44,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 40,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 24,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 39,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_itokawa",
+          "depart": 136250,
+          "units": 24,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_apophis",
+          "depart": 136300,
+          "units": 32,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 29033668,
+      "delta": {
+        "materials": -8900903,
+        "zero": -27731264,
+        "import_cost": 4058336
+      }
+    },
+    {
+      "mode": "independent",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 2528,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 2495,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 2189,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 2553,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_itokawa",
+          "depart": 136250,
+          "units": 1817,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_apophis",
+          "depart": 136300,
+          "units": 2083,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_didymos",
+          "depart": 136850,
+          "units": 1467,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 33925946,
+      "delta": {
+        "materials": 1486376542,
+        "zero": 25699327,
+        "import_cost": 2504916827
+      }
+    },
+    {
+      "mode": "shared",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 426,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 422,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 378,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 430,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_itokawa",
+          "depart": 136250,
+          "units": 325,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_apophis",
+          "depart": 136300,
+          "units": 358,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_didymos",
+          "depart": 136850,
+          "units": 266,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 33925946,
+      "delta": {
+        "materials": 224542840,
+        "zero": -26544819,
+        "import_cost": 399794481
+      }
+    },
+    {
+      "mode": "stress",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 38,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 33,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 24,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 33,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_itokawa",
+          "depart": 136250,
+          "units": 24,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_apophis",
+          "depart": 136300,
+          "units": 32,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_didymos",
+          "depart": 136850,
+          "units": 13,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 33925946,
+      "delta": {
+        "materials": -14025824,
+        "zero": -32242213,
+        "import_cost": -1440113
+      }
+    }
+  ]
+}

@@ -64,7 +64,7 @@ def cargo_trial(prices, fixed, recipe, use, capacity):
                 savings_per_tick=use*(baseline["per_tonne"]-best["per_tonne"]))
 
 
-def yards(client,cfg):
+def yards(client,cfg,observations=None):
     """Read only fee-free theater totals, never state or telemetry."""
     result={}
     for h in cfg["hubs"]:
@@ -75,6 +75,10 @@ def yards(client,cfg):
                              params=dict(cursor=0,limit=250),retry=False)
         if page["company_id"]!=cfg["company_id"] or page.get("has_more"):
             continue
+        if observations is not None and node in page.get("inventories",{}):
+            from tools.orbital_p0 import hub_snapshot
+            observations.append(hub_snapshot(node,page["tick"],page["assemblies"].values(),
+                                             page["inventories"][node],cfg))
         count=0
         for a in page["assemblies"].values():
             policy=a.get("policy") or {}

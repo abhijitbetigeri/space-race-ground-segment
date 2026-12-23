@@ -20,6 +20,7 @@ class Scenario:
     horizon: int = 6000
     stage: str = "lh2_ntp"
     power: str = "solar"
+    arrays: int = 8
     cash: int = 40000000
     reserved: int = 0
     stage_usd: int = 2000000
@@ -33,9 +34,12 @@ class Scenario:
     reserves_t: float = 1000000.0
     flux_scale: float = 1.0
     max_units: int = 10000
+    stride: int = 1
+    slot: int = 0
     builds_per_tick: int = 1  # scenario assumption, not inferred from the LEO yard
     production_exponent: float = 1.0  # total active equivalents = units ** exponent
     wear_mult: float = 5.0
+    fit_reserves: bool = False
 
     def check(self):
         for key, value in asdict(self).items():
@@ -47,15 +51,21 @@ class Scenario:
             raise ValueError("require departure >= start and positive flight time and horizon")
         if not 1 <= self.max_units <= mine.MAX_UNITS or max(self.rare_grade, self.reg_grade) > 1:
             raise ValueError("invalid grade or unit cap")
+        if type(self.fit_reserves) is not bool:
+            raise ValueError("invalid reserve policy")
         if type(self.builds_per_tick) is not int or self.production_exponent > 1:
             raise ValueError("use an integer build limit and production exponent in [0, 1]")
+        if type(self.arrays) is not int or not 1 <= self.arrays <= 8:
+            raise ValueError("invalid array count")
+        if type(self.stride) is not int or type(self.slot) is not int or not 0 <= self.slot < self.stride:
+            raise ValueError("invalid build slot")
         if self.stage not in ('lh2_ntp', 'hydrolox') or self.power not in ('solar', 'nuclear'):
             raise ValueError("unsupported stage or power source")
 
 
-def blueprint(power):
+def blueprint(power, arrays=8):
     return mine.rig("seed", E=1, P=1, F=1, **(
-        dict(S=8, R=1) if power == "solar" else dict(N=1, R=5)))
+        dict(S=arrays, R=1) if power == "solar" else dict(N=1, R=5)))
 
 
 def requirements(bom, stock):
@@ -80,6 +90,26 @@ def requirements(bom, stock):
     if not ore.keys() <= {"regolith", "rare_earths"}:
         raise ValueError(f"unsupported supply chain {ore}")
     return ore, dict(reversed(list(batches.items())))
+
+
+def affordable_batch(limit, bom, stock, reserves, repair_parts=0.):
+    """Largest whole batch the remaining shared deposit can support after repairs."""
+    def feasible(n):
+        target = {k: q*n for k,q in bom.items()}
+        target["structural_parts"] = target.get("structural_parts",0)+repair_parts
+        ore,_ = requirements(target, stock)
+        return sum(ore.values()) <= reserves+1e-9
+
+    if feasible(limit):
+        return limit
+    low, high = 0, limit
+    while low+1 < high:
+        mid = (low+high)//2
+        if feasible(mid):
+            low = mid
+        else:
+            high = mid
+    return low
 
 
 def worth(stock):
@@ -149,15 +179,26 @@ def produce(cx, bp, target, flux, limits, exponent):
     return None
 
 
-def simulate(s):
+def simulate(s, *, support_delivery=None):
     s.check()
     node = astro.get_node(mine.CAT, s.dest)
     if node["kind"] != "asteroid":
         raise ValueError("destination must be an asteroid")
-    bp = blueprint(s.power)
+    bp = blueprint(s.power, s.arrays)
     route = astro.transfer(mine.CAT, s.origin, s.dest, s.depart, s.hours)
     payload = astro.payload(route.dv_total + s.dv_margin, astro.STAGES[s.stage])
     costs = quote(s, bp, route, payload)
+    if support_delivery is not None:
+        depart, hours = support_delivery
+        if depart < s.start or abs(depart-s.depart) < 14:
+            raise ValueError("support launch conflict")
+        leg = astro.transfer(mine.CAT,s.origin,s.dest,depart,hours)
+        other = astro.payload(leg.dv_total+s.dv_margin, astro.STAGES[s.stage])
+        if other.payload_t < s.support_t or other.burn_hours > hours or leg.arrive_tick > route.arrive_tick:
+            raise ValueError("support must fit and arrive before seed")
+        # Support cargo and landing are already priced on the primary manifest.
+        costs["support_stage"] = (s.stage_usd + s.landing_usd + s.lift_usd_t*(other.dry_t+other.propellant_t)
+                                  + other.propellant_t*worth({"lh2":1} if s.stage=="lh2_ntp" else {"lh2":.143,"lox":.857}))
     bill = math.ceil(sum(costs.values()))
     gate = bridge.reserve_decision(cash=s.cash, reserved=s.reserved, cost=bill)
     facts = dict(cash_after=max(0, s.cash - s.reserved - bill),
@@ -165,7 +206,7 @@ def simulate(s):
                  risk_permille=math.ceil(node["collision_risk_pct"] * 10), repair_on_site=False)
     launch = bridge.launch_decision(**facts, units_in_orbit=0, trial_passed=False)
     ore, batches = requirements(bp.bom, {})
-    slack = payload.payload_t - bp.mass - s.support_t
+    slack = payload.payload_t - bp.mass - (0 if support_delivery else s.support_t)
     out = dict(scenario=asdict(s), catalog_tick=mine.CAT["tick"], transfer=asdict(route),
                dv_kms=route.dv_total, payload=asdict(payload), spare_t=slack,
                seed=dict(modules=bp.count, mass_t=bp.mass, bom_t=bp.bom, ore_t=ore,
@@ -230,17 +271,27 @@ def simulate(s):
         if not copies:
             stop = "storage full"
             break
-        target = {k: t * copies for k, t in bp.bom.items()}
+        repair_parts = 0.
         if a.health < 0.75:
             parts = 0.1 * bp.bom["structural_parts"] * a.units
             if cx.inv.get("structural_parts", 0) >= parts:
                 cx.take("structural_parts", parts, "repaired")
                 a.health = min(1, a.health + 0.25)
             else:
-                target["structural_parts"] += parts
+                repair_parts = parts
+        if s.fit_reserves:
+            copies = affordable_batch(copies,bp.bom,cx.inv,cx.reserves,repair_parts)
+            if not copies:
+                stop = "insufficient reserves for one copy"
+                break
+        target = {k: t * copies for k, t in bp.bom.items()}
+        target["structural_parts"] += repair_parts
         if all(cx.inv.get(k, 0) + 1e-9 >= v for k, v in target.items()):
             if cx.tick < trial_end:
                 cx.tick = min(end, trial_end)
+                continue
+            if cx.tick % s.stride != s.slot:
+                cx.tick += 1
                 continue
             if not s.builds_per_tick:
                 stop = "no construction capacity"
@@ -289,6 +340,9 @@ def simulate(s):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     for key, value in asdict(Scenario()).items():
+        if key=="fit_reserves":
+            p.add_argument("--fit-reserves", action="store_true", help="shrink batches to remaining ore")
+            continue
         p.add_argument("--" + key.replace("_", "-"), default=value, type=type(value), help=key.replace("_", " "))
     try:
         result = simulate(Scenario(**vars(p.parse_args())))

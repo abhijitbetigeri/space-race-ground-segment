@@ -69,7 +69,7 @@ class ExpeditionPlanner:
                     dv = astro.transfer(cat, origin, dest, tick, float(tof)).dv_total
                 except (astro.LambertError, ValueError, ZeroDivisionError):
                     continue
-                score = rank(dv, tick) if rank else dv
+                score = rank(dv, tick, tof) if rank else dv
                 if score is not None and (best is None or score < best[0]):
                     best = (score, (dv, tick, tof))
         return best[1] if best else None
@@ -134,13 +134,13 @@ class ExpeditionPlanner:
         def forecast(dv, tick):
             return fuel.plan(payload, spec.get("land"), dv, tick-v.tick, aboard, stock)
 
-        def rank(dv, tick):
-            if not 0 < dv < 100:
+        def rank(dv, tick, tof):
+            if not 0 < dv < 100 or not depot.lands_in_light(v, spec, tick, tof):
                 return None
             f = forecast(dv, tick)
             if f.state == "infeasible":
                 return None
-            trips = depot.trips(f.short, lack) if f.short else 0
+            trips = depot.trips(f.short, lack) if f.short or lack else 0
             late = trips * fuel.TANKER_LEAD + fuel.MIN_LEAD + (4 if trips else 0) > tick - v.tick
             remaining = spec.get("max_tankers", MAX_TANKERS) - depot.sent(self.l, e)
             over = trips > remaining
@@ -193,6 +193,8 @@ class ExpeditionPlanner:
             self._save(e)
             return
         ok, why = evidence.ready(spec, v.nodes.get(spec["dest"]))
+        if ok and not depot.lands_in_light(v, spec, w[1], w[2]):
+            ok, why = False, "it would not land with enough daylight ahead"
         if not ok:                          # asked again here: a measurement may have come in since the ship was bought
             self.l.note(v.tick, self.name, "hold", f"{e['name']}: {why}")
             e["window"] = None

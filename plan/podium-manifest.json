@@ -1,0 +1,513 @@
+{
+  "cargo": {
+    "structural_parts": 3.0,
+    "silicon": 3.0,
+    "avionics": 4.5
+  },
+  "cases": [
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 500,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 500,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 500,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 500,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 500,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 500,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 1000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 1000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 1000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 1000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 1000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 1000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 2000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 2000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 2000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 2000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 2000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 2000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 3000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 3000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 3000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 3000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 3000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 3000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 4000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 4000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 4000,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 4000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 4000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 4000,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 4500,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 4500,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "low",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 4500,
+      "mined": 36.77,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 1,
+      "ticks": 4500,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 2,
+      "ticks": 4500,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    },
+    {
+      "grade": "medium",
+      "reserves": 500000,
+      "cadence": 4,
+      "ticks": 4500,
+      "mined": 36.84,
+      "sets": 0,
+      "first": null,
+      "delta": {
+        "zero": 0,
+        "bom": 0,
+        "import": 0
+      }
+    }
+  ]
+}

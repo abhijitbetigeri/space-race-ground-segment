@@ -71,13 +71,15 @@ class FakeWorld:
                                      {"id": "earth_cape_canaveral", "manufacturing_cost_mult": 1.0, "propellant_cost_mult": 1.0}]}
 
     def sun(self, node):
-        """Always lit; with `sunrise` set, dark until that tick and lit for 54 ticks from it."""
+        """Always lit; with `sunrise` set, dark until that tick, then 54 ticks of light and 28 of night in turn."""
         if node != "malapert_ridge":
             return {}
         if self.sunrise is None:
             return {"solar_flux": 1.0, "ticks_to_lighting_change": None}
-        lit = self.tick >= self.sunrise
-        return {"solar_flux": 0.5 if lit else 0.0, "ticks_to_lighting_change": self.sunrise + 54 * lit - self.tick}
+        if self.tick < self.sunrise:
+            return {"solar_flux": 0.0, "ticks_to_lighting_change": self.sunrise - self.tick}
+        phase = (self.tick - self.sunrise) % 82
+        return {"solar_flux": 0.5 * (phase < 54), "ticks_to_lighting_change": (54 if phase < 54 else 82) - phase}
 
     def own_score(self, company_id):
         return {"net_economic_value": round(self.cash)}

@@ -7,7 +7,8 @@ returned and pass it back. Losing it is safe: everything but the learned build c
 
 site    {"node": str, "dark_ticks": 28,                                     # the longest night there; unknown holds all building
          "grades": {"regolith": 0.91, "rare_earths": 0.02},      # surveyed; yields if measured
-         "switch_units": 20000, "keep": {"structural_parts": 0.0}}           # both optional
+         "switch_units": 20000, "keep": {"structural_parts": 0.0},           # all three optional
+         "night_units": 50}                                                   # most units per assembly, see NIGHT_UNITS
 view    {"tick": int, "in_contact": bool,
          "inventory": {commodity: tonnes},                                    # at site["node"]
          "assemblies": [{"assembly_id", "label", "unit_count", "health", "policy", "blueprint",
@@ -32,6 +33,8 @@ PREFIX = "mn-"
 TASKS = ("ore", "rare", "smelt", "refine", "parts", "avionics")
 CORE = ("ore", "smelt", "parts", "avionics", "refine", "rare")     # which missing job to fill first
 MAX_UNITS = 10_000       # per stationary assembly (doc); a refusal that names a lower number wins (500 was seen for a spacecraft)
+NIGHT_UNITS = 50          # until an assembly of many units has been seen through a night: if the heat loss grows with the units,
+                          # the largest heater command (150 kW, doc) keeps 60 units of our leakiest design warm, and no more
 MAX_ACTIONS = 200
 LABEL = re.compile(r"^mn-(ore|rare|smelt|refine|parts|avionics|bank)-([sf])-(\d+)$")
 CAP_TEXT = re.compile(r">\s*(\d+)\s*builds/tick")
@@ -41,6 +44,13 @@ MAX_OPEN = 8              # new assemblies of one kind per look
 _IDLE_KW = {"frame": 2.0, "radiator": 1.5}          # drawn day and night; the other modules draw only at work
 _BOM = {"frame": (2.6, 0.25), "extractor": (2.0, 0.25), "processor": (2.4, 0.4), "fabricator": (2.6, 0.7),
         "solar_array": (0.7, 0.12), "radiator": (0.9, 0.08), "battery_bank": (1.4, 0.18)}
+_MASS = {"frame": 4.0, "extractor": 2.5, "processor": 3.2, "fabricator": 3.5, "solar_array": 0.85, "radiator": 1.0, "battery_bank": 2.0}
+
+
+def dark_kwh(idle_kw, mass):
+    """What a battery loses in one dark tick, at worst: the idle draw of the catalogue and, on top of it, a heater that carries
+    the whole leak of the insulation from 250 K to a night of 95 K. A battery gives back 96% of what it is drained of."""
+    return math.ceil(8.64 * (idle_kw + (0.011 + 0.00075 * mass) * (250.0 - 95.0)) / 0.92 ** 0.5)
 
 
 def _bp(**count):
@@ -51,7 +61,8 @@ def _bp(**count):
             "size": count.get("extractor", 0) + count.get("processor", 0) + count.get("fabricator", 0),
             "fabs": count.get("fabricator", 0),
             "battery_kwh": int(850 * count.get("battery_bank", 0)),
-            "idle_kwh": math.ceil(8.64 * sum(_IDLE_KW.get(k, 0.0) * n for k, n in parts))}
+            "mass_t": round(sum(_MASS[k] * n for k, n in parts), 2),
+            "idle_kwh": dark_kwh(sum(_IDLE_KW.get(k, 0.0) * n for k, n in parts), sum(_MASS[k] * n for k, n in parts))}
 
 
 BLUEPRINTS = {                                                  # all on frame_static
@@ -70,6 +81,15 @@ BLUEPRINTS = {                                                  # all on frame_s
     "mn_miner_s_v2": _bp(extractor=4, solar_array=3, radiator=1, battery_bank=2),
     "mn_refinery_s_v2": _bp(processor=2, solar_array=4, radiator=1, battery_bank=2),
     "mn_factory_s_v2": _bp(fabricator=2, solar_array=2, radiator=1, battery_bank=2),
+    # The second set was sized for the idle draw alone. These also carry the heater, with the same five spare ticks.
+    "mn_miner_v3": _bp(extractor=5, solar_array=3, radiator=1, battery_bank=3),
+    "mn_refinery_v3": _bp(processor=3, solar_array=4, radiator=1, battery_bank=3),
+    "mn_factory_v3": _bp(fabricator=4, solar_array=4, radiator=1, battery_bank=3),
+    "mn_bank_v3": _bp(solar_array=8, radiator=1, battery_bank=3),
+    "mn_miner_s_v3": _bp(extractor=4, solar_array=3, radiator=1, battery_bank=3),
+    "mn_refinery_s_v3": _bp(processor=2, solar_array=4, radiator=1, battery_bank=3),
+    "mn_factory_s_v3": _bp(fabricator=2, solar_array=2, radiator=1, battery_bank=3),
+    "mn_seed_v3": _bp(fabricator=1, solar_array=1, radiator=1, battery_bank=3),       # the lightest one that passes; comes by ship only
 }
 _KIND = {"ore": "miner", "rare": "miner", "smelt": "refinery", "refine": "refinery", "parts": "factory", "avionics": "factory"}
 _POLICY = {"ore": {"extract_target": "regolith"}, "rare": {"extract_target": "rare_earths"},
@@ -77,22 +97,23 @@ _POLICY = {"ore": {"extract_target": "regolith"}, "rare": {"extract_target": "ra
            "parts": {"recipe": "fabricate_parts"}, "avionics": {"recipe": "fabricate_avionics"}, "bank": {}}
 
 # One program per task: telemetry does not say which blueprint or label it runs on.
-_SRC = (Path(__file__).resolve().parent.parent / "flight_sw" / "miner_v1.py").read_text()
-PROGRAMS = {f"mine_{t}_v1": _SRC.replace('return "auto"', f'return "{t}"', 1) for t in TASKS + ("bank",)}
+_SRC = (Path(__file__).resolve().parent.parent / "flight_sw" / "miner_v2.py").read_text()
+PROGRAMS = {f"mine_{t}_v2": _SRC.replace('return "auto"', f'return "{t}"', 1) for t in TASKS + ("bank",)}
 
 # Six ships of 36 t. The first three work whether or not a landed hull can be scrapped for metals and parts.
-FACTORY_KIT = {"blueprint": "mn_factory_s_v2", "label": "mn-parts-s-1", "mass_t": 17.7}
-SHIPS = [{"kits": [FACTORY_KIT], "cargo": {"structural_parts": 13.2, "avionics": 5.1}},
-         {"kits": [], "cargo": {"structural_parts": 18.0, "avionics": 18.0}},
+FACTORY_KIT = {"blueprint": "mn_factory_s_v3", "label": "mn-parts-s-1", "mass_t": 19.7}
+SEED_KIT = {"blueprint": "mn_seed_v3", "label": "mn-parts-s-1", "mass_t": 15.35}
+SHIPS = [{"kits": [FACTORY_KIT], "cargo": {"structural_parts": 11.2, "avionics": 5.1}},
+         {"kits": [], "cargo": {"structural_parts": 22.5, "avionics": 13.5}},
          {"kits": [], "cargo": {"avionics": 36.0}}] + [{"kits": [], "cargo": {"structural_parts": 18.0, "avionics": 18.0}}] * 3
 
 
 def blueprint_for(task, size="f"):
-    return "mn_bank_v2" if task == "bank" else f"mn_{_KIND[task]}{'_s' if size == 's' else ''}_v2"
+    return "mn_bank_v3" if task == "bank" else f"mn_{_KIND[task]}{'_s' if size == 's' else ''}_v3"
 
 
 def program_for(task):
-    return f"mine_{task}_v1"
+    return f"mine_{task}_v2"
 
 
 def setup_actions(blueprint_names, program_names):
@@ -217,9 +238,11 @@ def plan(site, view, memory=None):
         live.append({"a": a, "id": _aid(a), "task": role[0], "bp": bp, "units": int(a.get("unit_count") or 1), "health": health})
     kits = [k for k in view.get("kits") or () if _role(k.get("label"))]
     names |= {k["label"] for k in kits}
+    recent = {n: t for n, t in (mem.get("opened") or {}).items() if abs(tick - t) < 20}     # given out already, though an old view may not show it
+    names |= set(recent)
 
     batches = []
-    first = _wake(view, live, kits)
+    first = _wake(view, live, kits, names)
     if first:
         batches.append((first[:MAX_ACTIONS], f"Start {len(kits) if daylight(view) else 0} landed kits and set up {len(first)} controls"))
     fix = _repairs(live, stock)
@@ -229,13 +252,15 @@ def plan(site, view, memory=None):
     if not fabs and not any(_role(k["label"])[0] in ("parts", "avionics") for k in kits):
         mem["alarms"].append("no fabricator at the site: send a factory kit")
     mem["trim"] = _trim(site, live, stock, mem, tick)
-    grow, why = _grow(site, live, stock, names, build_cap(fabs, mem["cap_seen"]), mem["trim"], mem["unit_cap"])
+    grow, why = _grow(site, live, stock, names, build_cap(fabs, mem["cap_seen"]), mem["trim"], min(mem["unit_cap"], site.get("night_units", NIGHT_UNITS)))
     weak = sorted({b for t in TASKS + ("bank",) for z in "sf" for b in [blueprint_for(t, z)] if not night_ok(b, site.get("dark_ticks"))})
     if weak:
         mem["alarms"].append(f"nothing is built: {', '.join(weak)} would not outlast a night of {site.get('dark_ticks')} ticks")
     if grow and not weak and daylight(view, "build"):          # what is built at dusk or at night has no charge, and one freezing tick costs 30% health
         batches.append((grow, why))
         mem["asked_fabs"] = fabs
+        recent.update({a["label"]: tick for a in grow if a["kind"] == "build_assembly"})
+    mem["opened"] = recent
     if batches:
         mem["sent_tick"] = tick
     return batches, mem
@@ -269,11 +294,22 @@ def night_ok(blueprint, dark_ticks):
     return dark_ticks is not None and _ask("night", battery_kwh=b["battery_kwh"], idle_kwh=b["idle_kwh"], dark_ticks=dark_ticks)
 
 
-def _wake(view, live, kits):
-    acts = []
+def _free(task, size, names):
+    """The next label nobody at the site carries, not even a wreck: orders find an assembly by its label."""
+    n = 1
+    while f"{PREFIX}{task}-{size}-{n}" in names:
+        n += 1
+    names.add(f"{PREFIX}{task}-{size}-{n}")
+    return f"{PREFIX}{task}-{size}-{n}"
+
+
+def _wake(view, live, kits, names):
+    acts, taken = [], {a.get("label") for a in view.get("assemblies") or ()}
     for k in kits if daylight(view) else ():
-        acts.append({"kind": "deploy_kit", "kit_id": k.get("kit_id") or k.get("id") or k["label"], "label": k["label"]})
-        acts += _start(k["label"], _role(k["label"])[0])
+        label = _free(*_role(k["label"])[:2], names) if k["label"] in taken else k["label"]
+        taken.add(label)
+        acts.append({"kind": "deploy_kit", "kit_id": k.get("kit_id") or k.get("id") or k["label"], "label": label})
+        acts += _start(label, _role(label)[0])
     ids = view.get("programs") or {}
     for x in live:
         want = program_for(x["task"])
@@ -346,9 +382,9 @@ def _grow(site, live, stock, names, cap, trim, unit_cap=MAX_UNITS):
             stock[c] = stock[c] - q * k
 
     if units >= site.get("switch_units", 20_000):
-        k = min(room("mn_bank_v2"), cap)
+        k = min(room("mn_bank_v3"), cap)
         if k > 0:
-            buy("bank", "mn_bank_v2", k)
+            buy("bank", "mn_bank_v3", k)
     else:
         grades = site.get("grades") or {"regolith": 0.9, "rare_earths": 0.02}
         real = {"regolith": grades.get("regolith", 0.0) * trim["ore"], "rare_earths": grades.get("rare_earths", 0.0) * trim["rare"]}
@@ -398,11 +434,7 @@ def _grow(site, live, stock, names, cap, trim, unit_cap=MAX_UNITS):
                 acts.append({"kind": "expand_facility", "assembly_id": x["id"], "add_units": add, "use_local_fabrication": True})
                 k -= add
         for _ in range(min(MAX_OPEN, math.ceil(k / unit_cap))):  # then open new assemblies; they expand on a later look
-            n = 1
-            while f"{PREFIX}{task}-{size}-{n}" in names:
-                n += 1
-            label = f"{PREFIX}{task}-{size}-{n}"
-            names.add(label)
+            label = _free(task, size, names)
             acts.append({"kind": "build_assembly", "blueprint_id": bp, "node_id": site["node"], "use_local_fabrication": True, "label": label})
             acts += _start(label, task)
     return acts, "Grow the mine from its own stock: " + ", ".join(said)

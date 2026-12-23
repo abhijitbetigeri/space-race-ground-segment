@@ -2,6 +2,7 @@
     .venv/bin/python -m pytest tests/test_mine.py -q
 """
 import math
+import random
 import sys
 import unittest
 from pathlib import Path
@@ -201,7 +202,7 @@ class Physics(unittest.TestCase):
 
 
 class Program(unittest.TestCase):
-    SRC = (ROOT / "flight_sw" / "miner_v1.py").read_text()
+    SRC = (ROOT / "flight_sw" / "miner_v2.py").read_text()
     ROLES = ("ore", "rare", "smelt", "refine", "thorium", "parts", "avionics", "throw", "bank", "auto")
 
     def test_lints_without_warnings(self):
@@ -227,23 +228,21 @@ class Program(unittest.TestCase):
         self.assertNotIn("evade_conjunction", M.program("ore")({"collision_risk_pct": 9.0, "orbital_debris_t": 0.0}, {}))
 
     def test_operation_budget(self):
-        """Python bytecodes are a generous over-count of VM operations: stay under 2,400 a tick."""
-        step = M.program("auto")
-        t = {"solar_gen_kw": 400.0, "full_duty_draw_kw": 380.0, "base_draw_kw": 4.0, "storage_cap_t": 100.0, "heat_gen_kw": 300.0,
-             "heat_reject_kw": 290.0, "bus_temp_k": 339.0, "inv_regolith": 20.0, "inv_metals": 30.0, "inv_silicon": 20.0, "inv_lox": 3.0}
-        count = [0]
-
-        def trace(frame, event, arg):
-            frame.f_trace_opcodes = True
-            count[0] += event == "opcode"
-            return trace
-
-        sys.settrace(trace)
-        try:
-            step(t, {})
-        finally:
-            sys.settrace(None)
-        self.assertLess(count[0], 2400)
+        """No tick costs more than the longest one the stand has run: out of operations, the computer holds full power."""
+        rng = random.Random(1)
+        stocks = ("regolith", "rare_earths", "metals", "silicon", "lox", "refined_rare", "structural_parts", "avionics")
+        for role in self.ROLES[:-1]:                             # "auto" is a few operations longer and is not uploaded
+            count = [0]
+            step = M.load(self.SRC.replace('return "auto"', f'return "{role}"', 1), role, count)["step_site"]
+            for _ in range(200):
+                t = {"solar_gen_kw": 400.0, "full_duty_draw_kw": 380.0, "battery_kwh": 800.0, "battery_cap_kwh": 850.0, "storage_cap_t": 62.0,
+                     "heat_gen_kw": 300.0, "heat_reject_kw": 290.0, "bus_temp_k": rng.choice((240.0, 290.0, 339.0)), "health": 0.5,
+                     "auger_glaze_mm": 1.0, "solar_dust_coat": 0.1, "stack_fouling": 0.1, "edac_seu_count": 1, "loop_a_kpa": 140.0,
+                     "loop_b_kpa": 140.0, "orbital_debris_t": 1.0, "collision_risk_pct": 2.0}
+                t.update({"inv_" + c: rng.choice((0.0, 0.01, 0.5, 3.0, 9.0, 20.0)) for c in stocks})
+                count[0] = 0
+                step(t, {"r": rng.choice((None, "fabricate_parts", "smelt_regolith")), "n": rng.choice((0, 99)), "u": 1.0, "h": 1.0, "t": 250.0})
+                self.assertLessEqual(count[0], M.MOST_OPS, role)
 
 
 if __name__ == "__main__":

@@ -1,11 +1,11 @@
 {
   "starter": {
-    "structural_parts": 27.5,
-    "avionics": 3.66
+    "structural_parts": 33.1,
+    "avionics": 4.38
   },
   "copy": {
-    "structural_parts": 39.0,
-    "avionics": 5.81
+    "structural_parts": 47.4,
+    "avionics": 6.89
   },
   "cargo": {
     "avionics": 5.1,
@@ -13,7 +13,7 @@
     "structural_parts": 6.0
   },
   "missing": {
-    "structural_parts": 21.5,
+    "structural_parts": 27.1,
     "avionics": 0
   },
   "cases": [
@@ -65,12 +65,12 @@
       "phase": 0,
       "salvage": true,
       "ticks": 410,
-      "copies": 8,
-      "first": 128,
+      "copies": 2,
+      "first": 209,
       "delta_usd": {
-        "zero": 88238.22,
-        "bom": 2756750.22,
-        "import": 4224238.22
+        "zero": 21559.72,
+        "bom": 597374.92,
+        "import": 915839.72
       }
     },
     {
@@ -79,12 +79,12 @@
       "phase": 54,
       "salvage": true,
       "ticks": 410,
-      "copies": 9,
-      "first": 141,
+      "copies": 0,
+      "first": null,
       "delta_usd": {
-        "zero": 142343.14,
-        "bom": 3144419.14,
-        "import": 4795343.14
+        "zero": 0.0,
+        "bom": 0.0,
+        "import": 0.0
       }
     },
     {
@@ -93,12 +93,12 @@
       "phase": 0,
       "salvage": true,
       "ticks": 410,
-      "copies": 49,
-      "first": 91,
+      "copies": 11,
+      "first": 110,
       "delta_usd": {
-        "zero": 1111415.77,
-        "bom": 17574719.77,
-        "import": 26629215.77
+        "zero": 208362.33,
+        "bom": 3375345.93,
+        "import": 5126902.33
       }
     },
     {
@@ -107,12 +107,12 @@
       "phase": 54,
       "salvage": true,
       "ticks": 410,
-      "copies": 41,
-      "first": 72,
+      "copies": 0,
+      "first": null,
       "delta_usd": {
-        "zero": 1469366.89,
-        "bom": 15369164.89,
-        "import": 23023866.89
+        "zero": 0.0,
+        "bom": 0.0,
+        "import": 0.0
       }
     },
     {
@@ -149,12 +149,12 @@
       "phase": 0,
       "salvage": true,
       "ticks": 410,
-      "copies": 8,
-      "first": 123,
+      "copies": 2,
+      "first": 202,
       "delta_usd": {
-        "zero": 113710.04,
-        "bom": 2782222.04,
-        "import": 4249710.04
+        "zero": 21380.98,
+        "bom": 597196.18,
+        "import": 915660.98
       }
     },
     {
@@ -163,12 +163,12 @@
       "phase": 54,
       "salvage": true,
       "ticks": 410,
-      "copies": 9,
-      "first": 137,
+      "copies": 0,
+      "first": null,
       "delta_usd": {
-        "zero": 154619.62,
-        "bom": 3156695.62,
-        "import": 4807619.62
+        "zero": 0.0,
+        "bom": 0.0,
+        "import": 0.0
       }
     },
     {
@@ -177,12 +177,12 @@
       "phase": 0,
       "salvage": true,
       "ticks": 410,
-      "copies": 52,
-      "first": 51,
+      "copies": 20,
+      "first": 104,
       "delta_usd": {
-        "zero": 1213083.02,
-        "bom": 18677079.02,
-        "import": 28281883.02
+        "zero": 118564.85,
+        "bom": 5876716.85,
+        "import": 9061364.85
       }
     },
     {
@@ -191,12 +191,12 @@
       "phase": 54,
       "salvage": true,
       "ticks": 410,
-      "copies": 50,
-      "first": 67,
+      "copies": 0,
+      "first": null,
       "delta_usd": {
-        "zero": 1786545.04,
-        "bom": 18688419.04,
-        "import": 27994045.04
+        "zero": 0.0,
+        "bom": 0.0,
+        "import": 0.0
       }
     }
   ]

@@ -78,11 +78,63 @@
       },
       "max_dv_km_s": 4.15,
       "give_up_ticks": 250
+    },
+    {
+      "name": "moon-mine-4",
+      "evidence": "lunar-mine",
+      "kits": [
+        "mn_seed_v3"
+      ],
+      "labels": {
+        "mn_seed_v3": "mn-parts-s-2"
+      },
+      "from": "leo_freeflyer",
+      "dest": "malapert_ridge",
+      "orbit": "llo_depot",
+      "land": true,
+      "body": "moon",
+      "cargo": {
+        "structural_parts": 3.0,
+        "avionics": 5.0,
+        "silicon": 3.0
+      },
+      "keep": {
+        "avionics": 5.0,
+        "silicon": 1.0
+      },
+      "cap_usd": 4000000,
+      "max_tankers": 5,
+      "mine": {
+        "grades": null,
+        "dark_ticks": 28,
+        "arrival_light_ticks": 40
+      },
+      "max_dv_km_s": 4.6,
+      "give_up_ticks": 250
     }
   ],
-  "experiment": null,
+  "experiment": {
+    "name": "seed-in-orbit",
+    "node": "leo_freeflyer",
+    "blueprint": "mn_seed_v3",
+    "label": "sd-1",
+    "program": "site_fdir_v4",
+    "expand": 0,
+    "keep_avionics_t": 20.0
+  },
   "company_id": "co-39291",
-  "probe": null,
+  "probe": {
+    "name": "fabricator-rate",
+    "after": "seed-in-orbit",
+    "node": "leo_freeflyer",
+    "min_avionics_t": 20.0,
+    "steps": [
+      {
+        "kind": "solar_bank_v1",
+        "units": 20
+      }
+    ]
+  },
   "approved_missions": {
     "moon-mine-3": {
       "ships": 1,

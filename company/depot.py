@@ -8,6 +8,8 @@ The server refuses a load that leaves the tanks far from 85.7% oxygen, so the tw
 import math
 from dataclasses import replace
 
+from rules import bridge
+
 from . import astro, designs as D, fuel
 
 MIN_LOAD = 0.2              # tonnes: not worth an order below this
@@ -52,12 +54,15 @@ def tanker(short, wait, lack=None, have=None, last=True):
     """The next tanker's cargo: dry goods the ship still lacks, then the two propellants in the split that leaves
     ship and depot together in the right mix, so that all of it can be loaded on arrival."""
     lack, have = lack or {}, have or {"lox": 0.0, "lh2": 0.0}
+    if lack and not short:                                      # full tanks, but the goods never came: a flight for them alone
+        return {c: q for c, q in ((c, fuel.floor_kg(q)) for c, q in lack.items()) if q} if sum(lack.values()) <= fuel.TANKER_LOAD else {}
     n = trips(short, lack)
+    final = last or n == 1 or sum(short.values()) + sum(lack.values()) <= fuel.TANKER_LOAD       # no other may be needed after it
     early = LAST if last or n == 1 else EARLY
     if not short or not fuel.MIN_LEAD <= wait <= fuel.MIN_LEAD + n * fuel.TANKER_LEAD + early:
         return {}
     room, cargo = fuel.TANKER_LOAD, {}
-    for c, q in lack.items() if last or n == 1 else ():       # late, because the yard at the depot eats silicon
+    for c, q in lack.items() if final else ():       # late, because the yard at the depot eats silicon
         q = fuel.floor_kg(min(room, q))
         if q:
             cargo[c], room = q, room - q
@@ -119,6 +124,34 @@ def yard_waits(v, ledger, node):
     return any("silicon" in (spec.get("cargo") or {}) and v.tick - e["since"] < PAUSE for e, spec in waiting(v, ledger, node))
 
 
+CYCLE = 82                  # ticks from one sunrise to the next on the Moon
+SLIP = 5                    # ticks the forecast of the light, or the arrival, may be off
+
+
+def light_at(node, ahead, dark, cycle=CYCLE):
+    """(state, ticks left) of the sunlight at a site so many ticks from now, from what it publishes today."""
+    flux, change = node.get("solar_flux"), node.get("ticks_to_lighting_change")
+    if flux is None:
+        return "unknown", 0
+    if change is None:
+        return ("always", 0) if flux > 0 else ("dark", 0)
+    if not dark or not 0 < dark < cycle:
+        return "unknown", 0
+    day = cycle - dark
+    phase = ((day if flux > 0 else cycle) - change + ahead) % cycle            # 0 at sunrise
+    return ("lit", int(day - phase)) if phase < day else ("dark", 0)
+
+
+def lands_in_light(v, spec, tick, tof):
+    """Would a ship that leaves at `tick` come down in daylight, with enough of it left to start the mine?"""
+    need = (spec.get("mine") or {}).get("arrival_light_ticks")
+    if not need:
+        return True
+    ahead = tick + math.ceil(tof / astro.TICK_H - 1e-9) - v.tick
+    state, left = light_at(v.nodes.get(spec["dest"]) or {}, ahead - SLIP, spec["mine"].get("dark_ticks"))
+    return bridge.light_decision(state=state, ticks_left=left, need_ticks=need + SLIP)["allow"]
+
+
 def window_near(v, spec, tofs):
     """A cheap enough departure at the right distance, or None."""
     cat = {"nodes": list(v.nodes.values())}
@@ -128,6 +161,6 @@ def window_near(v, spec, tofs):
                 dv = astro.transfer(cat, spec["from"], spec.get("orbit", spec["dest"]), tick, float(tof)).dv_total
             except (astro.LambertError, ValueError, ZeroDivisionError):
                 continue
-            if dv <= spec["max_dv_km_s"]:
+            if dv <= spec["max_dv_km_s"] and lands_in_light(v, spec, tick, tof):
                 return round(dv, 3), tick, tof
     return None

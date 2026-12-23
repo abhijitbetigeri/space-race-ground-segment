@@ -238,7 +238,7 @@ class Transfers(unittest.TestCase):
         p = A.transfer(CAT, "geo_ring", "belt_psyche", CAT["tick"], 15000)
         self.assertTrue(0 < p.v_inf_arr - p.dv_arr < 0.13)            # Psyche: 0.11 km/s orbit
         m = A.transfer(CAT, "leo_freeflyer", "llo_depot", CAT["tick"], 100)
-        self.assertEqual(m.dv_arr, A.oberth(m.v_inf_arr, A.MU["moon"], 1837.4))
+        self.assertAlmostEqual(m.dv_total, 4.5674 * (1 + 0.65 * (119.636 / 100 - 1)), places=3)
         # Lunar orbit to deep space climbs out of the Moon, then out of the Earth.
         d = A.transfer(CAT, "llo_depot", "nea_eros", CAT["tick"], 9000)
         self.assertAlmostEqual(d.dv_dep, A.oberth(A.oberth(d.v_inf_dep, EARTH, 384400.0),
@@ -249,11 +249,10 @@ class Transfers(unittest.TestCase):
         self.assertEqual(A.transfer(CAT, "leo_equatorial", "geo_ring", 5958, 5.27).arrive_tick, 5959)
 
     def test_known_server_charge(self):
-        """The server charged 3867 m/s at T5874, T5935 and T5958. The documented phased
-        arc differs widely between them, so the server does not phase this hop."""
-        phased = [A.transfer(CAT, "leo_equatorial", "geo_ring", t, 5.27).dv_total for t in (5874, 5935, 5958)]
-        self.assertGreater(max(phased) - min(phased), 5)
-        self.assertAlmostEqual(A.unphased_estimate(CAT, "leo_equatorial", "geo_ring"), 3.867, delta=0.001)
+        """The server charged 3867 m/s at T5874, T5935 and T5958, at three unrelated phases."""
+        for t in (5874, 5935, 5958):
+            self.assertAlmostEqual(A.transfer(CAT, "leo_equatorial", "geo_ring", t, 5.27).dv_total, 3.867, delta=0.0006)
+        self.assertAlmostEqual(A.unphased_estimate(CAT, "leo_equatorial", "geo_ring"), 3.857, delta=0.001)
 
     def test_all_orbital_pairs_solve(self):
         rng = random.Random(7)
@@ -261,7 +260,7 @@ class Transfers(unittest.TestCase):
         for _ in range(400):
             a, b = rng.sample(ids, 2)
             x = A.transfer(CAT, a, b, rng.randrange(100000, 130000), 10 ** rng.uniform(1, 4.5))
-            self.assertTrue(math.isfinite(x.dv_total) and x.dv_dep > 0 and x.dv_arr > 0, (a, b))
+            self.assertTrue(math.isfinite(x.dv_total) and x.dv_total > 0 and min(x.dv_dep, x.dv_arr) >= 0, (a, b))
 
     def test_bad_input(self):
         for args in (("geo_ring", "geo_ring", 0, 10), ("geo_ring", "nea_eros", 0, 0.5),

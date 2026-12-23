@@ -1,0 +1,1010 @@
+{
+  "tick": 136003,
+  "end": 141120,
+  "first": 136300,
+  "approved_usd": 0,
+  "decision": "hold",
+  "trials": [
+    {
+      "speed": 8,
+      "strategy": "original",
+      "stress": false,
+      "shared": false,
+      "cost": 28841668,
+      "materials": 3943545298,
+      "zero": 7329423,
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 5351,
+          "stop": "deposit exhausted",
+          "tick": 139537,
+          "spare_payload_t": 2.813,
+          "mined_t": 500000.0,
+          "materials": 557497824
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 5351,
+          "stop": "deposit exhausted",
+          "tick": 139570,
+          "spare_payload_t": 2.018,
+          "mined_t": 500000.0,
+          "materials": 557497824
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 10000,
+          "stop": "unit cap",
+          "tick": 139947,
+          "spare_payload_t": 0.188,
+          "mined_t": 429124.076,
+          "materials": 754208435
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "limit": 10000,
+          "units": 10000,
+          "stop": "unit cap",
+          "tick": 140681,
+          "spare_payload_t": 1.503,
+          "mined_t": 479913.962,
+          "materials": 846114939
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 5351,
+          "stop": "deposit exhausted",
+          "tick": 140704,
+          "spare_payload_t": 2.373,
+          "mined_t": 500000.0,
+          "materials": 557497824
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 8776,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.157,
+          "mined_t": 429124.076,
+          "materials": 670728452
+        }
+      ]
+    },
+    {
+      "speed": 8,
+      "strategy": "sized",
+      "stress": false,
+      "shared": false,
+      "cost": 28841668,
+      "materials": 4925623185,
+      "zero": -18534872,
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "limit": 8598,
+          "units": 8598,
+          "stop": "planned batch limit",
+          "tick": 139950,
+          "spare_payload_t": 2.813,
+          "mined_t": 499960.158,
+          "materials": 884857120
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "limit": 8598,
+          "units": 8598,
+          "stop": "planned batch limit",
+          "tick": 139983,
+          "spare_payload_t": 2.018,
+          "mined_t": 499960.158,
+          "materials": 884857120
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 10000,
+          "stop": "unit cap",
+          "tick": 139947,
+          "spare_payload_t": 0.188,
+          "mined_t": 429124.076,
+          "materials": 754208435
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "limit": 10000,
+          "units": 10000,
+          "stop": "unit cap",
+          "tick": 140681,
+          "spare_payload_t": 1.503,
+          "mined_t": 479913.962,
+          "materials": 846114939
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "limit": 8598,
+          "units": 8598,
+          "stop": "planned batch limit",
+          "tick": 141117,
+          "spare_payload_t": 2.373,
+          "mined_t": 499960.158,
+          "materials": 884857120
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 8776,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.157,
+          "mined_t": 429124.076,
+          "materials": 670728452
+        }
+      ]
+    },
+    {
+      "speed": 8,
+      "strategy": "buffer",
+      "stress": false,
+      "shared": false,
+      "cost": 28841668,
+      "materials": 4783377918,
+      "zero": -18534872,
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "limit": 8168,
+          "units": 8168,
+          "stop": "planned batch limit",
+          "tick": 139883,
+          "spare_payload_t": 2.813,
+          "mined_t": 474953.427,
+          "materials": 840363214
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "limit": 8168,
+          "units": 8168,
+          "stop": "planned batch limit",
+          "tick": 139916,
+          "spare_payload_t": 2.018,
+          "mined_t": 474953.427,
+          "materials": 840363214
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 10000,
+          "stop": "unit cap",
+          "tick": 139947,
+          "spare_payload_t": 0.188,
+          "mined_t": 429124.076,
+          "materials": 754208435
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "limit": 9897,
+          "units": 9897,
+          "stop": "planned batch limit",
+          "tick": 140666,
+          "spare_payload_t": 1.503,
+          "mined_t": 474970.354,
+          "materials": 837351390
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "limit": 8168,
+          "units": 8168,
+          "stop": "planned batch limit",
+          "tick": 141050,
+          "spare_payload_t": 2.373,
+          "mined_t": 474953.427,
+          "materials": 840363214
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 8776,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.157,
+          "mined_t": 429124.076,
+          "materials": 670728452
+        }
+      ]
+    },
+    {
+      "speed": 8,
+      "strategy": "compact",
+      "stress": false,
+      "shared": false,
+      "cost": 28457668,
+      "materials": 4809396643,
+      "zero": -18293072,
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 4,
+          "limit": 10000,
+          "units": 10000,
+          "stop": "unit cap",
+          "tick": 139853,
+          "spare_payload_t": 6.213,
+          "mined_t": 479913.962,
+          "materials": 846114939
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 4,
+          "limit": 10000,
+          "units": 10000,
+          "stop": "unit cap",
+          "tick": 139886,
+          "spare_payload_t": 5.418,
+          "mined_t": 479913.962,
+          "materials": 846114939
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 10000,
+          "stop": "unit cap",
+          "tick": 139947,
+          "spare_payload_t": 0.188,
+          "mined_t": 429124.076,
+          "materials": 754208435
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "limit": 10000,
+          "units": 10000,
+          "stop": "unit cap",
+          "tick": 140681,
+          "spare_payload_t": 1.503,
+          "mined_t": 479913.962,
+          "materials": 846114939
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 4,
+          "limit": 10000,
+          "units": 10000,
+          "stop": "unit cap",
+          "tick": 141020,
+          "spare_payload_t": 5.773,
+          "mined_t": 479913.962,
+          "materials": 846114939
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 8776,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.157,
+          "mined_t": 429124.076,
+          "materials": 670728452
+        }
+      ]
+    },
+    {
+      "speed": 1,
+      "strategy": "original",
+      "stress": false,
+      "shared": false,
+      "cost": 28841668,
+      "materials": 1136129989,
+      "zero": 142917,
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 2495,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.813,
+          "mined_t": 170685.479,
+          "materials": 257975051
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 2462,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.018,
+          "mined_t": 170685.479,
+          "materials": 254906190
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 2583,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.188,
+          "mined_t": 175743.884,
+          "materials": 202978691
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "limit": 10000,
+          "units": 2008,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 1.503,
+          "mined_t": 97720.255,
+          "materials": 166381467
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 1467,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.373,
+          "mined_t": 93629.854,
+          "materials": 148491489
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 1383,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.157,
+          "mined_t": 87850.483,
+          "materials": 105397101
+        }
+      ]
+    },
+    {
+      "speed": 1,
+      "strategy": "sized",
+      "stress": false,
+      "shared": false,
+      "cost": 28841668,
+      "materials": 1136129989,
+      "zero": 142917,
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "limit": 8598,
+          "units": 2495,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.813,
+          "mined_t": 170685.479,
+          "materials": 257975051
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "limit": 8598,
+          "units": 2462,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.018,
+          "mined_t": 170685.479,
+          "materials": 254906190
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 2583,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.188,
+          "mined_t": 175743.884,
+          "materials": 202978691
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "limit": 10000,
+          "units": 2008,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 1.503,
+          "mined_t": 97720.255,
+          "materials": 166381467
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "limit": 8598,
+          "units": 1467,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.373,
+          "mined_t": 93629.854,
+          "materials": 148491489
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 1383,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.157,
+          "mined_t": 87850.483,
+          "materials": 105397101
+        }
+      ]
+    },
+    {
+      "speed": 4,
+      "strategy": "original",
+      "stress": false,
+      "shared": false,
+      "cost": 28841668,
+      "materials": 3300437447,
+      "zero": 36726137,
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 5351,
+          "stop": "deposit exhausted",
+          "tick": 140204,
+          "spare_payload_t": 2.813,
+          "mined_t": 500000.0,
+          "materials": 557497824
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 5351,
+          "stop": "deposit exhausted",
+          "tick": 140237,
+          "spare_payload_t": 2.018,
+          "mined_t": 500000.0,
+          "materials": 557497824
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 9696,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.188,
+          "mined_t": 429124.076,
+          "materials": 733474844
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "limit": 10000,
+          "units": 6911,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 1.503,
+          "mined_t": 389729.11,
+          "materials": 593718912
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 4736,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.373,
+          "mined_t": 311130.26,
+          "materials": 491683975
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 4520,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.157,
+          "mined_t": 351530.684,
+          "materials": 366564068
+        }
+      ]
+    },
+    {
+      "speed": 4,
+      "strategy": "sized",
+      "stress": false,
+      "shared": false,
+      "cost": 28841668,
+      "materials": 3955156039,
+      "zero": 19483273,
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "limit": 8598,
+          "units": 8598,
+          "stop": "planned batch limit",
+          "tick": 141023,
+          "spare_payload_t": 2.813,
+          "mined_t": 499960.158,
+          "materials": 884857120
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "limit": 8598,
+          "units": 8598,
+          "stop": "planned batch limit",
+          "tick": 141056,
+          "spare_payload_t": 2.018,
+          "mined_t": 499960.158,
+          "materials": 884857120
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 9696,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.188,
+          "mined_t": 429124.076,
+          "materials": 733474844
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "limit": 10000,
+          "units": 6911,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 1.503,
+          "mined_t": 389729.11,
+          "materials": 593718912
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "limit": 8598,
+          "units": 4736,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.373,
+          "mined_t": 311130.26,
+          "materials": 491683975
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 4520,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.157,
+          "mined_t": 351530.684,
+          "materials": 366564068
+        }
+      ]
+    },
+    {
+      "speed": 8,
+      "strategy": "original",
+      "stress": true,
+      "shared": false,
+      "cost": 28841668,
+      "materials": -9009276,
+      "zero": -27706538,
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 44,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.813,
+          "mined_t": 2542.09,
+          "materials": -247271
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 44,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.018,
+          "mined_t": 2535.551,
+          "materials": -249468
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 64,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.188,
+          "mined_t": 2836.934,
+          "materials": 235977
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "limit": 10000,
+          "units": 32,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 1.503,
+          "mined_t": 1554.237,
+          "materials": -1970110
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 13,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.373,
+          "mined_t": 1021.959,
+          "materials": -3448763
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 16,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.157,
+          "mined_t": 1330.418,
+          "materials": -3329641
+        }
+      ]
+    },
+    {
+      "speed": 8,
+      "strategy": "sized",
+      "stress": true,
+      "shared": false,
+      "cost": 28841668,
+      "materials": -9009276,
+      "zero": -27706538,
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "limit": 860,
+          "units": 44,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.813,
+          "mined_t": 2542.09,
+          "materials": -247271
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "limit": 860,
+          "units": 44,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.018,
+          "mined_t": 2535.551,
+          "materials": -249468
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "limit": 1166,
+          "units": 64,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.188,
+          "mined_t": 2836.934,
+          "materials": 235977
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "limit": 1042,
+          "units": 32,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 1.503,
+          "mined_t": 1554.237,
+          "materials": -1970110
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "limit": 860,
+          "units": 13,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.373,
+          "mined_t": 1021.959,
+          "materials": -3448763
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "limit": 1166,
+          "units": 16,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.157,
+          "mined_t": 1330.418,
+          "materials": -3329641
+        }
+      ]
+    },
+    {
+      "speed": 1,
+      "strategy": "original",
+      "stress": false,
+      "shared": true,
+      "cost": 28841668,
+      "materials": 198867153,
+      "zero": -22739697,
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 485,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.813,
+          "mined_t": 28682.551,
+          "materials": 45550843
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 483,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.018,
+          "mined_t": 28147.111,
+          "materials": 45184943
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 499,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.188,
+          "mined_t": 21930.433,
+          "materials": 33302150
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "limit": 10000,
+          "units": 382,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 1.503,
+          "mined_t": 24478.06,
+          "materials": 28898109
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 295,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.373,
+          "mined_t": 28147.111,
+          "materials": 27701733
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 278,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.157,
+          "mined_t": 21930.433,
+          "materials": 18229375
+        }
+      ]
+    },
+    {
+      "speed": 1,
+      "strategy": "sized",
+      "stress": false,
+      "shared": true,
+      "cost": 28841668,
+      "materials": 198867153,
+      "zero": -22739697,
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "limit": 8598,
+          "units": 485,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.813,
+          "mined_t": 28682.551,
+          "materials": 45550843
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "limit": 8598,
+          "units": 483,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.018,
+          "mined_t": 28147.111,
+          "materials": 45184943
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 499,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.188,
+          "mined_t": 21930.433,
+          "materials": 33302150
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "limit": 10000,
+          "units": 382,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 1.503,
+          "mined_t": 24478.06,
+          "materials": 28898109
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "limit": 8598,
+          "units": 295,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 2.373,
+          "mined_t": 28147.111,
+          "materials": 27701733
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 278,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.157,
+          "mined_t": 21930.433,
+          "materials": 18229375
+        }
+      ]
+    },
+    {
+      "speed": 8,
+      "strategy": "adaptive",
+      "stress": false,
+      "shared": false,
+      "cost": 28841668,
+      "materials": 4925623185,
+      "zero": -18534872,
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 8598,
+          "stop": "insufficient reserves for one copy",
+          "tick": 139950,
+          "spare_payload_t": 2.813,
+          "mined_t": 499960.158,
+          "materials": 884857120
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 8598,
+          "stop": "insufficient reserves for one copy",
+          "tick": 139983,
+          "spare_payload_t": 2.018,
+          "mined_t": 499960.158,
+          "materials": 884857120
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 10000,
+          "stop": "unit cap",
+          "tick": 139947,
+          "spare_payload_t": 0.188,
+          "mined_t": 429124.076,
+          "materials": 754208435
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "limit": 10000,
+          "units": 10000,
+          "stop": "unit cap",
+          "tick": 140681,
+          "spare_payload_t": 1.503,
+          "mined_t": 479913.962,
+          "materials": 846114939
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "limit": 10000,
+          "units": 8598,
+          "stop": "insufficient reserves for one copy",
+          "tick": 141117,
+          "spare_payload_t": 2.373,
+          "mined_t": 499960.158,
+          "materials": 884857120
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "limit": 10000,
+          "units": 8776,
+          "stop": "horizon",
+          "tick": 141120,
+          "spare_payload_t": 0.157,
+          "mined_t": 429124.076,
+          "materials": 670728452
+        }
+      ]
+    }
+  ]
+}

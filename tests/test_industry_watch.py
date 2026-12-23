@@ -79,8 +79,12 @@ def test_search_rejects_unobserved_stock():
     flight = dict(window=[4.064647437859439,121821,132], fuel_state="supply",
                   fuel_tick=121676,short=dict(lox=14.624,lh2=42.191))
     cat = watch.read(watch.ROOT/"tests/fixtures/nodes.json")
+    # Its deficits were priced by the old rules and imply more oxygen than the flight needs now: no stock may be inferred.
+    assert watch.alternatives(cat,spec,flight,121694) is None
+    # The same stock, 183.866 t oxygen and 4.040 t hydrogen, against today's price of the flight.
+    flight.update(window=[4.5673969601688995,121821,132],short=dict(lox=11.948,lh2=41.569))
     result = watch.alternatives(cat,spec,flight,121694)
-    assert result["best"]==121821 and result["covered"]==0
-    assert result["total"]==pytest.approx(55.1,abs=.005)
+    assert result["best"]==result["start"]==121697 and result["covered"]==0      # every departure costs the same, so the first loses least hydrogen
+    assert result["total"]==pytest.approx(40.969,abs=.005)
     del flight["short"]["lh2"]
     assert watch.alternatives(cat,spec,flight,121694) is None

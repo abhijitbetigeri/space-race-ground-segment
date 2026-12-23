@@ -722,18 +722,21 @@ class GrowthPlanner:
         """Fuel for an expedition that waits in low orbit with too little. At most MAX_TANKERS each: more means the plan is wrong."""
         for e in self.l.get("expeditions") or []:
             ship, short = v.asm(e["rocket"]), e.get("short")
-            if e.get("done") or not short or ship is None or ship.get("in_transit"):
+            if e.get("done") or short is None or ship is None or ship.get("in_transit"):
                 continue
             hub = next((h for h in v.cfg["hubs"] if h["node"] == ship.get("node_id")), None)
             if hub is None or not v.pad_ready(hub["port"]):
                 continue
             spec = next((s for s in v.cfg.get("expeditions") or [] if s["name"] == e["name"]), {})
+            lack = depot.lacking(spec, lambda c: v.stock(ship["node_id"], c))
+            if not short and not lack:
+                continue
             if depot.sent(self.l, e) >= spec.get("max_tankers", MAX_TANKERS):
                 self.l.note(v.tick, self.name, "stuck", f"{e['name']}: still short of fuel after {depot.sent(self.l, e)} tankers")
                 continue
             if not e.get("window") or e.get("fuel_tick") != v.tick:
                 continue
-            cargo = depot.tanker(short, e["window"][1] - v.tick, depot.lacking(spec, lambda c: v.stock(ship["node_id"], c)),
+            cargo = depot.tanker(short, e["window"][1] - v.tick, lack,
                                   {c: float(ship.get(f"fuel_{c}_t") or 0.0) + v.stock(ship["node_id"], c) for c in fuel.CAP},
                                   last=spec.get("max_tankers", MAX_TANKERS) - depot.sent(self.l, e) <= 1)
             if not cargo:
@@ -741,7 +744,7 @@ class GrowthPlanner:
             port = hub["port"]
             cost = rocket_cost(v, D.HEAVY, port) + D.fuel_cost(D.HEAVY, v.fuel_mult(port)) + sum(D.buy_cost(c, q, v.fuel_mult(port) if c in fuel.CAP else v.mfg(port)) for c, q in cargo.items())
             plan = self._flight(hub, D.HEAVY, [], cargo, cost, 1.0, "")
-            plan.update(tanker_for=e["id"], reason=f"Tanker for {e['name']}: {', '.join(f'{q:.1f} t {c}' for c, q in short.items())} missing at {hub['node']}; ${cost:,.0f}")
+            plan.update(tanker_for=e["id"], reason=f"Tanker for {e['name']}: {', '.join(f'{q:.1f} t {c}' for c, q in (short or lack).items())} missing at {hub['node']}; ${cost:,.0f}")
             return plan
         return None
 

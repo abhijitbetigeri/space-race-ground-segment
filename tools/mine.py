@@ -24,10 +24,15 @@ ASSUMPTIONS
   A4  Assemblies at one node share its inventory and storage (seen on our stations). Storage is
       32 t (outpost_base_storage_t) + the sum of cargo_capacity_t over all units.
   A5  Power is per assembly, not shared. Draw = frame, radiators and bays always, plus
-      duty x (extractor + recipe module kW x energy_multiplier). Solar = 120 kW x flux.
+      duty x (extractor + recipe module kW x energy_multiplier). Solar = 120 kW x flux. A battery loses 4.1% going in
+      and 4.1% coming out, and a cold one is slow, not empty (stand). The idle draw is the catalogue's 3.5 kW; the
+      stand's machine took 0.3 kW. The larger one stays until one of ours has been seen at rest in the dark.
   A6  Module heat is added to the bus as listed (x heat_multiplier for recipes), solar arrays make
-      4 kW x flux each. Bus temperature is the steady state of the published radiator law with
-      T_sink = ambient. Throttle is linear from 345 K to 410 K; above 395 K health falls 28% per tick.
+      4 kW x flux each while the machine works. The bus warms and cools by `soak`: published leak and radiator law, heat
+      capacity from the stand and from the factory lost at Malapert. A dark site is 95 K around (stand; it also fits the
+      last readings from Malapert). Stowed loops reject nothing. `output` still uses the steady state by day.
+      Throttle is linear from 345 K to 410 K; above 395 K health falls 28% per tick, below 218 K 30%.
+      How leak and heat capacity grow with the units of an assembly is not known: in proportion, the worst case.
   A7  expand_facility and build_assembly take effect on the next tick, need a fabricator at the node and
       use exactly the BOM (doc, seen). Units built per tick at a node are capped (seen: 3 with one shipyard
       core and one fabricator). How the cap grows is not known, so it is a parameter `law`:
@@ -50,6 +55,7 @@ ASSUMPTIONS
       (seen on every heavy upper stage scrapped in orbit; on the Moon it is an assumption: `scrap`).
   A14 Growth uses only regolith and rare earths. Thorium and PGM deposits are never assumed.
 """
+import ast
 import json
 import math
 import sys
@@ -69,7 +75,8 @@ H = 8.64                                  # hours per tick
 WARM0, WARM1, WARMCAP = 0.38, 0.155, 1.12
 WEAR = 5.5e-5
 BASE_STORE = 32.0
-INFRA, GROUND, HUB = 1.10, 0.08, 0.85
+DUG = 0.71                                  # of a clean drill, on average: it glazes over and cleaning costs whole ticks (stand)
+INFRA, GROUND, HUB = 0.79, 0.08, 0.85       # units built in orbit scored 0.793 and 0.798 of its list price (receipts at ticks 121408, 121426); the docs say 1.10
 MAX_UNITS, MAX_ASM = 10_000, 2_048        # units per stationary assembly (doc); spacecraft hold 500 (seen)
 TARGET = 8.4e9
 CASH, SHIP_COST = 490e6, 5e6
@@ -142,6 +149,11 @@ class Site:
     cycle: int = 82
     reserves: float = float("inf")
 
+    def change(self, tick):
+        """Ticks until the light starts or stops, as the site tells it, or None."""
+        lit = self.light(tick) > 0
+        return next((n for n in range(1, self.cycle + 1) if (self.light(tick + n) > 0) != lit), None)
+
     def f(self, ore):
         g = self.grades.get(ore, 0.0)
         return g if self.model == "linear" else min(1.0, self.k * g)
@@ -199,6 +211,98 @@ def rejectable(cap, sink, t=335.0):
     return cap * (t ** 4 - sink ** 4) / 9.190e9
 
 
+# The bus between steady states, and the battery. Read off the autonomy stand (data/autonomy_runs.jsonl).
+DARK_K = 95.0                             # surroundings and sky of an airless night
+LEAK, LEAK_T = 0.011, 0.00075             # kW/K through the insulation: fixed, and per tonne (doc)
+SOAK, SOAK_T = 0.9, 0.175                 # kWh/K: 2.2 on the stand (7.4 t), 3.65 from the last readings of the factory lost at Malapert (15.7 t)
+CELL_RATE = 0.35                          # most kW a battery gives, per kWh of capacity, while warm (stand)
+ONE_WAY = 0.92 ** 0.5                     # a battery loses this much going in, and again coming out
+STAND = {"tonnes": 7.4, "idle_kw": 0.3, "pump_kw": 1.5, "work_kw": 82.0, "work_heat": 64.0, "reject": 216.0, "batt": 850.0, "start": 700.0, "gen": 120.0}
+
+
+def soak(temp, heat, tonnes, reject, env, sink, units=1):
+    """Bus temperature after one tick, in the eight steps of the doc. `reject` is zero while the loops are stowed.
+
+    Everything is per unit: `units` machines of one assembly share the fixed part of the leak."""
+    leak = LEAK / units + LEAK_T * tonnes
+    dt = H / 8 / (SOAK / units + SOAK_T * tonnes)
+    for _ in range(8):
+        out = 0.0
+        if reject and temp > sink:
+            out = reject * min(1.0, max(0.045, (temp - 268.0) / 18.0)) * (temp ** 4 - sink ** 4) / 9.190e9
+        temp += max(-40.0, dt * (heat - leak * (temp - env) - out))
+    return temp
+
+
+def cell_kw(capacity, temp):
+    """Most kW a battery gives. Cold cells are slow, not empty: the energy itself stays (stand, 225 K and 232 K)."""
+    d = max(0.0, 238.0 - temp)
+    return CELL_RATE * capacity / (1.0 + 0.22 * d + 0.045 * d * d)
+
+
+def dark_kwh(bp, hold=250.0, idle_heat=0.0):
+    """kWh the battery loses per dark tick, at worst: the catalogue's idle draw, and a heater that carries the whole leak.
+
+    The stand's machine turned all its idle draw into heat (idle_heat 1). Nobody has seen ours do it."""
+    leak = (LEAK + LEAK_T * bp.mass) * (hold - DARK_K)
+    return H * (bp.base_kw + max(0.0, leak - idle_heat * bp.base_kw)) / ONE_WAY
+
+
+SPARE_TICKS = 5                           # the night gate of rules/ wants the longest night and this much more
+
+
+def longest_night(site):
+    """Dark ticks in a row, over one light cycle."""
+    run = best = 0
+    for t in range(2 * site.cycle):
+        run = 0 if site.light(t) > 0.0 else run + 1
+        best = max(best, run)
+    return min(best, site.cycle)
+
+
+def with_banks(make, dark):
+    """The rig make(B) with the fewest batteries that outlast the night at the worst draw, or None if no frame holds them."""
+    for b in range(0 if not dark else 1, 12):
+        bp = make(b)
+        if bp.slots > 12:
+            return None
+        if bp.N or not dark or bp.batt >= (dark + SPARE_TICKS) * math.ceil(dark_kwh(bp)):
+            return bp
+
+
+def stand(src, scenario="lunar_night", ticks=72):
+    """What the autonomy stand should answer for a site program, tick by tick. Only its night has a model."""
+    if scenario != "lunar_night":
+        return []
+    ops = [0]
+    vm = load(src, "stand", ops)
+    m, mem, out = STAND, {}, []
+    temp, batt, ratio, health, cmd = 278.0, m["start"], 1.0, 1.0, {}
+    for i in range(ticks):
+        flux, env = (0.35 - 0.0875 * i, 158.0 - 15.75 * i) if i < 4 else (0.0, DARK_K) if i < 68 else (0.65, 315.0)
+        gen = m["gen"] * flux
+        ops[0] = 0
+        if health > 0.05:                                       # a wreck runs no program and draws no power
+            cmd = vm["step_site"]({"tick": i, "solar_flux": flux, "env_temp_k": env, "bus_temp_k": temp, "solar_gen_kw": gen, "health": health,
+                                   "base_draw_kw": m["work_kw"], "full_duty_draw_kw": m["work_kw"], "heat_gen_kw": m["work_heat"], "heat_reject_kw": 180.0,
+                                   "battery_kwh": batt, "battery_cap_kwh": m["batt"], "storage_cap_t": 62.0, "last_power_ratio": ratio,
+                                   "ticks_to_lighting_change": (4 if i < 4 else 68 if i < 68 else 150) - i}, mem)
+        heater, duty = cmd.get("heater_kw", 0.0), cmd.get("duty_cycle", 0.0)
+        duty = duty if duty >= 0.05 else 0.0
+        pumps = bool(cmd.get("coolant_loop", 3))
+        want = (max(m["idle_kw"], m["work_kw"] * duty) + heater + m["pump_kw"] * pumps) * H
+        have = gen * H + min(batt * ONE_WAY, cell_kw(m["batt"], temp) * H)
+        ratio = min(1.0, have / want) if health > 0.05 else 0.0
+        net = gen * H - want * ratio
+        if health > 0.05:
+            batt = min(m["batt"], batt + net * ONE_WAY) if net >= 0.0 else max(0.0, batt + net / ONE_WAY)
+        flow = m["reject"] * pumps * (1.0 if ratio > 0.0 else 0.1)
+        temp = soak(temp, (max(m["idle_kw"], m["work_heat"] * duty) + heater) * ratio, m["tonnes"], flow, env, min(env, 275.0))
+        health = max(0.0, health - (FREEZE if temp < 218.0 else 0.0) - (0.28 if temp > 395.0 else 0.0))
+        out.append({"tick": i, "bus_temp_k": temp, "battery_kwh": batt, "heater_kw": heater, "power_ratio": ratio, "health": health, "ops": ops[0]})
+    return out
+
+
 # ------------------------------------------------------------------ steady growth
 def output(bp, task, site):
     """Average useful batches (or tonnes dug at grade 1) per tick and unit, over one light cycle."""
@@ -221,7 +325,7 @@ def output(bp, task, site):
             warm = min(WARMCAP, WARM0 + WARM1 * streak) if recipe else 1.0
             streak += 1
             total += duty * warm
-    return total / site.cycle * (n if recipe else 2.4 * bp.E)
+    return total / site.cycle * (n if recipe else 2.4 * DUG * bp.E)
 
 
 def needs(bom, site, import_av=False):
@@ -280,16 +384,17 @@ def growth(site, lib, import_av=False, wear=5.0, iters=36):
 def options(task, site, slots=12, nuclear=False, keep=14, max_mass=1e9):
     """Balanced blueprints for one task, cheapest per unit of output first."""
     out = []
-    night = any(site.light(t) <= 0.0 for t in range(site.cycle))
+    dark = longest_night(site)
     kind = "E" if task in ORE else ("P" if task in ("smelt", "refine", "thorium") else "F")
     for a in range(1, slots):
         for r in range(1, slots - a):
             for n in ((0, 1, 2) if nuclear else (0,)):
                 for s in range(0, slots - a - r - n + 1):
-                    b = NIGHT_BANKS if (night and not n) else 0
-                    if a + r + s + n + b > slots or (s == 0 and n == 0):
+                    if s == 0 and n == 0:
                         continue
-                    bp = rig(task, S=s, R=r, B=b, N=n, **{kind: a})
+                    bp = with_banks(lambda b: rig(task, S=s, R=r, B=b, N=n, **{kind: a}), dark)
+                    if bp is None or bp.slots > slots:
+                        continue
                     y = output(bp, task, site)
                     if y <= 0.05 or bp.mass > max_mass:
                         continue
@@ -340,15 +445,15 @@ def mixed_growth(site, bp, import_av=False, wear=5.0):
 
 def search_mixed(site, import_av=False):
     best = (0.0, None)
-    night = any(site.light(t) <= 0.0 for t in range(site.cycle))
-    b = NIGHT_BANKS if night else 0
+    dark = longest_night(site)
     for e in range(1, 8):
         for p in range(1, 6):
             for f in range(1, 6):
                 for s in range(1, 8):
-                    r = 12 - e - p - f - s - b
-                    if 1 <= r <= 4:
-                        bp = rig("mixed", E=e, P=p, F=f, S=s, R=r, B=b)
+                    for r in range(1, 5):
+                        bp = with_banks(lambda b: rig("mixed", E=e, P=p, F=f, S=s, R=r, B=b), dark)
+                        if bp is None or bp.slots != 12:
+                            continue
                         g = mixed_growth(site, bp, import_av)
                         if g > best[0]:
                             best = (g, bp)
@@ -359,19 +464,53 @@ def search_mixed(site, import_av=False):
 VM_BUILTINS = {"abs": abs, "min": min, "max": max, "sum": sum, "len": len, "int": int, "float": float, "bool": bool,
                "round": round, "range": range, "clamp": lambda x, lo, hi: max(lo, min(hi, x)), "math": math,
                "sqrt": math.sqrt, "floor": math.floor, "ceil": math.ceil, "exp": math.exp, "log": math.log}
-PROGRAM = ROOT / "flight_sw" / "miner_v1.py"
+PROGRAM = ROOT / "flight_sw" / "miner_v2.py"
+MOST_OPS = 1045                           # `load` counted this for the longest tick the stand has run, and about 1,450 for one it refused (its own limit is 2,400)
 
 
-def program(role):
-    """step_site of flight_sw/miner_v1.py for one role, with only the VM builtins in scope."""
-    src = PROGRAM.read_text().replace('return "auto"', f'return "{role}"', 1)
-    env = {"__builtins__": VM_BUILTINS}
-    exec(compile(src, f"miner_v1[{role}]", "exec"), env)
-    return env["step_site"]
+class Count(ast.NodeTransformer):
+    """Calls _op() for every statement and expression that is evaluated."""
+
+    def visit(self, node):
+        name = node.func if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) else None
+        self.generic_visit(node)
+        if name:
+            node.func = name
+        if isinstance(node, ast.stmt) and not isinstance(node, ast.FunctionDef):
+            return [ast.Expr(ast.Call(ast.Name("_op", ast.Load()), [ast.Constant(None)], [])), node]
+        if isinstance(node, ast.expr) and isinstance(getattr(node, "ctx", None), (ast.Load, type(None))) and not isinstance(node, ast.Attribute):
+            return ast.Call(ast.Name("_op", ast.Load()), [node], [])
+        return node
 
 
-NIGHT_BANKS = 2                           # one battery lasts 28 ticks of idle draw at best: the length of a ridge night, with no spare
-NIGHT_K = 195.0                           # an unheated machine cools to this in the dark (measured there too)
+def load(src, name, count=None):
+    """The functions of a program, with only the VM builtins in scope. `count`, a list of one number, counts its operations.
+
+    The flight computer hands a function copies: what it writes into a dict or list it was given is lost (stand)."""
+    tree = ast.parse(src)
+    own = {n.name for n in tree.body if isinstance(n, ast.FunctionDef)}
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in own:
+            n.args = [ast.Call(ast.Name("_copy", ast.Load()), [x], []) for x in n.args]
+    if count is not None:
+        tree = Count().visit(tree)
+
+    def op(x):
+        count[0] += 1
+        return x
+
+    env = {"__builtins__": dict(VM_BUILTINS, _op=op, _copy=lambda x: x.copy() if isinstance(x, (dict, list)) else x)}
+    exec(compile(ast.fix_missing_locations(tree), name, "exec"), env)
+    return env
+
+
+def program(role, path=None):
+    """step_site of the site program for one role, with only the VM builtins in scope."""
+    src = (path or PROGRAM).read_text().replace('return "auto"', f'return "{role}"', 1)
+    return load(src, f"miner[{role}]")["step_site"]
+
+
+NIGHT_K = 195.0                           # the last bus temperature of the factory lost at Malapert; its surroundings are at DARK_K
 REPAIR_KWH = 15.0                         # a repair off Earth is refused without this much power (same receipt)
 FREEZE = 0.30                             # health per tick once the battery cells crack (measured at Malapert, tick 135845)
 
@@ -400,7 +539,11 @@ class Assembly:
 class Complex:
     """Every assembly at one node, one shared inventory, stepped once per tick."""
 
-    def __init__(self, site, lib, seed=(), cargo=None, wear=5.0, basis="import", cash=0.0, bank=None, start_tick=0, law="sum"):
+    def __init__(self, site, lib, seed=(), cargo=None, wear=5.0, basis="import", cash=0.0, bank=None, start_tick=0, law="sum",
+                 idle_heat=1.0, idle_kw=None, path=None):
+        self.idle_kw = idle_kw                            # draw of a unit at rest; None is the catalogue's, the stand's machine took 0.3
+        self.path = path                                  # another site program than PROGRAM
+        self.idle_heat = idle_heat                        # share of the idle draw that warms the bus in the dark
         self.site, self.lib, self.wear, self.basis, self.cash = site, lib, wear, basis, cash
         self.bank_bp = bank
         self.tick = start_tick
@@ -511,10 +654,10 @@ class Complex:
         kw, heat, _ = bp.load(a.recipe, dig=a.task in ORE)
         u = a.units
         t = {"tick": self.tick, "solar_flux": flux, "env_temp_k": self.site.ambient, "bus_temp_k": a.temp,
-             "solar_gen_kw": 120.0 * bp.S * flux * u, "nuclear_gen_kw": 320.0 * bp.N * u, "base_draw_kw": bp.base_kw * u,
+             "solar_gen_kw": 120.0 * bp.S * flux * u, "nuclear_gen_kw": 320.0 * bp.N * u, "base_draw_kw": (bp.base_kw + kw) * u,        # the full draw, as on the stand
              "full_duty_draw_kw": (bp.base_kw + kw) * u, "heat_gen_kw": a.hgen * u, "heat_reject_kw": a.hrej * u,
              "battery_kwh": a.batt * u, "battery_cap_kwh": bp.batt * u, "health": a.health, "recipe_streak": a.streak,
-             "loop_a_kpa": 250.0, "loop_b_kpa": 250.0, "storage_used_t": used, "storage_cap_t": cap,
+             "ticks_to_lighting_change": self.site.change(self.tick), "loop_a_kpa": 250.0, "loop_b_kpa": 250.0, "storage_used_t": used, "storage_cap_t": cap,
              "repair_parts_needed_t": 0.4 * (1 - a.health) * bp.bom["structural_parts"] * u}
         for c, x in self.inv.items():
             t["inv_" + c] = x
@@ -532,7 +675,7 @@ class Complex:
             if not a.bound or a.health <= 0.05:                       # not started yet, or a wreck
                 continue
             if a.task not in self.prog:
-                self.prog[a.task] = program(a.task)
+                self.prog[a.task] = program(a.task, self.path)
             cmd = self.prog[a.task](self.telemetry(a, flux, cap, self.used()), a.mem)
             duty = max(0.0, min(1.5, cmd.get("duty_cycle", 0.0))) if cmd.get("enabled", True) else 0.0
             if a.task in RECIPE:
@@ -555,20 +698,22 @@ class Complex:
             # energy, per unit
             gen = (120.0 * bp.S * flux + 320.0 * bp.N) * H
             heater = cmd.get("heater_kw", 0.0) / max(u, 1)
-            fixed, want = (bp.base_kw + heater) * H, duty * kw * H
-            avail = gen + a.batt
+            base = bp.base_kw if self.idle_kw is None else self.idle_kw
+            fixed, want = (base + heater) * H, duty * kw * H
+            avail = gen + min(a.batt * ONE_WAY, cell_kw(bp.batt, a.temp) * H)
             if fixed + want > avail:
                 duty *= max(0.0, avail - fixed) / want if want else 0.0
                 want = duty * kw * H
             spent = min(avail, fixed + want)
             left = gen - spent
             if left >= 0:
-                store = min(left, (bp.batt - a.batt) / 0.92)
-                a.batt += 0.92 * store
-                self.energy["loss"] += 0.08 * store * u
+                store = min(left, (bp.batt - a.batt) / ONE_WAY)
+                a.batt += ONE_WAY * store
+                self.energy["loss"] += (1.0 - ONE_WAY) * store * u
                 self.energy["curtailed"] += (left - store) * u
             else:
-                a.batt += left
+                a.batt = max(0.0, a.batt + left / ONE_WAY)
+                self.energy["loss"] -= left * (1.0 / ONE_WAY - 1.0) * u
             self.energy["gen"] += gen * u
             self.energy["used"] += spent * u
 
@@ -576,7 +721,7 @@ class Complex:
             room = cap - self.used()
             if digging and duty > 0:
                 ore = cmd.get("extract_target", ORE[a.task])
-                dug = min(2.4 * bp.E * u * duty * site.f(ore), max(0.0, room), self.reserves)
+                dug = min(2.4 * DUG * bp.E * u * duty * site.f(ore), max(0.0, room), self.reserves)
                 self.reserves -= dug
                 self.add(ore, dug, "mined")
             if a.recipe:
@@ -596,11 +741,13 @@ class Complex:
 
             # heat, wear, repair
             alive = min(1.0, avail / fixed) if fixed else 1.0          # an unpowered machine makes no heat of its own
-            a.hgen = (bp.base_heat + heater) * alive + 4.0 * bp.S * flux + duty * heat
-            loops = {0: 0.045, 1: 0.5, 2: 0.5, 3: 1.0}[cmd.get("coolant_loop", 3)]
-            sink = site.ambient if flux > 0 else min(site.ambient, NIGHT_K)
-            a.temp = bus_temp(a.hgen, bp.reject * loops, sink)
-            a.hrej = bp.reject * loops * (a.temp ** 4 - sink ** 4) / 9.190e9
+            dark = flux <= 0.0
+            idle = bp.base_heat + 4.0 * bp.S * flux if duty > 0.0 else self.idle_heat * base + 680.0 * bp.N     # an array at rest does not warm the bus (stand)
+            a.hgen = (idle + heater) * alive + duty * heat
+            loops = {0: 0.0, 1: 0.5, 2: 0.5, 3: 1.0}[cmd.get("coolant_loop", 3)]
+            env = DARK_K if dark else site.ambient
+            a.temp = soak(a.temp, a.hgen, bp.mass, bp.reject * loops * (1.0 if alive > 0.0 else 0.1), env, env, u)
+            a.hrej = bp.reject * loops * max(0.0, a.temp ** 4 - env ** 4) / 9.190e9
             a.health -= WEAR * self.wear * duty ** 2.6 + (0.28 if a.temp > 395.0 else 0.0) + (FREEZE if a.temp < 218.0 else 0.0)
             if a.health < 0.75 and avail * u >= REPAIR_KWH:                                       # repair_assembly by order, or auto_repair
                 p = 0.1 * bp.bom["structural_parts"] * u
@@ -691,15 +838,17 @@ def plan_growth(cx, mix_full, mix_import, switch_units, starters=None):
 # ------------------------------------------------------------------ ships
 def small(site, E=4, P=2, F=2):
     """Small rigs for the first ticks, sized so that each carries its own power, cooling and night battery."""
-    night = NIGHT_BANKS if any(site.light(t) <= 0 for t in range(site.cycle)) else 0
+    dark = longest_night(site)
     out = {}
     for task, kind, n in (("ore", "E", E), ("smelt", "P", P), ("parts", "F", F)):
         best = None
         for r in range(1, 4):
             for s in range(1, 8):
-                bp = rig(task + "_s", S=s, R=r, B=night, **{kind: n})
+                bp = with_banks(lambda b: rig(task + "_s", S=s, R=r, B=b, **{kind: n}), dark)
+                if bp is None:
+                    continue
                 y = output(bp, task, site)
-                if bp.slots <= 12 and (best is None or y / (bp.mass + 3) > best[0]):
+                if (best is None or y / (bp.mass + 3) > best[0]):
                     best = (y / (bp.mass + 3), bp)
         out[task] = best[1]
     out["rare"], out["refine"], out["avionics"] = out["ore"], out["smelt"], out["parts"]

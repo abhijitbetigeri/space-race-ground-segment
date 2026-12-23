@@ -1,0 +1,485 @@
+{
+  "earliest_departure": 136300,
+  "launch_lead_ticks": 297,
+  "approved_usd": 0,
+  "decision": "hold",
+  "assumptions": {
+    "tick": 136003,
+    "end": 141120,
+    "gap": 2706864687.4117656,
+    "closing": {
+      "Epoch": -209941.83390218296,
+      "232 ticks": -1376670.179636246,
+      "981 ticks": -606943.5715050551
+    }
+  },
+  "additional_nev_needed": {
+    "Epoch": 3781137052,
+    "232 ticks": 9751285997,
+    "981 ticks": 5812594943
+  },
+  "best_direct": {
+    "site": "nea_ryugu",
+    "arrays": 8,
+    "staged": false,
+    "seed_t": 21.0,
+    "max_payload": 67.6161678707505,
+    "depart": 136350,
+    "hours": 3600,
+    "support": null,
+    "arrival": 136767,
+    "cost": 4892278,
+    "units": 2495,
+    "first": 136934,
+    "stop": "horizon",
+    "delta": {
+      "import_cost": 453070196.5052633,
+      "materials": 257975051.3052633,
+      "zero": -89603.494736691
+    }
+  },
+  "best": {
+    "independent": {
+      "mode": "independent",
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 2495,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_bennu",
+          "depart": 136550,
+          "units": 2462,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136300,
+          "units": 2583,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_apophis",
+          "depart": 136400,
+          "units": 2008,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_didymos",
+          "depart": 136850,
+          "units": 1467,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136950,
+          "units": 1383,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 28841668,
+      "delta": {
+        "materials": 1136129989,
+        "zero": 142917,
+        "import_cost": 1874797117
+      },
+      "residual": {
+        "Epoch": 2645007063,
+        "232 ticks": 8615156008,
+        "981 ticks": 4676464954
+      },
+      "sites_count": 6
+    },
+    "independent_x16": {
+      "mode": "independent_x16",
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "depart": 136350,
+          "arrival": 136767,
+          "first_copy": 136934,
+          "break_even": 137786,
+          "units": 5351,
+          "cost": 4892278,
+          "stop": "deposit exhausted"
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "depart": 136550,
+          "arrival": 136800,
+          "first_copy": 136967,
+          "break_even": 137819,
+          "units": 5351,
+          "cost": 4892278,
+          "stop": "deposit exhausted"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "depart": 136300,
+          "arrival": 137050,
+          "first_copy": 137175,
+          "break_even": 137801,
+          "units": 10000,
+          "cost": 4700278,
+          "stop": "unit cap"
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "depart": 136400,
+          "arrival": 137595,
+          "first_copy": 137734,
+          "break_even": 138430,
+          "units": 10000,
+          "cost": 4764278,
+          "stop": "unit cap"
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "depart": 136850,
+          "arrival": 137934,
+          "first_copy": 138101,
+          "break_even": 138953,
+          "units": 5351,
+          "cost": 4892278,
+          "stop": "deposit exhausted"
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "depart": 136950,
+          "arrival": 138367,
+          "first_copy": 138494,
+          "break_even": 139120,
+          "units": 10000,
+          "cost": 4700278,
+          "stop": "unit cap"
+        }
+      ],
+      "cost": 28841668,
+      "delta": {
+        "materials": 4027025280,
+        "zero": -2076772,
+        "import_cost": 6468852728
+      },
+      "residual": {
+        "Epoch": -245888228,
+        "232 ticks": 5724260717,
+        "981 ticks": 1785569663
+      },
+      "sites_count": 6
+    },
+    "independent_x2": {
+      "mode": "independent_x2",
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "depart": 136350,
+          "arrival": 136767,
+          "first_copy": 136934,
+          "break_even": 137802,
+          "units": 4704,
+          "cost": 4892278,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "depart": 136550,
+          "arrival": 136800,
+          "first_copy": 136967,
+          "break_even": 137835,
+          "units": 4638,
+          "cost": 4892278,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "depart": 136300,
+          "arrival": 137050,
+          "first_copy": 137175,
+          "break_even": 137825,
+          "units": 4784,
+          "cost": 4700278,
+          "stop": "rounding limit"
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "depart": 136400,
+          "arrival": 137595,
+          "first_copy": 137734,
+          "break_even": 138451,
+          "units": 3735,
+          "cost": 4764278,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "depart": 136850,
+          "arrival": 137934,
+          "first_copy": 138101,
+          "break_even": 138969,
+          "units": 2649,
+          "cost": 4892278,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "depart": 136950,
+          "arrival": 138367,
+          "first_copy": 138494,
+          "break_even": 139144,
+          "units": 2514,
+          "cost": 4700278,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 28841668,
+      "delta": {
+        "materials": 2142347623,
+        "zero": 30524521,
+        "import_cost": 3517157921
+      },
+      "residual": {
+        "Epoch": 1638789429,
+        "232 ticks": 7608938374,
+        "981 ticks": 3670247320
+      },
+      "sites_count": 6
+    },
+    "independent_x4": {
+      "mode": "independent_x4",
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "depart": 136350,
+          "arrival": 136767,
+          "first_copy": 136934,
+          "break_even": 137792,
+          "units": 5351,
+          "cost": 4892278,
+          "stop": "deposit exhausted"
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "depart": 136550,
+          "arrival": 136800,
+          "first_copy": 136967,
+          "break_even": 137825,
+          "units": 5351,
+          "cost": 4892278,
+          "stop": "deposit exhausted"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "depart": 136300,
+          "arrival": 137050,
+          "first_copy": 137175,
+          "break_even": 137811,
+          "units": 9696,
+          "cost": 4700278,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "depart": 136400,
+          "arrival": 137595,
+          "first_copy": 137734,
+          "break_even": 138438,
+          "units": 6911,
+          "cost": 4764278,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "depart": 136850,
+          "arrival": 137934,
+          "first_copy": 138101,
+          "break_even": 138959,
+          "units": 4736,
+          "cost": 4892278,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "depart": 136950,
+          "arrival": 138367,
+          "first_copy": 138494,
+          "break_even": 139130,
+          "units": 4520,
+          "cost": 4700278,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 28841668,
+      "delta": {
+        "materials": 3300437447,
+        "zero": 36726137,
+        "import_cost": 5341347037
+      },
+      "residual": {
+        "Epoch": 480699605,
+        "232 ticks": 6450848550,
+        "981 ticks": 2512157496
+      },
+      "sites_count": 6
+    },
+    "independent_x8": {
+      "mode": "independent_x8",
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "arrays": 8,
+          "depart": 136350,
+          "arrival": 136767,
+          "first_copy": 136934,
+          "break_even": 137788,
+          "units": 5351,
+          "cost": 4892278,
+          "stop": "deposit exhausted"
+        },
+        {
+          "site": "nea_bennu",
+          "arrays": 8,
+          "depart": 136550,
+          "arrival": 136800,
+          "first_copy": 136967,
+          "break_even": 137821,
+          "units": 5351,
+          "cost": 4892278,
+          "stop": "deposit exhausted"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "arrays": 2,
+          "depart": 136300,
+          "arrival": 137050,
+          "first_copy": 137175,
+          "break_even": 137804,
+          "units": 10000,
+          "cost": 4700278,
+          "stop": "unit cap"
+        },
+        {
+          "site": "nea_apophis",
+          "arrays": 4,
+          "depart": 136400,
+          "arrival": 137595,
+          "first_copy": 137734,
+          "break_even": 138432,
+          "units": 10000,
+          "cost": 4764278,
+          "stop": "unit cap"
+        },
+        {
+          "site": "nea_didymos",
+          "arrays": 8,
+          "depart": 136850,
+          "arrival": 137934,
+          "first_copy": 138101,
+          "break_even": 138955,
+          "units": 5351,
+          "cost": 4892278,
+          "stop": "deposit exhausted"
+        },
+        {
+          "site": "nea_eros",
+          "arrays": 2,
+          "depart": 136950,
+          "arrival": 138367,
+          "first_copy": 138494,
+          "break_even": 139123,
+          "units": 8776,
+          "cost": 4700278,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 28841668,
+      "delta": {
+        "materials": 3943545298,
+        "zero": 7329423,
+        "import_cost": 6342884523
+      },
+      "residual": {
+        "Epoch": -162408246,
+        "232 ticks": 5807740699,
+        "981 ticks": 1869049645
+      },
+      "sites_count": 6
+    },
+    "shared": {
+      "mode": "shared",
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 1320,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_bennu",
+          "depart": 136550,
+          "units": 1304,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 9784556,
+      "delta": {
+        "materials": 268154280,
+        "zero": -3155073,
+        "import_cost": 473262327
+      },
+      "residual": {
+        "Epoch": 3512982772,
+        "232 ticks": 9483131717,
+        "981 ticks": 5544440663
+      },
+      "sites_count": 2
+    },
+    "stress": {
+      "mode": "stress",
+      "sites": [
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 44,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 4892278,
+      "delta": {
+        "materials": -249535,
+        "zero": -4698926,
+        "import_cost": 3114174
+      },
+      "residual": {
+        "Epoch": 3781386587,
+        "232 ticks": 9751535532,
+        "981 ticks": 5812844478
+      },
+      "sites_count": 1
+    }
+  },
+  "cheapest_cover": {
+    "Epoch": 28841668,
+    "232 ticks": null,
+    "981 ticks": null
+  }
+}

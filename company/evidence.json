@@ -13,11 +13,11 @@
     "cautious": "high",
     "source": "telemetry of mn-parts-s-1, tick 135861: -30%/tick"
    },
-   "unheated machine at night, kelvin": {
-    "model": 195,
-    "seen": 195,
+   "surroundings of a machine at night, kelvin": {
+    "model": 95,
+    "seen": 95,
     "cautious": "low",
-    "source": "telemetry of mn-parts-s-1, tick 135861: 195.6 K"
+    "source": "autonomy stand, env_temp_k of the night scenario; fits the last telemetry of mn-parts-s-1, tick 135861"
    },
    "longest night, ticks": {
     "model": 28,
@@ -44,10 +44,10 @@
     "source": "inventory of malapert_ridge, tick 135861"
    },
    "departure cost over the planned delta-v, permille": {
-    "model": 1200,
-    "seen": 1412,
+    "model": 1010,
+    "seen": 1003,
     "cautious": "high",
-    "source": "refusal at tick 135790: 5831 m/s against 4129 planned; 1167 and 1189 on the two real departures"
+    "source": "tests/test_departure.py: quoted charges at ticks 120835, 135790 and 135823 within 0.1%, one derived from a refusal at 119928 within 0.3%"
    },
    "regolith grade, permille": {
     "model": 870,
@@ -61,17 +61,41 @@
     "cautious": "low",
     "source": "survey cell nearest malapert_ridge, tick 120896"
    },
-   "tonnes dug per extractor at a given grade": {
-    "open": "nothing was ever dug"
+   "share of a clean drill that comes up on average, permille": {
+    "model": 710,
+    "seen": 711,
+    "cautious": "low",
+    "source": "autonomy stand, silica_glaze and high_heat runs: 750 and 712 of a clean drill, which gave 850 of the catalogue rate"
+   },
+   "how the yield of a drill follows the ore grade": {
+    "open": "the stand gives every ore the same yield and publishes no grade; the simulator takes yield = grade x catalogue rate"
    },
    "units one fabricator may build per tick on the surface": {
-    "open": "only measured for yards in orbit"
+    "open": "only measured for shipyards in orbit, 3 each; the simulator takes 1 per fabricator"
+   },
+   "charge a battery gives back, permille of what went in and out, one way": {
+    "model": 959,
+    "seen": 959,
+    "cautious": "low",
+    "source": "autonomy stand, charge and night runs"
    },
    "charging of a surface battery at a given sunlight": {
-    "open": "no machine there ever ran"
+    "open": "no machine there ever ran; the simulator takes the catalogue's 120 kW per array at full sun"
+   },
+   "score of a unit built in orbit, permille of list": {
+    "model": 790,
+    "seen": 793,
+    "cautious": "low",
+    "source": "probe-score-clean, ticks 121408 and 121426"
    },
    "score of a unit built on the surface": {
-    "open": "only measured in orbit: 0.88 of the list price"
+    "open": "only measured in orbit"
+   },
+   "heat loss of an assembly of many units": {
+    "open": "never seen; assemblies stop at 50 units, which stay warm even if the loss grows with every unit"
+   },
+   "the departure tick does not change the cost to the Moon": {
+    "open": "measured on another route only; a ship short of propellant is refused and stays in orbit"
    }
   }
  },
