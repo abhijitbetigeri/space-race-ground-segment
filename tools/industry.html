@@ -19,6 +19,11 @@ button{cursor:pointer;border:0;background:transparent;padding:7px 10px;border-ra
 <main>
 <header><nav><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#65e4c0" stroke-width="2"><circle cx="24" cy="24" r="14"/><ellipse cx="24" cy="24" rx="24" ry="7" transform="rotate(-38 24 24)"/><circle cx="37" cy="9" r="3" fill="#65e4c0"/></svg><div><small class="tag">ExploreAGISwarm</small><h1>Industrial watch</h1></div></nav><div><span class="tag up">Shadow mode · $0 spent by monitor</span><small id="clock"></small></div></header>
 <small class="warn" id="alert"></small><div class="metrics" id="metrics"></div>
+<section class="space"><div class="row"><h2>Operating priorities</h2><small id="pulseTime"></small></div>
+<div class="metrics" id="shipPulse"></div><small id="priorities" class="warn"></small>
+<div class="two space" id="upkeep"></div>
+<details id="cargoTest"><summary><b>Compare lunar loads</b><span></span><span></span><small>Offline</small><i>+</i></summary>
+<div id="cargoRows" class="space"></div></details></section>
 <section class="space"><div class="row"><h2>Race to the next rank</h2><nav id="periods"></nav></div>
 <div id="raceStats" class="metrics"></div><small id="threat" class="warn"></small>
 <div class="space" id="drivers"></div>
@@ -52,7 +57,7 @@ function age(){
 }
 age();setInterval(age,10000)
 $('metrics').innerHTML=metric('Economic value',money(s.nev),'Standings · '+s.ticks.standings)+metric('Rank','#'+s.rank,s.gap==null?(s.rank===1?'Leading':'Gap unavailable'):money(s.gap)+' to #'+(s.rank-1))+metric('Available cash',money(s.budget),'After promises and floor')+metric('Gross / tick',money(last[3]),'Observed · '+last[0])
-$('fuel').textContent=f.landed?'Site recorded':f.review.receipts.departure==='Confirmed'?'Departed':f.tankers>=f.limit?'Tanker limit':f.fuel_state??'Unknown'
+$('fuel').textContent=f.phase!=='Active plan'?f.phase:f.landed?'Site recorded':f.review.receipts.departure==='Confirmed'?'Departed':f.tankers>=f.limit?'Tanker limit':f.fuel_state??'Unknown'
 $('moon').innerHTML='<small class="space">Fuel estimate · '+(f.fuel_tick??'no observation')+'</small>'+line('Tankers used',(f.tankers??'—')+' / '+f.limit)+['lox','lh2'].map(k=>line(k.toUpperCase()+' deficit',mass(f.short?.[k]),'warn')).join('')+line('Transfer tick',f.window?f.window[1]+(f.window[1]<=Math.max(...Object.values(s.ticks))?' · elapsed':''):'Pending')+(f.dispatch?.length?line('Dispatch ticks',f.dispatch.join(' · ')):f.status?line('Window review',esc(f.status),'warn'):'')+(f.scan?.count?line('Best modeled gap · '+f.scan.best,mass(f.scan.total))+'<small>'+f.scan.covered+' of '+f.scan.count+' feasible transfers covered by inferred stock</small>':'')+'<small class="space">Deficits include waiting losses. Tank limits · '+mass(f.cap.lox)+' LOX / '+mass(f.cap.lh2)+' LH₂</small>'
 $('hubs').innerHTML=s.hubs.map(h=>'<div class="line"><div class="row"><b>'+esc(h.node.replace('_',' ').toUpperCase())+'</b><small>'+h.active+' active · '+h.stowed+' stowed</small></div><div class="row"><span>Parts '+mass(h.gaps.parts)+'</span><span class="'+(h.gaps.avionics<0?'warn':'')+'">Avionics '+mass(h.gaps.avionics)+'</span></div><small>'+h.risk+'% risk · '+mass(h.debris)+' debris</small><small class="warn">'+esc(h.blocks.join(' · '))+'</small></div>').join('')
 $('actual').innerHTML=line('Belt total · standings',mass(s.belt))+line('Local mine units built',s.units??'Pending')+line('Campaign extraction',mass(Object.values(a.mined).reduce((x,y)=>x+y,0)||null))+line('Manufactured / sold',mass(a.made)+' / '+mass(a.sold))+line('Recorded expenses',money(a.expenses))+line('Realized profit',money(a.profit))

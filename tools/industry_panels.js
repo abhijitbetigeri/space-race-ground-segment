@@ -89,3 +89,22 @@ if(production.cases){
  }
  policy(false)
 }
+
+const watch=s.watch, pulse=watch.pulse, vessel=pulse?.ship
+$('pulseTime').textContent=pulse?'Stream tick '+pulse.tick+' · '+pulse.span+' ticks sampled':'Stream unavailable'
+$('shipPulse').innerHTML=metric('Lunar ship health',vessel?.health==null?'Unknown':Math.round(1000*vessel.health)/10+'%',vessel?.bus_temp_k==null?'Temperature pending':vessel.bus_temp_k+' K')+
+ metric('Fuel aboard',mass(vessel?.fuel_t),'Combined propellant')+
+ metric('Compute / tick',money(pulse?.compute),'Reported gross revenue')+
+ metric('Power / tick',money(pulse?.power),'Reported gross revenue')
+$('priorities').textContent=watch.reasons.join(' · ')||'No current alerts'
+$('upkeep').innerHTML=watch.maintenance.map(h=>'<div><b>'+esc(h.node.replace('_',' ').toUpperCase())+'</b>'+
+ line('Below repair threshold',h.due)+line('Parts after repair reserve',mass(h.gap),h.gap<0?'warn':'up')+
+ line('Estimated coverage',formatTicks(h.runway))+
+ '<small>'+(h.pulse?h.pulse.impaired+' of '+h.pulse.seen+' revenue stations reporting faults or low power. '+esc(h.pulse.examples.join(', ')):'Station pulse pending')+'</small></div>').join('')
+$('cargoTest').hidden=!watch.loads.length
+$('cargoRows').innerHTML='<small>Each row shows the minimum burn in 150 ticks, before waiting losses. The gap assumes no depot transfer. Day and night tests use a 2% rare grade over 410 ticks.</small>'+
+ watch.loads.map(r=>line(esc(r.name)+' · '+mass(r.payload),r.minimum==null?'No window':mass(r.minimum)+' required')+
+ '<small>Ship deficit '+mass(r.ship_gap)+' · '+r.count+' tank-compatible options · '+mass(r.cargo.structural_parts)+' parts / '+mass(r.cargo.avionics)+' avionics / '+mass(r.cargo.silicon||0)+' silicon</small>'+
+ (r.staging?'<small>Oxygen from empty depot · '+mass(r.staging.oxygen)+' · '+r.staging.stores+' lifts with 1 t tolerance · '+mass(r.staging.headroom)+' nominal margin</small><small>Final supply · '+mass(r.staging.hydrogen)+' hydrogen · '+r.staging.supply_lifts+' lifts by mass from empty · '+mass(r.staging.dry_credit)+' existing dry stock needed for one lift</small>':'')+
+ '<small>Sets at full, 90% and 75% salvage (day / night) · '+['1','0.9','0.75'].map(k=>r.copies[k].join(' / ')).join(' · ')+'</small>').join('')+
+ '<p>Other co-located rockets observed · '+(vessel?pulse.other_rockets:'unknown')+'. Fuel composition, usable depot inventory and actual salvage remain unconfirmed.</p>'

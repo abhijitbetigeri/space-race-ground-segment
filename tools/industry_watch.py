@@ -10,7 +10,7 @@ import time
 from company import astro, designs, expedition, fuel
 from company.capital import compare
 from tools.export_settlement import reconcile
-from tools import lunar_review, race_intel, lunar_production
+from tools import lunar_review, race_intel, lunar_production, priority_watch
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/industry"
@@ -28,6 +28,15 @@ def save(path, text):
     tmp = path.with_suffix(path.suffix+".tmp")
     tmp.write_text(text)
     tmp.replace(path)
+
+
+def refresh_pulses(directory):
+    from ground_segment.client import SpaceRaceClient
+    cfg=read(ROOT/"company/config.json")
+    with SpaceRaceClient() as client:
+        sample=priority_watch.stream(client,cfg["company_id"],ledger()[1],cfg["hubs"])
+    save(directory/"fleet-pulse.json",json.dumps(sample,allow_nan=False))
+    return sample
 
 
 def refresh(directory):
@@ -62,7 +71,8 @@ def ledger(path=None):
     try:
         series = db.execute("select tick,nev,cash,income from history where nev>0 order by tick desc limit 360").fetchall()
         row = db.execute("select v from kv where k='expeditions'").fetchone()
-        mine = next((e for e in json.loads(row[0]) if e["name"]=="moon-mine-1"), {}) if row else {}
+        spec,_=lunar_production.selected(read(ROOT/"company/config.json"))
+        mine = next((e for e in json.loads(row[0]) if e["name"]==spec["name"]), {}) if row and spec else {}
         mine["evidence"] = lunar_review.evidence(db,mine)
         mine["builds"] = lunar_production.builds(db,mine)
         units = 0
@@ -157,6 +167,11 @@ def snapshot(directory, failed=(), backup=None):
         ticks["ledger"] = history[-1][0]
     else:
         history = [[t,None,c,i] for t,_,c,i,_ in b["history"]]
+    pulse_path=directory/"fleet-pulse.json"
+    pulse=read(pulse_path) if pulse_path.exists() and "stream" not in failed else None
+    if (pulse and pulse.get("company")==cfg["company_id"] and pulse.get("rocket")==mission.get("rocket")
+            and 0<=pulse["tick"]-max(ticks.values())<=32):
+        ticks["stream"]=pulse["tick"]
     now = time.time()
     holds = ["Refresh failed for "+k for k in failed]
     if not -30 <= now-b["at"] <= 300 or max(ticks.values())-min(ticks.values()) > 32:
@@ -168,20 +183,30 @@ def snapshot(directory, failed=(), backup=None):
     target = next((x for x in fleet if x["rank"]==ours["rank"]-1), None)
     nev = ours["score"]["net_economic_value"]
     gap = target["score"]["net_economic_value"]-nev if target else None
-    spec = next(e for e in cfg["expeditions"] if e["name"]=="moon-mine-1")
+    spec,phase=lunar_production.selected(cfg)
+    if spec is None:
+        spec=dict(name="None",dest=None,max_tankers=0)
+    if mission.get("name")!=spec["name"]:
+        mission={}
+
     flight = {k:mission.get(k) for k in ("fuel_tick","fuel_state","short","tankers","window")}
-    flight.update(limit=spec["max_tankers"], cap=fuel.CAP, landed=bool(mission.get("site")))
+    flight.update(name=spec["name"],phase=phase,limit=spec.get("max_tankers",0), cap=fuel.CAP, landed=bool(mission.get("site")))
     inventory = directory/"lunar-stock.json"
     flight["review"] = lunar_review.review(cat,spec,mission,max(ticks.values()),
                                           read(inventory) if inventory.exists() else None)
-    if (flight["fuel_state"]=="supply" and flight["window"] and flight["short"]
+    if phase!="No lunar plan" and not mission.get("rocket") and cat.get("nodes"):
+        flight["review"]=dict(receipts={},message=phase+" · no matched ship · scenario only",
+                              **lunar_review.scan(cat,spec,max(ticks.values())))
+    if mission.get("payload") is not None and not math.isclose(mission["payload"],expedition.ExpeditionPlanner._payload(spec)):
+        holds.append("Ledger and configured payload differ")
+    if (phase=="Active plan" and flight["fuel_state"]=="supply" and flight["window"] and flight["short"]
             and flight["tankers"] is not None and flight["fuel_tick"]==max(ticks.values())
             and not holds and flight["review"].get("choices")
             and mission.get("evidence",{}).get("last_load")!="Unresolved"):
         flight["status"], flight["dispatch"] = fuel.supply_schedule(
             flight["short"], max(ticks.values()), flight["window"][1], flight["limit"]-flight["tankers"])
     flight["scan"] = (alternatives(cat,spec,flight,max(ticks.values()))
-                      if flight["review"].get("choices") and not flight["review"]["measured"]
+                      if phase=="Active plan" and flight["review"].get("choices") and not flight["review"]["measured"]
                       and not holds and 0 <= max(ticks.values())-(flight["fuel_tick"] or 0) <= 32 else None)
     receipts = directory/"campaign.json"
     actual = actuals(read(receipts) if receipts.exists() else {}, max(ticks.values()))
@@ -210,8 +235,11 @@ def snapshot(directory, failed=(), backup=None):
             downside=low/production["ticks"],blocks=blocks+holds,
             basis="Post-landing only · local inputs · material credit vs lowest zero-credit scenario"))
         portfolio["ranked"].sort(key=lambda x:x["rate"],reverse=True)
+    watch=priority_watch.priorities(cat,b,cfg,spec,mission,max(ticks.values()),pulse,flight["review"],holds)
+    if phase!="Active plan":
+        watch["reasons"].insert(0,phase+" · "+spec["name"])
     race = race_intel.track(directory,ranks,cfg["company_id"])
-    return dict(production=production,race=race,ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
+    return dict(watch=watch,production=production,race=race,ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
                 belt=ours["score"]["belt_tonnage_extracted"], history=history, holds=holds,
                 flight=flight, units=units, actual=actual, **portfolio)
 
@@ -222,7 +250,7 @@ def publish(directory, state):
     html = Path(__file__).with_name("industry.html").read_text().replace("__PANELS__",panels).replace("__STATE__",encoded)
     with sqlite3.connect(directory/"decisions.db") as db:
         db.execute("create table if not exists decisions(tick integer primary key, checked real, decision text)")
-        decision = {k:state[k] for k in ("ticks","pick","budget","ranked","holds","actual","flight","production")}
+        decision = {k:state[k] for k in ("ticks","pick","budget","ranked","holds","actual","flight","production","watch")}
         db.execute("insert or replace into decisions values(?,?,?)",
                    (state["ticks"]["board"],state["checked"],json.dumps(decision)))
     save(directory/"index.html", html)
@@ -231,6 +259,7 @@ def publish(directory, state):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--stream",action="store_true",help="Read free event stream for health and income")
     parser.add_argument("--watch", type=int, metavar="SECONDS")
     parser.add_argument("--backup", type=Path)
     args = parser.parse_args()
@@ -239,7 +268,14 @@ if __name__=="__main__":
     DATA.mkdir(parents=True, exist_ok=True)
     while True:
         try:
-            state = snapshot(DATA, refresh(DATA) if args.refresh else (), args.backup)
+            failed=refresh(DATA) if args.refresh else []
+            if args.stream:
+                try:
+                    refresh_pulses(DATA)
+                except Exception as exc:
+                    print("Free stream unavailable",type(exc).__name__,flush=True)
+                    failed.append("stream")
+            state = snapshot(DATA, failed, args.backup)
             publish(DATA,state)
             print(state["ticks"],state["pick"],state["holds"],flush=True)
         except Exception as error:

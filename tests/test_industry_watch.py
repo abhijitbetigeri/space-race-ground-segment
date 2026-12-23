@@ -73,7 +73,7 @@ def test_snapshot_and_journal(tmp_path,monkeypatch):
 
 
 def test_search_rejects_unobserved_stock():
-    spec = next(x for x in watch.read(watch.ROOT/"company/config.json")["expeditions"] if x.get("mine"))
+    spec = dict(name="replay",kits=["mn_factory_s_v1"],land=True,orbit="llo_depot",**{"from":"leo_freeflyer"})
     # The historical 121676 ledger used a 36 t payload, before the cargo reduction.
     spec = dict(spec, cargo={"structural_parts":15.2, "avionics":5.1})
     flight = dict(window=[4.064647437859439,121821,132], fuel_state="supply",

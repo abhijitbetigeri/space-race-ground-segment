@@ -1,0 +1,170 @@
+[
+  {
+    "cargo": {
+      "structural_parts": 6.0,
+      "avionics": 5.1,
+      "silicon": 4.0
+    },
+    "salvage": 1,
+    "success": 82,
+    "starts": 82,
+    "min_sets": 7,
+    "max_sets": 10,
+    "average_sets": 8.01,
+    "latest_first": 159
+  },
+  {
+    "cargo": {
+      "structural_parts": 6.0,
+      "avionics": 5.1,
+      "silicon": 4.0
+    },
+    "salvage": 0.9,
+    "success": 82,
+    "starts": 82,
+    "min_sets": 7,
+    "max_sets": 9,
+    "average_sets": 7.93,
+    "latest_first": 159
+  },
+  {
+    "cargo": {
+      "structural_parts": 6.0,
+      "avionics": 5.1,
+      "silicon": 4.0
+    },
+    "salvage": 0.85,
+    "success": 82,
+    "starts": 82,
+    "min_sets": 7,
+    "max_sets": 9,
+    "average_sets": 7.88,
+    "latest_first": 160
+  },
+  {
+    "cargo": {
+      "structural_parts": 6.0,
+      "avionics": 5.1,
+      "silicon": 4.0
+    },
+    "salvage": 0.75,
+    "success": 82,
+    "starts": 82,
+    "min_sets": 7,
+    "max_sets": 9,
+    "average_sets": 7.66,
+    "latest_first": 163
+  },
+  {
+    "cargo": {
+      "structural_parts": 3.4,
+      "avionics": 3.8,
+      "silicon": 0.8
+    },
+    "salvage": 1,
+    "success": 82,
+    "starts": 82,
+    "min_sets": 7,
+    "max_sets": 9,
+    "average_sets": 7.72,
+    "latest_first": 162
+  },
+  {
+    "cargo": {
+      "structural_parts": 3.4,
+      "avionics": 3.8,
+      "silicon": 0.8
+    },
+    "salvage": 0.9,
+    "success": 82,
+    "starts": 82,
+    "min_sets": 7,
+    "max_sets": 9,
+    "average_sets": 7.77,
+    "latest_first": 162
+  },
+  {
+    "cargo": {
+      "structural_parts": 3.4,
+      "avionics": 3.8,
+      "silicon": 0.8
+    },
+    "salvage": 0.85,
+    "success": 0,
+    "starts": 82,
+    "min_sets": 0,
+    "max_sets": 0,
+    "average_sets": 0.0,
+    "latest_first": null
+  },
+  {
+    "cargo": {
+      "structural_parts": 3.4,
+      "avionics": 3.8,
+      "silicon": 0.8
+    },
+    "salvage": 0.75,
+    "success": 0,
+    "starts": 82,
+    "min_sets": 0,
+    "max_sets": 0,
+    "average_sets": 0.0,
+    "latest_first": null
+  },
+  {
+    "cargo": {
+      "structural_parts": 3.4,
+      "avionics": 3.8,
+      "silicon": 2.0
+    },
+    "salvage": 1,
+    "success": 82,
+    "starts": 82,
+    "min_sets": 7,
+    "max_sets": 9,
+    "average_sets": 7.82,
+    "latest_first": 161
+  },
+  {
+    "cargo": {
+      "structural_parts": 3.4,
+      "avionics": 3.8,
+      "silicon": 2.0
+    },
+    "salvage": 0.9,
+    "success": 82,
+    "starts": 82,
+    "min_sets": 7,
+    "max_sets": 9,
+    "average_sets": 7.78,
+    "latest_first": 162
+  },
+  {
+    "cargo": {
+      "structural_parts": 3.4,
+      "avionics": 3.8,
+      "silicon": 2.0
+    },
+    "salvage": 0.85,
+    "success": 82,
+    "starts": 82,
+    "min_sets": 7,
+    "max_sets": 9,
+    "average_sets": 7.78,
+    "latest_first": 162
+  },
+  {
+    "cargo": {
+      "structural_parts": 3.4,
+      "avionics": 3.8,
+      "silicon": 2.0
+    },
+    "salvage": 0.75,
+    "success": 82,
+    "starts": 82,
+    "min_sets": 7,
+    "max_sets": 9,
+    "average_sets": 7.65,
+    "latest_first": 165
+  }
+]

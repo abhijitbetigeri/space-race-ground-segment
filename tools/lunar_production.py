@@ -16,12 +16,24 @@ MATERIALS = ("structural_parts","avionics")
 HORIZON = 410
 
 
+def selected(cfg):
+    """Never reuse a previous ship's receipts for a replacement expedition."""
+    for key,phase in (("expeditions","Active plan"),("expeditions_on_hold","On hold")):
+        for spec in cfg.get(key,[]):
+            if (spec.get("mine") is not None and spec.get("body")=="moon"
+                    and spec["name"] not in cfg.get("abandoned",[])):
+                return spec,phase
+    return None,"No lunar plan"
+
+
 def bill(tasks):
     return {c:round(sum(planner.BLUEPRINTS[RIGS[t]]["bom"][c] for t in tasks),4)
             for c in MATERIALS}
 
 
-def trial(cargo, grade, salvage, expand, phase=0, ticks=HORIZON, rotate=False):
+def trial(cargo, grade, salvage, expand, phase=0, ticks=HORIZON, rotate=False, yield_fraction=1):
+    if not 0<=yield_fraction<=1:
+        raise ValueError("invalid salvage fraction")
     site = sim.make_site("ridge",grade)
     rigs = {t:sim.Blueprint(k,**Counter(planner.BLUEPRINTS[k]["modules"])) for t,k in RIGS.items()}
     cx = sim.Complex(site,rigs,start_tick=phase)
@@ -34,7 +46,12 @@ def trial(cargo, grade, salvage, expand, phase=0, ticks=HORIZON, rotate=False):
     peak = 0
     for elapsed in range(1,ticks+1):
         if elapsed==16 and salvage:
-            cx.wrecks = 1
+            if yield_fraction==1:
+                cx.wrecks = 1
+            else:
+                share=min(yield_fraction,max(0,cx.cap()-cx.used())/sum(sim.SCRAP.values()))
+                for material,tons in sim.SCRAP.items():
+                    cx.add(material,tons*share,"in")
         # Compare the default ore role with switching the existing miner to rare
         # extraction while the refinery has a regolith buffer.
         if rotate and not starter:
@@ -197,7 +214,9 @@ if __name__=="__main__":
     parser.add_argument("--manifest",type=Path,help="JSON cargo in tonnes for the small factory kit")
     args=parser.parse_args()
     cfg=json.loads((ROOT/"company/config.json").read_text())
-    spec=next(e for e in cfg["expeditions"] if e["name"]=="moon-mine-1")
+    spec,_=selected(cfg)
+    if not spec and not args.manifest:
+        parser.error("no lunar plan available, specify --manifest")
     cargo=json.loads(args.manifest.read_text()) if args.manifest else spec["cargo"]
     if any(k not in sim.PRICE or not math.isfinite(v) or v<0 for k,v in cargo.items()):
         parser.error("invalid cargo")

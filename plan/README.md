@@ -1,5 +1,7 @@
 # Industry handoff for agents
 
+[Orbital upkeep and replacement mission](priority-watch.md) covers free pulse monitoring, the held lunar plan, oxygen staging and the 984-case load comparison.
+
 [Malapert production and replication](lunar-production.md) covers the single-ship starter, grade sensitivity, matched build receipts and measured incremental NEV.
 
 [Competitive intelligence and lunar recovery](race-intelligence.md) explains rank projections, observed growth indicators, refuel receipts and transfer alternatives.

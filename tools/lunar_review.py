@@ -57,7 +57,7 @@ def scan(cat, spec, now, measurement=None):
                 dv = astro.transfer(cat,spec["from"],spec["orbit"],tick,hours).dv_total
             except (astro.LambertError, ValueError, ZeroDivisionError):
                 continue
-            if not 0 < dv < 100:
+            if not 0 < dv < 100 or dv>spec.get("max_dv_km_s",100):
                 continue
             p = fuel.plan(payload,spec["land"],dv,tick-now,ship,stock)
             if p.state=="infeasible":
@@ -67,7 +67,8 @@ def scan(cat, spec, now, measurement=None):
                                    short=p.short if measured else None, state=p.state if measured else None))
     candidates.sort(key=lambda x:(sum((x["short"] or {}).values()),sum(x["target"].values()),x["tick"]))
     return dict(payload=payload, first=first, count=len(candidates), choices=candidates[:3],
-                measured=measured, last=first+expedition.LOOK_TICKS-1)
+                measured=measured, last=first+expedition.LOOK_TICKS-1,
+                minimum_burn=min((c["required"] for c in candidates),default=None))
 
 
 def review(cat, spec, mission, now, measurement=None):
