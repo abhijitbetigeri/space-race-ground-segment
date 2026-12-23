@@ -1,0 +1,114 @@
+[
+  {
+    "grade": "medium",
+    "reserves": 500000,
+    "cadence": 1,
+    "ticks": 6000,
+    "mined": 500000.0,
+    "sets": 1819,
+    "first": 130,
+    "delta": {
+      "zero": 56275951,
+      "bom": 663252541,
+      "import": 997056451
+    }
+  },
+  {
+    "grade": "medium",
+    "reserves": 500000,
+    "cadence": 2,
+    "ticks": 6000,
+    "mined": 428571.01,
+    "sets": 926,
+    "first": 136,
+    "delta": {
+      "zero": 57084468,
+      "bom": 366083400,
+      "import": 536011268
+    }
+  },
+  {
+    "grade": "medium",
+    "reserves": 500000,
+    "cadence": 4,
+    "ticks": 6000,
+    "mined": 215048.06,
+    "sets": 471,
+    "first": 140,
+    "delta": {
+      "zero": 28738022,
+      "bom": 185965334,
+      "import": 272429822
+    }
+  },
+  {
+    "grade": "medium",
+    "reserves": 1000000,
+    "cadence": 1,
+    "ticks": 6000,
+    "mined": 837623.47,
+    "sets": 1819,
+    "first": 130,
+    "delta": {
+      "zero": 111992679,
+      "bom": 718969269,
+      "import": 1052773179
+    }
+  },
+  {
+    "grade": "medium",
+    "reserves": 1000000,
+    "cadence": 2,
+    "ticks": 6000,
+    "mined": 428571.01,
+    "sets": 926,
+    "first": 136,
+    "delta": {
+      "zero": 57084468,
+      "bom": 366083400,
+      "import": 536011268
+    }
+  },
+  {
+    "grade": "medium",
+    "reserves": 1000000,
+    "cadence": 4,
+    "ticks": 6000,
+    "mined": 215048.06,
+    "sets": 471,
+    "first": 140,
+    "delta": {
+      "zero": 28738022,
+      "bom": 185965334,
+      "import": 272429822
+    }
+  },
+  {
+    "grade": "low",
+    "reserves": 500000,
+    "cadence": 2,
+    "ticks": 6000,
+    "mined": 292666.42,
+    "sets": 671,
+    "first": 498,
+    "delta": {
+      "zero": 35361661,
+      "bom": 259183105,
+      "import": 382268661
+    }
+  },
+  {
+    "grade": "low",
+    "reserves": 500000,
+    "cadence": 4,
+    "ticks": 6000,
+    "mined": 159938.22,
+    "sets": 363,
+    "first": 504,
+    "delta": {
+      "zero": 19092996,
+      "bom": 140176728,
+      "import": 206763996
+    }
+  }
+]

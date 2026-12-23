@@ -3,7 +3,12 @@ from collections import Counter
 from math import ceil, isfinite
 
 from . import designs as D
-from .planners import price
+
+
+def price(sector, extra=0):
+    """Empirical saturation fit, checked against the observed clearing price."""
+    ratio=max(0,sector["tick_world_supply"]+extra)/sector["demand_capacity"]
+    return sector["base_price_usd"]/(1+.65*ratio+1.85*max(0,ratio-.85)**2)
 
 
 def choose(rows, cash, committed, floor, holds):
@@ -74,6 +79,9 @@ def compare(board, catalog, cfg, limits, asteroid, exports, holds):
             market = sectors[sector]
             extra = station[unit]
             old = min(counts[kind]*extra, market["tick_world_supply"])
+            calibration=[]
+            if abs(price(market)-market.get("clearing_price_usd",0))>.01:
+                calibration.append("Market price fit unverified")
             gain = (old+extra)*price(market, extra) - old*price(market)
             cost = ((420000+station["list_usd"])*port["manufacturing_cost_mult"]
                     + D.fuel_cost(D.HEAVY, port["propellant_cost_mult"]))
@@ -83,7 +91,7 @@ def compare(board, catalog, cfg, limits, asteroid, exports, holds):
                              ticks=ticks, cost=cost, delta=gain*ticks-base,
                              low=(0 if kind=="compute" else .7*gain*ticks)-base,
                              basis="One dedicated lift · full yield vs "+("saturated link" if kind=="compute" else "70% yield"),
-                             blocks=blocks.copy()))
+                             blocks=blocks+calibration))
     gates = list(holds)
     if board["held"] or board["unresolved"] or board["orders"]["open"]:
         gates.append("Controller hold or unresolved orders")

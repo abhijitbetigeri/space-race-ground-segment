@@ -1,5 +1,7 @@
 # Industry handoff for agents
 
+[Second-place plan](second-place.md) covers the moving NEV target, resupply receipt audit and 6,000-tick lunar expansion scenarios.
+
 [Orbital upkeep and replacement mission](priority-watch.md) covers free pulse monitoring, the held lunar plan, oxygen staging and the 984-case load comparison.
 
 [Malapert production and replication](lunar-production.md) covers the single-ship starter, grade sensitivity, matched build receipts and measured incremental NEV.

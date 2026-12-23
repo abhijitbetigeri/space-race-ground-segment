@@ -10,7 +10,7 @@ import time
 from company import astro, designs, expedition, fuel
 from company.capital import compare
 from tools.export_settlement import reconcile
-from tools import lunar_review, race_intel, lunar_production, priority_watch
+from tools import lunar_review, race_intel, lunar_production, priority_watch, podium
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/industry"
@@ -86,6 +86,8 @@ def ledger(path=None):
                         units += action["add_units"]
                     elif action["kind"] == "build_assembly":
                         units += 1
+        if series:
+            mine["supply_audit"]=podium.supply_audit(db,series[0][0])
         return series[::-1], mine, units
     finally:
         db.close()
@@ -162,6 +164,7 @@ def snapshot(directory, failed=(), backup=None):
     b, cat, ranks = [read(directory/(k+".json")) for k in ("board","catalog","ranks")]
     cfg = read(ROOT/"company/config.json")
     history, mission, units = ledger(backup)
+    audit=mission.get("supply_audit")
     ticks = dict(board=b["tick"], market=cat["tick"], standings=ranks["tick"])
     if history:
         ticks["ledger"] = history[-1][0]
@@ -239,7 +242,9 @@ def snapshot(directory, failed=(), backup=None):
     if phase!="Active plan":
         watch["reasons"].insert(0,phase+" · "+spec["name"])
     race = race_intel.track(directory,ranks,cfg["company_id"])
-    return dict(watch=watch,production=production,race=race,ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
+    trials=read(ROOT/"plan/podium-trials.json")
+    hurdles={k:podium.hurdle(v,race["remaining"],trials) for k,v in race["windows"].items()}
+    return dict(hurdles=hurdles,audit=audit,watch=watch,production=production,race=race,ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
                 belt=ours["score"]["belt_tonnage_extracted"], history=history, holds=holds,
                 flight=flight, units=units, actual=actual, **portfolio)
 

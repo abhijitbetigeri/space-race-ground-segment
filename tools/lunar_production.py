@@ -31,10 +31,13 @@ def bill(tasks):
             for c in MATERIALS}
 
 
-def trial(cargo, grade, salvage, expand, phase=0, ticks=HORIZON, rotate=False, yield_fraction=1):
+def trial(cargo, grade, salvage, expand, phase=0, ticks=HORIZON, rotate=False, yield_fraction=1,
+          reserves=math.inf, cadence=1):
     if not 0<=yield_fraction<=1:
         raise ValueError("invalid salvage fraction")
-    site = sim.make_site("ridge",grade)
+    if type(cadence) is not int or cadence<1 or not reserves>=0:
+        raise ValueError("invalid cadence or reserve")
+    site = sim.make_site("ridge",grade,reserves=reserves)
     rigs = {t:sim.Blueprint(k,**Counter(planner.BLUEPRINTS[k]["modules"])) for t,k in RIGS.items()}
     cx = sim.Complex(site,rigs,start_tick=phase)
     cx.land([(rigs["parts"],"parts",1)],cargo,scrap=False)
@@ -65,6 +68,8 @@ def trial(cargo, grade, salvage, expand, phase=0, ticks=HORIZON, rotate=False, y
         for output in ("structural_parts","avionics"):
             if cx.led["made"].get(output,0)>0:
                 milestones.setdefault(output,elapsed)
+        if cx.tick % cadence:
+            continue
         if starter:
             task = starter[0]
             if cx.affordable(rigs[task]) and cx.build_cap()>0:
