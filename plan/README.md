@@ -1,5 +1,7 @@
 # Industry handoff for agents
 
+[Competitive intelligence and lunar recovery](race-intelligence.md) explains rank projections, observed growth indicators, refuel receipts and transfer alternatives.
+
 [Industrial watch and capital allocator](industrial-watch.md) covers the private dashboard, lunar transfer search, receipt coverage and no-spend decisions.
 
 [Lunar fuel optimizer](lunar-fuel.md) covers the 12 rejected refuels, revised local window and tanker logic, and a no-spend replay.

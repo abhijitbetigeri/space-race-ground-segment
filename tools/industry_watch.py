@@ -10,6 +10,7 @@ import time
 from company import astro, designs, expedition, fuel
 from company.capital import compare
 from tools.export_settlement import reconcile
+from tools import lunar_review, race_intel
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/industry"
@@ -62,6 +63,7 @@ def ledger(path=None):
         series = db.execute("select tick,nev,cash,income from history where nev>0 order by tick desc limit 360").fetchall()
         row = db.execute("select v from kv where k='expeditions'").fetchone()
         mine = next((e for e in json.loads(row[0]) if e["name"]=="moon-mine-1"), {}) if row else {}
+        mine["evidence"] = lunar_review.evidence(db,mine)
         units = 0
         for actions, receipts in db.execute("select actions,receipts from orders where planner='mine' and state='done'"):
             batch, results = json.loads(actions), json.loads(receipts or "[]")
@@ -168,22 +170,32 @@ def snapshot(directory, failed=(), backup=None):
     spec = next(e for e in cfg["expeditions"] if e["name"]=="moon-mine-1")
     flight = {k:mission.get(k) for k in ("fuel_tick","fuel_state","short","tankers","window")}
     flight.update(limit=spec["max_tankers"], cap=fuel.CAP, landed=bool(mission.get("site")))
-    if flight["window"] and flight["short"] and flight["tankers"] is not None:
+    inventory = directory/"lunar-stock.json"
+    flight["review"] = lunar_review.review(cat,spec,mission,max(ticks.values()),
+                                          read(inventory) if inventory.exists() else None)
+    if (flight["fuel_state"]=="supply" and flight["window"] and flight["short"]
+            and flight["tankers"] is not None and flight["fuel_tick"]==max(ticks.values())
+            and not holds and flight["review"].get("choices")
+            and mission.get("evidence",{}).get("last_load")!="Unresolved"):
         flight["status"], flight["dispatch"] = fuel.supply_schedule(
             flight["short"], max(ticks.values()), flight["window"][1], flight["limit"]-flight["tankers"])
-    flight["scan"] = alternatives(cat,spec,flight,max(ticks.values()))
+    flight["scan"] = (alternatives(cat,spec,flight,max(ticks.values()))
+                      if flight["review"].get("choices") and not flight["review"]["measured"]
+                      and not holds and 0 <= max(ticks.values())-(flight["fuel_tick"] or 0) <= 32 else None)
     receipts = directory/"campaign.json"
     actual = actuals(read(receipts) if receipts.exists() else {}, max(ticks.values()))
     portfolio = compare(b, cat, cfg, read(ROOT/"rules/limits.json"), read(ROOT/"plan/asteroid-example.json"),
                         read(ROOT/"plan/export-sensitivity.json"), holds)
-    return dict(ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
+    race = race_intel.track(directory,ranks,cfg["company_id"])
+    return dict(race=race,ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
                 belt=ours["score"]["belt_tonnage_extracted"], history=history, holds=holds,
                 flight=flight, units=units, actual=actual, **portfolio)
 
 
 def publish(directory, state):
     encoded = json.dumps(state, allow_nan=False).replace("<",r"\u003c")
-    html = Path(__file__).with_name("industry.html").read_text().replace("__STATE__",encoded)
+    panels = Path(__file__).with_name("industry_panels.js").read_text()
+    html = Path(__file__).with_name("industry.html").read_text().replace("__PANELS__",panels).replace("__STATE__",encoded)
     with sqlite3.connect(directory/"decisions.db") as db:
         db.execute("create table if not exists decisions(tick integer primary key, checked real, decision text)")
         decision = {k:state[k] for k in ("ticks","pick","budget","ranked","holds","actual","flight")}
