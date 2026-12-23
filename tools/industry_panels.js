@@ -160,3 +160,35 @@ if(s.research?.orbital){
  (o.holds?.length?'<p class="warn">'+esc(o.holds.join(' · '))+'</p>':'')+rows+
  '<p>One-time estimated NEV changes. Actual appraisal and additional operating income are unverified. Market quotes do not guarantee fills.</p></details>')
 }
+if(s.research?.solar){
+ const model=s.research.solar, depot=model.preferred_depot
+ $('upkeep').insertAdjacentHTML('afterend','<details class="line" id="solarStudy"><summary><b>Solar &amp; fuel</b><span>Tick '+model.tick+'</span><span>Offline</span><small>Hold</small><i>+</i></summary>'+
+ '<p>Modeled cash through epoch end · '+formatTicks(model.remaining)+' remaining. No orders or spending.</p>'+
+ '<div id="solarMode"><button>Nominal</button> <button>Stress</button></div><div id="solarFarms"></div><div id="solarFuel"></div></details>')
+ function compareSolar(stress){
+  Array.from($('solarMode').children).forEach((b,i)=>{
+   b.setAttribute('aria-pressed',String(i===Number(stress)))
+   b.onclick=()=>compareSolar(Boolean(i))
+  })
+  $('solarFarms').innerHTML=(stress?'<p>Demand −20% · new output −25%</p>':'')+model.farms.map(f=>{
+   const rig=f.best, net=rig?.[stress?'stress_net':'net']
+   return line(esc(f.node.toUpperCase().replaceAll('_',' ')),rig?money(net):'No fit',net<0?'warn':'')+
+    (rig?line(mass(rig.mass)+' · '+rig.tankers+' tankers',money(rig.capex)+' setup'):'')+
+    '<p class="warn">'+esc(f.blocks.join(' · ')||'Requires review')+'</p>'
+  }).join('')
+ }
+ compareSolar(false)
+ $('solarFuel').innerHTML=(depot?'<h3>40-tick depot trial</h3>'+
+  line('Ice → usable propellant',mass(depot.initial_ice)+' → '+mass(depot.usable))+
+  line('Maximum delivered ice price before setup',money(depot.max_delivered_ice_price)+'/t')+
+  line('Ice limit with setup over 10 batches',money(depot.ten_batch_ice_limit)+'/t')+
+  line('Earth ice margin before setup',money(depot.earth_ice_margin))+
+  line('Depot setup',money(depot.capital)):'<p>Depot failed screening</p>')+
+  line('Contracted power revenue credited',money(model.commercial.credited_income))+
+  '<h3>Solar yard potential · assumes a seed yard</h3>'+
+  Object.entries(model.replication).map(([node,r])=>line(esc(node.replaceAll('_',' ')),r.blocked||((r.units-1)+' copies'))).join('')+
+  line('Dyson swarm materials at spot prices',money(model.swarm[0].materials_proxy))+
+  '<p>Yard copies require station space. Ice grades and cooling losses are assumptions.</p>'
+}else if(s.research?.solar_error){
+ $('upkeep').insertAdjacentHTML('afterend','<p class="warn">Solar study unavailable. Check feed alignment and market calibration.</p>')
+}

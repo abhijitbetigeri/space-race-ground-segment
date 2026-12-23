@@ -10,12 +10,13 @@ import time
 from company import astro, designs, expedition, fuel, depot
 from company.capital import compare
 from tools.export_settlement import reconcile
-from tools import orbital_p0, mission_watch, lunar_review, race_intel, lunar_production, priority_watch, podium, podium_trials, free_research
+from tools import solar, orbital_p0, mission_watch, lunar_review, race_intel, lunar_production, priority_watch, podium, podium_trials, free_research
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/industry"
 OPS = "abhijitbetigeri/space-race-ops"
-URLS = dict(book="https://space-race.durableintel.com/v1/market/orderbook",
+URLS = dict(megastructures="https://space-race.durableintel.com/v1/megastructures",
+            book="https://space-race.durableintel.com/v1/market/orderbook",
             rfps="https://space-race.durableintel.com/v1/rfps",board="https://huggingface.co/datasets/abhijitbetigeri/space-race-ground-segment-live/resolve/main/status.json",
             ranks="https://space-race.durableintel.com/v1/leaderboard",
             catalog="https://space-race.durableintel.com/v1/catalog")
@@ -65,10 +66,10 @@ def refresh(directory):
             path = directory/(key+".json")
             if not path.exists() or obj["tick"] >= read(path)["tick"]:
                 save(path, raw.decode())
-            elif key not in ("rfps","book"):
+            elif key not in ("rfps","book","megastructures"):
                 failed.append(key)
         except (OSError, subprocess.SubprocessError, ValueError, KeyError):
-            if key not in ("rfps","book"):
+            if key not in ("rfps","book","megastructures"):
                 failed.append(key)
     try:
         subprocess.run(["hf","download",OPS,"company.db","--repo-type","dataset","--quiet"],
@@ -323,6 +324,10 @@ def snapshot(directory, failed=(), backup=None):
                 research["orbital"]=dict(study, holds=holds)
         except (ValueError, KeyError, TypeError, OSError) as exc:
             print("Orbital study unavailable",type(exc).__name__,flush=True)
+    try:
+        research["solar"]=solar.study(solar.capture(directory))
+    except (ValueError, KeyError, TypeError, OSError, ArithmeticError, StopIteration) as exc:
+        research["solar_error"]=type(exc).__name__
     return dict(research=research,hurdles=hurdles,audit=audit,watch=watch,production=production,race=race,ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
                 belt=ours["score"]["belt_tonnage_extracted"], history=history, holds=holds,
                 flight=flight, units=units, actual=actual, **portfolio)
