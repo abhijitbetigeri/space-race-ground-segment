@@ -1,5 +1,7 @@
 # Industry handoff for agents
 
+[Export optimizer, evidence and next agent assignments](export-handoff.md)
+
 [Second-place operating review and approval scope](growth-review.md)
 ## Spending approval for the second-place effort
 
