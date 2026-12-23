@@ -1,5 +1,7 @@
 # Industry handoff for agents
 
+[Malapert production and replication](lunar-production.md) covers the single-ship starter, grade sensitivity, matched build receipts and measured incremental NEV.
+
 [Competitive intelligence and lunar recovery](race-intelligence.md) explains rank projections, observed growth indicators, refuel receipts and transfer alternatives.
 
 [Industrial watch and capital allocator](industrial-watch.md) covers the private dashboard, lunar transfer search, receipt coverage and no-spend decisions.

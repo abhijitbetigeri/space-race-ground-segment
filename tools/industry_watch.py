@@ -10,7 +10,7 @@ import time
 from company import astro, designs, expedition, fuel
 from company.capital import compare
 from tools.export_settlement import reconcile
-from tools import lunar_review, race_intel
+from tools import lunar_review, race_intel, lunar_production
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/industry"
@@ -64,6 +64,7 @@ def ledger(path=None):
         row = db.execute("select v from kv where k='expeditions'").fetchone()
         mine = next((e for e in json.loads(row[0]) if e["name"]=="moon-mine-1"), {}) if row else {}
         mine["evidence"] = lunar_review.evidence(db,mine)
+        mine["builds"] = lunar_production.builds(db,mine)
         units = 0
         for actions, receipts in db.execute("select actions,receipts from orders where planner='mine' and state='done'"):
             batch, results = json.loads(actions), json.loads(receipts or "[]")
@@ -184,10 +185,33 @@ def snapshot(directory, failed=(), backup=None):
                       and not holds and 0 <= max(ticks.values())-(flight["fuel_tick"] or 0) <= 32 else None)
     receipts = directory/"campaign.json"
     actual = actuals(read(receipts) if receipts.exists() else {}, max(ticks.values()))
+    appraisal = directory/"lunar-appraisal.json"
+    try:
+        record = read(appraisal) if appraisal.exists() else None
+        if record is not None and not isinstance(record,dict):
+            raise ValueError
+    except (ValueError,OSError):
+        record = {"complete":False}
+    production = lunar_production.report(spec,mission,record,ticks.get("ledger",0))
     portfolio = compare(b, cat, cfg, read(ROOT/"rules/limits.json"), read(ROOT/"plan/asteroid-example.json"),
                         read(ROOT/"plan/export-sensitivity.json"), holds)
+    if production.get("cases"):
+        case = next(c for c in production["cases"] if c["salvage"] and not c["rotate"]
+                    and c["grade"]==0.02 and c["phase"]==0)
+        delta=case["delta"]["bom"]
+        low=min(c["delta"]["zero"] for c in production["cases"])
+        blocks=["Conditional on salvage and sustained production","No expansion authorized"]
+        if not mission.get("site"):
+            blocks.append("Landing unconfirmed")
+        if any(h["gaps"]["parts"]<0 for h in portfolio["hubs"]):
+            blocks.append("Protect orbital repair stock")
+        portfolio["ranked"].append(dict(name="Malapert replication",group="Mining",
+            cost=0,ticks=production["ticks"],delta=delta,low=low,rate=delta/production["ticks"],
+            downside=low/production["ticks"],blocks=blocks+holds,
+            basis="Post-landing only · local inputs · material credit vs lowest zero-credit scenario"))
+        portfolio["ranked"].sort(key=lambda x:x["rate"],reverse=True)
     race = race_intel.track(directory,ranks,cfg["company_id"])
-    return dict(race=race,ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
+    return dict(production=production,race=race,ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
                 belt=ours["score"]["belt_tonnage_extracted"], history=history, holds=holds,
                 flight=flight, units=units, actual=actual, **portfolio)
 
@@ -198,7 +222,7 @@ def publish(directory, state):
     html = Path(__file__).with_name("industry.html").read_text().replace("__PANELS__",panels).replace("__STATE__",encoded)
     with sqlite3.connect(directory/"decisions.db") as db:
         db.execute("create table if not exists decisions(tick integer primary key, checked real, decision text)")
-        decision = {k:state[k] for k in ("ticks","pick","budget","ranked","holds","actual","flight")}
+        decision = {k:state[k] for k in ("ticks","pick","budget","ranked","holds","actual","flight","production")}
         db.execute("insert or replace into decisions values(?,?,?)",
                    (state["ticks"]["board"],state["checked"],json.dumps(decision)))
     save(directory/"index.html", html)

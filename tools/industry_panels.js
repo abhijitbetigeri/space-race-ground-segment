@@ -14,6 +14,13 @@ function drawRace(label){
  metric('Position','#'+ours.rank,'No higher rank in feed'))
  $('threat').textContent=(threat?threat.name+' could catch us in '+formatTicks(threat.eta)+'. ':'')+
  'Epoch has '+formatTicks(race.remaining)+' left. Linear projections assume unchanged NEV growth.'
+ const standard=(s.production.cases||[]).filter(x=>x.salvage&&!x.rotate&&x.grade===0.02)
+ if(standard.length&&target?.extra!=null){
+  const rates=standard.map(x=>x.delta.bom/s.production.ticks)
+  const remainder=Math.max(0,target.extra-Math.min(...rates))
+  $('contribution').textContent=label+' comparison · '+money(target.extra)+' additional NEV per tick needed to tie by epoch end. '+
+    'At the lower standard 2% rate for the modeled period, '+money(remainder)+' per tick would still need to come from elsewhere. Landing delay and transport costs excluded.'
+ }else $('contribution').textContent=''
  const sampled=label==='Epoch'?race.windows[windows[1]]:view
  const pair=sampled&&target?[ours,target].map(r=>sampled.rows.find(e=>e.key===r.key)):[]
  $('drivers').innerHTML=pair.length&&pair.every(r=>r?.changes.nev!=null)?
@@ -54,3 +61,31 @@ $('options').innerHTML=review.choices?'<small class="space">'+review.first+' –
  (x.fit>review.first-3?' · tank fit from '+x.fit:'')+
  (x.short?' · Estimated deficit '+mass(Object.values(x.short).reduce((v,q)=>v+q,0)):'')+'</small>').join('')+
  '<small class="space warn">'+esc(review.warning|| (review.measured?'Inventory matched. Verify load sequence and mixture.':'No matching inventory. Fuel coverage unknown.'))+'</small>':'<small class="space">No search while the expedition is unverified or past departure.</small>'
+
+const production=s.production
+$('stage').textContent=production.actual.status
+$('measured').innerHTML=metric('Matched units',production.units,'Lunar build receipts')+
+ metric('Complete sets',production.sets,'Miner, refinery and factory')+
+ metric('Incremental NEV',money(production.actual.net),'Matched appraisal interval')+
+ metric('NEV / tick',money(production.actual.per_tick),'After control adjustment')
+if(production.cases){
+ const missing=production.missing,copy=production.copy
+ $('experiment').innerHTML='<p class="warn">Starter shortfall before salvage · '+mass(missing.structural_parts)+' of parts and '+mass(missing.avionics)+' of avionics.</p>'+
+ '<p class="sub space">Each additional set uses '+mass(copy.structural_parts)+' of parts and '+mass(copy.avionics)+' of avionics. Compare '+production.ticks+' modeled ticks after landing against an identical mine without expansion. Transport costs are excluded.</p>'+
+ '<div class="row"><h2>Modeled replication</h2><nav id="policies"><button>Standard</button><button>Rotate miner</button></nav></div><div id="cases"></div>'
+ function policy(rotate){
+  const cases=production.cases.filter(x=>x.rotate===rotate&&x.salvage)
+  const buttons=[...$('policies').children]
+  buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',!!i===rotate);b.onclick=()=>policy(!!i)})
+  const noSalvage=production.cases.find(x=>!x.salvage)
+  $('cases').innerHTML='<small class="space">No salvage · '+noSalvage.copies+' sets in the standard 2% case. With salvage, ranges cover day and night starts.</small>'+
+   [...new Set(cases.map(x=>x.grade))].map(grade=>{
+    const both=cases.filter(x=>x.grade===grade)
+    const range=values=>{const lo=Math.min(...values),hi=Math.max(...values);return lo===hi?money(lo):money(lo)+' to '+money(hi)}
+    const count=both.map(x=>x.copies).sort((a,b)=>a-b)
+    return '<details class="line"><summary><span>'+ +(grade*100).toFixed(2)+'% rare</span><span>'+[...new Set(count)].join('–')+' sets</span><b class="up">'+range(both.map(x=>x.delta.bom/production.ticks))+'</b><small>NEV / tick</small><i>+</i></summary>'+
+     both.map(x=>'<p>'+(x.phase?'Night':'Day')+' start · first set '+(x.first?'at tick +'+x.first:'not reached')+' · '+x.copies+' sets</p><small>Incremental NEV over the run · zero credit '+money(x.delta.zero)+' · materials '+money(x.delta.bom)+' · import '+money(x.delta.import)+'</small>').join('')+'</details>'
+   }).join('')+'<small class="space">Rates assume material appraisal, full stage salvage and sustained deposits. No flight costs included.</small>'
+ }
+ policy(false)
+}
