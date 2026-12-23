@@ -72,7 +72,7 @@ def tanker(short, wait, lack=None, have=None, last=True):
     return cargo
 
 
-AHEAD = (45, 150)           # ticks from the ship's launch to its departure: room for three tankers
+AHEAD = (65, 130)           # ticks from the ship's launch to its departure: room for four tankers, not much more: a waiting ship vents 0.2 t per tick
 
 
 def sent(ledger, e):
@@ -80,18 +80,43 @@ def sent(ledger, e):
     return e.get("tankers", 0) + (ledger.get("stored") or {}).get(e["name"], 0)
 
 
-PAUSE = 250                 # ticks at most
+RIDER_LH2 = 1.08            # goes aboard within a tick or two of its arrival
+
+
+DRAIN = {"lox": 0.9, "lh2": 0.9}       # surely still in the tanks when the order runs a few ticks after the report, in the right mix
+
+
+def leftover(v, ledger, node, rocket):
+    """The order that moves a spent stage's last propellant into a ship waiting at the same depot, or nothing."""
+    for e, _ in waiting(v, ledger, node):
+        ship = v.asm(e["rocket"])
+        if ship is rocket:
+            continue
+        q = {c: fuel.floor_kg(min(float(rocket.get(f"fuel_{c}_t") or 0.0) * DRAIN[c], fuel.CAP[c] - 0.01 - float(ship.get(f"fuel_{c}_t") or 0.0))) for c in fuel.CAP}
+        q = {c: x for c, x in q.items() if x > 0.05}
+        if q:
+            return {"kind": "transfer_propellant", "from_assembly_id": rocket.get("assembly_id") or rocket.get("id"), "to_assembly_id": e["rocket"],
+                    **{f"{c}_tonnes": x for c, x in q.items()}}
+    return {}
+
+
+PAUSE = 1200                # ticks at most
+
+
+def waiting(v, ledger, node):
+    """Missions whose ship is docked here and has not left."""
+    specs = {s["name"]: s for s in v.cfg.get("expeditions") or []}
+    out = []
+    for e in ledger.get("expeditions") or []:
+        ship = v.asm(e["rocket"])
+        if e["name"] in specs and not e.get("done") and not e.get("sent") and ship is not None and ship.get("node_id") == node:
+            out.append((e, specs[e["name"]]))
+    return out
 
 
 def yard_waits(v, ledger, node):
     """The yard would eat the silicon a docked ship is to take along, so it rests until the ship has left."""
-    specs = {s["name"]: s for s in v.cfg.get("expeditions") or []}
-    for e in ledger.get("expeditions") or []:
-        ship = v.asm(e["rocket"])
-        if (not e.get("done") and not e.get("sent") and "silicon" in (specs.get(e["name"], {}).get("cargo") or {})
-                and ship is not None and ship.get("node_id") == node and v.tick - e["since"] < PAUSE):
-            return True
-    return False
+    return any("silicon" in (spec.get("cargo") or {}) and v.tick - e["since"] < PAUSE for e, spec in waiting(v, ledger, node))
 
 
 def window_near(v, spec, tofs):

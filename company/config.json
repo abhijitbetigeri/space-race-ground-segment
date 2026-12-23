@@ -26,6 +26,8 @@
   "silicon_target_t": 4.0,
   "parts_per_station_tick": 0.04,
   "supply_horizon_ticks": 170,
+  "propellant_per_station_tick": 0.0045,
+  "propellant_horizon_ticks": 45,
   "upkeep_usd_per_station_tick": 260,
   "product": {
     "commodity": "metals",
@@ -47,7 +49,7 @@
       "dv_km_s": 4.2
     },
     {
-      "name": "moon-mine-2",
+      "name": "moon-mine-3",
       "kits": [
         "mn_factory_s_v1"
       ],
@@ -73,12 +75,20 @@
       "mine": {
         "grades": null
       },
-      "max_dv_km_s": 4.1
+      "max_dv_km_s": 4.15,
+      "give_up_ticks": 250
     }
   ],
   "experiment": null,
   "company_id": "co-39291",
   "probe": null,
+  "approved_missions": {
+    "moon-mine-3": {
+      "ships": 1,
+      "tankers": 5,
+      "max_usd": 4600000
+    }
+  },
   "abandoned": [
     "moon-mine-1"
   ]

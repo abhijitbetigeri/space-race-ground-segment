@@ -284,8 +284,18 @@ class FakeWorld:
             t["health"] = min(1.0, t["health"] + 0.25)
             self.inv[t["node_id"]]["structural_parts"] -= 0.95
             return self._r(True, "repaired")
+        if k == "transfer_propellant":
+            src, dst = self._find(a["from_assembly_id"]), self._find(a["to_assembly_id"])
+            for c, cap in (("lox", 205.68), ("lh2", 34.32)):
+                q = a.get(f"{c}_tonnes", 0.0)
+                if q > src[f"fuel_{c}_t"] + 1e-9 or dst[f"fuel_{c}_t"] + q > cap + 1e-6 or src["node_id"] != dst["node_id"]:
+                    return self._r(False, "transfer refused")
+            for c in ("lox", "lh2"):
+                src[f"fuel_{c}_t"] -= a.get(f"{c}_tonnes", 0.0)
+                dst[f"fuel_{c}_t"] += a.get(f"{c}_tonnes", 0.0)
+            return self._r(True, "transferred")
         if k == "set_policy":
-            self._find(a["assembly_id"])["policy"] = {"recipe": a.get("recipe"), "enabled": a.get("enabled", True)}
+            self._find(a["assembly_id"])["policy"] = {"recipe": a.get("recipe"), "enabled": True}       # like the server: switching it off is accepted and ignored
             return self._r(True, "policy")
         if k == "build_earth_pad":
             if not self._pay(900_000):

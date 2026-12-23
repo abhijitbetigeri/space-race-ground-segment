@@ -7,17 +7,18 @@
 from __future__ import annotations
 
 import hashlib
+import math
 from pathlib import Path
 
 from rules import bridge
 
-from . import depot, designs as D, fuel
+from . import approvals, depot, designs as D, fuel
 
 ROOT = Path(__file__).resolve().parent.parent
 ASCENT, KEEPER = "ascent_v1", "site_fdir_v4"
 ASCENT_SRC = (ROOT / "flight_sw" / f"{ASCENT}.py").read_text()
 KEEPER_SRC = (ROOT / "flight_sw" / f"{KEEPER}.py").read_text()
-REENTRY, CARRIER = "reentry_v1", "site_carrier_v1"
+REENTRY, CARRIER = "reentry_v1", "site_carrier_v3"
 REENTRY_SRC = (ROOT / "flight_sw" / f"{REENTRY}.py").read_text()
 CARRIER_SRC = (ROOT / "flight_sw" / f"{CARRIER}.py").read_text()
 DESCENT = "descent_v1"
@@ -321,6 +322,11 @@ class FlightPlanner:
         if rocket is not None:
             if not v.in_contact(dest):
                 return None
+            gift = {} if f.get("drained") else depot.leftover(v, self.l, dest, rocket)
+            if gift:                    # scrapping throws away what is left in its tanks
+                f["drained"] = True
+                self.l.set("flight", f)
+                return self._send(v, f, "drain", [gift], f"Pump what {f['name']} has left into the waiting ship")
             return self._send(v, f, "scrap", [{"kind": "scrap_assembly", "assembly_id": aid(rocket)}],
                               f"Scrap the spent stage of {f['name']} so it cannot become debris", verified=confirmed)
         if v.at(dest) and not self.l.get("first_unit", {}).get(dest):
@@ -362,6 +368,9 @@ def rocket_cost(v, bp, port):
 
 
 # ------------------------------------------------------------------ maintenance
+IDLE_RECIPE = "zero_g_biopharma"    # needs refined_rare, which no depot holds
+
+
 class MaintenancePlanner:
     name = "maintenance"
 
@@ -415,10 +424,12 @@ class MaintenancePlanner:
                 if keeper and a.get("site_autonomy_program_id") != keeper:
                     bind.append(a)
                 recipe = (self.l.get("yard_recipe") or {}).get(node, "fabricate_parts")
-                now, on = a.get("policy") or {}, not (D.kind_of(label) == D.YARD and depot.yard_waits(v, self.l, node))
-                if D.kind_of(label) == D.YARD and (now.get("recipe") != recipe or now.get("enabled", True) != on):
-                    what = ("repair parts from scrap metal" if recipe == "fabricate_parts" else recipe) if on else "nothing while a ship waits for its silicon"
-                    out.append((node, [{"kind": "set_policy", "assembly_id": aid(a), "recipe": recipe, "enabled": on,
+                rest = D.kind_of(label) == D.YARD and depot.yard_waits(v, self.l, node)
+                if rest:                    # the server accepts "enabled: false" and ignores it, so give the yard work it has no input for
+                    recipe = IDLE_RECIPE
+                if D.kind_of(label) == D.YARD and (a.get("policy") or {}).get("recipe") != recipe:
+                    what = "nothing while a ship waits for its silicon" if rest else "repair parts from scrap metal" if recipe == "fabricate_parts" else recipe
+                    out.append((node, [{"kind": "set_policy", "assembly_id": aid(a), "recipe": recipe, "enabled": True,
                                         "duty_cycle": 1.0}], f"Set the yard to make {what}"))
                 if health < v.cfg["repair_below"] and yard and parts >= 1.1:
                     if health >= 0.66:
@@ -567,8 +578,9 @@ class HomePlanner:
 
 # ------------------------------------------------------------------ growth
 def price(sector, extra=0.0):
-    q = float(sector["tick_world_supply"]) + extra
-    return float(sector["base_price_usd"]) / (1.0 + 0.65 * max(q, 0.0) / float(sector["demand_capacity"]))
+    """The clearing price falls faster once supply passes 85% of demand."""
+    ratio = max(float(sector["tick_world_supply"]) + extra, 0.0) / float(sector["demand_capacity"])
+    return float(sector["base_price_usd"]) / (1.0 + 0.65 * ratio + 1.85 * max(0.0, ratio - 0.85) ** 2)
 
 
 def income(v: View, fleet: dict, dishes, dish_mbps):
@@ -717,7 +729,7 @@ class GrowthPlanner:
                 continue
             spec = next((s for s in v.cfg.get("expeditions") or [] if s["name"] == e["name"]), {})
             if depot.sent(self.l, e) >= spec.get("max_tankers", MAX_TANKERS):
-                self.l.note(v.tick, self.name, "stuck", f"{e['name']}: still short of fuel after {e['tankers']} tankers")
+                self.l.note(v.tick, self.name, "stuck", f"{e['name']}: still short of fuel after {depot.sent(self.l, e)} tankers")
                 continue
             if not e.get("window") or e.get("fuel_tick") != v.tick:
                 continue
@@ -764,8 +776,11 @@ class GrowthPlanner:
             return plan
         return None
 
-    def _supply(self, v):
-        """A cargo flight for the hub that will run out of repair parts first, sent while there is still time."""
+    def _supply(self, v, share=True):
+        """A cargo flight for the hub that needs one most, sent while there is still time.
+
+        Stations with propellant at hand dodge debris unharmed; without it every pass wears them. Measured over 6,000
+        ticks for 100 stations: 12 repairs per 100 ticks with propellant, 220 without. 0.43 t of it saves 2.8 t of parts."""
         cfg, worst = v.cfg, None
         for hub in cfg["hubs"]:
             node = hub["node"]
@@ -776,23 +791,73 @@ class GrowthPlanner:
             metals, silicon, parts = (v.stock(node, c) for c in ("metals", "silicon", "structural_parts"))
             parts += 1.25 * min(metals / 1.4, silicon / 0.3)            # what the yard can still make
             stranded = [a for a in fleet if a.get("health") is not None and a["health"] < 0.66]
-            left = parts / use
-            if left < cfg["supply_horizon_ticks"] or (len(stranded) >= 2 and v.stock(node, "avionics") < 0.32):
-                if worst is None or left < worst[0]:
-                    worst = (left, hub, metals, silicon)
+            rider = self._rider(v, hub) if share else None
+            left, burn = parts / use, cfg.get("propellant_per_station_tick", 0.0) * len(fleet)
+            dodge = (v.stock(node, "lox") + v.stock(node, "lh2")) / burn if burn else math.inf
+            repair = len(stranded) >= 2 and v.stock(node, "avionics") < 0.32
+            safe = cfg["supply_horizon_ticks"] * (0.7 if burn and dodge > 20 else 1.0)      # hardly any wear while they can dodge
+            if left < 60 or repair:
+                rank = (0, left)
+            elif rider:                 # a ship leaves soon and part of this flight is for it
+                rank = (0.5, dodge)
+            elif dodge < cfg.get("propellant_horizon_ticks", 45):
+                rank = (1, dodge)
+            elif left < safe:
+                rank = (2, left)
+            else:
+                continue
+            if worst is None or rank < worst[0]:
+                worst = (rank, hub, metals, silicon, left, burn, rider)
         if worst is None:
             return None
-        left, hub, metals, silicon = worst
+        rank, hub, metals, silicon, left, burn, rider = worst
         port, room = hub["port"], D.ROCKETS[D.HEAVY]["payload"] - 0.2
         # silicon first: 0.3 t of it turns 1.4 t of scrap (this stage adds 36 t) into 1.25 t of parts
         cargo = {"avionics": max(0.0, round(cfg["avionics_target_t"] * 2 - v.stock(hub["node"], "avionics"), 2)),
                  "silicon": round(min(30.0, max(0.0, (metals + 36.0) * 0.3 / 1.4 - silicon)), 2)}
+        why = f"repair parts last {left:.0f} more ticks"
+        if rank[0] in (0.5, 1):
+            own = rider["cargo"] if rank[0] == 0.5 else {}
+            # a tonne of silicon turns scrap into 4.2 t of parts; not while the yard rests for a docked ship
+            scrap = 0.0 if own or depot.yard_waits(v, self.l, hub["node"]) or left > 300 else max(0.0, (metals + 36.0) * 0.3 / 1.4 - silicon)
+            cargo["silicon"] = own.get("silicon", 0.0) or round(min(12.0, scrap), 2)
+            cargo["lh2"] = own.get("lh2", 0.0)
+            cargo["lox"] = round(min(room - sum(cargo.values()), 250 * burn + own.get("lox", 0.0)), 2)
+            why = f"propellant to dodge debris lasts {rank[1]:.0f} more ticks"
         cargo["structural_parts"] = round(room - sum(cargo.values()), 2)
         cargo = {c: q for c, q in cargo.items() if q > 0.2}
-        cost = rocket_cost(v, D.HEAVY, port) + D.fuel_cost(D.HEAVY, v.fuel_mult(port)) + sum(D.buy_cost(c, q, v.mfg(port)) for c, q in cargo.items())
+        cost = rocket_cost(v, D.HEAVY, port) + D.fuel_cost(D.HEAVY, v.fuel_mult(port)) + sum(D.buy_cost(c, q, v.fuel_mult(port) if c in fuel.CAP else v.mfg(port)) for c, q in cargo.items())
         plan = self._flight(hub, D.HEAVY, [], cargo, cost, 1.0, "")
-        plan["reason"] = f"Supply flight to {hub['node']}: repair parts last {left:.0f} more ticks; ${cost:,.0f}"
+        plan["repair_supply"] = True
+        plan["dodge"] = "lox" in cargo
+        plan["reason"] = f"Supply flight to {hub['node']}: {why}; ${cost:,.0f}"
+        if rank[0] == 0.5:
+            tonnes = sum(rider["cargo"].values())
+            share = plan["cost"] * tonnes / sum(cargo.values())
+            plan["rider"] = {"id": rider["id"], "usd": share}
+            plan["reason"] += f", of which {tonnes:.1f} t and ${share:,.0f} for {rider['name']}"
+            if not approvals.mission(self.l, plan, cfg):        # beyond what was approved: the ship waits, the stations get their own flight in time
+                self.l.note(v.tick, self.name, "stuck", f"{rider['name']}: its share of a supply flight, ${share:,.0f}, is more than the approval has left")
+                return self._supply(v, share=False)
         return plan
+
+    def _rider(self, v, hub):
+        """What a docked ship still needs for its window, small enough to share a supply flight."""
+        for e, spec in depot.waiting(v, self.l, hub["node"]):
+            grant = (v.cfg.get("approved_missions") or {}).get(e["name"]) or {}
+            if not grant.get("share_supply") or not e.get("window") or e.get("fuel_tick") != v.tick:
+                continue
+            wait = e["window"][1] - v.tick
+            if e["window"][0] > spec.get("max_dv_km_s", 100.0) or not fuel.MIN_LEAD + fuel.TANKER_LEAD <= wait <= fuel.MIN_LEAD + fuel.TANKER_LEAD + depot.LAST:
+                continue
+            need = e.get("reserve") or {}
+            cargo = dict(depot.lacking(spec, lambda c: v.stock(hub["node"], c)))
+            for c, m in (("lh2", depot.RIDER_LH2), ("lox", depot.LOX_MARGIN)):
+                if need.get(c, 0.0) > 0.05:
+                    cargo[c] = round(need[c] * m, 2)
+            if set(cargo) & {"lh2", "silicon"} and sum(cargo.values()) < fuel.TANKER_LOAD:
+                return {"id": e["id"], "name": e["name"], "cargo": cargo}
+        return None
 
     def _flight(self, hub, rocket, kits, cargo, cost, gain, why, own_starter=False):
         payback = cost / max(gain, 1.0)

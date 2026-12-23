@@ -10,9 +10,11 @@ import time
 
 from . import astro, depot, designs as D, fuel
 from .fuel import LANDING_SHARE
-from .planners import KEEPER, MAX_TANKERS, TOFS, aid, expedition_kits, fuel_t, kit_id
+from .planners import CARRIER, KEEPER, MAX_TANKERS, TOFS, aid, expedition_kits, fuel_t, kit_id
 
 LOOK_TICKS = 150
+REPAIR_SHIP, MAX_REPAIRS = 0.42, 1      # one repair adds 25% and takes 8.3 t of parts, about $67k
+WRECK = 0.3                 # a waiting ship this worn is taken apart: its debris would hit a hundred stations
 LOST_TICKS = 60             # a ship not seen for this long after leaving is gone: the longest flight takes 16
 
 
@@ -74,8 +76,8 @@ class ExpeditionPlanner:
 
     def _one(self, v, e):
         spec = next((x for x in v.cfg.get("expeditions", []) if x["name"] == e["name"]), None)
-        if spec is None:
-            return self._abandon(v, e)
+        if spec is None or e.get("worn"):
+            return self._abandon(v, e, worn=bool(e.get("worn")))
         ship, names = v.asm(e["rocket"]) or v.asm(e["label"]), expedition_kits(e)
         kits, units, dest = [v.kit(n) for n in names], [v.asm(n) for n in names], spec["dest"]
         if spec.get("land"):
@@ -104,6 +106,20 @@ class ExpeditionPlanner:
                 return
         if ship is None or not all(kits) or ship.get("node_id") == dest:
             return
+        late = spec.get("give_up_ticks") and v.tick - e["since"] > spec["give_up_ticks"] and e.get("fuel_state") != "ready"
+        if late or (ship.get("health") is not None and ship["health"] < WRECK):
+            e["worn"] = True
+            self._save(e)
+            return self._abandon(v, e, worn=True)
+        if ship.get("health") is not None and ship["health"] < REPAIR_SHIP and e.get("repairs", 0) < MAX_REPAIRS and v.in_contact(ship["node_id"]) \
+                and v.at(ship["node_id"], D.YARD) and v.stock(ship["node_id"], "structural_parts") > 150 and v.tick - e.get("repaired", -99) > 10:
+            e.update(repairs=e.get("repairs", 0) + 1, repaired=v.tick)
+            self._save(e)
+            self._send(v, e, f"repair-{e['repairs']}", [{"kind": "repair_assembly", "assembly_id": aid(ship)}], f"Repair the waiting ship {e['label']} at {ship['health']:.0%}")
+        cooler = (v.site_sw.get(CARRIER) or {}).get("id")
+        if cooler and ship.get("site_autonomy_program_id") != cooler and v.in_contact(ship["node_id"]):
+            self._send(v, e, f"cooling-{CARRIER}", [{"kind": "bind_site_autonomy", "assembly_id": aid(ship), "program_id": CARRIER}],
+                       f"Load the current tank cooling program on {e['label']}")
         if spec.get("land") and not self.qualify(v, spec, self._payload(spec)):     # before any fuel is bought for it
             return
         node = ship["node_id"]
@@ -137,7 +153,7 @@ class ExpeditionPlanner:
                 f = forecast(w[0], w[1])
             else:
                 w = None
-                first = max(v.tick + 4, e.get("look_from", 0))
+                first = max(v.tick + 4, e.get("look_from", 0), spec.get("not_before_tick", 0))
                 best = self.window(v, node, spec.get("orbit", dest), first, rank=rank)
                 if best:
                     f = forecast(best[0], best[1])
@@ -186,10 +202,10 @@ class ExpeditionPlanner:
                 e["sent"] = v.tick
             self._save(e)
 
-    def _abandon(self, v, e):
+    def _abandon(self, v, e, worn=False):
         """A mission taken off the plan. Its worn ship would break up among the stations, so it is taken apart; the kit stays."""
         ship = v.asm(e["rocket"]) or v.asm(e["label"])
-        if e["name"] not in (v.cfg.get("abandoned") or []) or (ship is not None and (ship.get("in_transit") or e.get("sent"))):
+        if not (e["name"] in (v.cfg.get("abandoned") or []) or worn) or (ship is not None and (ship.get("in_transit") or e.get("sent"))):
             return
         if ship is not None:
             if v.in_contact(ship.get("node_id")):
@@ -202,7 +218,7 @@ class ExpeditionPlanner:
     def _fuelled(self, v, e, ship, p, w):
         """Use the same fuel forecast for depot allocation, top-up and dispatch."""
         node = ship["node_id"]
-        e.update(short=p.short, fuel_tick=v.tick, fuel_state=p.state)
+        e.update(short=p.short, reserve=p.reserve, fuel_tick=v.tick, fuel_state=p.state)
         self._save(e)
         if p.state in ("infeasible", "missed"):
             self.l.note(v.tick, self.name, "hold", f"{e['name']}: window {p.state}, needs {p.departure_t:.0f} t")

@@ -17,7 +17,7 @@ from pathlib import Path
 
 from rules import bridge
 
-from . import board, designs as D
+from . import approvals, board, designs as D, growth_review
 from .dispatcher import Dispatcher
 from .expedition import LANDING_SHARE, ExpeditionPlanner
 from .experiment import Experiment, Probe
@@ -34,8 +34,16 @@ def log(event, **kw):
     print(json.dumps({"ts": time.strftime("%m-%d %H:%M:%S"), "event": event, **kw}), flush=True)
 
 
+def _spot(cat):
+    """The table of spot prices by spaceport, wherever the catalogue keeps it."""
+    if "spot_prices_by_hub" in cat:
+        return cat["spot_prices_by_hub"] or {}
+    return next((x["spot_prices_by_hub"] or {} for x in cat.values() if isinstance(x, dict) and "spot_prices_by_hub" in x), {})
+
+
 class Company:
-    def __init__(self, api, ledger, cfg, *, log=log, dispatcher=None):
+    def __init__(self, api, ledger, cfg, *, log=log, dispatcher=None, review_growth=True):
+        self.review_growth = review_growth
         self.api, self.ledger, self.cfg, self.log = api, ledger, cfg, log
         self.d = dispatcher or Dispatcher(api, ledger, log)
         self.flight = FlightPlanner(ledger, self.d, log, self._qualified)
@@ -57,6 +65,8 @@ class Company:
             nodes = raw if isinstance(raw, list) else [dict(n, id=k) for k, n in raw.items()]
             self.nodes = {n["id"]: n for n in nodes}
             self.ports = {p["id"]: p for p in cat.get("earth_spaceports", [])}
+            spot = _spot(cat)
+            D.live_prices({h["port"]: spot.get(h["port"]) for h in self.cfg["hubs"]}, self.ports)
             self.macro = self.api.macro()
             self.world_tick = tick
             self.ledger.world_sample(tick, [(n["id"], n.get("collision_risk_pct"), n.get("orbital_debris_t")) for n in nodes
@@ -115,6 +125,10 @@ class Company:
             if self.ledger.note(v.tick, "growth", "saving", f"next: {plan['reason'].split(':')[0]}"):
                 self.log("saving", need=round(plan["cost"]), cash=round(v.cash), why=why, next=plan["reason"])
             return
+        mission = approvals.mission(self.ledger, plan, self.cfg)
+        if self.review_growth and not mission and not growth_review.allowed(
+                self.ledger, plan, v.tick, self.cfg.get("growth_approval")):
+            return
         if "ground" in plan:
             n = self.ledger.get("ground_n", 0) + 1
             self.ledger.set("ground_n", n)
@@ -126,8 +140,11 @@ class Company:
         if not self._qualified(v, plan["rocket"], plan["azimuth"], plan["port"]):
             return
         self.flight.approve(v, plan)
-        if plan.get("tanker_for"):
-            self.ledger.set("expeditions", [dict(e, tankers=e.get("tankers", 0) + 1) if e["id"] == plan["tanker_for"] else e for e in self.ledger.get("expeditions")])
+        if mission:
+            approvals.spend(self.ledger, mission, plan)
+        to = plan.get("tanker_for") or (plan.get("rider") or {}).get("id")
+        if to:
+            self.ledger.set("expeditions", [dict(e, tankers=e.get("tankers", 0) + 1) if e["id"] == to else e for e in self.ledger.get("expeditions")])
         if plan.get("product"):
             self.ledger.set("product", {"commodity": plan["product"], "trial": self.ledger.get("flight")["name"], "tick": v.tick})
 

@@ -8,7 +8,7 @@ import pytest
 from company import designs as D
 from company.dispatcher import Dispatcher
 from company.ledger import Ledger
-from company.planners import KEEPER
+from company.planners import CARRIER, KEEPER
 from company.service import Company
 from tests.fake_world import FakeWorld
 
@@ -29,7 +29,7 @@ class Clock:
 def make(world, path, one_flight=False):
     led, clk = Ledger(path), Clock()
     quiet = lambda *a, **k: None
-    c = Company(world, led, dict(CFG, trial_ticks=10**9, expeditions=[], experiment=None, probe=None) if one_flight else dict(CFG, expeditions=[], experiment=None, probe=None), log=quiet, dispatcher=Dispatcher(world, led, quiet, sleep=clk.sleep, clock=clk))
+    c = Company(world, led, dict(CFG, trial_ticks=10**9, expeditions=[], experiment=None, probe=None) if one_flight else dict(CFG, expeditions=[], experiment=None, probe=None), review_growth=False, log=quiet, dispatcher=Dispatcher(world, led, quiet, sleep=clk.sleep, clock=clk))
     return c, led
 
 
@@ -288,7 +288,7 @@ def test_new_controller_is_uploaded_even_after_an_earlier_setup(w, tmp_path):
     for a in w.asm.values():
         a["site_autonomy_program_id"] = "edge-old"
     w.advance(8); run(c, 4); w.advance(8); run(c, 3)
-    assert [p["name"] for p in w.ssw.values()] == ['site_carrier_v1', KEEPER]
+    assert [p["name"] for p in w.ssw.values()] == [CARRIER, KEEPER]
     assert all(a["site_autonomy_program_id"] in w.ssw for a in w.asm.values() if a["label"].startswith("cs-"))
 
 
@@ -335,8 +335,40 @@ def test_a_supply_flight_goes_up_before_parts_run_out(w, tmp_path):
 
 def test_no_supply_flight_while_stock_is_healthy(w, tmp_path):
     c, led = grown(w, tmp_path)
-    w.inv["leo_return"].update(structural_parts=200.0, avionics=2.0)
+    for node in ("leo_return", "leo_freeflyer"):
+        w.inv.setdefault(node, {}).update(structural_parts=200.0, avionics=2.0, lox=60.0)
     assert c.growth._supply(c.look()) is None
+
+
+def test_stations_get_propellant_to_dodge_debris_before_more_parts(w, tmp_path):
+    """Seen live: repairs fell from 220 to 12 per 100 ticks while there was propellant in the depot."""
+    c, led = grown(w, tmp_path)
+    for node in ("leo_return", "leo_freeflyer"):
+        w.inv.setdefault(node, {}).update(structural_parts=200.0, avionics=5.0, lox=60.0)
+    w.inv["leo_return"].update(lox=0.0)
+    n = len(c.look().at("leo_return"))
+    plan = c.growth._supply(c.look())
+    assert plan["dest"] == "leo_return" and plan["repair_supply"] and plan["cargo"]["lox"] == pytest.approx(250 * 0.0045 * n, abs=0.01)
+    assert sum(plan["cargo"].values()) <= 54.5 and "silicon" not in plan["cargo"]
+    from company import growth_review
+    assert growth_review.allowed(led, plan, 1, None)                        # upkeep, like the parts it replaces
+    assert not growth_review.allowed(led, dict(plan, dodge=False), 1, None) and not growth_review.allowed(led, dict(plan, tanker_for="f1"), 1, None)
+    w.inv["leo_return"].update(structural_parts=0.04 * n * 150, metals=6.0, silicon=0.0)     # the yard can use silicon for the scrap that piles up
+    plan = c.growth._supply(c.look())
+    assert plan["cargo"]["silicon"] == pytest.approx(42.0 * 0.3 / 1.4) and plan["cargo"]["lox"] > 0 and growth_review.allowed(led, plan, 1, None)
+    w.inv["leo_return"].update(metals=0.0)
+    w.inv["leo_return"].update(structural_parts=0.5)                        # nothing left to repair with: parts first
+    assert "lox" not in c.growth._supply(c.look())["cargo"]
+
+
+def test_estimates_follow_the_market():
+    ports = {"a": {"propellant_cost_mult": 2.0, "manufacturing_cost_mult": 1.0}}
+    try:
+        D.live_prices({"a": {"lox": 700.0, "structural_parts": 8000.0}}, ports)
+        assert D.LIVE["lox"] == 350.0 and 700 * 1.07 < D.buy_cost("lox", 100, 2.0) / 100 < 700 * 1.25
+        assert D.buy_cost("silicon", 1, 1.0) < 2500                         # no quote: the list price stands in
+    finally:
+        D.LIVE.clear()
 
 
 def test_one_worn_station_does_not_close_a_proven_hub(w, tmp_path):
@@ -776,7 +808,81 @@ def test_the_yard_rests_while_a_ship_waits_for_silicon(w, tmp_path, monkeypatch)
     for _ in range(12):
         run(c, 30)
         e = (led.get("expeditions") or [None])[0]
-        off.append((bool(e) and not e.get("sent"), (yard.get("policy") or {}).get("enabled", True)))
+        off.append((bool(e) and not e.get("sent"), (yard.get("policy") or {}).get("recipe") == "fabricate_parts"))
         if e and e.get("done"):
             break
     assert (True, False) in off and off[-1][1] is True
+
+
+def docked(w, tmp_path, monkeypatch, ahead=33, **grant):
+    """A ship in orbit that needs hydrogen and silicon, with a window `ahead` ticks away."""
+    c, led = second(w, tmp_path, monkeypatch)
+    c.growth.best = lambda v: {"wait": "test"}
+    stow(w, c)
+    del c.growth.best
+    w.asm["yard"] = dict(w._asm("yard", "yd-9a", "leo_freeflyer", "x"))
+    w.asm["ship"] = dict(w._asm("ship", "lift-9", "leo_freeflyer", "x"), fuel_lox_t=164.0, fuel_lh2_t=16.0, health=0.72)
+    w.inv["leo_freeflyer"].update(lox=60.0, structural_parts=700.0)
+    v = c.look()
+    led.set("expeditions", [{"id": "f9", "name": "moon-mine-2", "rocket": "ship", "label": "lift-9", "kits": ["mn-parts-s-1"], "since": v.tick, "tries": {},
+                             "window": [3.96, v.tick + ahead, 120], "fuel_tick": v.tick, "reserve": {"lh2": 12.0, "lox": 1.0}, "short": {"lh2": 12.0}}])
+    c.cfg = dict(c.cfg, approved_missions={"moon-mine-2": dict({"tankers": 3, "max_usd": 1_800_000, "share_supply": True}, **grant)})
+    v = c.look()
+    led.set("expeditions", [dict(led.get("expeditions")[0], fuel_tick=v.tick, window=[3.96, v.tick + ahead, 120])])
+    vars(c.growth).pop("_supply")               # the real planner, not the stub of the export tests
+    return c, led, v
+
+
+def test_a_ships_last_tonnes_share_a_supply_flight_and_pay_their_part(w, tmp_path, monkeypatch):
+    from company import approvals
+    c, led, v = docked(w, tmp_path, monkeypatch)
+    plan = c.growth._supply(v)
+    assert plan["dest"] == "leo_freeflyer" and plan["cargo"]["lh2"] == pytest.approx(12.96) and plan["cargo"]["silicon"] >= 3.0
+    part = plan["rider"]["usd"] / plan["cost"]
+    assert part == pytest.approx((12.96 + 1.03 + plan["cargo"]["silicon"]) / sum(plan["cargo"].values()), abs=1e-3)
+    assert approvals.mission(led, plan, c.cfg) == "moon-mine-2"
+    approvals.spend(led, "moon-mine-2", plan)
+    assert led.get("mission_spend")["moon-mine-2"] == {"ships": 0, "tankers": 1, "usd": plan["rider"]["usd"]}
+
+
+def test_a_share_beyond_the_approval_is_never_flown(w, tmp_path, monkeypatch):
+    for n, (ahead, grant) in enumerate([(33, {"unbooked_usd": 1_700_000}), (33, {"share_supply": False}), (33, {"tankers": 0}), (80, {}), (10, {})]):
+        w2 = FakeWorld()
+        c, led, v = docked(w2, tmp_path / str(n), monkeypatch, ahead, **grant)
+        assert "rider" not in (c.growth._supply(v) or {}), (ahead, grant)
+
+
+def test_a_waiting_ship_gets_what_a_spent_stage_has_left(w, tmp_path, monkeypatch):
+    from company import depot
+    c, led, v = docked(w, tmp_path, monkeypatch)
+    w.asm["spent"] = dict(w._asm("spent", "lift-10", "leo_freeflyer", "x"), fuel_lox_t=8.1, fuel_lh2_t=1.3)
+    v = c.look()
+    gift = depot.leftover(v, led, "leo_freeflyer", v.asm("lift-10"))
+    assert gift["kind"] == "transfer_propellant" and gift["to_assembly_id"] == "ship"
+    assert gift["lox_tonnes"] == pytest.approx(8.1 * 0.9, abs=2e-3) and gift["lh2_tonnes"] == pytest.approx(1.3 * 0.9, abs=2e-3)
+    assert depot.leftover(v, led, "leo_return", v.asm("lift-10")) == {}
+
+
+def test_a_ship_that_wore_out_waiting_is_taken_apart(w, tmp_path, monkeypatch):
+    c, led, v = docked(w, tmp_path, monkeypatch, ahead=300)
+    c.growth.best = lambda v: {"wait": "test"}
+    run(c, 6)
+    cooler = next(p["id"] for p in c.look().site_sw.values() if p.get("name") == CARRIER)
+    assert w.asm["ship"]["site_autonomy_program_id"] == cooler          # the program that keeps its tanks from venting
+    w.asm["ship"]["health"] = 0.4
+    run(c, 6)
+    assert w.asm["ship"]["health"] == pytest.approx(0.65) and led.get("expeditions")[0]["repairs"] == 1
+    led.set("expeditions", [dict(led.get("expeditions")[0], repairs=9)])        # no more repairs: then it is a danger to the stations
+    w.asm["ship"]["health"] = 0.25
+    run(c, 12)
+    assert "ship" not in w.asm and led.get("expeditions")[0]["abandoned"] and "kit-left" in w.kits
+
+
+def test_a_ship_that_waits_too_long_is_given_up(w, tmp_path, monkeypatch):
+    c, led, v = docked(w, tmp_path, monkeypatch, ahead=300)
+    c.growth.best = lambda v: {"wait": "test"}
+    c.cfg = dict(c.cfg, expeditions=[dict(c.cfg["expeditions"][0], give_up_ticks=40)])
+    run(c, 6)
+    assert "ship" in w.asm
+    w.advance(40); run(c, 8)
+    assert "ship" not in w.asm and led.get("expeditions")[0]["abandoned"]

@@ -71,7 +71,27 @@ PRODUCTS = {
 def buy_cost(commodity: str, tonnes: float, mult: float) -> float:
     """Upper estimate of a spot purchase: ask price with the published price impact, plus 8% margin."""
     import math
-    return PRICE[commodity] * 1.07 * math.exp(IMPACT[commodity] * tonnes) * tonnes * mult * 1.08
+    x = IMPACT[commodity] * tonnes
+    if commodity in LIVE:                                   # the impact builds up over the purchase, so its average counts
+        return LIVE[commodity] * 1.07 * (math.expm1(x) / x if x > 1e-9 else 1.0) * tonnes * mult * 1.08
+    return PRICE[commodity] * 1.07 * math.exp(x) * tonnes * mult * 1.08
+
+
+LIVE: dict = {}             # today's prices before the port's own factor, from the catalogue; PRICE is the fallback
+
+
+def live_prices(spot: dict, ports: dict) -> None:
+    """Our own steady buying moves the market: oxygen stood at 2.5 times and parts at 2.4 times the list price."""
+    LIVE.clear()
+    for c in PRICE:
+        seen = []
+        for port, book in (spot or {}).items():
+            p = ports.get(port)
+            mult = float((p or {}).get("propellant_cost_mult" if c in ("lox", "lch4", "lh2") else "manufacturing_cost_mult") or 0)
+            if mult > 0 and float((book or {}).get(c) or 0) > 0:
+                seen.append(float(book[c]) / mult)
+        if seen:
+            LIVE[c] = max(seen)
 
 
 def fuel_actions(rocket: str, node: str) -> list[dict]:

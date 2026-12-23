@@ -169,7 +169,7 @@ cp .env.example .env                               # set SPACERACE_API_URL and S
 ```bash
 .venv/bin/python -m pytest tests/test_ingestor.py -q     # 34 tests against a local mock server
 .venv/bin/python -m unittest tests/test_twin.py          # 12 twin sanity tests
-.venv/bin/python -m pytest tests/test_company.py -q      # 179 service tests: lost messages and crashes at every step
+.venv/bin/python -m pytest tests/test_company.py -q      # service tests: lost messages and crashes at every step
 .venv/bin/python -m pytest tests/test_rules_bridge.py -q # 122 rule tests (needs the Bend compiler for the native engine)
 .venv/bin/python -m pytest tests/test_replay_engine.py tests/test_replay_data.py -q
 ```
