@@ -4,7 +4,7 @@ import math
 from math import ceil
 
 from company import designs, fuel
-from tools import lunar_production as production, lunar_review
+from tools import ice_review, lunar_production as production, lunar_review
 
 SILICON_LOAD = dict(structural_parts=3.4, avionics=3.8, silicon=0.8)
 ROBUST_LOAD = dict(structural_parts=3.4, avionics=3.8, silicon=2.0)
@@ -52,7 +52,7 @@ def stream(client, company, mission, hubs):
                              examples=[a["label"] for a in bad[:3]])
     neighbors=[x for x in fleet if ship and x["assembly_id"]!=rocket and not x.get("in_transit")
                and x.get("node_id")==ship.get("node_id") and designs.is_rocket(x.get("label"))]
-    return dict(tick=last,span=span,company=company,rocket=rocket,health_change=change,
+    return dict(tick=last,span=span,ice_assay=ice_review.assay(page["packets"]),company=company,rocket=rocket,health_change=change,
                 compute=rate("orbital_compute_revenue_usd"),power=rate("beamed_power_revenue_usd"),
                 ship={k:ship.get(k) for k in ("fuel_t","health","bus_temp_k","node_id","in_transit","has_fault")} if ship else None,
                 telemetry=telemetry,other_rockets=len(neighbors),

@@ -1,5 +1,7 @@
 # Industry handoff for agents
 
+[Malapert failure, delivery costs and existing station capacity](ice-review.md)
+
 [Solar power, lunar ice break-even and replay](solar.md)
 
 [Orbital P0 findings, replay and next measurements](orbital-p0.md)

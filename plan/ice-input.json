@@ -1,0 +1,148 @@
+{
+  "tick": 135903,
+  "remaining": 5217,
+  "ceiling": 7234.28,
+  "upkeep": 260,
+  "survey": {
+    "cell": "moon:-85.0:0.0",
+    "distance_deg": 1.025,
+    "raw_ice": 2.19,
+    "sigma": 0.14
+  },
+  "site": {
+    "recovery": {
+      "wrecks": 1,
+      "factories": 0,
+      "thermal": [
+        {
+          "since": 135845,
+          "temp": 201.14128019979717,
+          "heater": 20.0,
+          "power_ratio": 0.0
+        }
+      ],
+      "parts_gap": {
+        "structural_parts": 0,
+        "avionics": 0
+      },
+      "flux": 0.5939000468460981,
+      "light_change": 10,
+      "startup_light": false,
+      "heater_ticks": 4.19,
+      "local_build_blocked": true
+    },
+    "tick": 135903,
+    "units": 0,
+    "ice": null,
+    "net_ice_rate": null
+  },
+  "direct": null,
+  "designs": {
+    "solar_bank_v1": {
+      "bom": {
+        "structural_parts": 8.3,
+        "avionics": 1.67
+      },
+      "basis": 148000.0,
+      "stock_credit_lost": 63699.0,
+      "break_even_basis_fraction": 0.39127,
+      "net_full": 99101.0,
+      "net_zero": -63699.0,
+      "net_per_input_t": 9939.92
+    },
+    "station_yard_v1": {
+      "bom": {
+        "structural_parts": 11.0,
+        "avionics": 2.67
+      },
+      "basis": 161000.0,
+      "stock_credit_lost": 93738.0,
+      "break_even_basis_fraction": 0.52929,
+      "net_full": 83362.0,
+      "net_zero": -93738.0,
+      "net_per_input_t": 6098.17
+    },
+    "station_power_v1": {
+      "bom": {
+        "structural_parts": 6.2,
+        "avionics": 1.48,
+        "refined_rare": 0.4,
+        "zero_g_semiconductors": 0.45
+      },
+      "basis": 111000.0,
+      "stock_credit_lost": 55768.5,
+      "break_even_basis_fraction": 0.45674,
+      "net_full": 66331.5,
+      "net_zero": -55768.5,
+      "net_per_input_t": 7776.26
+    },
+    "station_compute_v1": {
+      "bom": {
+        "structural_parts": 9.9,
+        "avionics": 3.09,
+        "refined_rare": 0.6,
+        "zero_g_semiconductors": 1.5
+      },
+      "basis": 256000.0,
+      "stock_credit_lost": 107834.4,
+      "break_even_basis_fraction": 0.38293,
+      "net_full": 173765.6,
+      "net_zero": -107834.4,
+      "net_per_input_t": 11515.28
+    }
+  },
+  "hubs": [
+    {
+      "node": "leo_freeflyer",
+      "tick": 135903,
+      "assets": {
+        "station_compute_v1": {
+          "units": 48,
+          "room": 23952
+        },
+        "station_power_v1": {
+          "units": 49,
+          "room": 24451
+        },
+        "solar_bank_v1": {
+          "units": 20,
+          "room": 480
+        },
+        "station_yard_v1": {
+          "units": 4,
+          "room": 496
+        }
+      },
+      "available": {
+        "avionics": 45.69,
+        "structural_parts": 587.6
+      },
+      "buffer": 8.4,
+      "reserve_short": false
+    },
+    {
+      "node": "leo_return",
+      "tick": 135903,
+      "assets": {
+        "station_compute_v1": {
+          "units": 51,
+          "room": 25449
+        },
+        "station_yard_v1": {
+          "units": 1,
+          "room": 499
+        },
+        "station_power_v1": {
+          "units": 51,
+          "room": 25449
+        }
+      },
+      "available": {
+        "avionics": 57.31,
+        "structural_parts": 1000
+      },
+      "buffer": 8.4,
+      "reserve_short": false
+    }
+  ]
+}

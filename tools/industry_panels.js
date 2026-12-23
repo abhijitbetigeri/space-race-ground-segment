@@ -192,3 +192,30 @@ if(s.research?.solar){
 }else if(s.research?.solar_error){
  $('upkeep').insertAdjacentHTML('afterend','<p class="warn">Solar study unavailable. Check feed alignment and market calibration.</p>')
 }
+if(s.research?.ice){
+ const study=s.research.ice, sample=study.site, route=study.routes[1]
+ const trials=study.existing.map(row=>{
+  const plan=row.plan
+  return line(esc(row.node.toUpperCase().replaceAll('_',' '))+' · banks / yards',plan.banks+' / '+plan.yards)+
+   line('Half credit after 40 ticks',money(row.sensitivity['50']))+
+   line('Zero credit',money(row.sensitivity['0']),'warn')
+ }).join('')
+ $('upkeep').insertAdjacentHTML('afterend','<details class="line" id="iceReview"><summary><b>Malapert ice</b><span>Tick '+study.tick+'</span><span>Offline</span><small>Hold</small><i>+</i></summary>'+
+  line('Direct ice assay · raw reading',study.direct?study.direct.raw_ice+' at tick '+study.direct.tick:'Pending')+
+  line('Survey proxy · raw reading',study.survey?study.survey.raw_ice+' at '+study.survey.distance_deg+'° distance':'Pending')+
+  line('Live site units',sample.units??'Pending')+
+  (sample.recovery?line('Wrecks / live factory units',(sample.recovery.wrecks??'?')+' / '+(sample.recovery.factories??'?'))+
+   line('Startup sunlight screen',sample.recovery.startup_light?'Pass':'Hold')+
+   (sample.recovery.local_build_blocked?'<p class="warn">Local factory build blocked. Verify factory availability, parts and sunlight.</p>':'')+
+   sample.recovery.thermal.map(f=>line('Thermal fault since '+f.since,f.temp==null?'Pending':f.temp.toFixed(1)+' K','warn')).join(''):'')+
+  line('Reported water ice',mass(sample.ice))+
+  line('Net ice change per tick',mass(sample.net_ice_rate))+
+  '<p>Inventory changes include transfers and processing. Extraction yield is unverified.</p>'+
+  line('Delivery ceiling per tonne',money(study.ceiling))+
+  (route.hold?'<p class="warn">'+esc(route.hold)+'</p>':
+   line('Dedicated trip per tonne',money(route.per_t))+
+   line('Spare payload per tonne',money(route.shared_per_t)))+
+  '<p>27 t ice · assumed yield factor 0.18 · no confirmed return flight</p>'+
+  '<h3>Existing assemblies only</h3>'+trials+
+  '<p>Hypothetical expansion. Check station policy and appraisal before building.</p></details>')
+}

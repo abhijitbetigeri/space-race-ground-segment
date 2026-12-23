@@ -27,8 +27,20 @@ def sample(client, company, mission, spec):
     if site:
         units = sum(a.get("unit_count",1) for a in page["assemblies"].values()
                     if a.get("node_id")==site and not a.get("in_transit") and (a.get("health") or 0)>.05)
-        return dict(row, units=units, stock={k:inv.get(k,0) for k in
-                    ("regolith","rare_earths","refined_rare","metals","structural_parts","avionics")})
+        local=[a for a in page["assemblies"].values() if a.get("node_id")==site and not a.get("in_transit")]
+        wrecks=sum(a.get("unit_count",1) for a in local if a.get("health") is not None and a["health"]<=.05)
+        factories=sum(a.get("unit_count",1) for a in local if (a.get("health") or 0)>.05
+                      and (a.get("label") or "").startswith(("mn-parts-","mn-avionics-")))
+        faults=[]
+        for a in local:
+            fault=a.get("active_fault") or {}
+            if fault.get("anomaly_code")=="thermal_bus":
+                sensors=fault.get("sensors") or {}
+                faults.append(dict(since=fault.get("since_tick"),temp=sensors.get("bus_temp_k"),
+                                   heater=sensors.get("heater_kw_cmd"),power_ratio=a.get("last_power_ratio")))
+        return dict(row, units=units, wrecks=wrecks, factories=factories, thermal=faults, stock={k:inv.get(k,0) for k in
+                    ("regolith","rare_earths","refined_rare","metals","structural_parts","avionics","water_ice")
+                    if k!="water_ice" or k in inv})
     a = page["assemblies"].get(mission["rocket"])
     if not a or a.get("node_id") != node or a.get("in_transit"):
         return None
@@ -50,7 +62,7 @@ def interval(old, new):
         return None
     if "stock" in new and "stock" in old:
         return dict(ticks=dt, unit_change=new["units"]-old["units"],
-                    net_stock_t_per_tick={k:(q-old["stock"][k])/dt for k,q in new["stock"].items()})
+                    net_stock_t_per_tick={k:(q-old["stock"][k])/dt for k,q in new["stock"].items() if k in old["stock"]})
     if "aboard" not in old or "aboard" not in new:
         return None
     loss={k:(old["aboard"][k]-new["aboard"][k])/dt for k in fuel.CAP}

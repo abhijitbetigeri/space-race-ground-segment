@@ -10,7 +10,7 @@ import time
 from company import astro, designs, expedition, fuel, depot
 from company.capital import compare
 from tools.export_settlement import reconcile
-from tools import solar, orbital_p0, mission_watch, lunar_review, race_intel, lunar_production, priority_watch, podium, podium_trials, free_research
+from tools import ice_review, solar, orbital_p0, mission_watch, lunar_review, race_intel, lunar_production, priority_watch, podium, podium_trials, free_research
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/industry"
@@ -40,6 +40,8 @@ def refresh_pulses(directory):
         spec,_=lunar_production.selected(cfg)
         if spec and mission.get("name")==spec["name"]:
             try:
+                if mission.get("sent") and not mission.get("site") and spec.get("dest")==ice_review.SITE:
+                    mission=dict(mission,site=ice_review.SITE)
                 mission_watch.record(directory,client,cfg["company_id"],mission,spec,save)
             except Exception as exc:
                 print("Free theater unavailable",type(exc).__name__,flush=True)
@@ -53,6 +55,8 @@ def refresh_pulses(directory):
             observations=[]
         save(directory/"orbital-inputs.json",json.dumps(observations,allow_nan=False))
         save(directory/"yard-counts.json",json.dumps(counts,allow_nan=False))
+    if sample.get("ice_assay"):
+        save(directory/"ice-assay.json",json.dumps(sample["ice_assay"],allow_nan=False))
     save(directory/"fleet-pulse.json",json.dumps(sample,allow_nan=False))
     return sample
 
@@ -101,6 +105,12 @@ def ledger(path=None):
         row = db.execute("select v from kv where k='expeditions'").fetchone()
         spec,_=lunar_production.selected(read(ROOT/"company/config.json"))
         mine = next((e for e in json.loads(row[0]) if e["name"]==spec["name"]), {}) if row and spec else {}
+        survey=db.execute("select v from kv where k='geoscan'").fetchone()
+        if survey:
+            try:
+                mine["nearby_ice"]=ice_review.nearest(json.loads(survey[0]))
+            except (ValueError, TypeError, AttributeError):
+                pass
         count_tankers(db, mine)
         mine["evidence"] = lunar_review.evidence(db,mine)
         mine["builds"] = lunar_production.builds(db,mine)
@@ -328,6 +338,10 @@ def snapshot(directory, failed=(), backup=None):
         research["solar"]=solar.study(solar.capture(directory))
     except (ValueError, KeyError, TypeError, OSError, ArithmeticError, StopIteration) as exc:
         research["solar_error"]=type(exc).__name__
+    try:
+        research["ice"]=ice_review.review(ice_review.capture(directory,mission,cfg))
+    except (ValueError, KeyError, TypeError, OSError, ArithmeticError, StopIteration) as exc:
+        research["ice_error"]=type(exc).__name__
     return dict(research=research,hurdles=hurdles,audit=audit,watch=watch,production=production,race=race,ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
                 belt=ours["score"]["belt_tonnage_extracted"], history=history, holds=holds,
                 flight=flight, units=units, actual=actual, **portfolio)
