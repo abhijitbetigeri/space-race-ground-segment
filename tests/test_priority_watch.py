@@ -59,7 +59,7 @@ def test_saved_sweep():
     rows=json.loads((watch.ROOT/"plan/lunar-stress.json").read_text())
     robust=[r for r in rows if r["cargo"]==pw.ROBUST_LOAD]
     assert len(robust)==4 and all(r["success"]==82 and r["min_sets"]>=7 for r in robust)
-    assert lp.trial(pw.ROBUST_LOAD,"medium",True,True,yield_fraction=.75)["copies"]>=7
+    assert lp.trial(pw.ROBUST_LOAD,"medium",True,True,yield_fraction=.75)["copies"]==0       # 7 before nights had their real cold and repairs needed power: this load is not robust
     assert lp.trial(pw.SILICON_LOAD,"medium",True,True,yield_fraction=.85)["copies"]==0
 
 

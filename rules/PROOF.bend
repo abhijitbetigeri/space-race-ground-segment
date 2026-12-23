@@ -547,3 +547,260 @@ def Laws.retire_holds_a_unit_inside_both_limits(health_permille, temp_k, can_pac
   %e1 : {Gates.retire_pick(_, can_pack, Nat.is_lt(health_permille, 500n), Nat.is_lt(health_permille, retire_health_permille)) == Gates.Keep{} : Gates.Retire}
   %e2 : {Gates.retire_pick(False{}, can_pack, Nat.is_lt(health_permille, 500n), _) == Gates.Keep{} : Gates.Retire}
   {==}
+
+# ---------------------------------------------------------------------------
+# 7. Light
+# ---------------------------------------------------------------------------
+
+def Laws.light_unknown_is_denied(need_ticks):
+  {==}
+
+def Laws.light_dark_is_denied(need_ticks):
+  {==}
+
+def Laws.light_near_dusk_is_denied(left, need_ticks, e):
+  %e : {Gates.dusk_pick(_) == Gates.Deny{Gates.Dusk{}} : Gates.Decision}
+  {==}
+
+def Laws.light_with_enough_ahead_is_allowed(left, need_ticks, e):
+  %e : {Gates.dusk_pick(_) == Gates.Allow{} : Gates.Decision}
+  {==}
+
+def Laws.light_without_nights_is_allowed(need_ticks):
+  {==}
+
+# ---------------------------------------------------------------------------
+# 8. Night
+# ---------------------------------------------------------------------------
+
+def only_true(b: Bool) -> Type:
+  match b:
+    case True{}:
+      Unit
+    case False{}:
+      Empty
+
+def true_is_not_false(e: {True{} == False{} : Bool}) -> Empty:
+  %e : only_true(_)
+  Unit{}
+
+def allow_is_not_no_power(e: {Gates.Allow{} == Gates.Deny{Gates.NoPower{}} : Gates.Decision}) -> Empty:
+  %e : only_allow(_)
+  Unit{}
+
+# If the charge covers the draw and the rest of the night, it covers the draw ...
+def covers_now(idle: Nat, charge: Nat, rest: Nat, e: {True{} == Nat.is_ge(charge, Nat.add(idle, rest)) : Bool}) -> {True{} == Nat.is_ge(charge, idle) : Bool}:
+  match idle charge:
+    case 0n 0n:
+      {==}
+    case 0n 1n+c:
+      {==}
+    case 1n+i 0n:
+      Empty.absurd({True{} == Nat.is_ge(0n, 1n+i) : Bool}, true_is_not_false(e))
+    case 1n+i 1n+c:
+      covers_now(i, c, rest, e)
+
+# ... and what is left after the draw covers the rest.
+def covers_later(idle: Nat, charge: Nat, rest: Nat, e: {True{} == Nat.is_ge(charge, Nat.add(idle, rest)) : Bool}) -> {True{} == Nat.is_ge(Nat.sub(charge, idle), rest) : Bool}:
+  match idle charge:
+    case 0n 0n:
+      e
+    case 0n 1n+c:
+      e
+    case 1n+i 0n:
+      Empty.absurd({True{} == Nat.is_ge(Nat.sub(0n, 1n+i), rest) : Bool}, true_is_not_false(e))
+    case 1n+i 1n+c:
+      covers_later(i, c, rest, e)
+
+# Induction over the ticks of the night.
+def enough_outlasts(dark: Nat, +charge: Nat, +idle: Nat, +e: {True{} == Nat.is_ge(charge, Nat.mul(dark, idle)) : Bool}) -> {True{} == Gates.outlasts(dark, charge, idle) : Bool}:
+  match dark:
+    case 0n:
+      {==}
+    case 1n++left:
+      %covers_now(idle, charge, Nat.mul(left, idle), e) : {True{} == Bool.and(_, Gates.outlasts(left, Nat.sub(charge, idle), idle)) : Bool}
+      enough_outlasts(left, Nat.sub(charge, idle), idle, covers_later(idle, charge, Nat.mul(left, idle), e))
+
+def allowed_has_power(b: Bool, e: {Gates.Allow{} == Gates.night_pick(b) : Gates.Decision}) -> {True{} == b : Bool}:
+  match b:
+    case True{}:
+      {==}
+    case False{}:
+      Empty.absurd({True{} == False{} : Bool}, allow_is_not_no_power(e))
+
+def both_left(a: Bool, b: Bool, e: {True{} == Bool.and(a, b) : Bool}) -> {True{} == a : Bool}:
+  match a:
+    case True{}:
+      {==}
+    case False{}:
+      e
+
+def both_right(a: Bool, b: Bool, e: {True{} == Bool.and(a, b) : Bool}) -> {True{} == b : Bool}:
+  match a:
+    case True{}:
+      e
+    case False{}:
+      Empty.absurd({True{} == b : Bool}, true_is_not_false(e))
+
+# Whoever outlasts a longer night outlasts its first part.
+def shorter_night(dark: Nat, +spare: Nat, +charge: Nat, +idle: Nat, +e: {True{} == Gates.outlasts(Nat.add(dark, spare), charge, idle) : Bool}) -> {True{} == Gates.outlasts(dark, charge, idle) : Bool}:
+  match dark:
+    case 0n:
+      {==}
+    case 1n++left:
+      %both_left(Nat.is_ge(charge, idle), Gates.outlasts(Nat.add(left, spare), Nat.sub(charge, idle), idle), e) : {True{} == Bool.and(_, Gates.outlasts(left, Nat.sub(charge, idle), idle)) : Bool}
+      shorter_night(left, spare, Nat.sub(charge, idle), idle, both_right(Nat.is_ge(charge, idle), Gates.outlasts(Nat.add(left, spare), Nat.sub(charge, idle), idle), e))
+
+def Laws.night_allowed_outlasts_the_longest_night_and_the_spare(battery, idle, dark_ticks, spare_ticks, e):
+  enough_outlasts(Nat.add(dark_ticks, spare_ticks), battery, idle, allowed_has_power(Nat.is_ge(battery, Nat.mul(Nat.add(dark_ticks, spare_ticks), idle)), e))
+
+def Laws.night_allowed_is_alive_at_dawn(battery, idle, dark_ticks, spare_ticks, e):
+  shorter_night(dark_ticks, spare_ticks, battery, idle, Laws.night_allowed_outlasts_the_longest_night_and_the_spare(battery, idle, dark_ticks, spare_ticks, e))
+
+def Laws.night_without_a_battery_is_denied(idle, dark_ticks, spare_ticks):
+  {==}
+
+def Laws.night_with_enough_battery_is_allowed(battery, idle, dark_ticks, spare_ticks, e):
+  %e : {Gates.night_pick(_) == Gates.Allow{} : Gates.Decision}
+  {==}
+
+# ---------------------------------------------------------------------------
+# 9. Evidence
+# ---------------------------------------------------------------------------
+
+def bad_first(d: Gates.Decision, rest: Gates.Decision, e: {False{} == Gates.allowed(d) : Bool}) -> {False{} == Gates.allowed(Gates.first_no(d, rest)) : Bool}:
+  match d:
+    case Gates.Allow{}:
+      Empty.absurd({False{} == Gates.allowed(rest) : Bool}, false_is_not_true(e))
+    case Gates.Deny{reason}:
+      {==}
+
+def bad_later(d: Gates.Decision, rest: Gates.Decision, e: {False{} == Gates.allowed(rest) : Bool}) -> {False{} == Gates.allowed(Gates.first_no(d, rest)) : Bool}:
+  match d:
+    case Gates.Allow{}:
+      e
+    case Gates.Deny{reason}:
+      {==}
+
+def bad_in_review(before: List<&2, Gates.Fact>, +f: Gates.Fact, +after: List<&2, Gates.Fact>, e: {False{} == Gates.allowed(Gates.check_fact(f)) : Bool}) -> {False{} == Gates.allowed(Gates.review(List.append(&2, Gates.Fact, before, Con{f, after}))) : Bool}:
+  match before:
+    case Nil{}:
+      bad_first(Gates.check_fact(f), Gates.review(after), e)
+    case Con{g, +rest}:
+      bad_later(Gates.check_fact(g), Gates.review(List.append(&2, Gates.Fact, rest, Con{f, after})), bad_in_review(rest, f, after, e))
+
+def bad_anywhere(before: List<&2, Gates.Fact>, +f: Gates.Fact, +after: List<&2, Gates.Fact>, e: {False{} == Gates.allowed(Gates.check_fact(f)) : Bool}) -> {False{} == Gates.allowed(Gates.evidence_decision(List.append(&2, Gates.Fact, before, Con{f, after}))) : Bool}:
+  match before:
+    case Nil{}:
+      bad_first(Gates.check_fact(f), Gates.review(after), e)
+    case Con{g, +rest}:
+      bad_later(Gates.check_fact(g), Gates.review(List.append(&2, Gates.Fact, rest, Con{f, after})), bad_in_review(rest, f, after, e))
+
+def Laws.evidence_missing_is_denied():
+  {==}
+
+def Laws.evidence_guess_anywhere_is_not_allowed(before, after):
+  bad_anywhere(before, Gates.Guess{}, after, {==})
+
+def rosier_is_bad(model: Nat, seen: Nat, low_is_safe: Bool, e: {True{} == Gates.rosier(low_is_safe, model, seen) : Bool}) -> {False{} == Gates.allowed(Gates.check_fact(Gates.Measured{model, seen, low_is_safe})) : Bool}:
+  %e : {False{} == Gates.allowed(Gates.measured_pick(_)) : Bool}
+  {==}
+
+def Laws.evidence_rosier_anywhere_is_not_allowed(before, after, model, seen, low_is_safe, e):
+  bad_anywhere(before, Gates.Measured{model, seen, low_is_safe}, after, rosier_is_bad(model, seen, low_is_safe, e))
+
+def sound_step(d: Gates.Decision, rest: Gates.Decision, e: {True{} == Gates.allowed(d) : Bool}, h: {rest == Gates.Allow{} : Gates.Decision}) -> {Gates.first_no(d, rest) == Gates.Allow{} : Gates.Decision}:
+  match d:
+    case Gates.Allow{}:
+      h
+    case Gates.Deny{reason}:
+      Empty.absurd({Gates.Deny{reason} == Gates.Allow{} : Gates.Decision}, true_is_not_false(e))
+
+def sound_review(facts: List<&2, Gates.Fact>, +e: {True{} == Gates.all_sound(facts) : Bool}) -> {Gates.review(facts) == Gates.Allow{} : Gates.Decision}:
+  match facts:
+    case Nil{}:
+      {==}
+    case Con{+f, +rest}:
+      sound_step(Gates.check_fact(f), Gates.review(rest), both_left(Gates.allowed(Gates.check_fact(f)), Gates.all_sound(rest), e), sound_review(rest, both_right(Gates.allowed(Gates.check_fact(f)), Gates.all_sound(rest), e)))
+
+def Laws.evidence_all_sound_is_allowed(first, rest, e):
+  sound_review(Con{first, rest}, e)
+
+# ---------------------------------------------------------------------------
+# 10. Mission budget
+# ---------------------------------------------------------------------------
+
+def not_less_is_within(max: Nat, x: Nat) -> {Bool.not(Nat.is_lt(max, x)) == Nat.is_le(x, max) : Bool}:
+  match max x:
+    case 0n 0n:
+      {==}
+    case 0n 1n+q:
+      {==}
+    case 1n+p 0n:
+      {==}
+    case 1n+p 1n+q:
+      not_less_is_within(p, q)
+
+def room_for_one(used: Nat, granted: Nat) -> {Bool.not(Nat.is_ge(used, granted)) == Nat.is_le(1n+used, granted) : Bool}:
+  match used granted:
+    case 0n 0n:
+      {==}
+    case 0n 1n+0n:
+      {==}
+    case 0n 1n+1n+q:
+      {==}
+    case 1n+p 0n:
+      {==}
+    case 1n+p 1n+q:
+      room_for_one(p, q)
+
+def entry_keeps_the_amount(a: Bool, b: Bool, used: Nat, spent: Nat, cost: Nat, max: Nat, h: {True{} == Nat.is_le(spent, max) : Bool}, k: {Bool.not(b) == Nat.is_le(Nat.add(spent, cost), max) : Bool}) -> {True{} == Gates.spent_within(Gates.enter(Gates.spend_pick(a, b), used, spent, cost), max) : Bool}:
+  match a b:
+    case True{} True{}:
+      h
+    case True{} False{}:
+      h
+    case False{} True{}:
+      h
+    case False{} False{}:
+      k
+
+def entry_keeps_the_units(a: Bool, b: Bool, used: Nat, spent: Nat, cost: Nat, granted: Nat, h: {True{} == Nat.is_le(used, granted) : Bool}, k: {Bool.not(a) == Nat.is_le(1n+used, granted) : Bool}) -> {True{} == Gates.used_within(Gates.enter(Gates.spend_pick(a, b), used, spent, cost), granted) : Bool}:
+  match a b:
+    case True{} True{}:
+      h
+    case True{} False{}:
+      h
+    case False{} True{}:
+      h
+    case False{} False{}:
+      k
+
+def one_flight_keeps_the_amount(b: Gates.Book, +cost: Nat, +granted: Nat, +max: Nat, h: {True{} == Gates.spent_within(b, max) : Bool}) -> {True{} == Gates.spent_within(Gates.fly_one(b, cost, granted, max), max) : Bool}:
+  match b:
+    case Gates.Booked{+used, +spent}:
+      entry_keeps_the_amount(Nat.is_ge(used, granted), Nat.is_lt(max, Nat.add(spent, cost)), used, spent, cost, max, h, not_less_is_within(max, Nat.add(spent, cost)))
+
+def one_flight_keeps_the_units(b: Gates.Book, +cost: Nat, +granted: Nat, +max: Nat, h: {True{} == Gates.used_within(b, granted) : Bool}) -> {True{} == Gates.used_within(Gates.fly_one(b, cost, granted, max), granted) : Bool}:
+  match b:
+    case Gates.Booked{+used, +spent}:
+      entry_keeps_the_units(Nat.is_ge(used, granted), Nat.is_lt(max, Nat.add(spent, cost)), used, spent, cost, granted, h, room_for_one(used, granted))
+
+def Laws.budget_is_never_passed_by_any_sequence(costs, b, granted, max_usd, e):
+  match costs:
+    case Nil{}:
+      e
+    case Con{+cost, rest}:
+      Laws.budget_is_never_passed_by_any_sequence(rest, Gates.fly_one(b, cost, granted, max_usd), granted, max_usd, one_flight_keeps_the_amount(b, cost, granted, max_usd, e))
+
+def Laws.budget_units_are_never_passed_by_any_sequence(costs, b, granted, max_usd, e):
+  match costs:
+    case Nil{}:
+      e
+    case Con{+cost, rest}:
+      Laws.budget_units_are_never_passed_by_any_sequence(rest, Gates.fly_one(b, cost, granted, max_usd), granted, max_usd, one_flight_keeps_the_units(b, cost, granted, max_usd, e))
+
+def Laws.budget_inside_both_limits_is_allowed(used, granted, spent, cost, max_usd, e1, e2):
+  %e1 : {Gates.spend_pick(_, Nat.is_lt(max_usd, Nat.add(spent, cost))) == Gates.Allow{} : Gates.Decision}
+  %e2 : {Gates.spend_pick(False{}, _) == Gates.Allow{} : Gates.Decision}
+  {==}

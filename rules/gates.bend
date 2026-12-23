@@ -20,6 +20,15 @@ type Reason is Data:
   Payback{}               # payback does not fit in the time left
   UnverifiedDependency{}  # the step it depends on has no confirmed receipt
   Insufficient{}          # the reservation would take cash under the floor
+  UnknownLight{}          # nobody read the sunlight at the site
+  NoLight{}               # it is dark there
+  Dusk{}                  # too little light is left to charge for the night
+  NoPower{}               # the battery cannot carry the machine through the night
+  NoEvidence{}            # a mission without a single checked assumption
+  Guessed{}               # an assumption nobody measured and no person accepted
+  Rosier{}                # the plan assumes something better than what was measured
+  Units{}                 # every approved ship or tanker has flown
+  Budget{}                # the flight would pass the approved amount
 
 type Decision is Data:
   Allow{}
@@ -291,6 +300,171 @@ def is_stow(r: Retire) -> Bool:
       False{}
 
 # ---------------------------------------------------------------------------
+# 7. Light: may a machine be unpacked or built at a surface site now?
+# ---------------------------------------------------------------------------
+
+type Light is Data:
+  NoReading{}        # the site's sunlight is not known
+  Dark{}
+  Lit{left: Nat}     # sunlit, and dark again in so many ticks
+  AlwaysLit{}        # a site without nights
+
+def dusk_pick(late: Bool) -> Decision:
+  match late:
+    case True{}:
+      Deny{Dusk{}}
+    case False{}:
+      Allow{}
+
+def light_decision(l: Light, need_ticks: Nat) -> Decision:
+  match l:
+    case NoReading{}:
+      Deny{UnknownLight{}}
+    case Dark{}:
+      Deny{NoLight{}}
+    case Lit{left}:
+      dusk_pick(Nat.is_lt(left, need_ticks))
+    case AlwaysLit{}:
+      Allow{}
+
+# ---------------------------------------------------------------------------
+# 8. Night: does the battery outlast the dark?
+# ---------------------------------------------------------------------------
+
+# The night itself, tick by tick: a machine that cannot pay its idle draw goes
+# cold and is lost. True means it is still alive at dawn.
+def outlasts(dark_ticks: Nat, +charge: Nat, +idle: Nat) -> Bool:
+  match dark_ticks:
+    case 0n:
+      True{}
+    case 1n+left:
+      Bool.and(Nat.is_ge(charge, idle), outlasts(left, Nat.sub(charge, idle), idle))
+
+def night_pick(enough: Bool) -> Decision:
+  match enough:
+    case True{}:
+      Allow{}
+    case False{}:
+      Deny{NoPower{}}
+
+# spare_ticks  how much longer than the longest measured night it must last
+def night_decision(battery: Nat, idle: Nat, dark_ticks: Nat, spare_ticks: Nat) -> Decision:
+  night_pick(Nat.is_ge(battery, Nat.mul(Nat.add(dark_ticks, spare_ticks), idle)))
+
+# ---------------------------------------------------------------------------
+# 9. Evidence: may a mission leave on what its simulation assumed?
+# ---------------------------------------------------------------------------
+
+type Fact is Data:
+  Measured{model: Nat, seen: Nat, low_is_safe: Bool}   # what the simulation uses, what was read
+  Accepted{}                                           # not measurable yet; a person took this risk by name
+  Guess{}                                              # neither
+
+# low_is_safe: a smaller number is the cautious one (battery charge at unpacking).
+# Otherwise the larger one is (damage per tick, length of the night).
+def rosier(low_is_safe: Bool, model: Nat, seen: Nat) -> Bool:
+  match low_is_safe:
+    case True{}:
+      Nat.is_gt(model, seen)
+    case False{}:
+      Nat.is_lt(model, seen)
+
+def measured_pick(better: Bool) -> Decision:
+  match better:
+    case True{}:
+      Deny{Rosier{}}
+    case False{}:
+      Allow{}
+
+def check_fact(f: Fact) -> Decision:
+  match f:
+    case Measured{model, seen, low_is_safe}:
+      measured_pick(rosier(low_is_safe, model, seen))
+    case Accepted{}:
+      Allow{}
+    case Guess{}:
+      Deny{Guessed{}}
+
+def first_no(d: Decision, rest: Decision) -> Decision:
+  match d:
+    case Allow{}:
+      rest
+    case Deny{reason}:
+      Deny{reason}
+
+def review(facts: List<&2, Fact>) -> Decision:
+  match facts:
+    case Nil{}:
+      Allow{}
+    case Con{f, rest}:
+      first_no(check_fact(f), review(rest))
+
+def evidence_decision(facts: List<&2, Fact>) -> Decision:
+  match facts:
+    case Nil{}:
+      Deny{NoEvidence{}}
+    case Con{f, rest}:
+      first_no(check_fact(f), review(rest))
+
+def all_sound(facts: List<&2, Fact>) -> Bool:
+  match facts:
+    case Nil{}:
+      True{}
+    case Con{f, rest}:
+      Bool.and(allowed(check_fact(f)), all_sound(rest))
+
+# ---------------------------------------------------------------------------
+# 10. Mission budget: may one more ship or tanker fly for this approval?
+# ---------------------------------------------------------------------------
+
+def spend_pick(used_up: Bool, over: Bool) -> Decision:
+  match used_up:
+    case True{}:
+      Deny{Units{}}
+    case False{}:
+      match over:
+        case True{}:
+          Deny{Budget{}}
+        case False{}:
+          Allow{}
+
+def spend_decision(used: Nat, granted: Nat, spent: Nat, cost: Nat, max_usd: Nat) -> Decision:
+  spend_pick(Nat.is_ge(used, granted), Nat.is_lt(max_usd, Nat.add(spent, cost)))
+
+# The whole mission: flights asked for one after the other, each booked only if allowed.
+type Book is Data:
+  Booked{used: Nat, spent: Nat}
+
+def enter(d: Decision, used: Nat, spent: Nat, cost: Nat) -> Book:
+  match d:
+    case Allow{}:
+      Booked{1n+used, Nat.add(spent, cost)}
+    case Deny{reason}:
+      Booked{used, spent}
+
+def fly_one(b: Book, +cost: Nat, granted: Nat, max_usd: Nat) -> Book:
+  match b:
+    case Booked{+used, +spent}:
+      enter(spend_decision(used, granted, spent, cost, max_usd), used, spent, cost)
+
+def fly(costs: List<&2, Nat>, b: Book, +granted: Nat, +max_usd: Nat) -> Book:
+  match costs:
+    case Nil{}:
+      b
+    case Con{cost, rest}:
+      fly(rest, fly_one(b, cost, granted, max_usd), granted, max_usd)
+
+def spent_within(b: Book, max_usd: Nat) -> Bool:
+  match b:
+    case Booked{used, spent}:
+      Nat.is_le(spent, max_usd)
+
+def used_within(b: Book, granted: Nat) -> Bool:
+  match b:
+    case Booked{used, spent}:
+      Nat.is_le(used, granted)
+
+# ---------------------------------------------------------------------------
 # The answers each rule may give, and their wire text ("<action> <reason>")
 # ---------------------------------------------------------------------------
 
@@ -356,6 +530,24 @@ def reason_text(r: Reason) -> String:
       "unverified_dependency"
     case Insufficient{}:
       "insufficient"
+    case UnknownLight{}:
+      "unknown_light"
+    case NoLight{}:
+      "no_light"
+    case Dusk{}:
+      "dusk"
+    case NoPower{}:
+      "no_power"
+    case NoEvidence{}:
+      "no_evidence"
+    case Guessed{}:
+      "guessed"
+    case Rosier{}:
+      "rosier"
+    case Units{}:
+      "units"
+    case Budget{}:
+      "budget"
 
 def decision_text(d: Decision) -> String:
   match d:

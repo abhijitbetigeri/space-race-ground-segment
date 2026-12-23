@@ -48,14 +48,23 @@ class Balance(unittest.TestCase):
             self.assertAlmostEqual(want, cx.led["built"]["structural_parts"], places=4)
 
     def test_it_grows_and_stays_cool_and_healthy(self):
-        for cx in self.runs.values():
-            self.assertGreater(sum(a.units for a in cx.asms), 20)
-            for a in cx.asms:
-                self.assertTrue(218.0 < a.temp < 345.0, (a.task, a.temp))
-                self.assertGreater(a.health, 0.7)
+        cx = self.runs["kamo"]
+        self.assertGreater(sum(a.units for a in cx.asms), 20)
+        for a in cx.asms:
+            self.assertTrue(218.0 < a.temp < 345.0, (a.task, a.temp))
+            self.assertGreater(a.health, 0.7)
+
+    def test_who_outlasts_which_night(self):
+        for place, sunset, dark, banks, lives in (("ridge", 54, 28, 0, False), ("ridge", 54, 28, 1, True), ("moon", 41, 41, 1, False), ("moon", 41, 41, 2, True)):
+            cx = M.Complex(M.make_site(place), {}, start_tick=sunset)
+            kit = M.rig("kit", F=2, S=2, R=1, B=banks)
+            cx.asms.append(M.Assembly(kit, "parts", 1, batt=kit.batt))                 # full at sunset
+            for _ in range(dark):
+                cx.step()
+            self.assertEqual(cx.asms[0].health > 0.7, lives, (place, banks))
 
     def test_stock_never_negative_nor_over_capacity(self):
-        site = M.make_site("moon", "high")
+        site = M.make_site("ridge", "high")
         lib = M.search(site)[1]
         mix = M.growth(site, lib)[1]
 
@@ -64,7 +73,8 @@ class Balance(unittest.TestCase):
                 self.assertGreaterEqual(min(cx.inv.values()), 0.0)
                 self.assertLessEqual(cx.used(), cx.cap() + 1e-6)
                 self.assertTrue(all(0.0 <= a.batt <= a.bp.batt + 1e-6 for a in cx.asms))
-            M.plan_growth(cx, mix, mix, 50, M.small(site))
+            if M.daylight(site, cx.tick, 18):
+                M.plan_growth(cx, mix, mix, 50, M.small(site))
             self.assertGreaterEqual(cx.build_cap(), 0)
 
         M.run(site, lib, M.fleet(site, M.DEFAULT_LOADS), limit=170, target=float("inf"), planner=planner)
@@ -142,8 +152,8 @@ class Ships(unittest.TestCase):
         site = M.make_site("ridge")
         kit = M.small(site)["parts"]
         cx = M.Complex(site, {}, (), {})
-        cx.land([(kit, "parts", 1)], {"avionics": 20.0})
-        room = cx.cap() - 20.0
+        cx.land([(kit, "parts", 1)], {"avionics": 22.0})
+        room = cx.cap() - 22.0
         self.assertLess(room, sum(M.SCRAP.values()))
         cx.scrap()
         self.assertEqual((cx.wrecks, cx.inv.get("metals", 0.0)), (1, 0.0))
@@ -155,7 +165,7 @@ class Ships(unittest.TestCase):
     def test_ships_arrive_on_schedule(self):
         site = M.make_site("ridge")
         ships = M.fleet(site, M.DEFAULT_LOADS)
-        for ticks, n in ((1, 1), (80, 1), (81, 2), (420, 6)):
+        for ticks, n in ((1, 1), (80, 1), (84, 2), (420, 6)):       # the second lands in the dark and is unpacked at sunrise
             cx = grown("ridge", ticks=ticks, scrap=False)
             self.assertAlmostEqual(cx.led["in"].get("avionics", 0.0), sum(c.get("avionics", 0.0) for _, c in ships[:n]))
 

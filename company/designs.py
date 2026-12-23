@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 HUB_COMPUTE, HUB_POWER, YARD, SCOUT, BANK = "station_compute_v1", "station_power_v1", "station_yard_v1", "scout_survey_v1", "solar_bank_v1"
-MINE_KIT = "mn_factory_s_v1"
+MINE_KIT = "mn_factory_s_v2"
 STARTER_BP, HEAVY = "bp_starter_lifter_mk1", "lifter_heavy_v1"
 
 # modules; mass in tonnes; output per tick in low orbit at full health
@@ -17,8 +17,10 @@ STATIONS = {
     BANK: {"modules": ["solar_array"] * 7 + ["radiator"],
            "mass": 9.95, "list_usd": 148_000, "pflop": 0.0, "mwh": 0.0, "prefix": "sb",
            "bom": {"structural_parts": 8.3, "avionics": 1.67}},
-    MINE_KIT: {"frame": "frame_static", "modules": ["fabricator"] * 2 + ["solar_array"] * 2 + ["radiator", "battery_bank"],
+    "mn_factory_s_v1": {"frame": "frame_static", "modules": ["fabricator"] * 2 + ["solar_array"] * 2 + ["radiator", "battery_bank"],
                "mass": 15.7, "list_usd": 145_000, "pflop": 0.0, "mwh": 0.0, "prefix": "mnkit"},
+    MINE_KIT: {"frame": "frame_static", "modules": ["fabricator"] * 2 + ["solar_array"] * 2 + ["radiator"] + ["battery_bank"] * 2,
+               "mass": 17.7, "list_usd": 157_000, "pflop": 0.0, "mwh": 0.0, "prefix": "mnkit"},
     SCOUT: {"modules": ["sensor_suite", "solar_array", "battery_bank", "radiator"],
             "mass": 7.65, "list_usd": 89_000, "pflop": 0.0, "mwh": 0.0, "prefix": "sc"},
 }

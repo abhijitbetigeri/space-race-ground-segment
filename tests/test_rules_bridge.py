@@ -29,6 +29,7 @@ DEFAULTS = {
     "cash_floor": 150000, "debt_cap": 600000, "debris_gate_kg": 5000, "risk_gate_permille": 500,
     "trial_ticks": 40, "pack_at_kg": 5000, "debris_jump_kg": 3000, "clear_at_kg": 2000, "clear_ticks": 30,
     "payback_safety_num": 2, "payback_safety_den": 1, "retire_health_permille": 250, "retire_temp_k": 345,
+    "unpack_light_ticks": 10, "build_light_ticks": 18, "night_spare_ticks": 5,
 }
 SHIPPED_LIMITS = bridge.LIMITS_PATH
 
@@ -67,6 +68,22 @@ def reserve(cash, reserved, cost):
 
 def retire(health_permille, temp_k, can_pack):
     return "retire", dict(health_permille=health_permille, temp_k=temp_k, can_pack=can_pack)
+
+
+def light(state, ticks_left, need_ticks):
+    return "light", dict(state=state, ticks_left=ticks_left, need_ticks=need_ticks)
+
+
+def night(battery_kwh, idle_kwh, dark_ticks):
+    return "night", dict(battery_kwh=battery_kwh, idle_kwh=idle_kwh, dark_ticks=dark_ticks)
+
+
+def evidence(*facts):
+    return "evidence", dict(facts=list(facts))
+
+
+def spend(used, granted, spent, cost, max_usd):
+    return "spend", dict(used=used, granted=granted, spent=spent, cost=cost, max_usd=max_usd)
 
 
 T, F = True, False
@@ -128,10 +145,28 @@ SAMPLES = {
     "retire_worn": (retire(249, 300, T), "scrap health_low"),
     "retire_at_retire_health": (retire(250, 344, F), "hold within_limits"),
     "retire_worn_and_hot": (retire(100, 395, F), "scrap temp_high"),
+    "light_unknown": (light("unknown", 0, 10), "deny unknown_light"),
+    "light_dark": (light("dark", 14, 10), "deny no_light"),
+    "light_dusk": (light("lit", 9, 10), "deny dusk"),
+    "light_enough": (light("lit", 10, 10), "allow ok"),
+    "light_always": (light("always", 0, 10), "allow ok"),
+    "night_empty": (night(0, 31, 28), "deny no_power"),
+    "night_no_spare": (night(868, 31, 28), "deny no_power"),
+    "night_exact": (night(1023, 31, 28), "allow ok"),
+    "night_one_short": (night(1022, 31, 28), "deny no_power"),
+    "evidence_none": (evidence(), "deny no_evidence"),
+    "evidence_guess_last": (evidence(("measured", 0, 0, T), ("guess", 0, 0, F)), "deny guessed"),
+    "evidence_low_rosier": (evidence(("measured", 90, 0, T)), "deny rosier"),
+    "evidence_high_rosier": (evidence(("accepted", 0, 0, F), ("measured", 20, 300, F)), "deny rosier"),
+    "evidence_sound": (evidence(("measured", 0, 5, T), ("measured", 300, 300, F), ("accepted", 0, 0, F)), "allow ok"),
+    "spend_exact": (spend(4, 5, 60, 40, 100), "allow ok"),
+    "spend_over": (spend(4, 5, 60, 41, 100), "deny budget"),
+    "spend_units": (spend(5, 5, 0, 1, 100), "deny units"),
 }
 SINGLE = {
     "launch": bridge.launch_decision, "shelter": bridge.shelter_decision, "borrow": bridge.borrow_decision,
     "irreversible": bridge.irreversible_decision, "reserve": bridge.reserve_decision, "retire": bridge.retire_decision,
+    "light": bridge.light_decision, "night": bridge.night_decision, "evidence": bridge.evidence_decision, "spend": bridge.spend_decision,
 }
 GO = {"allow", "pack", "deploy", "scrap"}
 
@@ -255,11 +290,18 @@ BAD_VALUES = [
     ("reserve", "cash_floor", -1),
     ("retire", "health_permille", 1001), ("retire", "temp_k", -1), ("retire", "temp_k", 300.5),
     ("retire", "can_pack", None),
+    ("light", "state", "noon"), ("light", "state", None), ("light", "state", "lit 99"), ("light", "ticks_left", -1), ("light", "ticks_left", None),
+    ("night", "battery_kwh", 850.5), ("night", "idle_kwh", 0), ("night", "dark_ticks", None), ("night", "night_spare_ticks", -1),
+    ("evidence", "facts", None), ("evidence", "facts", [("hearsay", 1, 1, True)]), ("evidence", "facts", [("measured", 1.5, 1, True)]),
+    ("evidence", "facts", [("measured", 1, 1, 1)]), ("evidence", "facts", [("measured", 1, 1)]), ("evidence", "facts", ["guess"]),
+    ("spend", "cost", 10.5), ("spend", "cost", -5), ("spend", "used", None),
 ]
 GOOD = {
     "launch": launch(400000, 1200, 80, F, 0, F)[1], "shelter": shelter(800, 5000, 4900, F, 0)[1],
     "borrow": borrow(100000, 200000, 50, 100, T)[1], "irreversible": irreversible(F, F)[1],
     "reserve": reserve(400000, 100000, 150000)[1], "retire": retire(500, 345, T)[1],
+    "light": light("lit", 20, 10)[1], "night": night(1700, 44, 28)[1], "evidence": evidence(("measured", 0, 0, T))[1],
+    "spend": spend(0, 1, 0, 10, 100)[1],
 }
 CLOSED = {"shelter": "hold", "retire": "hold"}
 
@@ -384,6 +426,26 @@ def oracle(kind, a, lim):
         if hot:
             return "scrap temp_high"
         return "scrap health_low" if a["health_permille"] < lim["retire_health_permille"] else "hold within_limits"
+    if kind == "light":
+        if a["state"] in ("unknown", "dark"):
+            return {"unknown": "deny unknown_light", "dark": "deny no_light"}[a["state"]]
+        return "deny dusk" if a["state"] == "lit" and a["ticks_left"] < a["need_ticks"] else "allow ok"
+    if kind == "night":                 # lived through tick by tick, not multiplied out
+        charge = a["battery_kwh"]
+        for _ in range(a["dark_ticks"] + lim["night_spare_ticks"]):
+            charge -= a["idle_kwh"]
+        return "allow ok" if charge >= 0 else "deny no_power"
+    if kind == "evidence":
+        for how, model, seen, low in a["facts"]:
+            if how == "guess":
+                return "deny guessed"
+            if how == "measured" and (model > seen if low else model < seen):
+                return "deny rosier"
+        return "allow ok" if a["facts"] else "deny no_evidence"
+    if kind == "spend":
+        if a["granted"] - a["used"] < 1:
+            return "deny units"
+        return "deny budget" if a["max_usd"] - a["spent"] < a["cost"] else "allow ok"
     raise AssertionError(kind)
 
 
@@ -429,6 +491,18 @@ def random_row(kind, rng, lim):
     if kind == "retire":
         return dict(health_permille=near(rng, 500, lim["retire_health_permille"], 0, 1000, hi=1000),
                     temp_k=near(rng, lim["retire_temp_k"], 395, 0), can_pack=flag())
+    if kind == "light":
+        need = rng.randint(0, 30)
+        return dict(state=rng.choice(["unknown", "dark", "lit", "lit", "lit", "always"]), ticks_left=near(rng, need, 0), need_ticks=need)
+    if kind == "night":
+        idle, dark = rng.randint(1, 60), rng.randint(0, 60)
+        return dict(battery_kwh=near(rng, idle * (dark + lim["night_spare_ticks"]), idle * dark, 0), idle_kwh=idle, dark_ticks=dark)
+    if kind == "evidence":
+        fact = lambda: (rng.choice(["measured"] * 8 + ["accepted", "guess"]), rng.randint(0, 9), rng.randint(0, 9), flag())  # noqa: E731
+        return dict(facts=[fact() for _ in range(rng.choice([0, 1, 1, 2, 3, 6]))])
+    if kind == "spend":
+        spent, cost = near(rng, 0, 900000), near(rng, 0, 1, 700000)
+        return dict(used=rng.randint(0, 6), granted=rng.randint(0, 6), spent=spent, cost=cost, max_usd=near(rng, spent + cost, 0))
     raise AssertionError(kind)
 
 
@@ -461,3 +535,9 @@ def test_single_call_and_batch_give_the_same_answer():
         rng = random.Random(f"single-{kind}")
         rows = [random_row(kind, rng, DEFAULTS) for _ in range(12)]
         assert [call(**row) for row in rows] == bridge.decide_many(kind, rows)
+
+
+def test_the_rules_as_they_stand_were_proved():
+    """rules/cloud/submit.sh writes the stamp after ALL PROOFS CHECK. A rule changed since then may not ship."""
+    r = subprocess.run(["bash", str(SHIPPED_LIMITS.parent / "cloud" / "stamp.sh"), "check"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr

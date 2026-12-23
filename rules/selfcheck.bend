@@ -29,6 +29,18 @@ def reserve(cash: Gates.Balance, reserved: Nat, cost: Nat) -> String:
 def retire(health_permille: Nat, temp_k: Nat, can_pack: Bool) -> String:
   Gates.retire_text(Gates.retire_decision(health_permille, temp_k, can_pack, 250n, 345n))
 
+def light(l: Gates.Light, need_ticks: Nat) -> String:
+  Gates.decision_text(Gates.light_decision(l, need_ticks))
+
+def night(battery: Nat, idle: Nat, dark_ticks: Nat) -> String:
+  Gates.decision_text(Gates.night_decision(battery, idle, dark_ticks, 5n))
+
+def evidence(facts: List<&2, Gates.Fact>) -> String:
+  Gates.decision_text(Gates.evidence_decision(facts))
+
+def spend(used: Nat, granted: Nat, spent: Nat, cost: Nat, max_usd: Nat) -> String:
+  Gates.decision_text(Gates.spend_decision(used, granted, spent, cost, max_usd))
+
 def main() -> IO(Unit):
   do IO<Unit>:
     IO.print("launch_clear " ++ launch(Gates.Funds{400000n}, 1200n, 80n, False{}, 0n, False{}))
@@ -80,3 +92,20 @@ def main() -> IO(Unit):
     IO.print("retire_worn " ++ retire(249n, 300n, True{}))
     IO.print("retire_at_retire_health " ++ retire(250n, 344n, False{}))
     IO.print("retire_worn_and_hot " ++ retire(100n, 395n, False{}))
+    IO.print("light_unknown " ++ light(Gates.NoReading{}, 10n))
+    IO.print("light_dark " ++ light(Gates.Dark{}, 10n))
+    IO.print("light_dusk " ++ light(Gates.Lit{9n}, 10n))
+    IO.print("light_enough " ++ light(Gates.Lit{10n}, 10n))
+    IO.print("light_always " ++ light(Gates.AlwaysLit{}, 10n))
+    IO.print("night_empty " ++ night(0n, 31n, 28n))
+    IO.print("night_no_spare " ++ night(868n, 31n, 28n))
+    IO.print("night_exact " ++ night(1023n, 31n, 28n))
+    IO.print("night_one_short " ++ night(1022n, 31n, 28n))
+    IO.print("evidence_none " ++ evidence(Nil{}))
+    IO.print("evidence_guess_last " ++ evidence(Con{Gates.Measured{0n, 0n, True{}}, Con{Gates.Guess{}, Nil{}}}))
+    IO.print("evidence_low_rosier " ++ evidence(Con{Gates.Measured{90n, 0n, True{}}, Nil{}}))
+    IO.print("evidence_high_rosier " ++ evidence(Con{Gates.Accepted{}, Con{Gates.Measured{20n, 300n, False{}}, Nil{}}}))
+    IO.print("evidence_sound " ++ evidence(Con{Gates.Measured{0n, 5n, True{}}, Con{Gates.Measured{300n, 300n, False{}}, Con{Gates.Accepted{}, Nil{}}}}))
+    IO.print("spend_exact " ++ spend(4n, 5n, 60n, 40n, 100n))
+    IO.print("spend_over " ++ spend(4n, 5n, 60n, 41n, 100n))
+    IO.print("spend_units " ++ spend(5n, 5n, 0n, 1n, 100n))

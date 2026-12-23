@@ -93,7 +93,7 @@ def test_mine_departure_with_real_compartment_checks(tmp_path):
     w = StrictWorld()
     company, ledger = harness.landing(w,tmp_path)
     company.cfg = dict(company.cfg, expeditions=[dict(harness.LANDING,kits=[D.MINE_KIT],
-                       cargo={"structural_parts":15.2,"avionics":5.1})])
+                       mine={"dark_ticks":28}, cargo={"structural_parts":13.2,"avionics":5.1})])
     company.expedition.window = lambda v, origin, dest, first, rank=None: (DV, first+108, 96)
     e = harness.finish(company,ledger)
     assert e["done"] and len(w.departures) == 1 and e["tankers"] <= 6

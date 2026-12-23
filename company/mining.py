@@ -59,7 +59,8 @@ class MiningPlanner:
         self.l.set(f"{key}:tick", v.tick)
         names = {b.get("id"): b.get("name") for b in v.blueprints.values()}
         here = [a for a in v.assemblies if a.get("node_id") == node]
-        view = {"tick": v.tick, "in_contact": v.in_contact(node), "inventory": v.inventories.get(node) or {},
+        sun = v.nodes.get(node) or {}
+        view = {"light": {"flux": sun.get("solar_flux"), "change": sun.get("ticks_to_lighting_change")}, "tick": v.tick, "in_contact": v.in_contact(node), "inventory": v.inventories.get(node) or {},
                 "assemblies": [dict(a, blueprint=names.get(a.get("blueprint_id"))) for a in here],
                 "kits": [{"kit_id": k.get("kit_id") or k.get("id"), "label": k.get("label")} for k in v.kits if k.get("node_id") == node],
                 "programs": {n: p["id"] for n, p in v.site_sw.items()}, "refusals": self.l.get(f"{key}:refusals") or []}

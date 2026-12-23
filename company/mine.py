@@ -5,7 +5,8 @@
 Each batch is (actions, reason), ready for dispatcher.send. `memory` is a small JSON-safe dict: store what is
 returned and pass it back. Losing it is safe: everything but the learned build cap and ore trim is read from the world.
 
-site    {"node": str, "grades": {"regolith": 0.91, "rare_earths": 0.02},      # surveyed; yields if measured
+site    {"node": str, "dark_ticks": 28,                                     # the longest night there; unknown holds all building
+         "grades": {"regolith": 0.91, "rare_earths": 0.02},      # surveyed; yields if measured
          "switch_units": 20000, "keep": {"structural_parts": 0.0}}           # both optional
 view    {"tick": int, "in_contact": bool,
          "inventory": {commodity: tonnes},                                    # at site["node"]
@@ -13,6 +14,7 @@ view    {"tick": int, "in_contact": bool,
                          "site_autonomy_program_id", "last_output_note", "in_transit"}],
          "kits": [{"kit_id", "label"}],                                       # stowed at site["node"]
          "programs": {program name: edge id},
+         "light": {"flux", "change"},                                        # sunlight now, ticks until it starts or stops
          "refusals": [receipt text, ...]}                                     # failed receipts since the last call
 
 Every assembly of the mine is labelled mn-<task>-<size>-<n>, for example mn-ore-f-1. The label carries the task, and
@@ -24,6 +26,8 @@ import math
 import re
 from pathlib import Path
 
+from rules import bridge
+
 PREFIX = "mn-"
 TASKS = ("ore", "rare", "smelt", "refine", "parts", "avionics")
 CORE = ("ore", "smelt", "parts", "avionics", "refine", "rare")     # which missing job to fill first
@@ -34,6 +38,7 @@ CAP_TEXT = re.compile(r">\s*(\d+)\s*builds/tick")
 UNIT_TEXT = re.compile(r"exceeds max unit_count \((\d+)\)")
 MAX_OPEN = 8              # new assemblies of one kind per look
 
+_IDLE_KW = {"frame": 2.0, "radiator": 1.5}          # drawn day and night; the other modules draw only at work
 _BOM = {"frame": (2.6, 0.25), "extractor": (2.0, 0.25), "processor": (2.4, 0.4), "fabricator": (2.6, 0.7),
         "solar_array": (0.7, 0.12), "radiator": (0.9, 0.08), "battery_bank": (1.4, 0.18)}
 
@@ -44,7 +49,9 @@ def _bp(**count):
             "bom": {"structural_parts": round(sum(_BOM[k][0] * n for k, n in parts), 4),
                     "avionics": round(sum(_BOM[k][1] * n for k, n in parts), 4)},
             "size": count.get("extractor", 0) + count.get("processor", 0) + count.get("fabricator", 0),
-            "fabs": count.get("fabricator", 0)}
+            "fabs": count.get("fabricator", 0),
+            "battery_kwh": int(850 * count.get("battery_bank", 0)),
+            "idle_kwh": math.ceil(8.64 * sum(_IDLE_KW.get(k, 0.0) * n for k, n in parts))}
 
 
 BLUEPRINTS = {                                                  # all on frame_static
@@ -55,6 +62,14 @@ BLUEPRINTS = {                                                  # all on frame_s
     "mn_miner_s_v1": _bp(extractor=4, solar_array=3, radiator=1, battery_bank=1),
     "mn_refinery_s_v1": _bp(processor=2, solar_array=4, radiator=1, battery_bank=1),
     "mn_factory_s_v1": _bp(fabricator=2, solar_array=2, radiator=1, battery_bank=1),
+    # The first set carries one battery, or none: at best 28 ticks of idle draw for a night of 28. Kept because it is registered.
+    "mn_miner_v2": _bp(extractor=6, solar_array=3, radiator=1, battery_bank=2),
+    "mn_refinery_v2": _bp(processor=4, solar_array=4, radiator=2, battery_bank=2),
+    "mn_factory_v2": _bp(fabricator=4, solar_array=4, radiator=2, battery_bank=2),
+    "mn_bank_v2": _bp(solar_array=9, radiator=1, battery_bank=2),
+    "mn_miner_s_v2": _bp(extractor=4, solar_array=3, radiator=1, battery_bank=2),
+    "mn_refinery_s_v2": _bp(processor=2, solar_array=4, radiator=1, battery_bank=2),
+    "mn_factory_s_v2": _bp(fabricator=2, solar_array=2, radiator=1, battery_bank=2),
 }
 _KIND = {"ore": "miner", "rare": "miner", "smelt": "refinery", "refine": "refinery", "parts": "factory", "avionics": "factory"}
 _POLICY = {"ore": {"extract_target": "regolith"}, "rare": {"extract_target": "rare_earths"},
@@ -66,14 +81,14 @@ _SRC = (Path(__file__).resolve().parent.parent / "flight_sw" / "miner_v1.py").re
 PROGRAMS = {f"mine_{t}_v1": _SRC.replace('return "auto"', f'return "{t}"', 1) for t in TASKS + ("bank",)}
 
 # Six ships of 36 t. The first three work whether or not a landed hull can be scrapped for metals and parts.
-FACTORY_KIT = {"blueprint": "mn_factory_s_v1", "label": "mn-parts-s-1", "mass_t": 15.7}
-SHIPS = [{"kits": [FACTORY_KIT], "cargo": {"structural_parts": 15.2, "avionics": 5.1}},
+FACTORY_KIT = {"blueprint": "mn_factory_s_v2", "label": "mn-parts-s-1", "mass_t": 17.7}
+SHIPS = [{"kits": [FACTORY_KIT], "cargo": {"structural_parts": 13.2, "avionics": 5.1}},
          {"kits": [], "cargo": {"structural_parts": 18.0, "avionics": 18.0}},
          {"kits": [], "cargo": {"avionics": 36.0}}] + [{"kits": [], "cargo": {"structural_parts": 18.0, "avionics": 18.0}}] * 3
 
 
 def blueprint_for(task, size="f"):
-    return "mn_bank_v1" if task == "bank" else f"mn_{_KIND[task]}{'_s' if size == 's' else ''}_v1"
+    return "mn_bank_v2" if task == "bank" else f"mn_{_KIND[task]}{'_s' if size == 's' else ''}_v2"
 
 
 def program_for(task):
@@ -206,7 +221,7 @@ def plan(site, view, memory=None):
     batches = []
     first = _wake(view, live, kits)
     if first:
-        batches.append((first[:MAX_ACTIONS], f"Start {len(kits)} landed kits and set up {len(first)} controls"))
+        batches.append((first[:MAX_ACTIONS], f"Start {len(kits) if daylight(view) else 0} landed kits and set up {len(first)} controls"))
     fix = _repairs(live, stock)
     if fix:
         batches.append((fix, f"Repair {len(fix)} worn mine assemblies"))
@@ -215,7 +230,10 @@ def plan(site, view, memory=None):
         mem["alarms"].append("no fabricator at the site: send a factory kit")
     mem["trim"] = _trim(site, live, stock, mem, tick)
     grow, why = _grow(site, live, stock, names, build_cap(fabs, mem["cap_seen"]), mem["trim"], mem["unit_cap"])
-    if grow:
+    weak = sorted({b for t in TASKS + ("bank",) for z in "sf" for b in [blueprint_for(t, z)] if not night_ok(b, site.get("dark_ticks"))})
+    if weak:
+        mem["alarms"].append(f"nothing is built: {', '.join(weak)} would not outlast a night of {site.get('dark_ticks')} ticks")
+    if grow and not weak and daylight(view, "build"):          # what is built at dusk or at night has no charge, and one freezing tick costs 30% health
         batches.append((grow, why))
         mem["asked_fabs"] = fabs
     if batches:
@@ -223,9 +241,37 @@ def plan(site, view, memory=None):
     return batches, mem
 
 
+_SAID = {}
+
+
+def _ask(kind, **q):
+    """The proved rule's answer. The same few questions come up every tick, so answers are kept; failures are not."""
+    key = (kind, *sorted(q.items()))
+    if key not in _SAID:
+        d = bridge.decide_many(kind, [q])[0]
+        if d["reason"] in ("engine_error", "invalid_input"):
+            return False
+        _SAID[key] = d["allow"]
+    return _SAID[key]
+
+
+def daylight(view, need="unpack"):
+    """May a machine be unpacked ("unpack") or added ("build") now? It starts with an empty battery and freezes in the dark."""
+    light = view.get("light") or {}
+    flux, change = light.get("flux"), light.get("change")
+    state = "unknown" if flux is None else "dark" if flux <= 0.0 else "always" if change is None else "lit"
+    return _ask("light", state=state, ticks_left=int(change or 0), need_ticks=bridge.limits()[f"{need}_light_ticks"])
+
+
+def night_ok(blueprint, dark_ticks):
+    """Does this design outlast the longest night of the site, with ticks to spare? An unknown night is a no."""
+    b = BLUEPRINTS[blueprint]
+    return dark_ticks is not None and _ask("night", battery_kwh=b["battery_kwh"], idle_kwh=b["idle_kwh"], dark_ticks=dark_ticks)
+
+
 def _wake(view, live, kits):
     acts = []
-    for k in kits:
+    for k in kits if daylight(view) else ():
         acts.append({"kind": "deploy_kit", "kit_id": k.get("kit_id") or k.get("id") or k["label"], "label": k["label"]})
         acts += _start(k["label"], _role(k["label"])[0])
     ids = view.get("programs") or {}
@@ -300,9 +346,9 @@ def _grow(site, live, stock, names, cap, trim, unit_cap=MAX_UNITS):
             stock[c] = stock[c] - q * k
 
     if units >= site.get("switch_units", 20_000):
-        k = min(room("mn_bank_v1"), cap)
+        k = min(room("mn_bank_v2"), cap)
         if k > 0:
-            buy("bank", "mn_bank_v1", k)
+            buy("bank", "mn_bank_v2", k)
     else:
         grades = site.get("grades") or {"regolith": 0.9, "rare_earths": 0.02}
         real = {"regolith": grades.get("regolith", 0.0) * trim["ore"], "rare_earths": grades.get("rare_earths", 0.0) * trim["rare"]}
@@ -345,7 +391,7 @@ def _grow(site, live, stock, names, cap, trim, unit_cap=MAX_UNITS):
     acts, said = [], []
     for (task, bp), k in orders.items():
         said.append(f"{k} {task}")
-        size = "s" if bp.endswith("_s_v1") else "f"
+        size = "s" if "_s_v" in bp else "f"
         for x in live:                                          # fill the assemblies that are there
             if k and x["task"] == task and x["bp"] == bp and x["units"] < unit_cap:
                 add = min(k, unit_cap - x["units"])

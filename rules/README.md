@@ -1,19 +1,20 @@
 # Operating gates
 
-Six decisions the agent must get right every time, written in [Bend 2](https://github.com/bendlang/bend) so
+Ten decisions the agent must get right every time, written in [Bend 2](https://github.com/bendlang/bend) so
 that each rule is a law with a machine-checked proof. The host gathers facts, asks one question, and does
 what the answer says.
 
 | File | What it is |
 | --- | --- |
 | `gates.bend` | The decisions. Pure functions, no IO. |
-| `LAWS.bend` | 51 laws: what the decisions must and must not do, for every input. |
+| `LAWS.bend` | 67 laws: what the decisions must and must not do, for every input. |
 | `PROOF.bend` | One proof per law. `bend PROOF.bend` must print `ALL PROOFS CHECK`. |
 | `cli.bend` | Command-line face of `gates.bend`: one text row in, one answer line out. |
-| `selfcheck.bend` | 49 sample questions asked by calling the functions directly. |
+| `selfcheck.bend` | 66 sample questions asked by calling the functions directly. |
 | `limits.json` | The numbers a person approves (floors, gates, caps, waits). |
 | `bridge.py` | Python face. Formats rows, runs the compiled `cli.bend`, parses answers. |
 | `cloud/` | Scripts that check the proofs on a cloud CPU job. |
+| `PROVED` | Digest of the Bend sources that last passed the check. Written by `cloud/submit.sh`. |
 | `build/` | The compiled binary. Build output, not source. |
 
 ## Units
@@ -118,10 +119,65 @@ Proved: a unit at or above the retire temperature is never left on hold, and nei
 retire health. Pack is never chosen under 50% health or for a unit that cannot pack. Five laws give the
 exact answer for each case, including that a unit inside both limits is left running.
 
+### 7. Light
+
+`light_decision(state, ticks_left, need_ticks)` for unpacking or building at a surface site. `state` is
+`unknown`, `dark`, `lit` or `always`; `ticks_left` counts only when `lit`.
+
+1. deny `unknown_light` if nobody read the sunlight
+2. deny `no_light` if it is dark
+3. deny `dusk` if `ticks_left < need_ticks`
+4. allow
+
+Proved: an unknown reading, darkness, and too little light ahead are always denied. Enough light ahead, or
+a site without nights, is allowed.
+
+### 8. Night
+
+`night_decision(battery_kwh, idle_kwh, dark_ticks, night_spare_ticks)`
+
+Deny `no_power` if `battery_kwh < (dark_ticks + night_spare_ticks) * idle_kwh`; otherwise allow.
+
+Proved against a model of the night itself, `outlasts`, which pays the idle draw tick by tick: an allowed
+machine that enters the night fully charged is still powered at dawn of the longest night given, and for
+the spare ticks after it. A machine with an idle draw and no battery is always denied where there is a
+night. A battery that holds the whole night and the spare is allowed.
+
+### 9. Evidence
+
+`evidence_decision(facts)` for a mission about to leave. Each fact is one number its simulation relies on:
+
+- `measured`: the simulated value, the measured value, and which direction is the cautious one
+- `accepted`: cannot be measured beforehand; a person took this risk by name
+- `guess`: neither
+
+Deny `no_evidence` for an empty list, `guessed` for a guess, `rosier` for a simulated value better than
+its measurement; the first bad fact gives the reason. Otherwise allow.
+
+Proved: one guess, or one rosier value, stops the mission wherever it stands in a list of any length. A
+list in which every fact is cautious or accepted is allowed.
+
+The facts live in `company/evidence.json` with their sources, and `company/evidence.py` turns them into
+rows. A test compares every simulated value in the register with the simulator's own constant. Each field
+the landing site publishes must be classified there too; an unclassified field, or a site that was never
+read, counts as a guess.
+
+### 10. Mission budget
+
+`spend_decision(used, granted, spent, cost, max_usd)` before each flight of an approved mission.
+
+1. deny `units` if `used >= granted`
+2. deny `budget` if `spent + cost > max_usd`
+3. allow
+
+Proved over whole missions, not single flights: for any sequence of requested flights at any prices, the
+booked total never passes the approved amount and the number of flights never passes the approved number.
+A flight inside both limits is allowed.
+
 ### Every rule answers every input
 
 Bend accepts a function only if it terminates and its matches cover every case, so each decision returns
-exactly one value for every input. The exact-answer laws say which value, case by case, and for the four
+exactly one value for every input. The exact-answer laws say which value, case by case, and for the first four
 allow/deny rules a law states that the reason is one of that rule's own.
 
 ## Limits
@@ -136,13 +192,16 @@ the laws, so the proofs hold for any values, not only these.
 | `debris_gate_kg` | 5000 | launch |
 | `risk_gate_permille` | 500 | launch |
 | `trial_ticks` | 40 | the host, to decide `trial_passed` |
-| `pack_at_kg` | 5000 | shelter |
-| `debris_jump_kg` | 3000 | shelter |
-| `clear_at_kg` | 2000 | shelter |
-| `clear_ticks` | 30 | shelter |
+| `pack_at_kg` | 30000 | shelter |
+| `debris_jump_kg` | 20000 | shelter |
+| `clear_at_kg` | 8000 | shelter |
+| `clear_ticks` | 10 | shelter |
 | `payback_safety_num` / `payback_safety_den` | 2 / 1 | borrow |
 | `retire_health_permille` | 250 | retire |
 | `retire_temp_k` | 345 | retire |
+| `unpack_light_ticks` | 10 | light, for unpacking |
+| `build_light_ticks` | 18 | light, for construction |
+| `night_spare_ticks` | 5 | night (default when the argument is `None`) |
 
 The 50% health threshold for packing is not a limit: it is the server's own rule, fixed as `500n` in the
 code and in the laws.
@@ -161,8 +220,9 @@ bridge.decide_many("shelter", rows)   # rows: list of keyword-argument dicts; an
 ```
 
 Functions: `launch_decision`, `shelter_decision`, `borrow_decision`, `irreversible_decision`,
-`reserve_decision`, `retire_decision`, all keyword-only, and `decide_many(kind, rows)` with `kind` one of
-`launch`, `shelter`, `borrow`, `irreversible`, `reserve`, `retire`. `cash_floor` and `debt_cap` default to
+`reserve_decision`, `retire_decision`, `light_decision`, `night_decision`, `evidence_decision`,
+`spend_decision`, all keyword-only, and `decide_many(kind, rows)` with `kind` one of `launch`, `shelter`,
+`borrow`, `irreversible`, `reserve`, `retire`, `light`, `night`, `evidence`, `spend`. `cash_floor` and `debt_cap` default to
 `limits.json` when `None`.
 
 Each answer is `{"allow": bool, "action": str, "reason": str}`.
@@ -175,6 +235,10 @@ Each answer is `{"allow": bool, "action": str, "reason": str}`.
 | irreversible | `allow`, `deny` | `allow` | `ok`, `unverified_dependency` |
 | reserve | `allow`, `deny` | `allow` | `ok`, `insufficient` |
 | retire | `pack`, `scrap`, `hold` | `pack`, `scrap` | `temp_high`, `health_low`, `within_limits` |
+| light | `allow`, `deny` | `allow` | `ok`, `unknown_light`, `no_light`, `dusk` |
+| night | `allow`, `deny` | `allow` | `ok`, `no_power` |
+| evidence | `allow`, `deny` | `allow` | `ok`, `no_evidence`, `guessed`, `rosier` |
+| spend | `allow`, `deny` | `allow` | `ok`, `units`, `budget` |
 
 `depends_on_step` may be `True`/`False`, `None` (no dependency), or a step id (a non-empty string or an
 integer), which means the step has a dependency.
@@ -222,18 +286,22 @@ The job installs Bend, unpacks the five `.bend` files, and runs `cloud/check.sh`
 
 ```
 ALL PROOFS CHECK
---- bend PROOF.bend: exit 0; laws: 51; proofs: 51
---- bend selfcheck.bend: 49 samples
+--- bend PROOF.bend: exit 0; laws: 67; proofs: 67
+--- bend selfcheck.bend: 66 samples
 ...
 RESULT: PASS
 ```
 
-- `BREAKS=1` applies each of the 19 edits in `cloud/breaks.json` to its own copy of `gates.bend` (a gate
+- `BREAKS=1` applies each of the 33 edits in `cloud/breaks.json` to its own copy of `gates.bend` (a gate
   removed, a threshold moved, a rule that refuses everything) and checks that copy. Each must print
   `SOME PROOFS FAIL`, at a proof the entry names. This shows the laws can fail, on the safety side and on
   the "does something" side.
 - `VERDICT=1` installs Lean 4.34.0 inside the job and runs `bend PROOF.bend --verdict`, a second check by
   a small kernel that itself has a proof in Lean.
+
+A passing run writes the digest of `gates.bend`, `cli.bend`, `LAWS.bend` and `PROOF.bend` to `PROVED`.
+`cloud/stamp.sh check` compares it with the files as they are now. Both deployment scripts run that check
+first and stop if it fails, and so does a test, so changed rules cannot ship before they are proved again.
 
 The same check on a machine with Bend installed:
 
@@ -256,11 +324,13 @@ file, and a missing or misbehaving binary all come back as refusals.
 ## What the proofs cover
 
 - Every law in `LAWS.bend` holds for every input of the stated types and for every value of the limits.
-  Rules nobody wrote down are not covered.
+  Rules nobody wrote down are not covered. The evidence rule narrows this: an assumption that is on the
+  list and unmeasured stops a mission, but one missing from the list does not.
 - The proofs are about `gates.bend`. `cli.bend` (row parsing and range checks) and `bridge.py` are not
   proved; the tests above are what checks them.
 - Facts the host supplies are outside the proof: whether a trial has passed, whether a receipt is
-  confirmed, whether repair capability is on site, the readings themselves, and the conversion of
+  confirmed, whether repair capability is on site, whether a battery is full at dusk, the length of the
+  longest night, the entries of the evidence register, the readings themselves, and the conversion of
   readings to integers.
 - The laws say what each decision is. Acting on it (sending the command, and not sending it on a refusal)
   is the caller's job.

@@ -691,3 +691,140 @@ law retire_holds_a_unit_inside_both_limits:
   for e1: {False{} == Nat.is_ge(temp_k, retire_temp_k) : Bool}
   for e2: {False{} == Nat.is_lt(health_permille, retire_health_permille) : Bool}
   {Gates.retire_decision(health_permille, temp_k, can_pack, retire_health_permille, retire_temp_k) == Gates.Keep{} : Gates.Retire}
+
+# ---------------------------------------------------------------------------
+# 7. Light
+# ---------------------------------------------------------------------------
+
+# LAW: with no reading of the sunlight, nothing is unpacked or built. Not knowing is never "go".
+law light_unknown_is_denied:
+  for need_ticks: Nat
+  {Gates.light_decision(Gates.NoReading{}, need_ticks) == Gates.Deny{Gates.UnknownLight{}} : Gates.Decision}
+
+# LAW: nothing is unpacked or built in the dark.
+law light_dark_is_denied:
+  for need_ticks: Nat
+  {Gates.light_decision(Gates.Dark{}, need_ticks) == Gates.Deny{Gates.NoLight{}} : Gates.Decision}
+
+# LAW: nothing is unpacked or built with less light ahead than it needs to charge.
+law light_near_dusk_is_denied:
+  for left: Nat
+  for need_ticks: Nat
+  for e: {True{} == Nat.is_lt(left, need_ticks) : Bool}
+  {Gates.light_decision(Gates.Lit{left}, need_ticks) == Gates.Deny{Gates.Dusk{}} : Gates.Decision}
+
+# LAW: with enough light ahead the machine is unpacked: the rule is not a wall.
+law light_with_enough_ahead_is_allowed:
+  for left: Nat
+  for need_ticks: Nat
+  for e: {False{} == Nat.is_lt(left, need_ticks) : Bool}
+  {Gates.light_decision(Gates.Lit{left}, need_ticks) == Gates.Allow{} : Gates.Decision}
+
+# LAW: a site without nights never waits.
+law light_without_nights_is_allowed:
+  for need_ticks: Nat
+  {Gates.light_decision(Gates.AlwaysLit{}, need_ticks) == Gates.Allow{} : Gates.Decision}
+
+# ---------------------------------------------------------------------------
+# 8. Night
+# ---------------------------------------------------------------------------
+
+# LAW: a machine that is allowed, and starts the night full, pays its idle draw on every
+# tick of a night that is spare_ticks longer than the longest one measured.
+law night_allowed_outlasts_the_longest_night_and_the_spare:
+  for +battery: Nat
+  for +idle: Nat
+  for +dark_ticks: Nat
+  for +spare_ticks: Nat
+  for +e: {Gates.Allow{} == Gates.night_decision(battery, idle, dark_ticks, spare_ticks) : Gates.Decision}
+  {True{} == Gates.outlasts(Nat.add(dark_ticks, spare_ticks), battery, idle) : Bool}
+
+# LAW: and so it is alive at dawn of the longest night measured.
+law night_allowed_is_alive_at_dawn:
+  for +battery: Nat
+  for +idle: Nat
+  for +dark_ticks: Nat
+  for +spare_ticks: Nat
+  for +e: {Gates.Allow{} == Gates.night_decision(battery, idle, dark_ticks, spare_ticks) : Gates.Decision}
+  {True{} == Gates.outlasts(dark_ticks, battery, idle) : Bool}
+
+# LAW: a machine without a battery is never placed where there is a night.
+law night_without_a_battery_is_denied:
+  for idle: Nat
+  for dark_ticks: Nat
+  for spare_ticks: Nat
+  {Gates.night_decision(0n, 1n+idle, 1n+dark_ticks, spare_ticks) == Gates.Deny{Gates.NoPower{}} : Gates.Decision}
+
+# LAW: a battery that holds the whole night and the spare is allowed.
+law night_with_enough_battery_is_allowed:
+  for battery: Nat
+  for idle: Nat
+  for dark_ticks: Nat
+  for spare_ticks: Nat
+  for e: {True{} == Nat.is_ge(battery, Nat.mul(Nat.add(dark_ticks, spare_ticks), idle)) : Bool}
+  {Gates.night_decision(battery, idle, dark_ticks, spare_ticks) == Gates.Allow{} : Gates.Decision}
+
+# ---------------------------------------------------------------------------
+# 9. Evidence
+# ---------------------------------------------------------------------------
+
+# LAW: a mission with no checked assumption does not leave.
+law evidence_missing_is_denied:
+  {Gates.evidence_decision(Nil{}) == Gates.Deny{Gates.NoEvidence{}} : Gates.Decision}
+
+# LAW: one guess, anywhere in the list, stops the mission.
+law evidence_guess_anywhere_is_not_allowed:
+  for before: List<&2, Gates.Fact>
+  for after: List<&2, Gates.Fact>
+  {False{} == Gates.allowed(Gates.evidence_decision(List.append(&2, Gates.Fact, before, Con{Gates.Guess{}, after}))) : Bool}
+
+# LAW: one assumption rosier than its measurement, anywhere in the list, stops the mission.
+law evidence_rosier_anywhere_is_not_allowed:
+  for before: List<&2, Gates.Fact>
+  for after: List<&2, Gates.Fact>
+  for +model: Nat
+  for +seen: Nat
+  for +low_is_safe: Bool
+  for e: {True{} == Gates.rosier(low_is_safe, model, seen) : Bool}
+  {False{} == Gates.allowed(Gates.evidence_decision(List.append(&2, Gates.Fact, before, Con{Gates.Measured{model, seen, low_is_safe}, after}))) : Bool}
+
+# LAW: when every assumption is cautious or accepted by a person, the mission may leave.
+law evidence_all_sound_is_allowed:
+  for first: Gates.Fact
+  for rest: List<&2, Gates.Fact>
+  for e: {True{} == Gates.all_sound(Con{first, rest}) : Bool}
+  {Gates.evidence_decision(Con{first, rest}) == Gates.Allow{} : Gates.Decision}
+
+# ---------------------------------------------------------------------------
+# 10. Mission budget
+# ---------------------------------------------------------------------------
+
+# LAW: whatever flights are asked for, in any number and at any price, the booked total
+# never passes the approved amount.
+law budget_is_never_passed_by_any_sequence:
+  for costs: List<&2, Nat>
+  for +b: Gates.Book
+  for +granted: Nat
+  for +max_usd: Nat
+  for e: {True{} == Gates.spent_within(b, max_usd) : Bool}
+  {True{} == Gates.spent_within(Gates.fly(costs, b, granted, max_usd), max_usd) : Bool}
+
+# LAW: and never more ships or tankers fly than were approved.
+law budget_units_are_never_passed_by_any_sequence:
+  for costs: List<&2, Nat>
+  for +b: Gates.Book
+  for +granted: Nat
+  for +max_usd: Nat
+  for e: {True{} == Gates.used_within(b, granted) : Bool}
+  {True{} == Gates.used_within(Gates.fly(costs, b, granted, max_usd), granted) : Bool}
+
+# LAW: a flight inside both limits is allowed.
+law budget_inside_both_limits_is_allowed:
+  for used: Nat
+  for granted: Nat
+  for spent: Nat
+  for cost: Nat
+  for max_usd: Nat
+  for e1: {False{} == Nat.is_ge(used, granted) : Bool}
+  for e2: {False{} == Nat.is_lt(max_usd, Nat.add(spent, cost)) : Bool}
+  {Gates.spend_decision(used, granted, spent, cost, max_usd) == Gates.Allow{} : Gates.Decision}

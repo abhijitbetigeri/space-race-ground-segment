@@ -11,6 +11,10 @@
 #   irreversible depends_on_step dependency_verified
 #   reserve      cash reserved cost cash_floor
 #   retire       health_permille temp_k can_pack retire_health_permille retire_temp_k
+#   light        unknown|dark|lit|always ticks_left need_ticks
+#   night        battery_kwh idle_kwh_per_tick dark_ticks spare_ticks      (idle is 1 or more: zero is a missing reading)
+#   evidence     one group of four per assumption: measured|accepted|guess model seen low_is_safe
+#   spend        used granted spent cost max_usd
 #
 # The answer is "<action> <reason>", for example "deny cash_floor". A row this
 # program cannot read answers "invalid", so a caller can fail closed on that
@@ -32,8 +36,31 @@ type Rule is Data:
   KIrreversible{}
   KReserve{}
   KRetire{}
+  KLight{}
+  KNight{}
+  KEvidence{}
+  KSpend{}
 
-def kind_pick(launch: Bool, shelter: Bool, borrow: Bool, irreversible: Bool, reserve: Bool, retire: Bool) -> Maybe<&2, Rule>:
+def kind_more(light: Bool, night: Bool, evidence: Bool, spend: Bool) -> Maybe<&2, Rule>:
+  match light:
+    case True{}:
+      Some{KLight{}}
+    case False{}:
+      match night:
+        case True{}:
+          Some{KNight{}}
+        case False{}:
+          match evidence:
+            case True{}:
+              Some{KEvidence{}}
+            case False{}:
+              match spend:
+                case True{}:
+                  Some{KSpend{}}
+                case False{}:
+                  None{}
+
+def kind_pick(launch: Bool, shelter: Bool, borrow: Bool, irreversible: Bool, reserve: Bool, retire: Bool, more: Maybe<&2, Rule>) -> Maybe<&2, Rule>:
   match launch:
     case True{}:
       Some{KLaunch{}}
@@ -58,10 +85,11 @@ def kind_pick(launch: Bool, shelter: Bool, borrow: Bool, irreversible: Bool, res
                         case True{}:
                           Some{KRetire{}}
                         case False{}:
-                          None{}
+                          more
 
 def kind_of(+s: String) -> Maybe<&2, Rule>:
-  kind_pick(String.eq(s, "launch"), String.eq(s, "shelter"), String.eq(s, "borrow"), String.eq(s, "irreversible"), String.eq(s, "reserve"), String.eq(s, "retire"))
+  kind_pick(String.eq(s, "launch"), String.eq(s, "shelter"), String.eq(s, "borrow"), String.eq(s, "irreversible"), String.eq(s, "reserve"), String.eq(s, "retire"),
+    kind_more(String.eq(s, "light"), String.eq(s, "night"), String.eq(s, "evidence"), String.eq(s, "spend")))
 
 def flag_pick(is_one: Bool, is_zero: Bool) -> Maybe<&2, Bool>:
   match is_one is_zero:
@@ -215,6 +243,94 @@ def run_retire(fields: List<&2, String>) -> Maybe<&2, String>:
     case _:
       None{}
 
+def light_pick(unknown: Bool, dark: Bool, lit: Bool, always: Bool, left: Nat) -> Maybe<&2, Gates.Light>:
+  match unknown dark lit always:
+    case True{} False{} False{} False{}:
+      Some{Gates.NoReading{}}
+    case False{} True{} False{} False{}:
+      Some{Gates.Dark{}}
+    case False{} False{} True{} False{}:
+      Some{Gates.Lit{left}}
+    case False{} False{} False{} True{}:
+      Some{Gates.AlwaysLit{}}
+    case _ _ _ _:
+      None{}
+
+def read_light(+s: String, left: Nat) -> Maybe<&2, Gates.Light>:
+  light_pick(String.eq(s, "unknown"), String.eq(s, "dark"), String.eq(s, "lit"), String.eq(s, "always"), left)
+
+def run_light(fields: List<&2, String>) -> Maybe<&2, String>:
+  match fields:
+    case Con{a, Con{b, Con{c, Nil{}}}}:
+      do Maybe<&2, String>:
+        left  : Nat         <- read_ticks(b)
+        need  : Nat         <- read_ticks(c)
+        light : Gates.Light <- read_light(a, left)
+        return Gates.decision_text(Gates.light_decision(light, need))
+    case _:
+      None{}
+
+# The night rule multiplies ticks by draw: both stay small enough for the runtime's bound.
+def run_night(fields: List<&2, String>) -> Maybe<&2, String>:
+  match fields:
+    case Con{a, Con{b, Con{c, Con{d, Nil{}}}}}:
+      do Maybe<&2, String>:
+        battery : Nat <- read_amount(a)
+        idle    : Nat <- in_range(Nat.read(b), 1n, 1000000n)
+        dark    : Nat <- in_range(Nat.read(c), 0n, 1000000n)
+        spare   : Nat <- in_range(Nat.read(d), 0n, 1000000n)
+        return Gates.decision_text(Gates.night_decision(battery, idle, dark, spare))
+    case _:
+      None{}
+
+def fact_pick(measured: Bool, accepted: Bool, guess: Bool, model: Nat, seen: Nat, low: Bool) -> Maybe<&2, Gates.Fact>:
+  match measured accepted guess:
+    case True{} False{} False{}:
+      Some{Gates.Measured{model, seen, low}}
+    case False{} True{} False{}:
+      Some{Gates.Accepted{}}
+    case False{} False{} True{}:
+      Some{Gates.Guess{}}
+    case _ _ _:
+      None{}
+
+def read_fact(+kind: String, model: String, seen: String, low: String) -> Maybe<&2, Gates.Fact>:
+  do Maybe<&2, Gates.Fact>:
+    m : Nat  <- read_amount(model)
+    n : Nat  <- read_amount(seen)
+    l : Bool <- read_flag(low)
+    fact_pick(String.eq(kind, "measured"), String.eq(kind, "accepted"), String.eq(kind, "guess"), m, n, l)
+
+def read_facts(fields: List<&2, String>) -> Maybe<&2, List<&2, Gates.Fact>>:
+  match fields:
+    case Nil{}:
+      Some{Nil{}}
+    case Con{a, Con{b, Con{c, Con{d, rest}}}}:
+      do Maybe<&2, List<&2, Gates.Fact>>:
+        f  : Gates.Fact           <- read_fact(a, b, c, d)
+        fs : List<&2, Gates.Fact> <- read_facts(rest)
+        return Con{f, fs}
+    case _:
+      None{}
+
+def run_evidence(fields: List<&2, String>) -> Maybe<&2, String>:
+  do Maybe<&2, String>:
+    facts : List<&2, Gates.Fact> <- read_facts(fields)
+    return Gates.decision_text(Gates.evidence_decision(facts))
+
+def run_spend(fields: List<&2, String>) -> Maybe<&2, String>:
+  match fields:
+    case Con{a, Con{b, Con{c, Con{d, Con{e, Nil{}}}}}}:
+      do Maybe<&2, String>:
+        used    : Nat <- read_amount(a)
+        granted : Nat <- read_amount(b)
+        spent   : Nat <- read_amount(c)
+        cost    : Nat <- read_amount(d)
+        max     : Nat <- read_amount(e)
+        return Gates.decision_text(Gates.spend_decision(used, granted, spent, cost, max))
+    case _:
+      None{}
+
 def run(kind: Rule, fields: List<&2, String>) -> Maybe<&2, String>:
   match kind:
     case KLaunch{}:
@@ -229,6 +345,14 @@ def run(kind: Rule, fields: List<&2, String>) -> Maybe<&2, String>:
       run_reserve(fields)
     case KRetire{}:
       run_retire(fields)
+    case KLight{}:
+      run_light(fields)
+    case KNight{}:
+      run_night(fields)
+    case KEvidence{}:
+      run_evidence(fields)
+    case KSpend{}:
+      run_spend(fields)
 
 def dispatch(kind: Maybe<&2, Rule>, fields: List<&2, String>) -> Maybe<&2, String>:
   match kind:

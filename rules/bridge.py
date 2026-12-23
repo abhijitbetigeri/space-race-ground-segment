@@ -51,6 +51,7 @@ LIMIT_KEYS = (
     "cash_floor", "debt_cap", "debris_gate_kg", "risk_gate_permille", "trial_ticks",
     "pack_at_kg", "debris_jump_kg", "clear_at_kg", "clear_ticks",
     "payback_safety_num", "payback_safety_den", "retire_health_permille", "retire_temp_k",
+    "unpack_light_ticks", "build_light_ticks", "night_spare_ticks",
 )
 
 # The fields of each row, in the order rules/cli.bend reads them.
@@ -58,6 +59,8 @@ LIMIT_KEYS = (
 #   ("flag", name)         a required keyword argument, a real bool
 #   ("step", name)         a required keyword argument naming a dependency (see _step)
 #   ("limit", key)         a number from limits.json
+#   ("word", name)         a required keyword argument, one of the words cli.bend knows
+#   ("facts", name)        a required keyword argument, a list of assumptions (see _facts)
 #   ("arg_or_limit", name) a keyword argument that defaults to limits.json when None
 _FIELDS = {
     "launch": (
@@ -83,6 +86,10 @@ _FIELDS = {
         ("arg", "health_permille"), ("arg", "temp_k"), ("flag", "can_pack"),
         ("limit", "retire_health_permille"), ("limit", "retire_temp_k"),
     ),
+    "light": (("word", "state"), ("arg", "ticks_left"), ("arg", "need_ticks")),
+    "night": (("arg", "battery_kwh"), ("arg", "idle_kwh"), ("arg", "dark_ticks"), ("arg_or_limit", "night_spare_ticks")),
+    "evidence": (("facts", "facts"),),
+    "spend": (("arg", "used"), ("arg", "granted"), ("arg", "spent"), ("arg", "cost"), ("arg", "max_usd")),
 }
 
 # Every line the Bend code can print for a rule. Anything else is not an answer.
@@ -94,6 +101,10 @@ _ANSWERS = {
     "irreversible": ("allow ok", "deny unverified_dependency"),
     "reserve": ("allow ok", "deny insufficient"),
     "retire": ("pack temp_high", "scrap temp_high", "scrap health_low", "hold within_limits"),
+    "light": ("allow ok", "deny unknown_light", "deny no_light", "deny dusk"),
+    "night": ("allow ok", "deny no_power"),
+    "evidence": ("allow ok", "deny no_evidence", "deny guessed", "deny rosier"),
+    "spend": ("allow ok", "deny units", "deny budget"),
 }
 _GO = {"allow", "pack", "deploy", "scrap"}          # actions that permit or call for a step
 _CLOSED_ACTION = {"shelter": "hold", "retire": "hold"}   # every other rule closes to "deny"
@@ -255,6 +266,25 @@ def _step(value) -> str:
     raise _Unencodable
 
 
+def _word(value) -> str:
+    if isinstance(value, str) and value.isalpha():
+        return value
+    raise _Unencodable
+
+
+def _facts(value) -> list[str]:
+    """Each assumption is (kind, model, seen, low_is_safe) with kind "measured", "accepted" or "guess"."""
+    if not isinstance(value, (list, tuple)):
+        raise _Unencodable
+    out = []
+    for fact in value:
+        if not isinstance(fact, (list, tuple)) or len(fact) != 4:
+            raise _Unencodable
+        kind, model, seen, low = fact
+        out += [_word(kind), _number(model), _number(seen), _flag(low)]
+    return out
+
+
 def _row(kind: str, args: dict, lim: dict) -> str | None:
     """The text row for one question, or None if a value cannot be encoded."""
     fields = _FIELDS[kind]
@@ -273,6 +303,10 @@ def _row(kind: str, args: dict, lim: dict) -> str | None:
                 parts.append(_flag(args[name]))
             elif how == "step":
                 parts.append(_step(args[name]))
+            elif how == "word":
+                parts.append(_word(args[name]))
+            elif how == "facts":
+                parts += _facts(args[name])
             elif how == "arg_or_limit" and args.get(name) is None:
                 parts.append(_number(lim[name]))
             else:
@@ -300,8 +334,8 @@ def _answer(kind: str, line: str | None) -> dict:
 def decide_many(kind: str, rows: list[dict]) -> list[dict]:
     """Answer many questions of one kind in a few process starts.
 
-    `kind` is "launch", "shelter", "borrow", "irreversible", "reserve" or
-    "retire"; each row is a dict of that rule's keyword arguments. Returns one
+    `kind` is "launch", "shelter", "borrow", "irreversible", "reserve",
+    "retire", "light", "night", "evidence" or "spend"; each row is a dict of that rule's keyword arguments. Returns one
     answer per row, in order, each the same dict the single-call function gives.
     """
     if kind not in _FIELDS:
@@ -364,6 +398,30 @@ def retire_decision(*, health_permille, temp_k, can_pack) -> dict:
     """pack, scrap or hold. `allow` is True for pack and scrap. Reasons: temp_high (pack);
     temp_high, health_low (scrap); within_limits (hold)."""
     return decide_many("retire", [dict(health_permille=health_permille, temp_k=temp_k, can_pack=can_pack)])[0]
+
+
+
+def light_decision(*, state, ticks_left, need_ticks) -> dict:
+    """May a machine be unpacked or built at a surface site now? `state` is "unknown", "dark", "lit" or
+    "always". Denials: unknown_light, no_light, dusk."""
+    return decide_many("light", [dict(state=state, ticks_left=ticks_left, need_ticks=need_ticks)])[0]
+
+
+def night_decision(*, battery_kwh, idle_kwh, dark_ticks, night_spare_ticks=None) -> dict:
+    """Does a full battery outlast the longest night and the spare ticks? Round the battery down and the
+    idle draw per tick up. Denial: no_power."""
+    return decide_many("night", [dict(battery_kwh=battery_kwh, idle_kwh=idle_kwh, dark_ticks=dark_ticks,
+                                      night_spare_ticks=night_spare_ticks)])[0]
+
+
+def evidence_decision(*, facts) -> dict:
+    """May a mission leave on these assumptions (see _facts)? Denials: no_evidence, guessed, rosier."""
+    return decide_many("evidence", [dict(facts=facts)])[0]
+
+
+def spend_decision(*, used, granted, spent, cost, max_usd) -> dict:
+    """May one more ship or tanker fly for an approval? Round costs up. Denials: units, budget."""
+    return decide_many("spend", [dict(used=used, granted=granted, spent=spent, cost=cost, max_usd=max_usd)])[0]
 
 
 if __name__ == "__main__":

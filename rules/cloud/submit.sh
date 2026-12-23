@@ -21,5 +21,10 @@ payload=$(cd "${SRC:-.}" && COPYFILE_DISABLE=1 tar czf - --no-xattrs gates.bend 
 envs=(); i=0
 while [ -n "$payload" ]; do envs+=(-e "P$i=${payload:0:60000}"); payload="${payload:60000}"; i=$((i + 1)); done
 envs+=(-e "PN=$i" -e "BREAKS=${BREAKS:-0}" -e "VERDICT=${VERDICT:-0}" -e "SHOW=${SHOW:-40}")
+digest=$(cloud/stamp.sh digest); OUT=$(mktemp)
 "$HF" jobs run --flavor "${FLAVOR:-cpu-basic}" --timeout "${TIMEOUT:-10m}" "${envs[@]}" "${IMAGE:-python:3.12}" \
-  bash -c 'mkdir -p /work && cd /work && for i in $(seq 0 $((PN - 1))); do eval "printf %s \"\$P$i\""; done | base64 -d | tar xzf - && bash cloud/check.sh'
+  bash -c 'mkdir -p /work && cd /work && for i in $(seq 0 $((PN - 1))); do eval "printf %s \"\$P$i\""; done | base64 -d | tar xzf - && bash cloud/check.sh' | tee "$OUT"
+# Stamp the sources that were sent, if they passed and have not changed since.
+if [ -z "${SRC:-}" ] && grep -q '^RESULT: PASS' "$OUT" && [ "$digest" = "$(cloud/stamp.sh digest)" ]; then
+  echo "$digest" > PROVED; echo "stamped rules/PROVED"
+fi

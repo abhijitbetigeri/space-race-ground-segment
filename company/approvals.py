@@ -7,6 +7,10 @@ mission's last tonnes may ride on a supply flight for the stations; it counts as
 
 Counted in the ledger from the day the approval is given. Everything else still needs growth_review.
 """
+import math
+
+from rules import bridge
+
 CARGO = {"lox", "lh2", "silicon", "avionics", "structural_parts"}
 NONE = {"ships": 0, "tankers": 0, "usd": 0.0}
 
@@ -29,9 +33,9 @@ def mission(ledger, plan, cfg):
         return None
     name, kind, usd = bill
     used = dict(NONE, **(ledger.get("mission_spend") or {}).get(name, {}))
-    if used[kind] + 1 > grant.get(kind, 0) or used["usd"] + grant.get("unbooked_usd", 0.0) + usd > grant["max_usd"]:
-        return None
-    return name
+    gate = bridge.spend_decision(used=used[kind], granted=grant.get(kind, 0), spent=math.ceil(used["usd"] + grant.get("unbooked_usd", 0.0)),
+                                 cost=math.ceil(usd), max_usd=int(grant["max_usd"]))
+    return name if gate["allow"] else None
 
 
 def spend(ledger, name, plan):

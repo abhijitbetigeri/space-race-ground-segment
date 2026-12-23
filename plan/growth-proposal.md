@@ -1,6 +1,8 @@
 # Growth proposal, tick 126,870
 
-Only A is approved: one ship and up to five tankers, at most $4.6M. Simulation dollars throughout.
+Nothing is approved now. A was approved, flown and lost. Simulation dollars throughout.
+
+**Result of A, tick 135,870.** The ship reached Malapert Ridge at tick 135,836, booked at $2.89M with three tankers. The factory was unpacked in the dark with an empty battery, about 14 ticks before sunrise, and froze. Hull salvage worked: 33 t of metals and 22 t of parts are on the site. The simulator had assumed charged batteries, mild nights and slow freezing damage. With those corrected it reproduces the loss. Unpacking now waits for 10 ticks of light and construction for 18. Every mine design now carries two batteries, because one lasts at most 28 ticks and the night is 28. A new mission is held until its assumptions are measured or accepted by name (`company/evidence.json`).
 
 **Update, tick 135,570.** The compute price fell from about $205 to $116 between ticks 126,500 and 128,500 as others added supply. Our income fell from $141k to $98k per tick. Supply flights cost $10,274 per tick over ticks 126,860-135,500, against $43,900 before stations got propellant. The two companies ahead now both grow by mining: the leader is at $48.0B, second place at $4.44B and gaining about $680k per tick. The figures in the table and in B predate this and need a fresh run before any use.
 
@@ -15,10 +17,10 @@ Both markets are about 1.5 times saturated. The best compute output for us is ab
 
 The second-placed company earns about $199k per tick. Fitted to prices, that is about 910 MWh of power and 190 PFLOP of compute. This is an inference: only totals are public.
 
-## A. Third Moon attempt
+## A. Third Moon attempt (flown, lost)
 
 * Cost: one ship and four tankers, about $3.7M at current receipts. Ceiling $4.6M with a fifth tanker.
-* Upside, simulated only: $24M at 150 ticks after landing, $310M at 250, billions after 350. Grade, salvage and appraisal are unmeasured.
+* Upside, simulated only, with real nights and two batteries: $1.8M to $2.5M at 100 ticks after landing, $12M to $53M at 200, $146M to $474M at 300, $2B at 352 to 399. The range is the phase of the day at landing. At rare earth grade 0.05 in place of 0.23, $2B takes 439 ticks. Digging, surface build rate and appraisal are unmeasured.
 * Downside: the whole amount.
 * Stop: no departure within 250 ticks of docking, or five tankers used. Both are enforced by the service.
 * Rehearsal for the departures at ticks 135,790 and 135,823: 8 of 8 leave, four of them at 50% higher losses.

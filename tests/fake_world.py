@@ -34,6 +34,8 @@ class FakeWorld:
         self.min_cash = cash
         self.scan_packets = []
 
+    sunrise = None
+
     def _asm(self, i, label, node, bp):
         return {"assembly_id": i, "label": label, "node_id": node, "blueprint_id": bp, "health": 1.0, "in_transit": False,
                 "flight_programs": {}, "site_autonomy_program_id": None, "hardware": {"bus_temp_k": 290.0},
@@ -64,9 +66,18 @@ class FakeWorld:
             "home_spaceport": {"manufacturing_cost_mult": 0.84, "propellant_cost_mult": 0.88}}))
 
     def catalog(self):
-        return {"nodes": [{"id": n, "orbital_debris_t": d, "collision_risk_pct": 5.0} for n, d in self.debris.items()],
+        return {"nodes": [dict({"id": n, "orbital_debris_t": d, "collision_risk_pct": 5.0}, **self.sun(n)) for n, d in self.debris.items()],
                 "earth_spaceports": [{"id": "earth_jiuquan", "manufacturing_cost_mult": 0.84, "propellant_cost_mult": 0.88},
                                      {"id": "earth_cape_canaveral", "manufacturing_cost_mult": 1.0, "propellant_cost_mult": 1.0}]}
+
+    def sun(self, node):
+        """Always lit; with `sunrise` set, dark until that tick and lit for 54 ticks from it."""
+        if node != "malapert_ridge":
+            return {}
+        if self.sunrise is None:
+            return {"solar_flux": 1.0, "ticks_to_lighting_change": None}
+        lit = self.tick >= self.sunrise
+        return {"solar_flux": 0.5 if lit else 0.0, "ticks_to_lighting_change": self.sunrise + 54 * lit - self.tick}
 
     def own_score(self, company_id):
         return {"net_economic_value": round(self.cash)}

@@ -11,5 +11,8 @@
   "payback_safety_num": 2,
   "payback_safety_den": 1,
   "retire_health_permille": 250,
-  "retire_temp_k": 345
+  "retire_temp_k": 345,
+  "unpack_light_ticks": 10,
+  "build_light_ticks": 18,
+  "night_spare_ticks": 5
 }

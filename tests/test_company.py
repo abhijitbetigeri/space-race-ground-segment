@@ -598,7 +598,7 @@ def test_no_more_than_three_tankers_even_if_the_fuel_never_arrives(w, tmp_path):
 
 
 # ---------------------------------------------------------------- landing on the Moon
-LANDING = {"name": "moon-mine-1", "kits": [D.YARD], "from": "leo_freeflyer", "dest": "malapert_ridge", "orbit": "llo_depot", "land": True, "body": "moon",
+LANDING = {"name": "moon-mine-1", "evidence": "test", "kits": [D.YARD], "from": "leo_freeflyer", "dest": "malapert_ridge", "orbit": "llo_depot", "land": True, "body": "moon",
            "cargo": {"structural_parts": 12.0, "avionics": 8.0}, "keep": {"avionics": 5.0}, "cap_usd": 6_000_000, "max_tankers": 6}
 
 
@@ -675,7 +675,7 @@ def mine_mission(w, tmp_path):
     c, led = landing(w, tmp_path)
     ship = mine.SHIPS[0]
     c.cfg = dict(c.cfg, expeditions=[dict(LANDING, kits=[D.MINE_KIT], labels={D.MINE_KIT: "mn-parts-s-1"}, cargo=ship["cargo"],
-                                          mine={"grades": {"regolith": 0.9, "rare_earths": 0.02}})])
+                                          mine={"grades": {"regolith": 0.9, "rare_earths": 0.02}, "dark_ticks": 28})])
     return c, led
 
 
@@ -752,10 +752,10 @@ def test_a_ship_that_never_arrives_is_given_up(w, tmp_path):
 
 
 # ---- the second attempt: a fresh ship first, then tankers that load at once
-SECOND = {"name": "moon-mine-2", "kits": [D.MINE_KIT], "labels": {D.MINE_KIT: "mn-parts-s-1"}, "from": "leo_freeflyer", "dest": "malapert_ridge",
+SECOND = {"name": "moon-mine-2", "evidence": "test", "kits": [D.MINE_KIT], "labels": {D.MINE_KIT: "mn-parts-s-1"}, "from": "leo_freeflyer", "dest": "malapert_ridge",
           "orbit": "llo_depot", "land": True, "body": "moon", "cargo": {"structural_parts": 3.0, "silicon": 3.0, "avionics": 4.5},
           "keep": {"avionics": 5.0, "silicon": 1.0}, "cap_usd": 4_000_000, "max_tankers": 5, "max_dv_km_s": 4.1,
-          "mine": {"grades": {"regolith": 0.87, "rare_earths": 0.23}}}
+          "mine": {"grades": {"regolith": 0.87, "rare_earths": 0.23}, "dark_ticks": 28}}
 
 
 def second(w, tmp_path, monkeypatch, wear=0.0005, dodging=0.43):
@@ -886,3 +886,22 @@ def test_a_ship_that_waits_too_long_is_given_up(w, tmp_path, monkeypatch):
     assert "ship" in w.asm
     w.advance(40); run(c, 8)
     assert "ship" not in w.asm and led.get("expeditions")[0]["abandoned"]
+
+
+def test_a_ship_that_lands_in_the_dark_keeps_its_machines_packed_until_sunrise(w, tmp_path, monkeypatch):
+    """Live at 135845: the factory was unpacked 14 ticks before sunrise with an empty battery, and froze."""
+    c, led = second(w, tmp_path, monkeypatch)
+    stow(w, c)
+    ground = lambda: [a for a in w.asm.values() if a["node_id"] == "malapert_ridge"]
+    for _ in range(700):
+        w.sunrise = 10 ** 9
+        run(c, 1)
+        if any(k["node_id"] == "malapert_ridge" for k in w.kits.values()):
+            break
+    w.sunrise = w.tick + 40
+    run(c, 35)
+    assert any(k["node_id"] == "malapert_ridge" for k in w.kits.values())
+    assert not any(str(a["label"]).startswith("mn-") for a in ground()) and any(D.is_rocket(a["label"]) for a in ground())      # the stage waits too
+    run(c, 40)
+    assert any(str(a["label"]).startswith("mn-") for a in ground()) and not any(D.is_rocket(a["label"]) for a in ground())
+    assert led.get("expeditions")[0]["done"]

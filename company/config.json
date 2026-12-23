@@ -73,7 +73,8 @@
       "cap_usd": 4000000,
       "max_tankers": 5,
       "mine": {
-        "grades": null
+        "grades": null,
+        "dark_ticks": 28
       },
       "max_dv_km_s": 4.15,
       "give_up_ticks": 250

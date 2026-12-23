@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 import time
 
-from . import astro, depot, designs as D, fuel
+from . import astro, depot, designs as D, evidence, fuel
 from .fuel import LANDING_SHARE
 from .planners import CARRIER, KEEPER, MAX_TANKERS, TOFS, aid, expedition_kits, fuel_t, kit_id
 
@@ -84,7 +84,7 @@ class ExpeditionPlanner:
             if ship is not None and ship.get("in_transit"):
                 return
             if any(units) or (ship is not None and ship.get("node_id") != spec["from"]) or any(k and k.get("node_id") != spec["from"] for k in kits):
-                return self._landed(v, e, spec, ship)
+                return self._landed(v, e, spec, ship, names)
             if ship is None and not any(kits):          # nothing of it is left to see: taken apart on the ground, or lost on the way
                 if e.get("down"):
                     return self._landed(v, e, spec, None)
@@ -192,6 +192,12 @@ class ExpeditionPlanner:
             e["window"] = None
             self._save(e)
             return
+        ok, why = evidence.ready(spec, v.nodes.get(spec["dest"]))
+        if not ok:                          # asked again here: a measurement may have come in since the ship was bought
+            self.l.note(v.tick, self.name, "hold", f"{e['name']}: {why}")
+            e["window"] = None
+            self._save(e)
+            return
         r = self._send(v, e, "depart", [{"kind": "launch_transit", "assembly_id": aid(ship), **self._target(spec),
                                          "kits": [kit_id(k) for k in kits], "tof_hours": float(w[2]), **({"cargo": cargo} if cargo else {})}],
                        f"Send {e['name']} from {ship['node_id']} to {dest}: {w[0]:.2f} km/s", verified=True)
@@ -242,13 +248,14 @@ class ExpeditionPlanner:
             return {"target_body": spec["body"], "target_lat_deg": spec["lat"], "target_lon_deg": spec["lon"]}
         return {"destination_node": spec["dest"]}
 
-    def _landed(self, v, e, spec, ship):
+    def _landed(self, v, e, spec, ship, names=()):
         """On the ground. The empty stage is worth about 60 t of metal and parts to the mine, so it is taken apart."""
         where = ship.get("node_id") if ship is not None else spec["dest"]
         if ship is not None:
             built = sum(str(a.get("label")).startswith("mn-") and a.get("node_id") == where for a in v.assemblies)
             e.setdefault("down", v.tick)
-            if built < 3 and v.tick - e["down"] < 15:       # a new site cannot store the stage's 60 t until its first machines stand
+            packed = any(v.kit(k) for k in names)         # still waiting for sunlight: see mine.daylight
+            if (packed and v.tick - e["down"] < 90) or (built < 3 and v.tick - e["down"] < 15):       # a new site cannot store the stage's 60 t until its first machines stand
                 e["site"] = where
                 self._save(e)
                 return

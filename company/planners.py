@@ -12,7 +12,7 @@ from pathlib import Path
 
 from rules import bridge
 
-from . import approvals, depot, designs as D, fuel
+from . import approvals, depot, designs as D, evidence, fuel
 
 ROOT = Path(__file__).resolve().parent.parent
 ASCENT, KEEPER = "ascent_v1", "site_fdir_v4"
@@ -751,6 +751,10 @@ class GrowthPlanner:
         for spec in v.cfg.get("expeditions") or []:
             hub = next(h for h in v.cfg["hubs"] if h["node"] == spec["from"])
             if spec["name"] in gone or not v.pad_ready(hub["port"]) or v.site_sw.get(CARRIER) is None:
+                continue
+            ok, why = evidence.ready(spec, v.nodes.get(spec["dest"]))
+            if not ok:                                  # before a ship is bought for it
+                self.l.note(v.tick, self.name, "hold", f"{spec['name']}: {why}")
                 continue
             port, kits, labels = hub["port"], expedition_kits(spec), spec.get("labels") or {}
             stowed = [labels[k] for k in kits if k in labels and (v.kit(labels[k]) or {}).get("node_id") == spec["from"]]     # left by a ship that never went

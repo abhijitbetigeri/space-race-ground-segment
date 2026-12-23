@@ -1,0 +1,97 @@
+{
+ "missions": {
+  "lunar-mine": {
+   "battery at unpacking, percent": {
+    "model": 0,
+    "seen": 0,
+    "cautious": "low",
+    "source": "repair refusal at malapert_ridge, tick 135849: 0.0 kWh battery"
+   },
+   "health lost per frozen tick, permille": {
+    "model": 300,
+    "seen": 300,
+    "cautious": "high",
+    "source": "telemetry of mn-parts-s-1, tick 135861: -30%/tick"
+   },
+   "unheated machine at night, kelvin": {
+    "model": 195,
+    "seen": 195,
+    "cautious": "low",
+    "source": "telemetry of mn-parts-s-1, tick 135861: 195.6 K"
+   },
+   "longest night, ticks": {
+    "model": 28,
+    "seen": 28,
+    "cautious": "high",
+    "source": "catalog samples of malapert_ridge, ticks 119785-119839 and 135870"
+   },
+   "power for one repair, kWh": {
+    "model": 15,
+    "seen": 15,
+    "cautious": "high",
+    "source": "repair refusal at malapert_ridge, tick 135849"
+   },
+   "parts from the hull, kg": {
+    "model": 22200,
+    "seen": 22248,
+    "cautious": "low",
+    "source": "inventory of malapert_ridge, ticks 135839 and 135861"
+   },
+   "metals from the hull, kg": {
+    "model": 33300,
+    "seen": 33372,
+    "cautious": "low",
+    "source": "inventory of malapert_ridge, tick 135861"
+   },
+   "departure cost over the planned delta-v, permille": {
+    "model": 1200,
+    "seen": 1412,
+    "cautious": "high",
+    "source": "refusal at tick 135790: 5831 m/s against 4129 planned; 1167 and 1189 on the two real departures"
+   },
+   "regolith grade, permille": {
+    "model": 870,
+    "seen": 870,
+    "cautious": "low",
+    "source": "survey cell nearest malapert_ridge, tick 120896"
+   },
+   "rare earth grade, permille": {
+    "model": 230,
+    "seen": 230,
+    "cautious": "low",
+    "source": "survey cell nearest malapert_ridge, tick 120896"
+   },
+   "tonnes dug per extractor at a given grade": {
+    "open": "nothing was ever dug"
+   },
+   "units one fabricator may build per tick on the surface": {
+    "open": "only measured for yards in orbit"
+   },
+   "charging of a surface battery at a given sunlight": {
+    "open": "no machine there ever ran"
+   },
+   "score of a unit built on the surface": {
+    "open": "only measured in orbit: 0.88 of the list price"
+   }
+  }
+ },
+ "site_fields": {
+  "solar_flux": "used: light gate",
+  "ticks_to_lighting_change": "used: light gate",
+  "lighting_mode": "used: longest night, by sampling",
+  "ambient_temp_k": "used: simulator, daytime",
+  "body_id": "used: survey",
+  "orbital_elements": "used: survey and trajectories",
+  "kind": "used: surface or orbit",
+  "id": "name",
+  "name": "name",
+  "radius_km": "used: trajectories",
+  "state_vector": "used: trajectories",
+  "gravity_ms2": "used: descent program on the stand",
+  "has_atmosphere": "false on the Moon; descent is propulsive",
+  "atmosphere_aerobrake_max": "zero on the Moon",
+  "collision_risk_pct": "zero on the surface",
+  "orbital_debris_t": "zero on the surface",
+  "is_market_hub": "nothing is sold there"
+ }
+}

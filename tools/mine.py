@@ -74,7 +74,7 @@ MAX_UNITS, MAX_ASM = 10_000, 2_048        # units per stationary assembly (doc);
 TARGET = 8.4e9
 CASH, SHIP_COST = 490e6, 5e6
 SHIP_T, SHIP_EVERY = 36.0, 80             # tonnes landed per ship, ticks between ships
-SCRAP = {"metals": 36.3, "structural_parts": 24.2}
+SCRAP = {"metals": 33.3, "structural_parts": 22.2}       # measured on the first hull taken apart there
 LAWS = ("sum", "one_plus", "x1.5", "fixed3")
 BOM_KEYS = {"structural_parts": "fab_parts_t", "avionics": "fab_avionics_t", "refined_rare": "fab_rare_t",
             "thorium_isotopes": "fab_thorium_t", "pgms": "fab_pgms_t", "zero_g_semiconductors": "fab_semiconductors_t"}
@@ -286,7 +286,7 @@ def options(task, site, slots=12, nuclear=False, keep=14, max_mass=1e9):
         for r in range(1, slots - a):
             for n in ((0, 1, 2) if nuclear else (0,)):
                 for s in range(0, slots - a - r - n + 1):
-                    b = 1 if (night and not n) else 0
+                    b = NIGHT_BANKS if (night and not n) else 0
                     if a + r + s + n + b > slots or (s == 0 and n == 0):
                         continue
                     bp = rig(task, S=s, R=r, B=b, N=n, **{kind: a})
@@ -341,7 +341,7 @@ def mixed_growth(site, bp, import_av=False, wear=5.0):
 def search_mixed(site, import_av=False):
     best = (0.0, None)
     night = any(site.light(t) <= 0.0 for t in range(site.cycle))
-    b = 1 if night else 0
+    b = NIGHT_BANKS if night else 0
     for e in range(1, 8):
         for p in range(1, 6):
             for f in range(1, 6):
@@ -368,6 +368,12 @@ def program(role):
     env = {"__builtins__": VM_BUILTINS}
     exec(compile(src, f"miner_v1[{role}]", "exec"), env)
     return env["step_site"]
+
+
+NIGHT_BANKS = 2                           # one battery lasts 28 ticks of idle draw at best: the length of a ridge night, with no spare
+NIGHT_K = 195.0                           # an unheated machine cools to this in the dark (measured there too)
+REPAIR_KWH = 15.0                         # a repair off Earth is refused without this much power (same receipt)
+FREEZE = 0.30                             # health per tick once the battery cells crack (measured at Malapert, tick 135845)
 
 
 @dataclass
@@ -455,9 +461,8 @@ class Complex:
             if same is None:
                 same = Assembly(bp, task, 0, batt=0.0)
                 self.asms.append(same)
-            same.batt = (same.batt * same.units + 0.9 * bp.batt * units) / (same.units + units)
+            same.batt = same.batt * same.units / (same.units + units)          # machines are unpacked with empty batteries
             same.units += units
-            self.energy["stored0"] += 0.9 * bp.batt * units
         for c, t in cargo.items():
             self.add(c, t, "in")
         self.wrecks += bool(scrap)
@@ -524,7 +529,7 @@ class Complex:
         self.scrap()
         for a in self.asms:
             bp, u = a.bp, a.units
-            if not a.bound:
+            if not a.bound or a.health <= 0.05:                       # not started yet, or a wreck
                 continue
             if a.task not in self.prog:
                 self.prog[a.task] = program(a.task)
@@ -590,12 +595,14 @@ class Complex:
                     a.streak = 0
 
             # heat, wear, repair
-            a.hgen = bp.base_heat + heater + 4.0 * bp.S * flux + duty * heat
+            alive = min(1.0, avail / fixed) if fixed else 1.0          # an unpowered machine makes no heat of its own
+            a.hgen = (bp.base_heat + heater) * alive + 4.0 * bp.S * flux + duty * heat
             loops = {0: 0.045, 1: 0.5, 2: 0.5, 3: 1.0}[cmd.get("coolant_loop", 3)]
-            a.temp = bus_temp(a.hgen, bp.reject * loops, site.ambient)
-            a.hrej = bp.reject * loops * (a.temp ** 4 - site.ambient ** 4) / 9.190e9
-            a.health -= WEAR * self.wear * duty ** 2.6 + (0.28 if a.temp > 395.0 else 0.0) + (0.02 if a.temp < 218.0 else 0.0)
-            if a.health < 0.75:                                       # repair_assembly by order, or auto_repair
+            sink = site.ambient if flux > 0 else min(site.ambient, NIGHT_K)
+            a.temp = bus_temp(a.hgen, bp.reject * loops, sink)
+            a.hrej = bp.reject * loops * (a.temp ** 4 - sink ** 4) / 9.190e9
+            a.health -= WEAR * self.wear * duty ** 2.6 + (0.28 if a.temp > 395.0 else 0.0) + (FREEZE if a.temp < 218.0 else 0.0)
+            if a.health < 0.75 and avail * u >= REPAIR_KWH:                                       # repair_assembly by order, or auto_repair
                 p = 0.1 * bp.bom["structural_parts"] * u
                 k = min(1.0, self.inv.get("structural_parts", 0.0) / p)
                 self.take("structural_parts", p * k, "repaired")
@@ -684,7 +691,7 @@ def plan_growth(cx, mix_full, mix_import, switch_units, starters=None):
 # ------------------------------------------------------------------ ships
 def small(site, E=4, P=2, F=2):
     """Small rigs for the first ticks, sized so that each carries its own power, cooling and night battery."""
-    night = 1 if any(site.light(t) <= 0 for t in range(site.cycle)) else 0
+    night = NIGHT_BANKS if any(site.light(t) <= 0 for t in range(site.cycle)) else 0
     out = {}
     for task, kind, n in (("ore", "E", E), ("smelt", "P", P), ("parts", "F", F)):
         best = None
@@ -722,6 +729,11 @@ DEFAULT_LOADS = ("half",) + ("avionics+silicon",) * 5        # when hulls are sc
 PLAIN_LOADS = ("parts",) * 3 + ("even",) * 3                  # when they are not
 
 
+def daylight(site, t, ahead=10):
+    """Is it light now and for the next ticks? New machines start with empty batteries."""
+    return all(site.light(x) > 0 for x in range(t, t + ahead))
+
+
 def run(site, lib, ships, every=SHIP_EVERY, scrap=True, switch_units=20_000, law="sum", target=TARGET, limit=2500,
         cash=None, basis="import", wear=5.0, bank=BANK, trace=None, start_tick=0, starters=None, planner=None):
     """Land the ships one by one, grow, then bank. Returns (ticks from first landing to target or None, complex).
@@ -732,13 +744,17 @@ def run(site, lib, ships, every=SHIP_EVERY, scrap=True, switch_units=20_000, law
     cash = CASH - SHIP_COST * len(ships) if cash is None else cash
     cx = Complex(site, lib, (), {}, wear=wear, basis=basis, cash=cash, bank=bank, start_tick=start_tick, law=law)
     starters = starters or small(site)
+    waiting = []
     for i in range(limit):
         if i % every == 0 and i // every < len(ships):
-            cx.land(*ships[i // every], scrap=scrap)
+            waiting.append(ships[i // every])
+        sunny = daylight(site, cx.tick)
+        while waiting and (sunny or planner):              # a machine unpacked in the dark freezes
+            cx.land(*waiting.pop(0), scrap=scrap)
             cx.scrap()
         if planner:
             planner(cx, i)
-        else:
+        elif daylight(site, cx.tick, 18):
             plan_growth(cx, full, imp, switch_units, starters)
         cx.step()
         if trace is not None and i % trace[0] == 0:

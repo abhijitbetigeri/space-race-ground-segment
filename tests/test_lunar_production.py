@@ -9,8 +9,8 @@ CARGO = dict(structural_parts=6.0, silicon=4.0, avionics=5.1)
 
 def test_mass_and_energy_and_sensitivity():
     model=lp.forecast(json.dumps(CARGO))
-    assert model["missing"]=={"structural_parts":21.5,"avionics":0}
-    assert model["copy"]=={"structural_parts":39,"avionics":5.81}
+    assert model["missing"]=={"structural_parts":24.3,"avionics":0}
+    assert model["copy"]=={"structural_parts":43.2,"avionics":6.35}
     assert model["cases"][0]["growth"]["units"]==1
     assert model["cases"][0]["delta"]["import"]==0
     for row in model["cases"]:
