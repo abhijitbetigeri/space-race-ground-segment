@@ -126,8 +126,10 @@ class ExpeditionPlanner:
                 return None
             trips = depot.trips(f.short, lack) if f.short else 0
             late = trips * fuel.TANKER_LEAD + fuel.MIN_LEAD + (4 if trips else 0) > tick - v.tick
-            remaining = spec.get("max_tankers", MAX_TANKERS) - e.get("tankers", 0)
-            return (trips > remaining, late, trips, tick, sum(f.target.values()))
+            remaining = spec.get("max_tankers", MAX_TANKERS) - depot.sent(self.l, e)
+            over = trips > remaining
+            dear = dv > spec.get("max_dv_km_s", 100.0)          # an early but expensive window only wastes the fuel aboard
+            return (over, dear, late, sum(f.short.values()) if over else 0.0, trips, tick, sum(f.target.values()))
 
         try:
             w = e.get("window")

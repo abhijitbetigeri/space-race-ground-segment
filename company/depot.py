@@ -1,7 +1,8 @@
 """Fuel handling at a busy depot, on top of the forecast in fuel.py.
 
-Stations at the depot burn its hydrogen to dodge debris: 43 t went in 100 ticks. A ship's own tank keeps
-nearly all of it. So whatever a tanker brings goes aboard at once, and hydrogen comes first: oxygen keeps.
+Stations at the depot burn whatever propellant is stored there to dodge debris, about 0.43 t per tick: hydrogen
+first, then oxygen. A fresh ship's own tanks keep nearly everything. So nothing is stored: the ship goes up first,
+each tanker brings a mix that can go aboard at once, and the ship leaves at the next cheap window.
 The server refuses a load that leaves the tanks far from 85.7% oxygen, so the two go aboard as a pair.
 """
 import math
@@ -14,7 +15,7 @@ KEEP = 0.95                 # share of the depot's hydrogen that is surely still
 LOX_MARGIN = 1.03
 LH2_MARGIN = 1.15
 SPARE = 3.0                 # tonnes of each on top: the lift is paid for either way, a second tanker costs $0.6M
-EARLY = 14                  # ticks of slack for a launch that has to be repeated
+EARLY, LAST = 150, 28       # ticks: the first tankers may come early, the last one makes up for the hydrogen lost since
 SHARE = (D.HYDROLOX["lox"] - 0.01, D.HYDROLOX["lox"] + 0.01)        # of oxygen aboard after a load; the server's own limits are not known
 
 
@@ -47,38 +48,50 @@ def trips(short, lack):
     return math.ceil((fluids + sum(lack.values())) / fuel.TANKER_LOAD)
 
 
-def tanker(short, wait, lack=None):
-    """The cargo of the next tanker, when it is time for one. Oxygen keeps, so it goes first when more than one
-    must fly; the last one brings the hydrogen, and dry goods fill the room. Too early only means more leaks."""
-    lack = lack or {}
+def tanker(short, wait, lack=None, have=None, last=True):
+    """The next tanker's cargo: dry goods the ship still lacks, then the two propellants in the split that leaves
+    ship and depot together in the right mix, so that all of it can be loaded on arrival."""
+    lack, have = lack or {}, have or {"lox": 0.0, "lh2": 0.0}
     n = trips(short, lack)
-    if not short or not fuel.MIN_LEAD <= wait <= fuel.MIN_LEAD + n * fuel.TANKER_LEAD + EARLY:
+    early = LAST if last or n == 1 else EARLY
+    if not short or not fuel.MIN_LEAD <= wait <= fuel.MIN_LEAD + n * fuel.TANKER_LEAD + early:
         return {}
-    first = n > 1 and short.get("lox", 0) > MIN_LOAD
     room, cargo = fuel.TANKER_LOAD, {}
-    for c, margin in ((("lox", LOX_MARGIN),) if first else (("lh2", LH2_MARGIN), ("lox", LOX_MARGIN))):
-        q = fuel.floor_kg(min(room, math.ceil((short.get(c, 0) * margin + SPARE) * 1000) / 1000))
-        if q:
-            cargo[c], room = q, room - q
-    for c, q in lack.items():
+    for c, q in lack.items() if last or n == 1 else ():       # late, because the yard at the depot eats silicon
         q = fuel.floor_kg(min(room, q))
         if q:
             cargo[c], room = q, room - q
+    most = {c: short.get(c, 0.0) * m + SPARE for c, m in (("lh2", LH2_MARGIN), ("lox", LOX_MARGIN))}
+    rich = 1 - SHARE[0] - 0.003                                 # hydrogen fades while the ship waits, so as much as the mix allows
+    lh2 = min(max((have["lox"] + room) * rich - have["lh2"] * (1 - rich), 0.0), most["lh2"], room)
+    lox = min(room - lh2, most["lox"])
+    lh2 = min(most["lh2"], room - lox)
+    for c, q in (("lh2", lh2), ("lox", lox)):
+        if fuel.floor_kg(q) > 0.05:
+            cargo[c] = fuel.floor_kg(q)
     return cargo
 
 
-# ---- before the ship: a hull that waits in low orbit wears out and leaks, so everything else is ready first
-AHEAD = (35, 55)            # ticks from the ship's launch to its departure: one tanker and a scrub or two
-ARRIVES = 30.0              # tonnes of oxygen a fresh ship has left when it docks (36 t with a full load)
-STORE = 1.04
-SLACK = 8.0                 # tonnes that may be missing at launch: the hydrogen tanker brings about that much oxygen too
+AHEAD = (45, 150)           # ticks from the ship's launch to its departure: room for three tankers
 
 
-def store(spec, payload, there):
-    """Tonnes of oxygen the next tanker should put into the depot before the ship is launched."""
-    need = fuel.departure_fuel(payload, spec.get("land"), spec["max_dv_km_s"]) * D.HYDROLOX["lox"] * STORE - ARRIVES
-    short = need - there
-    return fuel.floor_kg(min(fuel.TANKER_LOAD, max(short, 10.0))) if short > SLACK else 0.0
+def sent(ledger, e):
+    """Tankers flown for a mission, with those that went ahead of its ship."""
+    return e.get("tankers", 0) + (ledger.get("stored") or {}).get(e["name"], 0)
+
+
+PAUSE = 250                 # ticks at most
+
+
+def yard_waits(v, ledger, node):
+    """The yard would eat the silicon a docked ship is to take along, so it rests until the ship has left."""
+    specs = {s["name"]: s for s in v.cfg.get("expeditions") or []}
+    for e in ledger.get("expeditions") or []:
+        ship = v.asm(e["rocket"])
+        if (not e.get("done") and not e.get("sent") and "silicon" in (specs.get(e["name"], {}).get("cargo") or {})
+                and ship is not None and ship.get("node_id") == node and v.tick - e["since"] < PAUSE):
+            return True
+    return False
 
 
 def window_near(v, spec, tofs):

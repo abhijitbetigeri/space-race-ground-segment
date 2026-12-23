@@ -103,7 +103,11 @@ class FakeWorld:
         for _ in range(n):
             self.tick += 1
             for box in [b for n, b in self.inv.items() if not n.startswith("earth")]:
-                box["lh2"] = box.get("lh2", 0.0) * (1 - getattr(self, "depot_leak", 0.0022))
+                box["lh2"] = box.get("lh2", 0.0) * (1 - 0.0022)
+                lost = getattr(self, "dodging", 0.0)            # tonnes per tick the stations burn, hydrogen first
+                for c in ("lh2", "lox"):
+                    q = min(lost, box.get(c, 0.0))
+                    box[c], lost = box.get(c, 0.0) - q, lost - q
             for a in self.asm.values():
                 if not str(a["node_id"]).startswith("earth"):
                     a["fuel_lh2_t"] *= 1 - getattr(self, "tank_leak", 0.0022)
@@ -233,6 +237,9 @@ class FakeWorld:
                 return self._r(False, "not ready")
             site = r["node_id"]
             r.update(node_id=a["destination_node"], in_transit=True, eta=self.tick + 2, kits_aboard=a.get("kits", []), fuel_lox_t=12.0, fuel_lch4_t=0.0, fuel_lh2_t=2.0)
+            if getattr(self, "strict_mix", False):              # seen live: 53 t left without a load, 8 t with a full one
+                left = 53.0 - 45.0 / 54.0 * (sum((a.get("cargo") or {}).values()) + 15.7 * len(a.get("kits", [])))
+                r.update(fuel_lox_t=0.857 * left, fuel_lh2_t=0.143 * left)
             for kit in a.get("kits", []):
                 self.kits[kit]["node_id"] = "aboard"
             for c, q in (a.get("cargo") or {}).items():
@@ -278,7 +285,7 @@ class FakeWorld:
             self.inv[t["node_id"]]["structural_parts"] -= 0.95
             return self._r(True, "repaired")
         if k == "set_policy":
-            self._find(a["assembly_id"])["policy"] = {"recipe": a.get("recipe")}
+            self._find(a["assembly_id"])["policy"] = {"recipe": a.get("recipe"), "enabled": a.get("enabled", True)}
             return self._r(True, "policy")
         if k == "build_earth_pad":
             if not self._pay(900_000):

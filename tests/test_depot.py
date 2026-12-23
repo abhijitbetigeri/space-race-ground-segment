@@ -23,14 +23,14 @@ def test_a_ship_fills_up_as_tankers_arrive_although_the_depot_leaks():
         if p.state == "load":
             assert 0.845 <= ship["lox"] / sum(ship.values()) <= 0.869
         if p.short and not due:
-            cargo = depot.tanker(p.short, wait)
+            cargo = depot.tanker(p.short, wait, have={c: ship[c] + stock[c] for c in ship})
             assert sum(cargo.values()) <= fuel.TANKER_LOAD + 1e-9
             if cargo:
                 sent += 1
                 due.append((wait - 10, cargo))
         ship["lh2"] *= math.exp(-0.0023)
         stock["lh2"] *= math.exp(-0.025)
-    assert p.state == "ready" and wait >= fuel.MIN_LEAD and sent <= 2
+    assert p.state == "ready" and wait >= fuel.MIN_LEAD and sent <= 3
 
 
 def test_nothing_is_loaded_for_a_hopeless_or_finished_plan():
@@ -50,11 +50,13 @@ def test_oxygen_is_never_loaded_alone():
     assert p.state == "load" and p.load["lh2"] > 18.9 and 0.846 < after["lox"] / sum(after.values()) < 0.868
 
 
-def test_oxygen_flies_first_and_hydrogen_last():
-    assert set(depot.tanker({"lox": 47.6, "lh2": 30.6}, 30)) == {"lox"}
-    last = depot.tanker({"lox": 3.0, "lh2": 27.0}, 25, {"silicon": 12.0})
-    assert last["lh2"] >= 27.0 * 1.1 and last["silicon"] == 12.0 and sum(last.values()) <= fuel.TANKER_LOAD + 1e-9
-    assert depot.tanker({"lox": 3.0, "lh2": 27.0}, 60) == {} == depot.tanker({}, 20)
+def test_what_a_tanker_brings_can_all_go_aboard():
+    for have in ({"lox": 45.0, "lh2": 7.5}, {"lox": 105.0, "lh2": 7.5}, {"lox": 120.0, "lh2": 20.0}):
+        cargo = depot.tanker({"lox": 90.0, "lh2": 25.0}, 40, {"silicon": 12.0}, have)
+        lox, lh2 = (have[c] + cargo.get(c, 0) for c in ("lox", "lh2"))
+        assert cargo["silicon"] == 12.0 and cargo["lh2"] > 5.0 and sum(cargo.values()) <= fuel.TANKER_LOAD + 1e-9
+        assert 0.845 <= lox / (lox + lh2) <= 0.867
+    assert depot.tanker({"lox": 3.0, "lh2": 27.0}, 200) == {} == depot.tanker({}, 20)
 
 
 def test_one_tanker_is_enough_for_the_light_cargo_from_a_leaking_ship():
@@ -72,15 +74,9 @@ def test_one_tanker_is_enough_for_the_light_cargo_from_a_leaking_ship():
                     ship[c] += q
                     stock[c] -= q
                 if p.short and due is None:
-                    cargo = depot.tanker(p.short, wait, {"silicon": 12.0})
+                    cargo = depot.tanker(p.short, wait, {"silicon": 12.0}, ship)
                     assert not cargo or cargo["silicon"] == 12.0
                     due = (wait - flight, cargo) if cargo else None
                 ship = {"lox": ship["lox"] * 0.9993, "lh2": ship["lh2"] * 0.9958}
                 stock["lh2"] *= 0.975
             assert p.state == "ready", (lead, flight, wait, ship, stock)
-
-
-def test_three_oxygen_tankers_are_enough_even_if_some_is_lost():
-    spec = {"land": True, "max_dv_km_s": 4.1}
-    assert depot.store(spec, 30.8, 0.0) == fuel.TANKER_LOAD and depot.store(spec, 30.8, 2 * fuel.TANKER_LOAD) > 40
-    assert depot.store(spec, 30.8, 3 * fuel.TANKER_LOAD - 5.0) == 0.0

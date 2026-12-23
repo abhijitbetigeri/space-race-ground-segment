@@ -60,20 +60,19 @@
       "land": true,
       "body": "moon",
       "cargo": {
-        "structural_parts": 6.0,
-        "silicon": 4.0,
-        "avionics": 5.1
+        "structural_parts": 3.0,
+        "silicon": 3.0,
+        "avionics": 4.5
       },
       "keep": {
         "avionics": 5.0,
-        "silicon": 8.0
+        "silicon": 1.0
       },
       "cap_usd": 4000000,
-      "max_tankers": 2,
+      "max_tankers": 5,
       "mine": {
         "grades": null
       },
-      "max_stores": 3,
       "max_dv_km_s": 4.1
     }
   ],

@@ -128,9 +128,6 @@ class Company:
         self.flight.approve(v, plan)
         if plan.get("tanker_for"):
             self.ledger.set("expeditions", [dict(e, tankers=e.get("tankers", 0) + 1) if e["id"] == plan["tanker_for"] else e for e in self.ledger.get("expeditions")])
-        if plan.get("stores"):
-            sent = self.ledger.get("stored") or {}
-            self.ledger.set("stored", dict(sent, **{plan["stores"]: sent.get(plan["stores"], 0) + 1}))
         if plan.get("product"):
             self.ledger.set("product", {"commodity": plan["product"], "trial": self.ledger.get("flight")["name"], "tick": v.tick})
 

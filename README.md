@@ -75,7 +75,7 @@ maintenance    ─┘       │
 - **The world outranks the ledger.** Each step of a flight is chosen from what telemetry shows, so a restored, out-of-date ledger cannot repeat a launch.
 - **Unknown is not zero.** Station health reads null out of ground contact and is skipped, not treated as a failure.
 - **Upkeep.** Stations are repaired below 80% health, retired below 25%, and packed into kits when debris passes the shelter limit. A supply flight is sent before an orbit runs out of repair parts.
-- **Missions.** Oxygen keeps in an orbital depot and hydrogen does not, so oxygen flies first, the ship follows shortly before a cheap window, and hydrogen comes last. A landing must pass the test stand with its exact payload before the ship leaves. Every mission has a spending cap and a tanker limit.
+- **Missions.** Stations burn stored propellant to dodge debris, so none is stored: a fresh ship goes up first, each tanker brings a mixture that can be loaded at once, and the last one flies close to departure. A landing must pass the test stand with its exact payload before the ship leaves. Every mission has a spending cap and a tanker limit.
 - **Growth.** Station flights, dishes and new ground stations are ranked by measured payback time. A new orbit starts with one trial flight.
 
 The ledger is backed up to a private Hugging Face dataset when `OPS_REPO` and `HF_TOKEN` are set. A `control.json` there with `{"hold": true}` pauses new investment while upkeep continues. Run only one instance at a time.
@@ -169,7 +169,7 @@ cp .env.example .env                               # set SPACERACE_API_URL and S
 ```bash
 .venv/bin/python -m pytest tests/test_ingestor.py -q     # 34 tests against a local mock server
 .venv/bin/python -m unittest tests/test_twin.py          # 12 twin sanity tests
-.venv/bin/python -m pytest tests/test_company.py -q      # 178 service tests: lost messages and crashes at every step
+.venv/bin/python -m pytest tests/test_company.py -q      # 179 service tests: lost messages and crashes at every step
 .venv/bin/python -m pytest tests/test_rules_bridge.py -q # 122 rule tests (needs the Bend compiler for the native engine)
 .venv/bin/python -m pytest tests/test_replay_engine.py tests/test_replay_data.py -q
 ```

@@ -492,7 +492,7 @@ def test_a_scout_leaves_on_its_tick_surveys_the_moon_and_keeps_every_cell(w, tmp
     e = led.get("expeditions")[0]
     assert e["done"] and len(led.get("geoscan")) == len(grid(25.0)) == e["scans"]
     assert len(w.departures) == 1 and w.departures[0][1:] == ("llo_depot", 96.0)
-    assert sum(t == "refueled" for _, t in w.log) <= led.get("flights_done") + 2         # each launch, and hardly more than once in orbit
+    assert sum(t == "refueled" for _, t in w.log) <= led.get("flights_done") + 3         # each launch, and as each tanker arrives
     assert led.get("flights_done") <= 5 and led.get("expeditions")[0]["tankers"] <= 3
     assert labels(w, "llo_depot") == ["lift-2", "sc-2a"] and not led.get("flight")          # neither scrapped nor deployed in low orbit
     assert c.expedition.best()["rare_earths"][0][0] == max(x["g"]["rare_earths"] for x in led.get("geoscan").values())
@@ -719,14 +719,14 @@ def test_a_ship_that_never_arrives_is_given_up(w, tmp_path):
     assert led.get("expeditions")[0]["lost"] and seen.count("expedition_lost") == 1
 
 
-# ---- the second attempt: oxygen first, then the ship, hydrogen last
+# ---- the second attempt: a fresh ship first, then tankers that load at once
 SECOND = {"name": "moon-mine-2", "kits": [D.MINE_KIT], "labels": {D.MINE_KIT: "mn-parts-s-1"}, "from": "leo_freeflyer", "dest": "malapert_ridge",
-          "orbit": "llo_depot", "land": True, "body": "moon", "cargo": {"structural_parts": 6.0, "silicon": 4.0, "avionics": 5.1},
-          "keep": {"avionics": 5.0, "silicon": 8.0}, "cap_usd": 4_000_000, "max_tankers": 2, "max_stores": 3, "max_dv_km_s": 4.1,
+          "orbit": "llo_depot", "land": True, "body": "moon", "cargo": {"structural_parts": 3.0, "silicon": 3.0, "avionics": 4.5},
+          "keep": {"avionics": 5.0, "silicon": 1.0}, "cap_usd": 4_000_000, "max_tankers": 5, "max_dv_km_s": 4.1,
           "mine": {"grades": {"regolith": 0.87, "rare_earths": 0.23}}}
 
 
-def second(w, tmp_path, monkeypatch, wear=0.0035, leak=0.025):
+def second(w, tmp_path, monkeypatch, wear=0.0005, dodging=0.43):
     """The live depot: hydrogen vanishes there, tanks leak, and the server refuses a wrong mix. Real orbits, real windows."""
     from types import SimpleNamespace
     from company import depot
@@ -739,20 +739,44 @@ def second(w, tmp_path, monkeypatch, wear=0.0035, leak=0.025):
     c.expedition.window = lambda v, *a, **k: ExpeditionPlanner.window(c.expedition, real(v), *a, **k)
     c.cfg = dict(c.cfg, expeditions=[SECOND], abandoned=["moon-mine-1"])
     w.inv["leo_freeflyer"] = {"structural_parts": 100.0, "avionics": 20.0}
-    w.strict_mix, w.depot_leak, w.tank_leak = True, leak, wear
+    w.strict_mix, w.dodging, w.tank_leak = True, dodging, wear
     return c, led
 
 
-@pytest.mark.parametrize("wear,leak", [(0.0005, 0.025), (0.0035, 0.025), (0.0045, 0.05)])
-def test_oxygen_first_then_the_ship_then_hydrogen(w, tmp_path, monkeypatch, wear, leak):
-    c, led = second(w, tmp_path, monkeypatch, wear, leak)
-    e = None
+def stow(w, c):
+    """The factory kit of the first attempt still waits in orbit."""
+    run(c, 3)
+    bp = next(i for i, b in w.bps.items() if b["name"] == D.MINE_KIT)
+    w.kits["kit-left"] = {"kit_id": "kit-left", "label": "mn-parts-s-1", "node_id": "leo_freeflyer", "blueprint_id": bp}
+
+
+@pytest.mark.parametrize("wear,dodging,flown", [(0.0005, 0.43, 2), (0.0022, 0.43, 2), (0.0005, 0.9, 2), (0.0005, 0.43, 0)])
+def test_a_fresh_ship_is_filled_by_a_chain_of_tankers_and_leaves(w, tmp_path, monkeypatch, wear, dodging, flown):
+    """Live at 125356: two tankers of oxygen had gone ahead, 67 t of it was left and 0.43 t went every tick."""
+    c, led = second(w, tmp_path, monkeypatch, wear, dodging)
+    if flown:
+        stow(w, c)
+        led.set("stored", {"moon-mine-2": flown})
+        w.inv["leo_freeflyer"]["lox"] = 60.0
     for _ in range(12):
         e = (led.get("expeditions") or [None])[0]
         if e and e.get("done"):
             break
         run(c, 60)
     assert e["done"] and not e.get("lost") and len(w.departures) == 1
-    assert led.get("stored")["moon-mine-2"] <= 3 and e.get("tankers", 0) <= 2
-    assert e["sent"] - e["since"] <= 60                     # the ship does not wait around
+    assert e.get("tankers", 0) + flown <= 5 and e["sent"] - e["since"] <= 200
     assert w.inv["malapert_ridge"].get("structural_parts", 0) > 0
+
+
+def test_the_yard_rests_while_a_ship_waits_for_silicon(w, tmp_path, monkeypatch):
+    c, led = second(w, tmp_path, monkeypatch)
+    stow(w, c)
+    w.asm["yard"] = dict(w._asm("yard", "yd-9a", "leo_freeflyer", "x"))
+    yard, off = w.asm["yard"], []
+    for _ in range(12):
+        run(c, 30)
+        e = (led.get("expeditions") or [None])[0]
+        off.append((bool(e) and not e.get("sent"), (yard.get("policy") or {}).get("enabled", True)))
+        if e and e.get("done"):
+            break
+    assert (True, False) in off and off[-1][1] is True

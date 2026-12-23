@@ -415,9 +415,10 @@ class MaintenancePlanner:
                 if keeper and a.get("site_autonomy_program_id") != keeper:
                     bind.append(a)
                 recipe = (self.l.get("yard_recipe") or {}).get(node, "fabricate_parts")
-                if D.kind_of(label) == D.YARD and (a.get("policy") or {}).get("recipe") != recipe:
-                    what = "repair parts from scrap metal" if recipe == "fabricate_parts" else recipe
-                    out.append((node, [{"kind": "set_policy", "assembly_id": aid(a), "recipe": recipe, "enabled": True,
+                now, on = a.get("policy") or {}, not (D.kind_of(label) == D.YARD and depot.yard_waits(v, self.l, node))
+                if D.kind_of(label) == D.YARD and (now.get("recipe") != recipe or now.get("enabled", True) != on):
+                    what = ("repair parts from scrap metal" if recipe == "fabricate_parts" else recipe) if on else "nothing while a ship waits for its silicon"
+                    out.append((node, [{"kind": "set_policy", "assembly_id": aid(a), "recipe": recipe, "enabled": on,
                                         "duty_cycle": 1.0}], f"Set the yard to make {what}"))
                 if health < v.cfg["repair_below"] and yard and parts >= 1.1:
                     if health >= 0.66:
@@ -715,12 +716,14 @@ class GrowthPlanner:
             if hub is None or not v.pad_ready(hub["port"]):
                 continue
             spec = next((s for s in v.cfg.get("expeditions") or [] if s["name"] == e["name"]), {})
-            if e.get("tankers", 0) >= spec.get("max_tankers", MAX_TANKERS):
+            if depot.sent(self.l, e) >= spec.get("max_tankers", MAX_TANKERS):
                 self.l.note(v.tick, self.name, "stuck", f"{e['name']}: still short of fuel after {e['tankers']} tankers")
                 continue
             if not e.get("window") or e.get("fuel_tick") != v.tick:
                 continue
-            cargo = depot.tanker(short, e["window"][1] - v.tick, depot.lacking(spec, lambda c: v.stock(ship["node_id"], c)))
+            cargo = depot.tanker(short, e["window"][1] - v.tick, depot.lacking(spec, lambda c: v.stock(ship["node_id"], c)),
+                                  {c: float(ship.get(f"fuel_{c}_t") or 0.0) + v.stock(ship["node_id"], c) for c in fuel.CAP},
+                                  last=spec.get("max_tankers", MAX_TANKERS) - depot.sent(self.l, e) <= 1)
             if not cargo:
                 continue
             port = hub["port"]
@@ -752,33 +755,14 @@ class GrowthPlanner:
                     + sum(D.buy_cost(c, q, v.mfg(port)) for c, q in up.items()))
             if cost > spec["cap_usd"]:
                 continue
-            if spec.get("max_dv_km_s"):                 # oxygen first, then the ship just before a window
-                go = self._store(v, hub, spec)
-                if go is not True:
-                    if go:
-                        return go
+            if spec.get("max_dv_km_s"):                 # the ship goes up when a cheap window is close enough
+                if not depot.window_near(v, spec, TOFS):
                     continue
                 up = {}                                 # what is missing comes with the hydrogen
             plan = self._flight(hub, D.HEAVY, kits, up, cost, 1.0, "")
             plan.update(expedition=spec["name"], labels=spec.get("labels"), stowed=stowed, reason=f"Expedition {spec['name']}: {', '.join(kits)} to {spec['dest']}; ${cost:,.0f}")
             return plan
         return None
-
-    def _store(self, v, hub, spec):
-        """A tanker of oxygen, True when the ship may be launched, or None: not now."""
-        name, sent = spec["name"], self.l.get("stored") or {}
-        payload = sum(D.STATIONS[k]["mass"] for k in expedition_kits(spec)) + sum((spec.get("cargo") or {}).values())
-        q = depot.store(spec, payload, v.stock(hub["node"], "lox"))
-        if not q:
-            return True if depot.window_near(v, spec, TOFS) else None
-        if sent.get(name, 0) >= spec.get("max_stores", MAX_TANKERS):
-            self.l.note(v.tick, self.name, "stuck", f"{name}: oxygen store still short after {sent[name]} tankers")
-            return None
-        port = hub["port"]
-        cost = rocket_cost(v, D.HEAVY, port) + D.fuel_cost(D.HEAVY, v.fuel_mult(port)) + D.buy_cost("lox", q, v.fuel_mult(port))
-        plan = self._flight(hub, D.HEAVY, [], {"lox": q}, cost, 1.0, "")
-        plan.update(stores=name, reason=f"Tanker for {name}: {q:.1f} t oxygen to {hub['node']} before the ship; ${cost:,.0f}")
-        return plan
 
     def _supply(self, v):
         """A cargo flight for the hub that will run out of repair parts first, sent while there is still time."""
