@@ -1,0 +1,75 @@
+{
+  "tick": 136063,
+  "decision": "hold",
+  "approved_usd": 0,
+  "unmatched": 0,
+  "asteroid": {
+    "accepted_receipts": 0,
+    "peak_units_per_tick": null,
+    "simultaneous_sites": 0,
+    "measured_appraisals": 0
+  },
+  "sites": {
+    "leo_freeflyer": {
+      "asteroid": false,
+      "peak_units_per_tick": 10,
+      "rejections": 6,
+      "observed_caps": [
+        3,
+        6,
+        12
+      ],
+      "accepted": [
+        {
+          "tick": 119966,
+          "units": 1,
+          "reported_basis_usd": 148000,
+          "adjacent_scores": false,
+          "measured_net_per_unit": null
+        },
+        {
+          "tick": 120448,
+          "units": 3,
+          "reported_basis_usd": 444000,
+          "adjacent_scores": false,
+          "measured_net_per_unit": null
+        },
+        {
+          "tick": 120649,
+          "units": 1,
+          "reported_basis_usd": 161000,
+          "adjacent_scores": false,
+          "measured_net_per_unit": null
+        },
+        {
+          "tick": 120681,
+          "units": 2,
+          "reported_basis_usd": 322000,
+          "adjacent_scores": false,
+          "measured_net_per_unit": null
+        },
+        {
+          "tick": 120853,
+          "units": 10,
+          "reported_basis_usd": 1480000,
+          "adjacent_scores": false,
+          "measured_net_per_unit": null
+        },
+        {
+          "tick": 121408,
+          "units": 1,
+          "reported_basis_usd": 148000,
+          "adjacent_scores": false,
+          "measured_net_per_unit": null
+        },
+        {
+          "tick": 121426,
+          "units": 5,
+          "reported_basis_usd": 740000,
+          "adjacent_scores": false,
+          "measured_net_per_unit": null
+        }
+      ]
+    }
+  }
+}

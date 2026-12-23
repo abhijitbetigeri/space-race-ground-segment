@@ -267,3 +267,24 @@ if(s.research?.chase){
  }
  drawChase('recent')
 }
+if(s.research?.swarm){
+ const a=s.research.swarm, b=a.batch, obs=a.asteroid
+ const margin=(v)=>money(Math.abs(v))+(v>0?' behind':v<0?' ahead':' tied')
+ $('upkeep').insertAdjacentHTML('afterend','<details class="line" id="swarmReview"><summary><b>Swarm review</b><span>Tick '+a.tick+'</span><span>'+a.workers.length+'/3 checks</span><small>Hold</small><i>+</i></summary>'+
+  (a.issues.length?'<p class="warn">'+esc(a.issues.join(' · '))+'</p>':'')+
+  line('Ledger through tick',a.ledger_tick??'Unknown')+
+  line('Power needed from sender for repair',a.beam?+a.beam.source_kwh.toFixed(2)+' kWh':'Unknown')+
+  line('Confirmed asteroid build receipts',obs?.accepted_receipts??'Unknown')+
+  line('Isolated asteroid appraisals',obs?.measured_appraisals??'Unknown')+
+  (b?'<h3>Smaller final batches · '+b.count+' sites</h3>'+
+   line('First modeled departure',b.first)+line('Modeled commitment',money(b.cost))+
+   line('Net gain at material value',money(b.materials))+
+   line('Change from original batch sizes',money(b.uplift))+
+   line('Zero appraisal on copies',money(b.zero),'warn')+
+   line('Finish at recent pace',margin(b.shortfall.recent))+
+   line('Finish at longer pace',margin(b.shortfall.baseline))+
+   '<p>Assumes eight builds per site per tick. Replaces the independent ×8 scenario. No verified grid supplier or deployment approval.</p>':
+   '<p>Waiting for a matching trajectory and standings sample.</p>')+'</details>')
+}else if(s.research?.swarm_error){
+ $('upkeep').insertAdjacentHTML('afterend','<p class="warn">Swarm review unavailable. Check input freshness and the watcher log.</p>')
+}

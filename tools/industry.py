@@ -39,6 +39,7 @@ class Scenario:
     builds_per_tick: int = 1  # scenario assumption, not inferred from the LEO yard
     production_exponent: float = 1.0  # total active equivalents = units ** exponent
     wear_mult: float = 5.0
+    fit_reserves: bool = False
 
     def check(self):
         for key, value in asdict(self).items():
@@ -50,6 +51,8 @@ class Scenario:
             raise ValueError("require departure >= start and positive flight time and horizon")
         if not 1 <= self.max_units <= mine.MAX_UNITS or max(self.rare_grade, self.reg_grade) > 1:
             raise ValueError("invalid grade or unit cap")
+        if type(self.fit_reserves) is not bool:
+            raise ValueError("invalid reserve policy")
         if type(self.builds_per_tick) is not int or self.production_exponent > 1:
             raise ValueError("use an integer build limit and production exponent in [0, 1]")
         if type(self.arrays) is not int or not 1 <= self.arrays <= 8:
@@ -87,6 +90,26 @@ def requirements(bom, stock):
     if not ore.keys() <= {"regolith", "rare_earths"}:
         raise ValueError(f"unsupported supply chain {ore}")
     return ore, dict(reversed(list(batches.items())))
+
+
+def affordable_batch(limit, bom, stock, reserves, repair_parts=0.):
+    """Largest whole batch the remaining shared deposit can support after repairs."""
+    def feasible(n):
+        target = {k: q*n for k,q in bom.items()}
+        target["structural_parts"] = target.get("structural_parts",0)+repair_parts
+        ore,_ = requirements(target, stock)
+        return sum(ore.values()) <= reserves+1e-9
+
+    if feasible(limit):
+        return limit
+    low, high = 0, limit
+    while low+1 < high:
+        mid = (low+high)//2
+        if feasible(mid):
+            low = mid
+        else:
+            high = mid
+    return low
 
 
 def worth(stock):
@@ -248,14 +271,21 @@ def simulate(s, *, support_delivery=None):
         if not copies:
             stop = "storage full"
             break
-        target = {k: t * copies for k, t in bp.bom.items()}
+        repair_parts = 0.
         if a.health < 0.75:
             parts = 0.1 * bp.bom["structural_parts"] * a.units
             if cx.inv.get("structural_parts", 0) >= parts:
                 cx.take("structural_parts", parts, "repaired")
                 a.health = min(1, a.health + 0.25)
             else:
-                target["structural_parts"] += parts
+                repair_parts = parts
+        if s.fit_reserves:
+            copies = affordable_batch(copies,bp.bom,cx.inv,cx.reserves,repair_parts)
+            if not copies:
+                stop = "insufficient reserves for one copy"
+                break
+        target = {k: t * copies for k, t in bp.bom.items()}
+        target["structural_parts"] += repair_parts
         if all(cx.inv.get(k, 0) + 1e-9 >= v for k, v in target.items()):
             if cx.tick < trial_end:
                 cx.tick = min(end, trial_end)
@@ -310,6 +340,9 @@ def simulate(s, *, support_delivery=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     for key, value in asdict(Scenario()).items():
+        if key=="fit_reserves":
+            p.add_argument("--fit-reserves", action="store_true", help="shrink batches to remaining ore")
+            continue
         p.add_argument("--" + key.replace("_", "-"), default=value, type=type(value), help=key.replace("_", " "))
     try:
         result = simulate(Scenario(**vars(p.parse_args())))

@@ -372,6 +372,7 @@ def publish(directory, state):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--swarm", action="store_true",help="Run three offline audits on the current snapshots")
     parser.add_argument("--rescan", action="store_true",help="Refresh offline asteroid trajectories before expiry")
     parser.add_argument("--stream",action="store_true",help="Read free event stream for health and income")
     parser.add_argument("--watch", type=int, metavar="SECONDS")
@@ -397,6 +398,15 @@ if __name__=="__main__":
                     state["research"].pop("chase_error",None)
                 except Exception as error:
                     print("Trajectory refresh unavailable",type(error).__name__,flush=True)
+            if args.swarm:
+                try:
+                    from tools import swarm_review
+                    report=swarm_review.run(DATA,state,args.backup)
+                    save(DATA/"swarm-review.json", json.dumps(report,allow_nan=False))
+                    state["research"]["swarm"]=report["summary"]
+                except Exception as error:
+                    print("Offline audits unavailable",type(error).__name__,flush=True)
+                    state["research"]["swarm_error"]=type(error).__name__
             publish(DATA,state)
             print(state["ticks"],state["pick"],state["holds"],flush=True)
         except Exception as error:
