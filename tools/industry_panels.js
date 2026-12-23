@@ -29,6 +29,9 @@ function drawRace(label){
   (duration?'<details class="line"><summary><b>Lunar scenarios</b><span></span><span></span><small>'+duration+' ticks</small><i>+</i></summary>'+
   '<small>Only if '+duration+' post-landing ticks remain. Assumes 2% grade, 500,000 t shared reserves, 75% salvage, material appraisal and the configured 26.2 t payload. Leaves at least 200 ticks for setup. Excludes mission cost. Each model replaces the other lunar estimate.</small>'+
   hurdle.scenarios.map(r=>line('One build opportunity per '+r.cadence+(r.cadence===1?' tick':' ticks'),netLabel(r.after))).join('')+'</details>':'<small>No matching lunar trial fits the remaining time and manifest.</small>'):''
+ if(s.watch?.bids?.next_tick) $('hurdles').innerHTML+=line('Open tenders · '+s.watch.bids.offers.length,'Next release · '+s.watch.bids.next_tick)
+ const repair=s.watch?.repair_audit
+ if(repair) $('hurdles').innerHTML+='<small>Repair parts over equal '+repair.span+'-tick periods · '+mass(repair.before.parts_t)+' before → '+mass(repair.after.parts_t)+' after dodge supply began · '+(repair.before.missing+repair.after.missing)+' unpriced repairs · observed only</small>'
  if(s.audit?.matched) $('hurdles').innerHTML+='<small>Resupply · '+s.audit.matched+' matched closed flights started in '+s.audit.span+' ticks through '+s.audit.end+' · '+money(s.audit.recorded)+' in receipts vs '+money(s.audit.estimated)+' estimated · '+s.audit.excluded+' excluded</small>'
  const sampled=label==='Epoch'?race.windows[windows[1]]:view
  const pair=sampled&&target?[ours,target].map(r=>sampled.rows.find(e=>e.key===r.key)):[]

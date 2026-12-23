@@ -1,5 +1,6 @@
 # Industry handoff for agents
 
+[Flight recovery, repair receipts and multi-site replication](mission-handoff.md)
 [Export optimizer, evidence and next agent assignments](export-handoff.md)
 
 [Second-place operating review and approval scope](growth-review.md)
