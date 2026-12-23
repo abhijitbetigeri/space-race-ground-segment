@@ -10,7 +10,7 @@ import time
 from company import astro, designs, expedition, fuel
 from company.capital import compare
 from tools.export_settlement import reconcile
-from tools import lunar_review, race_intel, lunar_production, priority_watch, podium
+from tools import lunar_review, race_intel, lunar_production, priority_watch, podium, free_research
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/industry"
@@ -35,6 +35,12 @@ def refresh_pulses(directory):
     cfg=read(ROOT/"company/config.json")
     with SpaceRaceClient() as client:
         sample=priority_watch.stream(client,cfg["company_id"],ledger()[1],cfg["hubs"])
+        try:
+            counts=free_research.yards(client,cfg)
+        except Exception as error:
+            print("Free yard observations unavailable",type(error).__name__,flush=True)
+            counts={}
+        save(directory/"yard-counts.json",json.dumps(counts,allow_nan=False))
     save(directory/"fleet-pulse.json",json.dumps(sample,allow_nan=False))
     return sample
 
@@ -242,9 +248,11 @@ def snapshot(directory, failed=(), backup=None):
     if phase!="Active plan":
         watch["reasons"].insert(0,phase+" · "+spec["name"])
     race = race_intel.track(directory,ranks,cfg["company_id"])
-    trials=read(ROOT/"plan/podium-trials.json")
+    trials=read(ROOT/("plan/podium-trials.json" if race["remaining"]>=6000 else "plan/podium-5000.json"))
     hurdles={k:podium.hurdle(v,race["remaining"],trials) for k,v in race["windows"].items()}
-    return dict(hurdles=hurdles,audit=audit,watch=watch,production=production,race=race,ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
+    yards=directory/"yard-counts.json"
+    research=free_research.scope(b,cat,cfg,audit,read(yards) if yards.exists() and not holds else None)
+    return dict(research=research,hurdles=hurdles,audit=audit,watch=watch,production=production,race=race,ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
                 belt=ours["score"]["belt_tonnage_extracted"], history=history, holds=holds,
                 flight=flight, units=units, actual=actual, **portfolio)
 
@@ -255,7 +263,7 @@ def publish(directory, state):
     html = Path(__file__).with_name("industry.html").read_text().replace("__PANELS__",panels).replace("__STATE__",encoded)
     with sqlite3.connect(directory/"decisions.db") as db:
         db.execute("create table if not exists decisions(tick integer primary key, checked real, decision text)")
-        decision = {k:state[k] for k in ("ticks","pick","budget","ranked","holds","actual","flight","production","watch")}
+        decision = {k:state[k] for k in ("ticks","pick","budget","ranked","holds","actual","flight","production","watch","research")}
         db.execute("insert or replace into decisions values(?,?,?)",
                    (state["ticks"]["board"],state["checked"],json.dumps(decision)))
     save(directory/"index.html", html)

@@ -1,6 +1,7 @@
 """The company service: one loop, run unattended.
 
     python -m company.service              operate the company
+    python -m company.service --research   cached analysis only, no controller or network
     python -m company.service --dry-run    look, decide and print; send nothing
 """
 from __future__ import annotations
@@ -215,10 +216,16 @@ def status(v: View, ledger, pulses) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dry-run", action="store_true")
+    modes = ap.add_mutually_exclusive_group()
+    modes.add_argument("--dry-run", action="store_true")
+    modes.add_argument("--research", action="store_true", help="Offline only. No orders or paid requests.")
     ap.add_argument("--ledger", default=str(ROOT / "data" / "company.db"))
     ap.add_argument("--cycles", type=int, default=0, help="stop after this many cycles (0 = run on)")
     a = ap.parse_args(argv)
+    if a.research:
+        from tools.free_research import cached
+        print(json.dumps(cached(ROOT / "data/industry"), indent=2, allow_nan=False))
+        return 0
     if bridge.limits().get("engine") != "bend":
         log("fatal", error="the rules engine is not available; refusing to operate without it")
         return 2

@@ -6,6 +6,8 @@ No new spending is approved. Use free observations and offline trials first. If 
 
 The local monitor is read-only. This handoff does not pause the separate live controller or cancel existing commitments.
 
+[Free research](free-research.md) covers the offline controller mode, yard-capacity optimization and descent validation.
+
 [Second-place plan](second-place.md) covers the moving NEV target, resupply receipt audit and 6,000-tick lunar expansion scenarios.
 
 [Orbital upkeep and replacement mission](priority-watch.md) covers free pulse monitoring, the held lunar plan, oxygen staging and the 984-case load comparison.

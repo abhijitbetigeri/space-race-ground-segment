@@ -22,11 +22,12 @@ function drawRace(label){
     'At the lower standard 2% rate for the modeled period, '+money(remainder)+' per tick would still need to come from elsewhere. Landing delay and transport costs excluded.'
  }else $('contribution').textContent=''
  const hurdle=s.hurdles?.[label]
+ const duration=race.remaining>=6000?"6,000":"5,000"
  const netLabel=x=>x==null?'Insufficient time':money(Math.abs(x))+(x>0?' behind':x<0?' ahead':' tied')
  $('hurdles').innerHTML=hurdle?'<div class="two">'+line('Pace to pass '+esc(hurdle.target),money(hurdle.target_rate)+' / tick')+
   line('Projected at epoch end',netLabel(hurdle.residual),hurdle.residual>0?'warn':'up')+'</div>'+
-  '<details class="line"><summary><b>Lunar scenarios</b><span></span><span></span><small>6,000 ticks</small><i>+</i></summary>'+
-  '<small>Only if 6,000 post-landing ticks remain. Assumes 2% grade, 500,000 t shared reserves, 75% salvage, material appraisal and a 24.9 t payload. Excludes mission cost. Each model replaces the other lunar estimate.</small>'+
+  '<details class="line"><summary><b>Lunar scenarios</b><span></span><span></span><small>'+duration+' ticks</small><i>+</i></summary>'+
+  '<small>Only if '+duration+' post-landing ticks remain. Assumes 2% grade, 500,000 t shared reserves, 75% salvage, material appraisal and a 24.9 t payload. Excludes mission cost. Each model replaces the other lunar estimate.</small>'+
   hurdle.scenarios.map(r=>line('One build opportunity per '+r.cadence+(r.cadence===1?' tick':' ticks'),netLabel(r.after))).join('')+'</details>':''
  if(s.audit?.matched) $('hurdles').innerHTML+='<small>Resupply · '+s.audit.matched+' matched closed flights started in '+s.audit.span+' ticks through '+s.audit.end+' · '+money(s.audit.recorded)+' in receipts vs '+money(s.audit.estimated)+' estimated · '+s.audit.excluded+' excluded</small>'
  const sampled=label==='Epoch'?race.windows[windows[1]]:view
@@ -116,3 +117,22 @@ $('cargoRows').innerHTML='<small>Each row shows the minimum burn in 150 ticks, b
  (r.staging?'<small>Oxygen from empty depot · '+mass(r.staging.oxygen)+' · '+r.staging.stores+' lifts with 1 t tolerance · '+mass(r.staging.headroom)+' nominal margin</small><small>Final supply · '+mass(r.staging.hydrogen)+' hydrogen · '+r.staging.supply_lifts+' lifts by mass from empty · '+mass(r.staging.dry_credit)+' existing dry stock needed for one lift</small>':'')+
  '<small>Sets at full, 90% and 75% salvage (day / night) · '+['1','0.9','0.75'].map(k=>r.copies[k].join(' / ')).join(' · ')+'</small>').join('')+
  '<p>Other co-located rockets observed · '+(vessel?pulse.other_rockets:'unknown')+'. Fuel composition, usable depot inventory and actual salvage remain unconfirmed.</p>'
+
+if(s.research){
+ const r=s.research
+ $('upkeep').insertAdjacentHTML('afterend','<details id="research" class="line"><summary><b>Resupply study</b><span>$0 approved</span><span>Offline</span><small>Estimates</small><i>+</i></summary>'+
+ (r.options.map(h=>'<h2 class="space">'+esc(h.node.replace('_',' ').toUpperCase())+'</h2>'+
+ line('Required / maximum parts per tick',mass(h.best.fabrication_per_tick)+' / '+mass(h.capacity))+
+ line('Potential savings per tick',money(h.savings_per_tick))+
+ line('Savings under stress',money(h.stress_per_tick),h.stress_per_tick<0?'warn':'up')+
+ line('Best savings with no modeled stress loss',money(h.conservative_savings))+
+ '<small>Modeled cargo · '+mass(h.best.cargo.metals)+' metal · '+mass(h.best.cargo.silicon)+' silicon · '+mass(h.best.cargo.structural_parts)+' parts</small>').join('')||'<p>Waiting for aligned inventory and cost observations.</p>')+
+ '<p>'+esc(r.reason)+'</p><small>Flat spot prices and average lift costs. Stress assumes 75% salvage and half fabrication output. No orders issued.</small></details>')
+}
+
+if(f.phase==='Active plan'){
+ const notice=document.createElement('p')
+ notice.className='warn space'
+ notice.textContent=f.name+' is active in local configuration. This monitor has no spending authority. Check the independent controller before assuming a hold.'
+ $('priorities').after(notice)
+}

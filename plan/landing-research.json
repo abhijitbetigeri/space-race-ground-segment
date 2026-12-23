@@ -1,0 +1,56 @@
+[
+  {
+    "payload": 24.9,
+    "share": 0.51,
+    "attempts": 64,
+    "success": 64,
+    "worst_speed": 1.6112530666813307,
+    "min_remaining_t": 0.8203970100353399,
+    "failed_seeds": []
+  },
+  {
+    "payload": 24.9,
+    "share": 0.53,
+    "attempts": 64,
+    "success": 64,
+    "worst_speed": 1.6216605805755868,
+    "min_remaining_t": 1.5745897999993674,
+    "failed_seeds": []
+  },
+  {
+    "payload": 24.9,
+    "share": 0.55,
+    "attempts": 64,
+    "success": 64,
+    "worst_speed": 1.6232927335419134,
+    "min_remaining_t": 2.3287825899634087,
+    "failed_seeds": []
+  },
+  {
+    "payload": 30.8,
+    "share": 0.51,
+    "attempts": 64,
+    "success": 64,
+    "worst_speed": 1.6232927335419134,
+    "min_remaining_t": 0.9075792505354459,
+    "failed_seeds": []
+  },
+  {
+    "payload": 30.8,
+    "share": 0.53,
+    "attempts": 64,
+    "success": 64,
+    "worst_speed": 1.6232927335419134,
+    "min_remaining_t": 1.7407922207411972,
+    "failed_seeds": []
+  },
+  {
+    "payload": 30.8,
+    "share": 0.55,
+    "attempts": 64,
+    "success": 64,
+    "worst_speed": 1.6232927335419134,
+    "min_remaining_t": 2.5740051909469654,
+    "failed_seeds": []
+  }
+]
