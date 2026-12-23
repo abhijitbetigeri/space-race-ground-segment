@@ -10,7 +10,7 @@ import time
 from company import astro, designs, expedition, fuel, depot
 from company.capital import compare
 from tools.export_settlement import reconcile
-from tools import ice_review, solar, orbital_p0, mission_watch, lunar_review, race_intel, lunar_production, priority_watch, podium, podium_trials, free_research
+from tools import chase_review, ice_review, solar, orbital_p0, mission_watch, lunar_review, race_intel, lunar_production, priority_watch, podium, podium_trials, free_research
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/industry"
@@ -342,6 +342,16 @@ def snapshot(directory, failed=(), backup=None):
         research["ice"]=ice_review.review(ice_review.capture(directory,mission,cfg))
     except (ValueError, KeyError, TypeError, OSError, ArithmeticError, StopIteration) as exc:
         research["ice_error"]=type(exc).__name__
+    if obs and mission.get("rocket") and mission["rocket"]==obs.get("rocket"):
+        try:
+            research["repair_power"]=chase_review.power_check(
+                obs, read(feed) if feed.exists() else None, max(ticks.values()))
+        except (OSError, ValueError, TypeError, KeyError):
+            research["repair_power"]=None
+    try:
+        research["chase"]=chase_review.benchmark(directory)
+    except (ValueError, KeyError, TypeError, OSError, ArithmeticError, sqlite3.Error) as exc:
+        research["chase_error"]=type(exc).__name__
     return dict(research=research,hurdles=hurdles,audit=audit,watch=watch,production=production,race=race,ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
                 belt=ours["score"]["belt_tonnage_extracted"], history=history, holds=holds,
                 flight=flight, units=units, actual=actual, **portfolio)
@@ -362,6 +372,7 @@ def publish(directory, state):
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--rescan", action="store_true",help="Refresh offline asteroid trajectories before expiry")
     parser.add_argument("--stream",action="store_true",help="Read free event stream for health and income")
     parser.add_argument("--watch", type=int, metavar="SECONDS")
     parser.add_argument("--backup", type=Path)
@@ -379,6 +390,13 @@ if __name__=="__main__":
                     print("Free stream unavailable",type(exc).__name__,flush=True)
                     failed.append("stream")
             state = snapshot(DATA, failed, args.backup)
+            if args.rescan:
+                try:
+                    chase_review.refresh(DATA,save)
+                    state["research"]["chase"]=chase_review.benchmark(DATA)
+                    state["research"].pop("chase_error",None)
+                except Exception as error:
+                    print("Trajectory refresh unavailable",type(error).__name__,flush=True)
             publish(DATA,state)
             print(state["ticks"],state["pick"],state["holds"],flush=True)
         except Exception as error:

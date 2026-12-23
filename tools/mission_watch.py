@@ -31,6 +31,12 @@ def sample(client, company, mission, spec):
         wrecks=sum(a.get("unit_count",1) for a in local if a.get("health") is not None and a["health"]<=.05)
         factories=sum(a.get("unit_count",1) for a in local if (a.get("health") or 0)>.05
                       and (a.get("label") or "").startswith(("mn-parts-","mn-avionics-")))
+        failed=[a for a in local if a.get("health") is not None and a["health"]<=.05
+                and (a.get("label") or "").startswith(("mn-parts-","mn-avionics-"))]
+        if len(failed)==1:
+            row["factory_battery_kwh"]=failed[0].get("battery_kwh")
+        if page.get("payload_kits") is not None:
+            row["packed_kits"]=len(page["payload_kits"])
         faults=[]
         for a in local:
             fault=a.get("active_fault") or {}

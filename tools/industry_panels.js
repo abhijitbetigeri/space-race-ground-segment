@@ -219,3 +219,51 @@ if(s.research?.ice){
   '<h3>Existing assemblies only</h3>'+trials+
   '<p>Hypothetical expansion. Check station policy and appraisal before building.</p></details>')
 }
+if(s.research?.repair_power){
+ const power=s.research.repair_power
+ const kwh=x=>x==null?'Unknown':Number(x.toFixed(2))+' kWh'
+ const info='<h3>Repair energy · tick '+power.tick+'</h3>'+
+  line('Wrecked factory battery',kwh(power.battery))+
+  line('Shortfall against previous repair request',kwh(power.deficit),power.deficit>0?'warn':'')+
+  line('Packed kits at site',power.kits??'Unknown')+
+  line('Public utility listings · all types',power.listings??'Unknown')+
+  '<p>Receipt 135850 required 15 kWh. Grid availability and repair eligibility at zero health remain unverified.</p>'
+ const icePanel=$('iceReview')
+ if(icePanel) icePanel.querySelector('summary').insertAdjacentHTML('afterend',info)
+ else $('upkeep').insertAdjacentHTML('afterend',info)
+}
+if(s.research?.chase){
+ const c=s.research.chase
+ const modes={independent:'Independent',shared:'Shared capacity',stress:'Shared stress'}
+ $('upkeep').insertAdjacentHTML('afterend','<details class="line" id="secondPlace"><summary><b>Second place</b><span>Tick '+c.tick+'</span><span>'+money(c.gap)+'</span><small>Gap</small><i>+</i></summary>'+
+  '<p>Compare asteroid scenarios against '+esc(c.target)+' at observed growth rates. Each row is a separate simulation.</p>'+
+  '<div id="chasePeriod"><button>Recent</button> <button>Longer window</button></div><div id="chaseOut"></div></details>')
+ function drawChase(label){
+  const w=c.rates[label]
+  Array.from($('chasePeriod').children).forEach((button,i)=>{
+   const key=i?'baseline':'recent'
+   button.setAttribute('aria-pressed',String(key===label))
+   button.onclick=()=>drawChase(key)
+  })
+  const expired=Object.values(c.scenarios).some(p=>p.expired)
+  $('chaseOut').innerHTML=line('Sample window · '+esc(w.coverage),formatTicks(w.span))+
+   line('Our growth / tick',money(w.us))+line('Rival growth / tick',money(w.rival))+
+   line('Rival physical asset change / tick',money(w.physical))+
+   line('Rival belt extraction / tick',mass(w.belt))+
+   line('Total pace needed to pass / tick',money(w.required))+
+   line('Projected gap at current rates',money(w.gap))+
+   (expired?'<p class="warn">Departure windows have passed. Historical comparisons only.</p>':'')+
+   (c.candidate?line('Best direct seed · '+esc(c.candidate.site.replaceAll('_',' ')),'Tick '+c.candidate.depart)+
+    line('Direct seed cost · net NEV change',money(c.candidate.cost)+' · '+money(c.candidate.delta.materials))+
+    line('Zero appraisal on copies',money(c.candidate.delta.zero)):'')+
+   '<h3>Projected finish by build capacity</h3>'+
+   Object.entries(c.scenarios).map(([name,p])=>{
+    const gap=w.after[name].shortfall
+    const title=modes[name]||esc(name.replace('independent_x','Independent ×'))
+    return line(title+' · '+p.count+' sites',money(Math.abs(gap))+(gap>0?' behind':gap<0?' ahead':' tied'),gap>0?'warn':'')+
+     line('Modeled cost · net NEV change',money(p.cost)+' · '+money(p.delta))
+   }).join('')+
+   '<p>Material appraisal assumed. Higher build rates and asteroid reserves are unverified. No spending authorized.</p>'
+ }
+ drawChase('recent')
+}

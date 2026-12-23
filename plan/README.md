@@ -1,5 +1,7 @@
 # Industry handoff for agents
 
+[Second-place decision, power recovery and rolling asteroid search](chase-review.md)
+
 [Malapert failure, delivery costs and existing station capacity](ice-review.md)
 
 [Solar power, lunar ice break-even and replay](solar.md)
