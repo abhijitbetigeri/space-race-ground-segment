@@ -139,3 +139,24 @@ if(f.phase==='Active plan'){
  notice.textContent=f.name+' is active in local configuration. This monitor has no spending authority. Check the independent controller before assuming a hold.'
  $('priorities').after(notice)
 }
+
+if(s.research?.orbital){
+ const o=s.research.orbital
+ const rows=o.hubs.map(h=>{
+  const plan=h.full, impact=h.full_plan_stress.after_upkeep
+  const parts=h.market.recipes.find(r=>r.recipe==='fabricate_parts')
+  return '<h2 class="space">'+esc(h.node.replace('_',' ').toUpperCase())+'</h2>'+
+    line('Additional solar banks / yards',plan.banks+' / '+plan.yards)+
+    line('Build ticks at modeled capacity',plan.elapsed)+
+    line('Full credit after 40 ticks of upkeep',money(impact['100']))+
+    line('Half credit · same expansion',money(impact['50']),impact['50']<0?'warn':'up')+
+    line('Zero credit · same expansion',money(impact['0']),'warn')+
+    line('Preferred at half credit · banks / yards',h.half.banks+' / '+h.half.yards)+
+    line('Metals offered · local buy orders',mass(h.market.asks_t)+' · '+h.market.bids)+
+    (parts?line('Parts batches from spare stock',parts.local_batches):'')+
+    line('Recipes with positive quoted margin',h.market.recipes.filter(r=>r.best).length)
+ }).join('')
+ $('upkeep').insertAdjacentHTML('afterend','<details class="line" id="orbitalStudy"><summary><b>Orbital expansion</b><span>Tick '+o.tick+'</span><span>Offline</span><small>Hold</small><i>+</i></summary>'+
+ (o.holds?.length?'<p class="warn">'+esc(o.holds.join(' · '))+'</p>':'')+rows+
+ '<p>One-time estimated NEV changes. Actual appraisal and additional operating income are unverified. Market quotes do not guarantee fills.</p></details>')
+}

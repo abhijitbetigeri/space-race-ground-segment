@@ -10,12 +10,13 @@ import time
 from company import astro, designs, expedition, fuel, depot
 from company.capital import compare
 from tools.export_settlement import reconcile
-from tools import mission_watch, lunar_review, race_intel, lunar_production, priority_watch, podium, podium_trials, free_research
+from tools import orbital_p0, mission_watch, lunar_review, race_intel, lunar_production, priority_watch, podium, podium_trials, free_research
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/industry"
 OPS = "abhijitbetigeri/space-race-ops"
-URLS = dict(rfps="https://space-race.durableintel.com/v1/rfps",board="https://huggingface.co/datasets/abhijitbetigeri/space-race-ground-segment-live/resolve/main/status.json",
+URLS = dict(book="https://space-race.durableintel.com/v1/market/orderbook",
+            rfps="https://space-race.durableintel.com/v1/rfps",board="https://huggingface.co/datasets/abhijitbetigeri/space-race-ground-segment-live/resolve/main/status.json",
             ranks="https://space-race.durableintel.com/v1/leaderboard",
             catalog="https://space-race.durableintel.com/v1/catalog")
 
@@ -43,10 +44,13 @@ def refresh_pulses(directory):
                 print("Free theater unavailable",type(exc).__name__,flush=True)
         sample=priority_watch.stream(client,cfg["company_id"],mission,cfg["hubs"])
         try:
-            counts=free_research.yards(client,cfg)
+            observations=[]
+            counts=free_research.yards(client,cfg,observations)
         except Exception as error:
             print("Free yard observations unavailable",type(error).__name__,flush=True)
             counts={}
+            observations=[]
+        save(directory/"orbital-inputs.json",json.dumps(observations,allow_nan=False))
         save(directory/"yard-counts.json",json.dumps(counts,allow_nan=False))
     save(directory/"fleet-pulse.json",json.dumps(sample,allow_nan=False))
     return sample
@@ -61,10 +65,10 @@ def refresh(directory):
             path = directory/(key+".json")
             if not path.exists() or obj["tick"] >= read(path)["tick"]:
                 save(path, raw.decode())
-            elif key!="rfps":
+            elif key not in ("rfps","book"):
                 failed.append(key)
         except (OSError, subprocess.SubprocessError, ValueError, KeyError):
-            if key!="rfps":
+            if key not in ("rfps","book"):
                 failed.append(key)
     try:
         subprocess.run(["hf","download",OPS,"company.db","--repo-type","dataset","--quiet"],
@@ -308,6 +312,17 @@ def snapshot(directory, failed=(), backup=None):
     hurdles={k:podium.hurdle(v,race["remaining"],trials) for k,v in race["windows"].items()}
     yards=directory/"yard-counts.json"
     research=free_research.scope(b,cat,cfg,audit,read(yards) if yards.exists() and not holds else None)
+    inputs, book = directory/"orbital-inputs.json", directory/"book.json"
+    if inputs.exists() and book.exists():
+        try:
+            observed=read(inputs)
+            if ({h["node"] for h in observed}=={h["node"] for h in cfg["hubs"]}
+                    and all(abs(h["tick"]-max(ticks.values()))<=2 for h in observed)):
+                study=orbital_p0.analyze(cat,read(book),observed,cfg["company_id"],
+                                         cfg["upkeep_usd_per_station_tick"])
+                research["orbital"]=dict(study, holds=holds)
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            print("Orbital study unavailable",type(exc).__name__,flush=True)
     return dict(research=research,hurdles=hurdles,audit=audit,watch=watch,production=production,race=race,ticks=ticks, at=b["at"], checked=now, rank=ours["rank"], gap=gap, nev=nev,
                 belt=ours["score"]["belt_tonnage_extracted"], history=history, holds=holds,
                 flight=flight, units=units, actual=actual, **portfolio)

@@ -1,0 +1,487 @@
+{
+  "tick": 135614,
+  "decision": "hold",
+  "approved_usd": 0,
+  "designs": {
+    "solar_bank_v1": {
+      "bom": {
+        "structural_parts": 8.3,
+        "avionics": 1.67
+      },
+      "basis": 148000.0,
+      "stock_credit_lost": 63699.0,
+      "break_even_basis_fraction": 0.39127,
+      "net_full": 99101.0,
+      "net_zero": -63699.0,
+      "net_per_input_t": 9939.92
+    },
+    "station_yard_v1": {
+      "bom": {
+        "structural_parts": 11.0,
+        "avionics": 2.67
+      },
+      "basis": 161000.0,
+      "stock_credit_lost": 93738.0,
+      "break_even_basis_fraction": 0.52929,
+      "net_full": 83362.0,
+      "net_zero": -93738.0,
+      "net_per_input_t": 6098.17
+    },
+    "station_power_v1": {
+      "bom": {
+        "structural_parts": 6.2,
+        "avionics": 1.48,
+        "refined_rare": 0.4,
+        "zero_g_semiconductors": 0.45
+      },
+      "basis": 111000.0,
+      "stock_credit_lost": 55768.5,
+      "break_even_basis_fraction": 0.45674,
+      "net_full": 66331.5,
+      "net_zero": -55768.5,
+      "net_per_input_t": 7776.26
+    },
+    "station_compute_v1": {
+      "bom": {
+        "structural_parts": 9.9,
+        "avionics": 3.09,
+        "refined_rare": 0.6,
+        "zero_g_semiconductors": 1.5
+      },
+      "basis": 256000.0,
+      "stock_credit_lost": 107834.4,
+      "break_even_basis_fraction": 0.38293,
+      "net_full": 173765.6,
+      "net_zero": -107834.4,
+      "net_per_input_t": 11515.28
+    }
+  },
+  "ranked_per_tonne": [
+    "station_compute_v1",
+    "solar_bank_v1",
+    "station_power_v1",
+    "station_yard_v1"
+  ],
+  "hubs": [
+    {
+      "node": "leo_freeflyer",
+      "full": {
+        "net": 2873929.0,
+        "banks": 29,
+        "yards": 0,
+        "elapsed": 3,
+        "schedule": [
+          {
+            "tick": 1,
+            "yards": 0,
+            "banks": 12,
+            "capacity": 12
+          },
+          {
+            "tick": 2,
+            "yards": 0,
+            "banks": 12,
+            "capacity": 12
+          },
+          {
+            "tick": 3,
+            "yards": 0,
+            "banks": 5,
+            "capacity": 12
+          }
+        ],
+        "consumed": {
+          "structural_parts": 240.7,
+          "avionics": 48.43
+        },
+        "extra_reserve": 243.6,
+        "material_caps": {
+          "solar_bank_v1": 29,
+          "station_yard_v1": 18,
+          "station_power_v1": 0,
+          "station_compute_v1": 0
+        },
+        "blocked": false
+      },
+      "full_plan_stress": {
+        "trial_upkeep": 301600,
+        "after_upkeep": {
+          "0": -2148871.0,
+          "50": 211729.0,
+          "100": 2572329.0
+        },
+        "break_even_fraction": 0.45515
+      },
+      "half": {
+        "net": 211729.0,
+        "banks": 29,
+        "yards": 0,
+        "elapsed": 3,
+        "schedule": [
+          {
+            "tick": 1,
+            "yards": 0,
+            "banks": 12,
+            "capacity": 12
+          },
+          {
+            "tick": 2,
+            "yards": 0,
+            "banks": 12,
+            "capacity": 12
+          },
+          {
+            "tick": 3,
+            "yards": 0,
+            "banks": 5,
+            "capacity": 12
+          }
+        ],
+        "consumed": {
+          "structural_parts": 240.7,
+          "avionics": 48.43
+        },
+        "extra_reserve": 243.6,
+        "material_caps": {
+          "solar_bank_v1": 29,
+          "station_yard_v1": 18,
+          "station_power_v1": 0,
+          "station_compute_v1": 0
+        },
+        "blocked": false
+      },
+      "zero": {
+        "net": 0,
+        "banks": 0,
+        "yards": 0,
+        "elapsed": 0,
+        "schedule": [],
+        "consumed": {},
+        "extra_reserve": 0,
+        "material_caps": {
+          "solar_bank_v1": 29,
+          "station_yard_v1": 18,
+          "station_power_v1": 0,
+          "station_compute_v1": 0
+        },
+        "blocked": false
+      },
+      "slow": {
+        "net": 2873929.0,
+        "banks": 29,
+        "yards": 0,
+        "elapsed": 8,
+        "schedule": [
+          {
+            "tick": 1,
+            "yards": 0,
+            "banks": 4,
+            "capacity": 4
+          },
+          {
+            "tick": 2,
+            "yards": 0,
+            "banks": 4,
+            "capacity": 4
+          },
+          {
+            "tick": 3,
+            "yards": 0,
+            "banks": 4,
+            "capacity": 4
+          },
+          {
+            "tick": 4,
+            "yards": 0,
+            "banks": 4,
+            "capacity": 4
+          },
+          {
+            "tick": 5,
+            "yards": 0,
+            "banks": 4,
+            "capacity": 4
+          },
+          {
+            "tick": 6,
+            "yards": 0,
+            "banks": 4,
+            "capacity": 4
+          },
+          {
+            "tick": 7,
+            "yards": 0,
+            "banks": 4,
+            "capacity": 4
+          },
+          {
+            "tick": 8,
+            "yards": 0,
+            "banks": 1,
+            "capacity": 4
+          }
+        ],
+        "consumed": {
+          "structural_parts": 240.7,
+          "avionics": 48.43
+        },
+        "extra_reserve": 243.6,
+        "material_caps": {
+          "solar_bank_v1": 29,
+          "station_yard_v1": 18,
+          "station_power_v1": 0,
+          "station_compute_v1": 0
+        },
+        "blocked": false
+      },
+      "market": {
+        "asks_t": 952.0,
+        "metal_cost_with_fee": 287028.0,
+        "bids": 0,
+        "recipes": [
+          {
+            "recipe": "fabricate_parts",
+            "local_batches": 0,
+            "batches": 1,
+            "missing": {
+              "silicon": 0.3
+            },
+            "unsold": {
+              "structural_parts": 1.25
+            },
+            "cash_required": null,
+            "input_cost": null,
+            "quoted_margin": null,
+            "best": null,
+            "stock_delta": 1768.0
+          },
+          {
+            "recipe": "fabricate_avionics",
+            "local_batches": 0,
+            "batches": 1,
+            "missing": {
+              "refined_rare": 0.35,
+              "silicon": 0.8
+            },
+            "unsold": {
+              "avionics": 0.65
+            },
+            "cash_required": null,
+            "input_cost": null,
+            "quoted_margin": null,
+            "best": null,
+            "stock_delta": 10217.85
+          },
+          {
+            "recipe": "alloy_niobium_nozzles",
+            "local_batches": 0,
+            "batches": 1,
+            "missing": {
+              "pgms": 0.15,
+              "refined_rare": 0.2
+            },
+            "unsold": {
+              "avionics": 0.18,
+              "structural_parts": 1.25
+            },
+            "cash_required": null,
+            "input_cost": null,
+            "quoted_margin": null,
+            "best": null,
+            "stock_delta": 5156.1
+          }
+        ]
+      }
+    },
+    {
+      "node": "leo_return",
+      "full": {
+        "net": 1750602.0,
+        "banks": 0,
+        "yards": 21,
+        "elapsed": 3,
+        "schedule": [
+          {
+            "tick": 1,
+            "yards": 3,
+            "banks": 0,
+            "capacity": 3
+          },
+          {
+            "tick": 2,
+            "yards": 12,
+            "banks": 0,
+            "capacity": 12
+          },
+          {
+            "tick": 3,
+            "yards": 6,
+            "banks": 0,
+            "capacity": 48
+          }
+        ],
+        "consumed": {
+          "structural_parts": 231.0,
+          "avionics": 56.07
+        },
+        "extra_reserve": 176.4,
+        "material_caps": {
+          "solar_bank_v1": 0,
+          "station_yard_v1": 21,
+          "station_power_v1": 0,
+          "station_compute_v1": 0
+        },
+        "blocked": false
+      },
+      "full_plan_stress": {
+        "trial_upkeep": 218400,
+        "after_upkeep": {
+          "0": -2186898.0,
+          "50": -327348.0,
+          "100": 1532202.0
+        },
+        "break_even_fraction": 0.58802
+      },
+      "half": {
+        "net": 0,
+        "banks": 0,
+        "yards": 0,
+        "elapsed": 0,
+        "schedule": [],
+        "consumed": {},
+        "extra_reserve": 0,
+        "material_caps": {
+          "solar_bank_v1": 0,
+          "station_yard_v1": 21,
+          "station_power_v1": 0,
+          "station_compute_v1": 0
+        },
+        "blocked": false
+      },
+      "zero": {
+        "net": 0,
+        "banks": 0,
+        "yards": 0,
+        "elapsed": 0,
+        "schedule": [],
+        "consumed": {},
+        "extra_reserve": 0,
+        "material_caps": {
+          "solar_bank_v1": 0,
+          "station_yard_v1": 21,
+          "station_power_v1": 0,
+          "station_compute_v1": 0
+        },
+        "blocked": false
+      },
+      "slow": {
+        "net": 1750602.0,
+        "banks": 0,
+        "yards": 21,
+        "elapsed": 5,
+        "schedule": [
+          {
+            "tick": 1,
+            "yards": 1,
+            "banks": 0,
+            "capacity": 1
+          },
+          {
+            "tick": 2,
+            "yards": 2,
+            "banks": 0,
+            "capacity": 2
+          },
+          {
+            "tick": 3,
+            "yards": 4,
+            "banks": 0,
+            "capacity": 4
+          },
+          {
+            "tick": 4,
+            "yards": 8,
+            "banks": 0,
+            "capacity": 8
+          },
+          {
+            "tick": 5,
+            "yards": 6,
+            "banks": 0,
+            "capacity": 16
+          }
+        ],
+        "consumed": {
+          "structural_parts": 231.0,
+          "avionics": 56.07
+        },
+        "extra_reserve": 176.4,
+        "material_caps": {
+          "solar_bank_v1": 0,
+          "station_yard_v1": 21,
+          "station_power_v1": 0,
+          "station_compute_v1": 0
+        },
+        "blocked": false
+      },
+      "market": {
+        "asks_t": 20.0,
+        "metal_cost_with_fee": 20100.0,
+        "bids": 0,
+        "recipes": [
+          {
+            "recipe": "fabricate_parts",
+            "local_batches": 0,
+            "batches": 1,
+            "missing": {
+              "silicon": 0.3
+            },
+            "unsold": {
+              "structural_parts": 1.25
+            },
+            "cash_required": null,
+            "input_cost": null,
+            "quoted_margin": null,
+            "best": null,
+            "stock_delta": 1768.0
+          },
+          {
+            "recipe": "fabricate_avionics",
+            "local_batches": 0,
+            "batches": 1,
+            "missing": {
+              "refined_rare": 0.35,
+              "silicon": 0.8
+            },
+            "unsold": {
+              "avionics": 0.65
+            },
+            "cash_required": null,
+            "input_cost": null,
+            "quoted_margin": null,
+            "best": null,
+            "stock_delta": 10217.85
+          },
+          {
+            "recipe": "alloy_niobium_nozzles",
+            "local_batches": 0,
+            "batches": 1,
+            "missing": {
+              "pgms": 0.15,
+              "refined_rare": 0.2
+            },
+            "unsold": {
+              "avionics": 0.18,
+              "structural_parts": 1.25
+            },
+            "cash_required": null,
+            "input_cost": null,
+            "quoted_margin": null,
+            "best": null,
+            "stock_delta": 5156.1
+          }
+        ]
+      }
+    }
+  ]
+}
