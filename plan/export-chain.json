@@ -1,0 +1,453 @@
+{
+  "offline": true,
+  "scenario": {
+    "start_tick": 120896,
+    "rare_grade": 0.23,
+    "ice_grade": 0.18,
+    "extractors": 12,
+    "processors": 2,
+    "production_rate": 1.0,
+    "surface_duty": 0.65,
+    "drivers": 2,
+    "lines": 4,
+    "returns": 4,
+    "return_t": 25.0,
+    "tug_t": 54.5,
+    "propellant_t": 240.0,
+    "rare_reserve_t": 500.0,
+    "ice_reserve_t": 500.0,
+    "setup_usd": 0,
+    "surface_usd_tick": 3000,
+    "tug_usd": 420000,
+    "depot_fuel_usd_t": 8000,
+    "budget": 5000000,
+    "cash": 10000000,
+    "reserved": 0,
+    "horizon": 500,
+    "window": 150,
+    "tug_success": 0.9,
+    "return_success": 0.9,
+    "haircut": 0.1,
+    "transfer_ticks": 16
+  },
+  "market_tick": 120738,
+  "holds": [],
+  "rejected": {
+    "tug cargo": 869,
+    "campaign budget": 9
+  },
+  "by_line_count": [
+    {
+      "lunar_cargo_t": {
+        "refined_rare": 18.45,
+        "water_ice": 0
+      },
+      "surface": {
+        "raw_rare_t": 62.400000000000006,
+        "ice_t": 0,
+        "dig_ticks": 15,
+        "refine_ticks": 30,
+        "refining_batches": 39,
+        "retained_metals_t": 11.7,
+        "retained_refined_t": 0.2699999999999996,
+        "shots": [
+          {
+            "tick": 120941,
+            "tonnes": 9.340037403814689,
+            "kwh": 6068.113919999999
+          },
+          {
+            "tick": 120942,
+            "tonnes": 9.10996259618531,
+            "kwh": 5918.636987258064
+          }
+        ],
+        "depot_tick": 120943
+      },
+      "tug": {
+        "depart": 120960,
+        "arrival": 120976,
+        "hours": 132,
+        "dv_kms": 4.718397755402261,
+        "propellant_t": 125.01080542889781,
+        "cargo_t": 18.45,
+        "cost_usd": 1420086.4434311825
+      },
+      "lines": [
+        {
+          "product": "zblan_fiber",
+          "batches": 41,
+          "output_t": 24.6,
+          "inputs_t": {
+            "refined_rare": 18.45,
+            "silicon": 28.7
+          },
+          "ticks": 39,
+          "line": 1,
+          "launch": 120976,
+          "sale": 121031,
+          "vehicle_and_silicon_usd": 741408.1992946616,
+          "gross_usd": 3782922.536789658,
+          "production_start": 120984,
+          "production_end": 121023,
+          "return_departure": 121023
+        }
+      ],
+      "elapsed_ticks": 135,
+      "surface_usd": 141000,
+      "setup_usd": 0,
+      "total_cost_usd": 2302494.642725844,
+      "expected_sales_usd": 3064167.254799623,
+      "expected_net_usd": 761672.6120737791,
+      "net_per_tick": 5642.01934869466,
+      "break_even_depot_fuel_usd_t": 14092.85420936668
+    },
+    {
+      "lunar_cargo_t": {
+        "refined_rare": 31.95,
+        "water_ice": 0
+      },
+      "surface": {
+        "raw_rare_t": 107.2,
+        "ice_t": 0,
+        "dig_ticks": 25,
+        "refine_ticks": 52,
+        "refining_batches": 67,
+        "retained_metals_t": 20.099999999999998,
+        "retained_refined_t": 0.2099999999999973,
+        "shots": [
+          {
+            "tick": 120973,
+            "tonnes": 11.45164365740538,
+            "kwh": 7440.0
+          },
+          {
+            "tick": 120974,
+            "tonnes": 11.45164365740538,
+            "kwh": 7440.0
+          },
+          {
+            "tick": 120975,
+            "tonnes": 9.046712685189238,
+            "kwh": 5877.5442540322565
+          }
+        ],
+        "depot_tick": 120976
+      },
+      "tug": {
+        "depart": 121002,
+        "arrival": 121011,
+        "hours": 72,
+        "dv_kms": 4.274118982464958,
+        "propellant_t": 134.6941717686625,
+        "cargo_t": 31.95,
+        "cost_usd": 1497553.3741493
+      },
+      "lines": [
+        {
+          "product": "zblan_fiber",
+          "batches": 41,
+          "output_t": 24.6,
+          "inputs_t": {
+            "refined_rare": 18.45,
+            "silicon": 28.7
+          },
+          "ticks": 39,
+          "line": 1,
+          "launch": 121011,
+          "sale": 121067,
+          "vehicle_and_silicon_usd": 741408.1992946616,
+          "gross_usd": 3782922.536789658,
+          "production_start": 121020,
+          "production_end": 121059,
+          "return_departure": 121059
+        },
+        {
+          "product": "zblan_fiber",
+          "batches": 30,
+          "output_t": 18.0,
+          "inputs_t": {
+            "refined_rare": 13.5,
+            "silicon": 21.0
+          },
+          "ticks": 29,
+          "line": 2,
+          "launch": 121012,
+          "sale": 121068,
+          "vehicle_and_silicon_usd": 723106.1439817555,
+          "gross_usd": 2769743.6027429863,
+          "production_start": 121020,
+          "production_end": 121049,
+          "return_departure": 121060
+        }
+      ],
+      "elapsed_ticks": 172,
+      "surface_usd": 240000,
+      "setup_usd": 0,
+      "total_cost_usd": 3202067.717425717,
+      "expected_sales_usd": 5307659.573021442,
+      "expected_net_usd": 2105591.8555957247,
+      "net_per_tick": 12241.813113928632,
+      "break_even_depot_fuel_usd_t": 23632.390235949355
+    },
+    {
+      "lunar_cargo_t": {
+        "refined_rare": 54.0,
+        "water_ice": 0
+      },
+      "surface": {
+        "raw_rare_t": 180.8,
+        "ice_t": 0,
+        "dig_ticks": 42,
+        "refine_ticks": 87,
+        "refining_batches": 113,
+        "retained_metals_t": 33.9,
+        "retained_refined_t": 0.23999999999999488,
+        "shots": [
+          {
+            "tick": 121025,
+            "tonnes": 10.784721208690824,
+            "kwh": 7006.708224000001
+          },
+          {
+            "tick": 121026,
+            "tonnes": 11.45164365740538,
+            "kwh": 7440.0
+          },
+          {
+            "tick": 121027,
+            "tonnes": 11.45164365740538,
+            "kwh": 7440.0
+          },
+          {
+            "tick": 121028,
+            "tonnes": 11.45164365740538,
+            "kwh": 7440.0
+          },
+          {
+            "tick": 121029,
+            "tonnes": 8.860347819093032,
+            "kwh": 5756.46516309677
+          }
+        ],
+        "depot_tick": 121030
+      },
+      "tug": {
+        "depart": 121035,
+        "arrival": 121049,
+        "hours": 120,
+        "dv_kms": 4.664410205854647,
+        "propellant_t": 209.20770212644078,
+        "cargo_t": 54.0,
+        "cost_usd": 2093661.6170115261
+      },
+      "lines": [
+        {
+          "product": "zblan_fiber",
+          "batches": 40,
+          "output_t": 24.0,
+          "inputs_t": {
+            "refined_rare": 18.0,
+            "silicon": 28.0
+          },
+          "ticks": 38,
+          "line": 1,
+          "launch": 121049,
+          "sale": 121105,
+          "vehicle_and_silicon_usd": 739713.9295043822,
+          "gross_usd": 3690868.314748856,
+          "production_start": 121059,
+          "production_end": 121097,
+          "return_departure": 121097
+        },
+        {
+          "product": "zblan_fiber",
+          "batches": 40,
+          "output_t": 24.0,
+          "inputs_t": {
+            "refined_rare": 18.0,
+            "silicon": 28.0
+          },
+          "ticks": 38,
+          "line": 2,
+          "launch": 121050,
+          "sale": 121106,
+          "vehicle_and_silicon_usd": 739713.9295043822,
+          "gross_usd": 3690868.314748856,
+          "production_start": 121059,
+          "production_end": 121097,
+          "return_departure": 121098
+        },
+        {
+          "product": "zblan_fiber",
+          "batches": 40,
+          "output_t": 24.0,
+          "inputs_t": {
+            "refined_rare": 18.0,
+            "silicon": 28.0
+          },
+          "ticks": 38,
+          "line": 3,
+          "launch": 121051,
+          "sale": 121107,
+          "vehicle_and_silicon_usd": 739713.9295043822,
+          "gross_usd": 3690868.314748856,
+          "production_start": 121059,
+          "production_end": 121097,
+          "return_departure": 121099
+        }
+      ],
+      "elapsed_ticks": 211,
+      "surface_usd": 402000,
+      "setup_usd": 0,
+      "total_cost_usd": 4714803.405524673,
+      "expected_sales_usd": 8968810.00483972,
+      "expected_net_usd": 4254006.599315047,
+      "net_per_tick": 20161.168717132925,
+      "break_even_depot_fuel_usd_t": 28333.890942236987
+    },
+    {
+      "lunar_cargo_t": {
+        "refined_rare": 54.0,
+        "water_ice": 0
+      },
+      "surface": {
+        "raw_rare_t": 180.8,
+        "ice_t": 0,
+        "dig_ticks": 42,
+        "refine_ticks": 87,
+        "refining_batches": 113,
+        "retained_metals_t": 33.9,
+        "retained_refined_t": 0.23999999999999488,
+        "shots": [
+          {
+            "tick": 121025,
+            "tonnes": 10.784721208690824,
+            "kwh": 7006.708224000001
+          },
+          {
+            "tick": 121026,
+            "tonnes": 11.45164365740538,
+            "kwh": 7440.0
+          },
+          {
+            "tick": 121027,
+            "tonnes": 11.45164365740538,
+            "kwh": 7440.0
+          },
+          {
+            "tick": 121028,
+            "tonnes": 11.45164365740538,
+            "kwh": 7440.0
+          },
+          {
+            "tick": 121029,
+            "tonnes": 8.860347819093032,
+            "kwh": 5756.46516309677
+          }
+        ],
+        "depot_tick": 121030
+      },
+      "tug": {
+        "depart": 121077,
+        "arrival": 121090,
+        "hours": 108,
+        "dv_kms": 3.8973742340306243,
+        "propellant_t": 157.41177852367198,
+        "cargo_t": 54.0,
+        "cost_usd": 1679294.228189376
+      },
+      "lines": [
+        {
+          "product": "zblan_fiber",
+          "batches": 30,
+          "output_t": 18.0,
+          "inputs_t": {
+            "refined_rare": 13.5,
+            "silicon": 21.0
+          },
+          "ticks": 29,
+          "line": 1,
+          "launch": 121090,
+          "sale": 121138,
+          "vehicle_and_silicon_usd": 723106.1439817555,
+          "gross_usd": 2769743.6027429863,
+          "production_start": 121101,
+          "production_end": 121130,
+          "return_departure": 121130
+        },
+        {
+          "product": "zblan_fiber",
+          "batches": 30,
+          "output_t": 18.0,
+          "inputs_t": {
+            "refined_rare": 13.5,
+            "silicon": 21.0
+          },
+          "ticks": 29,
+          "line": 2,
+          "launch": 121091,
+          "sale": 121139,
+          "vehicle_and_silicon_usd": 723106.1439817555,
+          "gross_usd": 2769743.6027429863,
+          "production_start": 121101,
+          "production_end": 121130,
+          "return_departure": 121131
+        },
+        {
+          "product": "zblan_fiber",
+          "batches": 30,
+          "output_t": 18.0,
+          "inputs_t": {
+            "refined_rare": 13.5,
+            "silicon": 21.0
+          },
+          "ticks": 29,
+          "line": 3,
+          "launch": 121092,
+          "sale": 121140,
+          "vehicle_and_silicon_usd": 723106.1439817555,
+          "gross_usd": 2769743.6027429863,
+          "production_start": 121101,
+          "production_end": 121130,
+          "return_departure": 121132
+        },
+        {
+          "product": "zblan_fiber",
+          "batches": 30,
+          "output_t": 18.0,
+          "inputs_t": {
+            "refined_rare": 13.5,
+            "silicon": 21.0
+          },
+          "ticks": 29,
+          "line": 4,
+          "launch": 121093,
+          "sale": 121141,
+          "vehicle_and_silicon_usd": 723106.1439817555,
+          "gross_usd": 2769743.6027429863,
+          "production_start": 121101,
+          "production_end": 121130,
+          "return_departure": 121133
+        }
+      ],
+      "elapsed_ticks": 245,
+      "surface_usd": 402000,
+      "setup_usd": 0,
+      "total_cost_usd": 4973718.804116398,
+      "expected_sales_usd": 8973969.272887276,
+      "expected_net_usd": 4000250.4687708784,
+      "net_per_tick": 16327.552933758687,
+      "break_even_depot_fuel_usd_t": 33412.65022407018
+    }
+  ],
+  "decision": "research only",
+  "reservation_rule": {
+    "allow": true,
+    "action": "allow",
+    "reason": "ok"
+  },
+  "best_line_count": 3,
+  "grade_source": "nearby cell, not a site assay",
+  "survey_archive_tick": 120896
+}

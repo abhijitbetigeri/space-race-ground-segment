@@ -1,0 +1,13 @@
+{
+  "source": "Existing company survey archive, selected nearby cell only",
+  "archive_latest_order_tick": 120896,
+  "archive_cells": 435,
+  "site": "malapert_ridge",
+  "cells": {
+    "moon:-75.0:0.0": {
+      "g": {"rare_earths": 0.23, "regolith": 0.87, "water_ice": 0.18},
+      "sigma": 0.14,
+      "slope": 9.6
+    }
+  }
+}

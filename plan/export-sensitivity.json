@@ -1,0 +1,562 @@
+{
+  "five_tonnes": {
+    "scenario": {
+      "start_tick": 120896,
+      "rare_grade": 0.23,
+      "ice_grade": 0.18,
+      "extractors": 12,
+      "processors": 2,
+      "production_rate": 1.0,
+      "surface_duty": 0.65,
+      "drivers": 2,
+      "lines": 4,
+      "returns": 4,
+      "return_t": 5,
+      "tug_t": 54.5,
+      "propellant_t": 240.0,
+      "rare_reserve_t": 500.0,
+      "ice_reserve_t": 500.0,
+      "setup_usd": 0,
+      "surface_usd_tick": 3000,
+      "tug_usd": 420000,
+      "depot_fuel_usd_t": 8000,
+      "budget": 5000000,
+      "cash": 10000000,
+      "reserved": 0,
+      "horizon": 500,
+      "window": 150,
+      "tug_success": 0.9,
+      "return_success": 0.9,
+      "haircut": 0.1,
+      "transfer_ticks": 16
+    },
+    "decision": "hold",
+    "best_line_count": null,
+    "plans": [
+      {
+        "lines": 1,
+        "products": [
+          [
+            "zero_g_biopharma",
+            11
+          ]
+        ],
+        "ticks": 222,
+        "cost_usd": 1878414,
+        "net_usd": -1024883,
+        "net_per_tick": -4617
+      },
+      {
+        "lines": 2,
+        "products": [
+          [
+            "zero_g_biopharma",
+            11
+          ],
+          [
+            "zero_g_biopharma",
+            11
+          ]
+        ],
+        "ticks": 224,
+        "cost_usd": 2741909,
+        "net_usd": -1034847,
+        "net_per_tick": -4620
+      },
+      {
+        "lines": 3,
+        "products": [
+          [
+            "zero_g_biopharma",
+            11
+          ],
+          [
+            "zero_g_biopharma",
+            11
+          ],
+          [
+            "zero_g_biopharma",
+            11
+          ]
+        ],
+        "ticks": 226,
+        "cost_usd": 3605103,
+        "net_usd": -1044510,
+        "net_per_tick": -4622
+      },
+      {
+        "lines": 4,
+        "products": [
+          [
+            "zero_g_biopharma",
+            11
+          ],
+          [
+            "zero_g_biopharma",
+            11
+          ],
+          [
+            "zero_g_biopharma",
+            11
+          ],
+          [
+            "zero_g_biopharma",
+            11
+          ]
+        ],
+        "ticks": 228,
+        "cost_usd": 4467999,
+        "net_usd": -1053875,
+        "net_per_tick": -4622
+      }
+    ]
+  },
+  "nearby": {
+    "scenario": {
+      "start_tick": 120896,
+      "rare_grade": 0.23,
+      "ice_grade": 0.18,
+      "extractors": 12,
+      "processors": 2,
+      "production_rate": 1.0,
+      "surface_duty": 0.65,
+      "drivers": 2,
+      "lines": 4,
+      "returns": 4,
+      "return_t": 25,
+      "tug_t": 54.5,
+      "propellant_t": 240.0,
+      "rare_reserve_t": 500.0,
+      "ice_reserve_t": 500.0,
+      "setup_usd": 0,
+      "surface_usd_tick": 3000,
+      "tug_usd": 420000,
+      "depot_fuel_usd_t": 8000,
+      "budget": 5000000,
+      "cash": 10000000,
+      "reserved": 0,
+      "horizon": 500,
+      "window": 150,
+      "tug_success": 0.9,
+      "return_success": 0.9,
+      "haircut": 0.1,
+      "transfer_ticks": 16
+    },
+    "decision": "research only",
+    "best_line_count": 3,
+    "plans": [
+      {
+        "lines": 1,
+        "products": [
+          [
+            "zblan_fiber",
+            41
+          ]
+        ],
+        "ticks": 135,
+        "cost_usd": 2302495,
+        "net_usd": 761673,
+        "net_per_tick": 5642
+      },
+      {
+        "lines": 2,
+        "products": [
+          [
+            "zblan_fiber",
+            41
+          ],
+          [
+            "zblan_fiber",
+            30
+          ]
+        ],
+        "ticks": 172,
+        "cost_usd": 3202068,
+        "net_usd": 2105592,
+        "net_per_tick": 12242
+      },
+      {
+        "lines": 3,
+        "products": [
+          [
+            "zblan_fiber",
+            40
+          ],
+          [
+            "zblan_fiber",
+            40
+          ],
+          [
+            "zblan_fiber",
+            40
+          ]
+        ],
+        "ticks": 211,
+        "cost_usd": 4714803,
+        "net_usd": 4254007,
+        "net_per_tick": 20161
+      },
+      {
+        "lines": 4,
+        "products": [
+          [
+            "zblan_fiber",
+            30
+          ],
+          [
+            "zblan_fiber",
+            30
+          ],
+          [
+            "zblan_fiber",
+            30
+          ],
+          [
+            "zblan_fiber",
+            30
+          ]
+        ],
+        "ticks": 245,
+        "cost_usd": 4973719,
+        "net_usd": 4000250,
+        "net_per_tick": 16328
+      }
+    ]
+  },
+  "low_grade": {
+    "scenario": {
+      "start_tick": 120896,
+      "rare_grade": 0.02,
+      "ice_grade": 0.05,
+      "extractors": 12,
+      "processors": 2,
+      "production_rate": 1.0,
+      "surface_duty": 0.65,
+      "drivers": 2,
+      "lines": 4,
+      "returns": 4,
+      "return_t": 25,
+      "tug_t": 54.5,
+      "propellant_t": 240.0,
+      "rare_reserve_t": 500.0,
+      "ice_reserve_t": 500.0,
+      "setup_usd": 0,
+      "surface_usd_tick": 3000,
+      "tug_usd": 420000,
+      "depot_fuel_usd_t": 8000,
+      "budget": 5000000,
+      "cash": 10000000,
+      "reserved": 0,
+      "horizon": 500,
+      "window": 150,
+      "tug_success": 0.9,
+      "return_success": 0.9,
+      "haircut": 0.1,
+      "transfer_ticks": 16
+    },
+    "decision": "research only",
+    "best_line_count": 2,
+    "plans": [
+      {
+        "lines": 1,
+        "products": [
+          [
+            "zero_g_biopharma",
+            42
+          ]
+        ],
+        "ticks": 250,
+        "cost_usd": 2676867,
+        "net_usd": 577710,
+        "net_per_tick": 2311
+      },
+      {
+        "lines": 2,
+        "products": [
+          [
+            "zblan_fiber",
+            41
+          ],
+          [
+            "zblan_fiber",
+            41
+          ]
+        ],
+        "ticks": 480,
+        "cost_usd": 4351257,
+        "net_usd": 1777077,
+        "net_per_tick": 3702
+      },
+      {
+        "lines": 3,
+        "products": [
+          [
+            "zblan_fiber",
+            30
+          ],
+          [
+            "zblan_fiber",
+            30
+          ],
+          [
+            "zblan_fiber",
+            20
+          ]
+        ],
+        "ticks": 472,
+        "cost_usd": 4976738,
+        "net_usd": 1006770,
+        "net_per_tick": 2133
+      },
+      {
+        "lines": 4,
+        "products": [
+          [
+            "zblan_fiber",
+            20
+          ],
+          [
+            "zblan_fiber",
+            10
+          ],
+          [
+            "zblan_fiber",
+            10
+          ],
+          [
+            "zblan_fiber",
+            10
+          ]
+        ],
+        "ticks": 351,
+        "cost_usd": 4825182,
+        "net_usd": -1082583,
+        "net_per_tick": -3084
+      }
+    ]
+  },
+  "stress": {
+    "scenario": {
+      "start_tick": 120896,
+      "rare_grade": 0.23,
+      "ice_grade": 0.18,
+      "extractors": 12,
+      "processors": 2,
+      "production_rate": 0.5,
+      "surface_duty": 0.65,
+      "drivers": 2,
+      "lines": 4,
+      "returns": 4,
+      "return_t": 25,
+      "tug_t": 54.5,
+      "propellant_t": 240.0,
+      "rare_reserve_t": 500.0,
+      "ice_reserve_t": 500.0,
+      "setup_usd": 0,
+      "surface_usd_tick": 3000,
+      "tug_usd": 420000,
+      "depot_fuel_usd_t": 8000,
+      "budget": 5000000,
+      "cash": 10000000,
+      "reserved": 0,
+      "horizon": 500,
+      "window": 150,
+      "tug_success": 0.9,
+      "return_success": 0.6,
+      "haircut": 0.25,
+      "transfer_ticks": 16
+    },
+    "decision": "hold",
+    "best_line_count": null,
+    "plans": [
+      {
+        "lines": 1,
+        "products": [
+          [
+            "zblan_fiber",
+            21
+          ]
+        ],
+        "ticks": 250,
+        "cost_usd": 1873549,
+        "net_usd": -1000628,
+        "net_per_tick": -4003
+      },
+      {
+        "lines": 2,
+        "products": [
+          [
+            "zblan_fiber",
+            20
+          ],
+          [
+            "zblan_fiber",
+            20
+          ]
+        ],
+        "ticks": 250,
+        "cost_usd": 2728702,
+        "net_usd": -1065900,
+        "net_per_tick": -4264
+      },
+      {
+        "lines": 3,
+        "products": [
+          [
+            "zblan_fiber",
+            20
+          ],
+          [
+            "zblan_fiber",
+            20
+          ],
+          [
+            "zblan_fiber",
+            20
+          ]
+        ],
+        "ticks": 252,
+        "cost_usd": 3631036,
+        "net_usd": -1136832,
+        "net_per_tick": -4511
+      },
+      {
+        "lines": 4,
+        "products": [
+          [
+            "zblan_fiber",
+            19
+          ],
+          [
+            "zblan_fiber",
+            19
+          ],
+          [
+            "zblan_fiber",
+            19
+          ],
+          [
+            "zblan_fiber",
+            19
+          ]
+        ],
+        "ticks": 252,
+        "cost_usd": 4490219,
+        "net_usd": -1330712,
+        "net_per_tick": -5281
+      }
+    ]
+  },
+  "startup": {
+    "scenario": {
+      "start_tick": 120896,
+      "rare_grade": 0.23,
+      "ice_grade": 0.18,
+      "extractors": 12,
+      "processors": 2,
+      "production_rate": 1.0,
+      "surface_duty": 0.65,
+      "drivers": 2,
+      "lines": 4,
+      "returns": 4,
+      "return_t": 25,
+      "tug_t": 54.5,
+      "propellant_t": 240.0,
+      "rare_reserve_t": 500.0,
+      "ice_reserve_t": 500.0,
+      "setup_usd": 5000000,
+      "surface_usd_tick": 3000,
+      "tug_usd": 420000,
+      "depot_fuel_usd_t": 8000,
+      "budget": 12000000,
+      "cash": 15000000,
+      "reserved": 0,
+      "horizon": 500,
+      "window": 150,
+      "tug_success": 0.9,
+      "return_success": 0.9,
+      "haircut": 0.1,
+      "transfer_ticks": 16
+    },
+    "decision": "hold",
+    "best_line_count": null,
+    "plans": [
+      {
+        "lines": 1,
+        "products": [
+          [
+            "zblan_fiber",
+            41
+          ]
+        ],
+        "ticks": 249,
+        "cost_usd": 7062795,
+        "net_usd": -3998628,
+        "net_per_tick": -16059
+      },
+      {
+        "lines": 2,
+        "products": [
+          [
+            "zblan_fiber",
+            41
+          ],
+          [
+            "zblan_fiber",
+            41
+          ]
+        ],
+        "ticks": 251,
+        "cost_usd": 8288156,
+        "net_usd": -2159822,
+        "net_per_tick": -8605
+      },
+      {
+        "lines": 3,
+        "products": [
+          [
+            "zblan_fiber",
+            40
+          ],
+          [
+            "zblan_fiber",
+            40
+          ],
+          [
+            "zblan_fiber",
+            40
+          ]
+        ],
+        "ticks": 252,
+        "cost_usd": 9300436,
+        "net_usd": -331626,
+        "net_per_tick": -1316
+      },
+      {
+        "lines": 4,
+        "products": [
+          [
+            "zblan_fiber",
+            30
+          ],
+          [
+            "zblan_fiber",
+            30
+          ],
+          [
+            "zblan_fiber",
+            30
+          ],
+          [
+            "zblan_fiber",
+            30
+          ]
+        ],
+        "ticks": 245,
+        "cost_usd": 9973719,
+        "net_usd": -999750,
+        "net_per_tick": -4081
+      }
+    ]
+  }
+}

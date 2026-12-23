@@ -22,7 +22,7 @@ from . import config
 RETRY_STATUSES = frozenset({429, 502, 503, 504})
 RETRY_DELAYS_S = (0.35, 0.8, 1.6)
 MAX_RETRY_AFTER_S = 10.0
-MAX_ACTIONS_PER_BATCH = 64
+MAX_ACTIONS_PER_BATCH = 256
 
 
 class ApiError(RuntimeError):

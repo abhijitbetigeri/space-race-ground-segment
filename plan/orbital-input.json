@@ -1,0 +1,175 @@
+{
+  "ticks": {
+    "catalog": 120738,
+    "book": 120738,
+    "fleet": 120737
+  },
+  "market": [
+    {
+      "tick": 119722,
+      "sectors": {
+        "beamed_energy": {
+          "supply": 347.112841945528,
+          "price": 372.96739708852107
+        },
+        "orbital_compute": {
+          "supply": 844.5784258677024,
+          "price": 266.03750754725337
+        },
+        "rare_metals": {
+          "supply": 0.0,
+          "price": 105000.0
+        },
+        "zero_g_manufacturing": {
+          "supply": 1.122304305982671,
+          "price": 174981.0531013794
+        }
+      }
+    },
+    {
+      "tick": 120738,
+      "sectors": {
+        "beamed_energy": {
+          "supply": 583.8714518893767,
+          "price": 323.7673112565817
+        },
+        "orbital_compute": {
+          "supply": 813.3277183771972,
+          "price": 280.5198285184063
+        },
+        "rare_metals": {
+          "supply": 0.0,
+          "price": 105000.0
+        },
+        "zero_g_manufacturing": {
+          "supply": 28.288786351895467,
+          "price": 174524.55037697835
+        }
+      }
+    }
+  ],
+  "hubs": [
+    {
+      "node": "leo_freeflyer",
+      "port": "earth_cape_canaveral",
+      "contact": true,
+      "stations": 101,
+      "yard": true,
+      "parts": 1039.2,
+      "avionics": 38.04,
+      "prices": {
+        "avionics": 33902.5165427854,
+        "lch4": 349.1164561336411,
+        "lh2": 624.6722524151254,
+        "lox": 191.0772692459086,
+        "metals": 1312.5,
+        "pgms": 105000.0,
+        "rare_earths": 4620.0,
+        "refined_rare": 58500.0,
+        "regolith": 36.0,
+        "rp1": 296.0,
+        "silicon": 1807.3949385496005,
+        "structural_parts": 3738.0384031232584,
+        "thorium_isotopes": 92000.0,
+        "water_ice": 105.0,
+        "xenon": 7975.000000000001,
+        "zblan_fiber": 171267.38974143972,
+        "zero_g_biopharma": 236642.59908274357,
+        "zero_g_semiconductors": 134762.96895655
+      },
+      "mfg": 1.0
+    },
+    {
+      "node": "leo_return",
+      "port": "earth_jiuquan",
+      "contact": true,
+      "stations": 100,
+      "yard": true,
+      "parts": 295.9,
+      "avionics": 6.04,
+      "prices": {
+        "avionics": 29573.98594203729,
+        "lch4": 389.43745910660056,
+        "lh2": 580.23954275677,
+        "lox": 319.0666647168,
+        "metals": 1102.5,
+        "pgms": 105000.0,
+        "rare_earths": 4620.0,
+        "refined_rare": 58500.0,
+        "regolith": 36.0,
+        "rp1": 260.48,
+        "silicon": 2084.3800852326467,
+        "structural_parts": 7744.24626192,
+        "thorium_isotopes": 92000.0,
+        "water_ice": 105.0,
+        "xenon": 7018.000000000001,
+        "zblan_fiber": 171267.38974143972,
+        "zero_g_biopharma": 236642.59908274357,
+        "zero_g_semiconductors": 134762.96895655
+      },
+      "mfg": 0.84
+    }
+  ],
+  "recipes": {
+    "zero_g_semiconductors": {
+      "inputs": {
+        "refined_rare": 0.35,
+        "silicon": 0.9
+      },
+      "output": 0.55
+    },
+    "zblan_fiber": {
+      "inputs": {
+        "refined_rare": 0.45,
+        "silicon": 0.7
+      },
+      "output": 0.6
+    },
+    "zero_g_biopharma": {
+      "inputs": {
+        "refined_rare": 0.25,
+        "silicon": 0.2,
+        "water_ice": 0.8
+      },
+      "output": 0.45
+    }
+  },
+  "spread": 0.14,
+  "elasticity": 0.0052,
+  "supply": 28.288786351895467,
+  "capacity": 6749.625747537322,
+  "orders": 0,
+  "recent_trades": 0,
+  "window": 32,
+  "warmup": [
+    0.38,
+    0.155,
+    1.12
+  ],
+  "parts_rate": 0.04,
+  "horizon": 170,
+  "avionics_floor": 20,
+  "return_limit": 5.0,
+  "wait_limit": 40,
+  "budget": 5000000,
+  "rocket": {
+    "payload": 50.0,
+    "lox": 712.6800000000001,
+    "lch4": 143.0,
+    "lh2": 34.32
+  },
+  "list_usd": {
+    "solar_bank_v1": 148000,
+    "station_yard_v1": 161000
+  },
+  "designs": {
+    "solar_bank_v1": {
+      "structural_parts": 8.3,
+      "avionics": 1.67
+    },
+    "station_yard_v1": {
+      "structural_parts": 11.0,
+      "avionics": 2.67
+    }
+  }
+}

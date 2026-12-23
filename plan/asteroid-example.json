@@ -1,0 +1,276 @@
+{
+  "scenario": {
+    "origin": "leo_freeflyer",
+    "dest": "belt_vesta",
+    "start": 119722,
+    "depart": 122261,
+    "hours": 11079.6,
+    "horizon": 6000,
+    "stage": "lh2_ntp",
+    "power": "solar",
+    "cash": 40000000,
+    "reserved": 0,
+    "stage_usd": 2000000,
+    "lift_usd_t": 20000.0,
+    "landing_usd": 500000,
+    "support_t": 3.0,
+    "dv_margin": 0.2,
+    "overhead_usd_tick": 0,
+    "rare_grade": 0.02,
+    "reg_grade": 0.91,
+    "reserves_t": 1000000.0,
+    "flux_scale": 1.0,
+    "max_units": 10000,
+    "builds_per_tick": 1,
+    "production_exponent": 1.0,
+    "wear_mult": 5.0
+  },
+  "catalog_tick": 109633,
+  "transfer": {
+    "origin": "leo_freeflyer",
+    "dest": "belt_vesta",
+    "depart_tick": 122261,
+    "tof_hours": 11079.6,
+    "arrive_tick": 123544,
+    "v_inf_dep": 6.25774253919749,
+    "v_inf_arr": 3.99215051880035,
+    "dv_dep": 4.832512507406843,
+    "dv_arr": 3.7710563595870705,
+    "off_plane_deg": 2.2209682468283933
+  },
+  "dv_kms": 8.603568866993914,
+  "payload": {
+    "payload_t": 25.08237599058835,
+    "propellant_t": 60.0,
+    "dry_t": 10.913894736842106,
+    "initial_t": 95.99627072743046,
+    "burn_hours": 1.3598554666666667
+  },
+  "spare_t": 1.0823759905883499,
+  "seed": {
+    "modules": {
+      "extractor": 1,
+      "processor": 1,
+      "fabricator": 1,
+      "solar_array": 8,
+      "radiator": 1,
+      "frame_static": 1
+    },
+    "mass_t": 21.0,
+    "bom_t": {
+      "structural_parts": 16.1,
+      "avionics": 2.64
+    },
+    "ore_t": {
+      "rare_earths": 4.7384615384615385,
+      "regolith": 53.41672727272727
+    },
+    "batches": {
+      "smelt_regolith": 16.69272727272727,
+      "refine_rare_earths": 2.9615384615384612,
+      "fabricate_avionics": 4.061538461538461,
+      "fabricate_parts": 12.88
+    },
+    "bom_base_usd": 130980.0,
+    "ore_base_usd": 26311.545734265732,
+    "local_appraisal_usd": {
+      "import_cost": 253000.00000000003,
+      "materials": 144078.0,
+      "zero": 0.0
+    }
+  },
+  "quote_usd": {
+    "seed": 230000.0,
+    "stage": 2000000,
+    "landing_and_support": 500000,
+    "propellant": 264000.0,
+    "lift": 1898277.8947368423,
+    "operations": 0
+  },
+  "commitment_usd": 4892278,
+  "rules": {
+    "reserve": {
+      "allow": true,
+      "action": "allow",
+      "reason": "ok"
+    },
+    "launch": {
+      "allow": true,
+      "action": "allow",
+      "reason": "ok"
+    },
+    "limits": {
+      "cash_floor": 150000,
+      "debt_cap": 600000,
+      "debris_gate_kg": 5000,
+      "risk_gate_permille": 500,
+      "trial_ticks": 40,
+      "pack_at_kg": 30000,
+      "debris_jump_kg": 20000,
+      "clear_at_kg": 8000,
+      "clear_ticks": 10,
+      "payback_safety_num": 2,
+      "payback_safety_den": 1,
+      "retire_health_permille": 250,
+      "retire_temp_k": 345,
+      "engine": "bend"
+    },
+    "expansion": {
+      "allow": true,
+      "action": "allow",
+      "reason": "ok"
+    }
+  },
+  "units": 598,
+  "first_copy_tick": 123711,
+  "blocked": [],
+  "stop": "horizon",
+  "tick": 125722,
+  "milestones": [
+    {
+      "tick": 123711,
+      "units": 2,
+      "energy_kwh": 59991.41484755242,
+      "mined_t": 58.15518881118881
+    },
+    {
+      "tick": 123879,
+      "units": 4,
+      "energy_kwh": 179974.24454265845,
+      "mined_t": 174.46556643356632
+    },
+    {
+      "tick": 124010,
+      "units": 7,
+      "energy_kwh": 364606.04950323823,
+      "mined_t": 348.93113286713253
+    },
+    {
+      "tick": 124160,
+      "units": 13,
+      "energy_kwh": 729362.0444171244,
+      "mined_t": 697.8622657342653
+    },
+    {
+      "tick": 124313,
+      "units": 24,
+      "energy_kwh": 1398752.046210528,
+      "mined_t": 1337.5693426573428
+    },
+    {
+      "tick": 124474,
+      "units": 44,
+      "energy_kwh": 2618207.0469154334,
+      "mined_t": 2500.6731188811164
+    },
+    {
+      "tick": 124648,
+      "units": 80,
+      "energy_kwh": 4815891.639541276,
+      "mined_t": 4594.259916083914
+    },
+    {
+      "tick": 124853,
+      "units": 146,
+      "energy_kwh": 8841997.214871777,
+      "mined_t": 8432.502377622379
+    },
+    {
+      "tick": 125112,
+      "units": 266,
+      "energy_kwh": 16166625.519140985,
+      "mined_t": 15411.125034965036
+    },
+    {
+      "tick": 125470,
+      "units": 485,
+      "energy_kwh": 29530412.186405845,
+      "mined_t": 28147.111384615353
+    },
+    {
+      "tick": 125722,
+      "units": 598,
+      "energy_kwh": 53881141.31007496,
+      "mined_t": 51351.03172027963
+    }
+  ],
+  "work_ticks": {
+    "extract": 1171,
+    "smelt_regolith": 168,
+    "refine_rare_earths": 49,
+    "fabricate_avionics": 58,
+    "fabricate_parts": 135,
+    "construction": 597
+  },
+  "health": 0.9334768355934479,
+  "peak_k": 290.0,
+  "flux_range": [
+    0.15534165088551077,
+    0.21586272883011268
+  ],
+  "ledger_t": {
+    "in": {},
+    "mined": {
+      "rare_earths": 4184.061538461554,
+      "regolith": 47166.97018181808
+    },
+    "made": {
+      "lox": 16508.439563636344,
+      "metals": 16998.15753846152,
+      "silicon": 8106.822999999992,
+      "refined_rare": 1255.2184615384597,
+      "avionics": 2331.119999999997,
+      "structural_parts": 14216.299999999981
+    },
+    "used": {
+      "regolith": 47166.9701818181,
+      "rare_earths": 4184.061538461533,
+      "metals": 16998.157538461513,
+      "refined_rare": 1255.2184615384597,
+      "silicon": 6280.982769230764
+    },
+    "built": {
+      "structural_parts": 9611.700000000108,
+      "avionics": 1576.0800000000163
+    },
+    "repaired": {},
+    "vented": {
+      "lox": 16508.439563636344,
+      "silicon": 1825.8402307692295,
+      "metals": 3.141709115084268e-12
+    },
+    "thrown": {}
+  },
+  "inventory_t": {
+    "rare_earths": 1.1368683772161603e-13,
+    "regolith": 1.0913936421275139e-11,
+    "lox": 0.0,
+    "metals": 0.0,
+    "silicon": 0.0,
+    "refined_rare": 1.7053025658242404e-13,
+    "avionics": 755.0400000000004,
+    "structural_parts": 4604.599999999959
+  },
+  "energy_kwh": {
+    "gen": 253665524.9404494,
+    "used": 53881141.31007496,
+    "curtailed": 199784383.63037458,
+    "loss": 0.0,
+    "stored0": 0.0
+  },
+  "mass_error_t": 8.640199666842818e-11,
+  "energy_error_kwh": -1.4901161193847656e-07,
+  "modeled_cost_usd": 4892277.894736842,
+  "nev_delta_usd": {
+    "import_cost": 149398544.50526312,
+    "materials": 84372110.50526315,
+    "zero": -1642455.494736855
+  },
+  "break_even_tick": {
+    "import_cost": 124309,
+    "materials": 124463,
+    "zero": null
+  },
+  "cost_per_active_unit_usd": 8181.06671360676,
+  "local_build_cash_usd": 0
+}

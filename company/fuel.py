@@ -1,0 +1,119 @@
+"""Pure upper-stage fuel planning. Quantities are tonnes, time is in simulation ticks."""
+import math
+from dataclasses import dataclass
+
+from . import designs as D
+
+LANDING_SHARE = 0.51
+TANK = D.HEAVY_SPEC["stages"][1]["propellant_mass_t"]
+CAP = {c: round(TANK * ratio, 3) for c, ratio in D.HYDROLOX.items()}
+TANKER_LOAD = D.ROCKETS[D.HEAVY]["payload"] - 0.5
+# Allow a receipt and a fresh observation before the departure command.
+MIN_LEAD = 3
+TOP_UP_LEAD = 16
+TANKER_LEAD = 14
+KG = .001
+
+
+def floor_kg(value):
+    return math.floor(max(0, value) * 1000 + 1e-9) / 1000
+
+
+def ceil_kg(value):
+    return math.ceil(max(0, value) * 1000 - 1e-9) / 1000
+
+
+def departure_fuel(payload, landing, dv):
+    """Unclipped requirement. A full tank is not a substitute for a feasible trajectory."""
+    mass = D.STAGE_DRY_T + payload
+    reserve = LANDING_SHARE * mass if landing else 0.0
+    return reserve + 1.01 * (mass + reserve) * math.expm1(D.DV_FACTOR * dv / D.STAGE_VE) + 0.3
+
+
+@dataclass(frozen=True)
+class Plan:
+    state: str
+    departure_t: float
+    target: dict
+    reserve: dict
+    short: dict
+    load: dict
+    earliest_lead: int
+
+
+def plan(payload, landing, dv, wait, aboard, stock):
+    """Project both depot and onboard LH2 losses. Keep the excess in depot until it fits."""
+    if not (math.isfinite(payload) and 0 <= payload <= D.ROCKETS[D.HEAVY]["payload"]
+            and math.isfinite(dv) and 0 < dv < 100 and 0 < wait <= 10000):
+        raise ValueError("invalid transfer inputs")
+    for side in (aboard, stock):
+        if any(type(side.get(c)) not in (float, int) or not math.isfinite(side[c]) or side[c] < 0 for c in CAP):
+            raise ValueError("invalid fuel observation")
+    if any(aboard[c] > CAP[c] + 1e-8 for c in CAP):
+        raise ValueError("invalid upper-stage loading")
+    burn = departure_fuel(payload, landing, dv)
+    need = {c: burn * ratio for c, ratio in D.HYDROLOX.items()}
+    max_wait = math.floor(math.log((CAP["lh2"] - KG) / need["lh2"]) / D.LH2_BOILOFF)
+    need["lh2"] *= math.exp(D.LH2_BOILOFF * wait)
+    target = {c: ceil_kg(q) for c,q in need.items()}
+    reserve = {c: ceil_kg(target[c] - aboard[c]) for c in CAP}
+    if not any(reserve.values()):
+        return Plan("ready", burn, target, reserve, {}, {}, max_wait)
+    if max_wait < MIN_LEAD or target["lox"] > CAP["lox"]:
+        return Plan("infeasible", burn, target, {}, {}, {}, max_wait)
+    # Never call a tanker when even a local top-up would be too late.
+    if wait < MIN_LEAD:
+        return Plan("missed", burn, target, {}, {}, {}, max_wait)
+    short = {c: ceil_kg(reserve[c] - stock[c]) for c in CAP if reserve[c] > stock[c] + 1e-9}
+    if short:
+        return Plan("supply", burn, target, reserve, short, {}, max_wait)
+    if wait > min(TOP_UP_LEAD, max_wait):
+        return Plan("wait", burn, target, reserve, {}, {}, max_wait)
+    # Limit both the requested margin and the final onboard amount. Leave one kg
+    # for quantization and allow a tick of boil-off before execution at the depot.
+    load = {}
+    for c in CAP:
+        if reserve[c]:
+            available = stock[c] * (math.exp(-D.LH2_BOILOFF) if c == "lh2" else 1)
+            q = floor_kg(min(available, min(target[c]*1.05, CAP[c]-KG) - aboard[c]))
+            if q:
+                load[c] = q
+    if any(aboard[c] + load.get(c, 0) + 1e-9 < need[c] for c in CAP):
+        return Plan("wait", burn, target, reserve, {}, {}, max_wait)
+    return Plan("load", burn, target, reserve, {}, load, max_wait)
+
+
+def tanker(short, wait):
+    """Deliver oxygen first, then hydrogen close to departure. Never round above payload."""
+    if not short:
+        return {}
+    trips = math.ceil(sum(short.values()) / TANKER_LOAD)
+    if wait > MIN_LEAD + (trips + 1) * TANKER_LEAD or wait < MIN_LEAD:
+        return {}
+    cargo = {}
+    for c in ("lox", "lh2"):
+        if short.get(c, 0) <= 0:
+            continue
+        # LH2 is already priced in current-tick tonnes including waiting losses.
+        order = ceil_kg(short[c] * 1.03 + 0.1)
+        q = min(order, floor_kg(TANKER_LOAD - sum(cargo.values())))
+        if q:
+            cargo[c] = q
+    return cargo
+
+
+def supply_schedule(short, now, departure, remaining):
+    """Latest nominal dispatch ticks for a shadow review. Reforecast at every load."""
+    if any(k not in CAP or not math.isfinite(q) or q < 0 for k, q in short.items()):
+        raise ValueError("invalid tanker deficit")
+    trips = math.ceil(sum(short.values()) / TANKER_LOAD)
+    latest = departure - MIN_LEAD - trips*TANKER_LEAD
+    if departure <= now:
+        return "Window elapsed", []
+    if not trips:
+        return "No supply required", []
+    if trips > remaining:
+        return "Tanker limit", []
+    if latest < now:
+        return "Insufficient delivery time", []
+    return "Review supply", [latest+i*TANKER_LEAD for i in range(trips)]

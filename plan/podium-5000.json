@@ -1,0 +1,58 @@
+[
+  {
+    "grade": "low",
+    "reserves": 500000,
+    "cadence": 2,
+    "ticks": 5000,
+    "mined": 216748.59,
+    "sets": 504,
+    "first": 498,
+    "delta": {
+      "zero": 24328758,
+      "bom": 192563682,
+      "import": 285081558
+    }
+  },
+  {
+    "grade": "low",
+    "reserves": 500000,
+    "cadence": 4,
+    "ticks": 5000,
+    "mined": 119319.1,
+    "sets": 279,
+    "first": 504,
+    "delta": {
+      "zero": 13985700,
+      "bom": 107273730,
+      "import": 158586200
+    }
+  },
+  {
+    "grade": "medium",
+    "reserves": 500000,
+    "cadence": 2,
+    "ticks": 5000,
+    "mined": 349901.32,
+    "sets": 759,
+    "first": 136,
+    "delta": {
+      "zero": 46530145,
+      "bom": 299928895,
+      "import": 439290645
+    }
+  },
+  {
+    "grade": "medium",
+    "reserves": 500000,
+    "cadence": 4,
+    "ticks": 5000,
+    "mined": 183158.53,
+    "sets": 388,
+    "first": 140,
+    "delta": {
+      "zero": 24310475,
+      "bom": 153733307,
+      "import": 224906475
+    }
+  }
+]

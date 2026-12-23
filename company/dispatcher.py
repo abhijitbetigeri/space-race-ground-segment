@@ -14,6 +14,7 @@ import time
 
 from rules import bridge
 
+DUPLICATE_WAIT_S = 16.0     # three ticks: a batch that is still queued runs within one
 ENGINE_ERRORS = {"engine_error", "invalid_input"}
 
 
@@ -92,13 +93,19 @@ class Dispatcher:
             self.ledger.update_order(key, "sent", bump=True)
             if ack.get("deduplicated"):
                 self.log("deduplicated", key=key)
+                r = self._collect(key, row["seq0"], len(actions), wait_s=DUPLICATE_WAIT_S)
+                if r.state == "unresolved":     # the server ran it long ago and its receipts are gone: planners read the world instead
+                    self.ledger.settle(key, "failed", r.receipts + [{"ok": False, "summary": "duplicate without receipts"}])
+                    self.log("reconciled", key=key, by="duplicate", note="receipts lost; state is read from the world")
+                    return Result("failed", r.receipts, "duplicate without receipts")
+                return r
         return self._collect(key, row["seq0"], len(actions))
 
-    def _collect(self, key, seq0, n) -> Result:
-        end = self.clock() + self.wait_s
+    def _collect(self, key, seq0, n, wait_s=None) -> Result:
+        end = self.clock() + (self.wait_s if wait_s is None else wait_s)
         got = []
         while True:
-            got = final_receipts(self.api.receipts_after(seq0))
+            got = ours(final_receipts(self.api.receipts_after(seq0)), json.loads(self.ledger.order(key)["actions"]))
             if len(got) >= n:
                 got = got[:n]
                 state = "done" if all(r.get("ok") for r in got) else "failed"
@@ -117,7 +124,7 @@ class Dispatcher:
         """Finish orders left open by a crash or a dropped connection."""
         for row in self.ledger.unresolved():
             n = len(json.loads(row["actions"]))
-            got = final_receipts(self.api.receipts_after(row["seq0"]))
+            got = ours(final_receipts(self.api.receipts_after(row["seq0"])), json.loads(row["actions"]))
             if len(got) >= n:
                 got = got[:n]
                 self.ledger.settle(row["key"], "done" if all(r.get("ok") for r in got) else "failed", got)
@@ -128,6 +135,13 @@ class Dispatcher:
                 # Too old to resend or to hear about. Release the claim; planners look at the world, not at this order.
                 self.ledger.settle(row["key"], "failed", got + [{"ok": False, "summary": "expired without receipts"}])
                 self.log("reconciled", key=row["key"], by="expiry", note="receipts lost; state is read from the world")
+
+
+def ours(receipts, actions):
+    """Receipts carry no order id. A repair report can never answer a batch that asked for no repair."""
+    if any(a["kind"] == "repair_assembly" for a in actions):
+        return receipts
+    return [r for r in receipts if not str(r.get("summary")).startswith("robotic repair")]
 
 
 def final_receipts(receipts):

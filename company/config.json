@@ -13,17 +13,74 @@
       "node": "leo_freeflyer",
       "port": "earth_cape_canaveral",
       "azimuth_deg": 90.0,
-      "max_stations": 60
+      "max_stations": 100
     },
     {
       "node": "leo_return",
       "port": "earth_jiuquan",
       "azimuth_deg": 55.27,
-      "max_stations": 60
+      "max_stations": 100
     }
   ],
   "max_share_per_hub": 0.65,
   "silicon_target_t": 4.0,
   "parts_per_station_tick": 0.04,
-  "supply_horizon_ticks": 170
+  "supply_horizon_ticks": 170,
+  "upkeep_usd_per_station_tick": 260,
+  "product": {
+    "commodity": "metals",
+    "node": "leo_freeflyer",
+    "return_t": 5.0,
+    "trial_batches": 0,
+    "trial_cap_usd": 5000000,
+    "max_wait_ticks": 40
+  },
+  "expeditions": [
+    {
+      "name": "moon-survey",
+      "kit": "scout_survey_v1",
+      "from": "leo_freeflyer",
+      "dest": "llo_depot",
+      "body": "moon",
+      "radius_deg": 25.0,
+      "cap_usd": 2000000,
+      "dv_km_s": 4.2
+    },
+    {
+      "name": "moon-mine-2",
+      "kits": [
+        "mn_factory_s_v1"
+      ],
+      "labels": {
+        "mn_factory_s_v1": "mn-parts-s-1"
+      },
+      "from": "leo_freeflyer",
+      "dest": "malapert_ridge",
+      "orbit": "llo_depot",
+      "land": true,
+      "body": "moon",
+      "cargo": {
+        "structural_parts": 6.0,
+        "silicon": 4.0,
+        "avionics": 5.1
+      },
+      "keep": {
+        "avionics": 5.0,
+        "silicon": 8.0
+      },
+      "cap_usd": 4000000,
+      "max_tankers": 2,
+      "mine": {
+        "grades": null
+      },
+      "max_stores": 3,
+      "max_dv_km_s": 4.1
+    }
+  ],
+  "experiment": null,
+  "company_id": "co-39291",
+  "probe": null,
+  "abandoned": [
+    "moon-mine-1"
+  ]
 }

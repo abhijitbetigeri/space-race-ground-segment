@@ -1,0 +1,313 @@
+"""The service-side mine planner against the simulator. Run:
+    .venv/bin/python -m pytest tests/test_mine_planner.py -q
+"""
+import copy
+import json
+import random
+import sys
+import unittest
+from unittest.mock import patch
+from collections import Counter
+from functools import lru_cache
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT)]
+import lint_vm  # noqa: E402
+import mine as M  # noqa: E402
+from company import mine as P  # noqa: E402
+
+SHORT = {"extractor": "E", "processor": "P", "fabricator": "F", "solar_array": "S", "radiator": "R", "battery_bank": "B"}
+BPS = {n: M.rig(n, **{SHORT[k]: c for k, c in Counter(b["modules"]).items()}) for n, b in P.BLUEPRINTS.items()}
+GOAL = 200e6
+ALONE = [{"kits": [P.FACTORY_KIT], "cargo": {"avionics": 15.8, "silicon": 4.5}}]
+
+
+class Server:
+    """The part of the game server the planner talks to, on top of the simulator."""
+
+    unit_cap = 10_000
+
+    def __init__(self, site, law="sum", ships=6, every=80, scrap=True, manifest=P.SHIPS):
+        self.cx = M.Complex(site, {}, bank=BPS["mn_bank_v1"], law=law, cash=0.0)
+        self.kits, self.refusals, self.asked, self.over = [], [], 0, 0
+        self.ships, self.every, self.scrap = [manifest[i] for i in range(ships)], every, scrap
+        self.duplicates = self.made = 0
+
+    def arrive(self, i):
+        if i % self.every == 0 and i // self.every < len(self.ships):
+            s = self.ships[i // self.every]
+            self.cx.land([], s["cargo"], self.scrap)
+            for k in s["kits"]:
+                self.kits.append({"kit_id": f"kit-{i}", "label": k["label"], "blueprint": k["blueprint"]})
+            self.cx.scrap()
+
+    def view(self):
+        out = []
+        for a in self.cx.asms:
+            out.append({"assembly_id": a.aid, "label": a.label, "unit_count": a.units, "health": a.health,
+                        "policy": {"enabled": True}, "blueprint": a.bp.name, "last_output_note": "nominal",
+                        "site_autonomy_program_id": "edge-" + a.task if a.bound else None, "in_transit": False})
+        view = {"tick": self.cx.tick, "in_contact": True, "inventory": dict(self.cx.inv), "assemblies": out,
+                "kits": copy.deepcopy(self.kits), "programs": {n: "edge-" + n.split("_")[1] for n in P.PROGRAMS}, "refusals": self.refusals}
+        self.refusals = []
+        return json.loads(json.dumps(view))
+
+    def find(self, ref):
+        return next(a for a in self.cx.asms if ref in (a.label, a.aid))
+
+    def apply(self, acts):
+        for a in acts:
+            self.asked += 1
+            try:
+                self.one(a)
+            except (ValueError, StopIteration) as exc:
+                self.refusals.append(str(exc))
+                self.over += "short of" in str(exc) or "wants" in str(exc)
+
+    def one(self, a):
+        k = a["kind"]
+        if k == "deploy_kit":
+            kit = next(x for x in self.kits if x["kit_id"] == a["kit_id"])
+            self.kits.remove(kit)
+            self.new(BPS[kit["blueprint"]], a["label"], 1, charged=True)
+        elif k == "build_assembly":
+            assert a["use_local_fabrication"] and a["node_id"] == "site"
+            before = len(self.cx.asms)
+            self.cx.build(BPS[a["blueprint_id"]], "new", 1)
+            assert len(self.cx.asms) == before + 1
+            self.cx.asms.pop()
+            self.new(BPS[a["blueprint_id"]], a["label"], 1)
+        elif k == "expand_facility":
+            t = self.find(a["assembly_id"])
+            assert a["use_local_fabrication"]
+            if t.units + a["add_units"] > self.unit_cap:
+                raise ValueError(f"expanding '{t.aid}' from {t.units} -> {t.units + a['add_units']} exceeds max unit_count ({self.unit_cap}) for blueprint")
+            others, self.cx.asms = self.cx.asms, [t] + [x for x in self.cx.asms if x is not t]
+            self.cx.build(t.bp, t.task, a["add_units"])
+            self.cx.asms = others
+        elif k == "bind_site_autonomy":
+            t = self.find(a["assembly_id"])
+            assert a["program_id"] == P.program_for(t.task)
+            t.bound = True
+        elif k == "set_policy":
+            self.find(a["assembly_id"])
+        elif k == "repair_assembly":
+            t = self.find(a["assembly_id"])
+            self.cx.take("structural_parts", 0.1 * t.bp.bom["structural_parts"] * t.units, "repaired")
+            t.health = min(1.0, t.health + 0.25)
+        else:
+            raise AssertionError(k)
+
+    def new(self, bp, label, units, charged=False):
+        self.duplicates += any(x.label == label for x in self.cx.asms)
+        a = M.Assembly(bp, P._role(label)[0], units, batt=0.9 * bp.batt if charged else 0.0, label=label, bound=False)
+        self.made += 1
+        a.aid = f"asm-{self.made}"
+        self.cx.energy["stored0"] += a.batt * units
+        self.cx.asms.append(a)
+
+
+def play(site, told=None, ticks=900, goal=GOAL, skip=0.0, lose=0.0, forget=0.0, stale=0.0, cycle=1, seed=1, hook=None, plan_site=None, **kw):
+    """Returns (ticks to goal or None, server, memory)."""
+    rng, srv, mem, old = random.Random(seed), Server(site, **kw), {}, None
+    where = dict({"node": "site", "grades": told or site.grades}, **(plan_site or {}))
+    for i in range(ticks):
+        srv.arrive(i)
+        if hook:
+            hook(i, srv)
+        if i % cycle == 0 and rng.random() >= skip:
+            view = srv.view()
+            shown = old if old and rng.random() < stale else view
+            old = view
+            batches, new = P.plan(where, shown, mem)
+            assert len(batches) <= 3
+            for acts, reason in batches:
+                assert acts and len(acts) <= 256 and reason
+                if rng.random() >= lose:                    # the batch never arrived, or it did and we never heard
+                    srv.apply(acts)
+                    if rng.random() < lose:
+                        srv.refusals = []
+            mem = {} if rng.random() < forget else json.loads(json.dumps(new))
+        srv.cx.step()
+        if srv.cx.value() >= goal:
+            return i + 1, srv, mem
+    return None, srv, mem
+
+
+@lru_cache(None)
+def reference(grade="medium", ships=6, model="linear", goal=GOAL, scrap=True, alone=False):
+    """The simulator's own planner on the same ships. It knows the true grade law and acts every tick."""
+    site = M.make_site("ridge", grade, model)
+    lib = M.search(site)[1]
+    kit = BPS["mn_factory_s_v1"]
+    cargo = [([(kit, "parts", 1)] if s["kits"] else [], s["cargo"]) for s in (ALONE if alone else P.SHIPS[:ships])]
+    return M.run(site, lib, cargo, target=goal, cash=0.0, limit=2500, scrap=scrap)[0]
+
+
+class Growth(unittest.TestCase):
+    def test_one_ship_to_the_target(self):
+        site = M.make_site("ridge", "medium")
+        t, srv, _ = play(site, goal=M.TARGET, ticks=1200)
+        ref = reference(goal=M.TARGET)
+        self.assertIsNotNone(t)
+        self.assertLess(t, 1.15 * ref, (t, ref))
+        self.assertEqual(srv.over, 0)
+        self.assertLess(srv.cx.mass_error(), 1.0)
+
+    def test_a_single_ship_can_do_it_alone(self):
+        t, srv, _ = play(M.make_site("ridge", "medium"), ships=1, manifest=ALONE)
+        self.assertLess(t, 1.15 * reference(alone=True))
+        self.assertEqual(srv.over, 0)
+
+    def test_close_to_the_reference_with_three_ships_and_no_scrap(self):
+        t, srv, _ = play(M.make_site("ridge", "medium"), ships=3, scrap=False)
+        self.assertLess(t, 1.15 * reference(ships=3, scrap=False))
+        self.assertEqual(srv.over, 0)
+
+    def test_skipped_cycles_lost_batches_and_lost_memory(self):
+        ref = reference()
+        for seed in range(4):
+            t, srv, _ = play(M.make_site("ridge", "medium"), skip=0.3, lose=0.2, forget=0.1, stale=0.2, cycle=3, seed=seed)
+            self.assertIsNotNone(t)
+            self.assertLess(t, 1.45 * ref, (seed, t, ref))
+            # Lost memory plus a stale view hides the last order, so a role may open twice. Both must still work.
+            self.assertLessEqual(srv.duplicates, 2)
+            self.assertTrue(all(a.bound for a in srv.cx.asms))
+
+    def test_nothing_is_ordered_twice_while_memory_is_kept(self):
+        for seed in range(4):
+            _, srv, _ = play(M.make_site("ridge", "medium"), skip=0.3, lose=0.2, stale=0.2, cycle=3, seed=seed)
+            self.assertEqual(srv.duplicates, 0)
+
+    def test_learns_a_wrong_grade_law(self):
+        """Told the grade under the linear law while the ground follows the other one, and the reverse."""
+        rich = M.make_site("ridge", "low", "saturating")
+        t, _, mem = play(rich, ticks=1500)
+        self.assertLess(t, 1.6 * reference("low", model="saturating"), mem["trim"])
+        poor = M.make_site("ridge", "medium")
+        t, _, mem = play(poor, told={"regolith": 1.0, "rare_earths": 0.2}, ticks=1500)
+        self.assertLess(t, 1.6 * reference("medium"), mem["trim"])
+
+
+class Cap(unittest.TestCase):
+    def test_learns_every_law_from_refusals(self):
+        """The planner's first guess is one per fabricator; refusals teach it anything smaller or fixed."""
+        for law in M.LAWS:
+            t, srv, mem = play(M.make_site("ridge", "medium"), law=law, ticks=330, goal=float("inf"))
+            refused = [x for x in mem.get("cap_seen", [])]
+            if law == "fixed3":
+                self.assertTrue(refused)
+                self.assertEqual(refused[-1][1], 3)
+                self.assertEqual(P.build_cap(srv.cx.fabs() + 50, refused), 3)
+            self.assertGreater(sum(a.units for a in srv.cx.asms), 40)
+
+    def test_parses_the_live_refusal(self):
+        text = ("local fabricator/shipyard throughput cap at 'leo_freeflyer' insufficient for +4 units (0 used + 4 requested > "
+                "3 builds/tick; expand your fabricator/shipyard first!)")
+        self.assertEqual(P.learn_cap({"asked_fabs": 2}, [text]), [[2, 3]])
+        self.assertEqual(P.build_cap(2, [[2, 3]]), 3)
+        self.assertEqual(P.build_cap(9, [[2, 3], [7, 8]]), 10)          # 1 + fabricators
+        self.assertEqual(P.build_cap(9, [[5, 3], [7, 3]]), 3)           # a fixed cap
+        self.assertEqual(P.build_cap(0, []), 0)
+
+    def test_total_units_asked_never_pass_the_cap(self):
+        def units(acts):
+            return sum(a.get("add_units", 1) for a in acts if a["kind"] in ("expand_facility", "build_assembly"))
+        view = {"tick": 10, "inventory": {"structural_parts": 1e5, "avionics": 1e4}, "programs": {}, "assemblies": [
+            {"assembly_id": "a", "label": "mn-parts-f-1", "unit_count": 2, "health": 1.0, "blueprint": "mn_factory_v1",
+             "site_autonomy_program_id": "mine_parts_v1"}]}
+        batches, _ = P.plan({"node": "site"}, view)
+        self.assertTrue(0 < sum(units(a) for a, _ in batches) <= 10)
+
+
+class Robust(unittest.TestCase):
+    def setUp(self):
+        self.site = M.make_site("ridge", "medium")
+
+    def test_rebuilds_a_destroyed_role(self):
+        for role in P.TASKS:
+            gone = []
+
+            def strike(i, srv, role=role):
+                if i == 230:
+                    gone.extend(a for a in srv.cx.asms if a.task == role)
+                    srv.cx.asms = [a for a in srv.cx.asms if a.task != role]
+            _, srv, _ = play(self.site, hook=strike, ticks=330, goal=float("inf"), ships=3)
+            self.assertTrue(gone, role)
+            self.assertTrue([a for a in srv.cx.asms if a.task == role], role)
+
+    def test_without_a_fabricator_it_asks_for_one_and_orders_nothing(self):
+        view = {"tick": 5, "inventory": {"structural_parts": 500.0, "avionics": 100.0}, "assemblies": [], "kits": []}
+        batches, mem = P.plan({"node": "site"}, view)
+        self.assertEqual(batches, [])
+        self.assertIn("no fabricator", mem["alarms"][0])
+
+    def test_wrecks_are_not_expanded_and_their_label_is_not_reused(self):
+        good = {"assembly_id": "b", "label": "mn-parts-f-1", "unit_count": 1, "health": 1.0, "site_autonomy_program_id": "mine_parts_v1"}
+        view = {"tick": 5, "inventory": {"structural_parts": 60.0, "avionics": 20.0}, "kits": [],
+                "assemblies": [dict(good, assembly_id="w", label="mn-ore-f-1", health=0.03), good]}
+        acts = [a for b, _ in P.plan({"node": "site"}, view)[0] for a in b]
+        self.assertNotIn("w", [a.get("assembly_id") for a in acts])
+        self.assertIn("mn-ore-f-2", [a.get("label") for a in acts])
+
+    def test_out_of_contact_or_just_ordered_means_wait(self):
+        srv = Server(self.site)
+        srv.arrive(0)
+        view = srv.view()
+        self.assertEqual(P.plan({"node": "site"}, dict(view, in_contact=False))[0], [])
+        batches, mem = P.plan({"node": "site"}, view)
+        self.assertTrue(batches)
+        self.assertEqual(P.plan({"node": "site"}, view, mem)[0], [])
+        self.assertTrue(P.plan({"node": "site"}, dict(view, tick=view["tick"] + 2), mem)[0])
+
+    def test_plan_is_pure(self):
+        srv = Server(self.site)
+        srv.arrive(0)
+        view, mem, site = srv.view(), {"cap_seen": [[2, 3]], "trim": {"ore": 1.1}}, {"node": "site"}
+        before = copy.deepcopy((view, mem, site))
+        self.assertEqual(P.plan(site, view, mem), P.plan(site, view, mem))
+        self.assertEqual(before, (view, mem, site))
+
+    def test_leaves_other_assemblies_alone(self):
+        view = {"tick": 5, "inventory": {}, "kits": [{"kit_id": "k", "label": "cs-9a"}],
+                "assemblies": [{"assembly_id": "x", "label": "lift-9", "health": 0.3}]}
+        self.assertEqual(P.plan({"node": "site"}, view)[0], [])
+
+
+class Data(unittest.TestCase):
+    def test_materials_and_modules_match_the_catalog(self):
+        for n, b in P.BLUEPRINTS.items():
+            self.assertEqual({c: round(x, 4) for c, x in BPS[n].bom.items()}, b["bom"], n)
+            self.assertLessEqual(BPS[n].slots, 12)
+
+    def test_programs_lint_and_carry_their_role(self):
+        self.assertEqual(len(set(P.PROGRAMS.values())), 7)
+        for n, src in P.PROGRAMS.items():
+            self.assertEqual(lint_vm.lint_source(src, "step_site"), ([], []))
+            self.assertIn(f'return "{n.split("_")[1]}"', src)
+
+    def test_ships_carry_no_more_than_36_t(self):
+        for s in P.SHIPS:
+            self.assertLessEqual(sum(s["cargo"].values()) + sum(k["mass_t"] for k in s["kits"]), 36.0 + 1e-9)
+        self.assertAlmostEqual(BPS["mn_factory_s_v1"].mass, P.FACTORY_KIT["mass_t"], places=1)
+
+    def test_setup_is_idempotent(self):
+        acts = P.setup_actions((), ())
+        self.assertEqual(len(acts), 14)
+        self.assertEqual(P.setup_actions(P.BLUEPRINTS, P.PROGRAMS), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+def test_a_lower_unit_limit_is_learned_from_the_first_refusal():
+    """The docs allow 10,000 units, but a live refusal once said 500: the mine must keep growing either way."""
+    site = M.make_site("ridge", "high")
+    free, srv, mem = play(site, goal=2e9, ticks=600)
+    with patch.object(Server, "unit_cap", 500):
+        tight, small, learned = play(site, goal=2e9, ticks=600)
+    assert mem["unit_cap"] == 10_000 and learned["unit_cap"] == 500
+    assert free and tight and free <= tight <= 1.5 * free
+    assert max(a.units for a in small.cx.asms) <= 500

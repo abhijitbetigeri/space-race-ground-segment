@@ -1,0 +1,138 @@
+const race=s.race, windows=Object.keys(race.windows)
+const formatTicks=n=>n==null?'Pending':n.toLocaleString()+' ticks'
+function drawRace(label){
+ const view=race.windows[label], companies=view.rows
+ const ours=companies.find(x=>x.key===view.us), target=companies.find(x=>x.key===view.target)
+ const threat=companies.find(x=>x.key===view.threat)
+ $('periods').innerHTML=windows.map(w=>'<button aria-pressed="'+(w===label)+'">'+esc(w)+'</button>').join('')
+ Array.from($('periods').children).forEach((b,i)=>b.onclick=()=>drawRace(windows[i]))
+ const eta=target?.closing==null?'Pending':target.gap===0?'Tied':target.eta?formatTicks(target.eta):'No catch'
+ $('raceStats').innerHTML=metric('Our NEV / tick',money(ours.rate),formatTicks(view.span)+' observed')+
+ (target?metric('Closing / tick',money(target.closing),'Relative to '+esc(target.name))+
+ metric('Time to tie',eta,'At unchanged rates')+
+ metric('Pace to tie / tick',money(target.required),money(target.extra)+' more per tick needed'):
+ metric('Position','#'+ours.rank,'No higher rank in feed'))
+ $('threat').textContent=(threat?threat.name+' could catch us in '+formatTicks(threat.eta)+'. ':'')+
+ 'Epoch has '+formatTicks(race.remaining)+' left. Linear projections assume unchanged NEV growth.'
+ const standard=(s.production.cases||[]).filter(x=>x.salvage&&!x.rotate&&x.grade===0.02)
+ if(standard.length&&target?.extra!=null){
+  const rates=standard.map(x=>x.delta.bom/s.production.ticks)
+  const remainder=Math.max(0,target.extra-Math.min(...rates))
+  $('contribution').textContent=label+' comparison · '+money(target.extra)+' additional NEV per tick needed to tie by epoch end. '+
+    'At the lower standard 2% rate for the modeled period, '+money(remainder)+' per tick would still need to come from elsewhere. Landing delay and transport costs excluded.'
+ }else $('contribution').textContent=''
+ const hurdle=s.hurdles?.[label]
+ const duration=race.remaining>=6000?"6,000":"5,000"
+ const netLabel=x=>x==null?'Insufficient time':money(Math.abs(x))+(x>0?' behind':x<0?' ahead':' tied')
+ $('hurdles').innerHTML=hurdle?'<div class="two">'+line('Pace to pass '+esc(hurdle.target),money(hurdle.target_rate)+' / tick')+
+  line('Projected at epoch end',netLabel(hurdle.residual),hurdle.residual>0?'warn':'up')+'</div>'+
+  '<details class="line"><summary><b>Lunar scenarios</b><span></span><span></span><small>'+duration+' ticks</small><i>+</i></summary>'+
+  '<small>Only if '+duration+' post-landing ticks remain. Assumes 2% grade, 500,000 t shared reserves, 75% salvage, material appraisal and a 24.9 t payload. Excludes mission cost. Each model replaces the other lunar estimate.</small>'+
+  hurdle.scenarios.map(r=>line('One build opportunity per '+r.cadence+(r.cadence===1?' tick':' ticks'),netLabel(r.after))).join('')+'</details>':''
+ if(s.audit?.matched) $('hurdles').innerHTML+='<small>Resupply · '+s.audit.matched+' matched closed flights started in '+s.audit.span+' ticks through '+s.audit.end+' · '+money(s.audit.recorded)+' in receipts vs '+money(s.audit.estimated)+' estimated · '+s.audit.excluded+' excluded</small>'
+ const sampled=label==='Epoch'?race.windows[windows[1]]:view
+ const pair=sampled&&target?[ours,target].map(r=>sampled.rows.find(e=>e.key===r.key)):[]
+ $('drivers').innerHTML=pair.length&&pair.every(r=>r?.changes.nev!=null)?
+   '<small class="tag">Observed changes over '+formatTicks(sampled.span)+'</small><div class="two space">'+pair.map(r=>{
+     const c=r.changes
+     return '<div><b>'+esc(r.name)+'</b>'+line('Infrastructure revenue / tick',money(c.infra==null?null:c.infra/sampled.span))+
+       line('Off-Earth asset change / tick',money(c.physical==null?null:c.physical/sampled.span))+
+       line('Net value change / tick',money(r.rate),r.rate<0?'warn':'up')+'</div>'
+   }).join('')+'</div>':'<small>Collecting matched observations for a comparison of revenue and asset changes.</small>'
+ const peak=Math.max(1,...companies.map(x=>Math.abs(x.rate||0)))
+ function detail(r){
+  const delta=(field,fmt)=>r.changes[field]==null?'': ' · Δ '+fmt(r.changes[field])
+  const number=x=>x==null?'Pending':x.toLocaleString()
+  return '<details class="line"><summary><span class="'+(r===ours?'up':'')+'">#'+r.rank+' '+esc(r.name)+'</span><span>'+money(r.nev)+'</span><b class="'+(r.rate<0?'warn':'up')+'">'+money(r.rate)+
+   '<span class="pace" style="width:'+100*Math.abs(r.rate||0)/peak+'%"></span></b><span>'+(r===ours?'—':money(r.gap))+'</span><i>+</i></summary>'+
+   '<div class="two space">'+line('Off-Earth assets',money(r.physical)+delta('physical',money))+
+   line('Infrastructure revenue',money(r.infra)+delta('infra',money))+
+   line('Belt extraction',mass(r.belt)+delta('belt',mass))+
+   line('Contracts completed',number(r.contracts)+delta('contracts',number))+'</div>'+
+   '<small>NEV gap '+money(r.gap)+' · Rank change '+(r.move??'pending')+' · '+esc(r.key)+'</small></details>'
+ }
+ const list=companies.filter(r=>r.rank<=5||r===ours||r===target||r===threat)
+ $('leaders').innerHTML=list.map(detail).join('')
+ $('allRanks').hidden=list.length===companies.length
+ $('allRanks').textContent='Show all '+companies.length+' companies'
+ $('allRanks').onclick=()=>{$('leaders').innerHTML=companies.map(detail).join('');$('allRanks').hidden=true}
+}
+drawRace('Epoch')
+const review=f.review, proof=review.receipts
+$('proof').innerHTML='<b class="warn">'+esc(review.message)+'</b>'+
+ line('Latest refuel',proof.last_load?esc(proof.last_load)+' · '+proof.load_tick:'No receipt')+
+ line('Accepted / rejected',(proof.accepted??'—')+' / '+(proof.rejected??'—'))+
+ line('Mixture errors',proof.mix_errors??'—')+
+ (proof.departure?line('Departure',esc(proof.departure)+' · '+proof.departure_tick):'')
+$('options').innerHTML=review.choices?'<small class="space">'+review.first+' – '+review.last+' · '+mass(review.payload)+' payload · '+review.count+' tank-compatible options</small>'+
+ review.choices.map(x=>line('Tick '+x.tick+' · '+x.hours+' h',mass(x.required)+' at departure')+
+ '<small>Current requirement '+mass(x.target.lox)+' LOX / '+mass(x.target.lh2)+' LH₂'+
+ (x.fit>review.first-3?' · tank fit from '+x.fit:'')+
+ (x.short?' · Estimated deficit '+mass(Object.values(x.short).reduce((v,q)=>v+q,0)):'')+'</small>').join('')+
+ '<small class="space warn">'+esc(review.warning|| (review.measured?'Inventory matched. Verify load sequence and mixture.':'No matching inventory. Fuel coverage unknown.'))+'</small>':'<small class="space">No search while the expedition is unverified or past departure.</small>'
+
+const production=s.production
+$('stage').textContent=production.actual.status
+$('measured').innerHTML=metric('Matched units',production.units,'Lunar build receipts')+
+ metric('Complete sets',production.sets,'Miner, refinery and factory')+
+ metric('Incremental NEV',money(production.actual.net),'Matched appraisal interval')+
+ metric('NEV / tick',money(production.actual.per_tick),'After control adjustment')
+if(production.cases){
+ const missing=production.missing,copy=production.copy
+ $('experiment').innerHTML='<p class="warn">Starter shortfall before salvage · '+mass(missing.structural_parts)+' of parts and '+mass(missing.avionics)+' of avionics.</p>'+
+ '<p class="sub space">Each additional set uses '+mass(copy.structural_parts)+' of parts and '+mass(copy.avionics)+' of avionics. Compare '+production.ticks+' modeled ticks after landing against an identical mine without expansion. Transport costs are excluded.</p>'+
+ '<div class="row"><h2>Modeled replication</h2><nav id="policies"><button>Standard</button><button>Rotate miner</button></nav></div><div id="cases"></div>'
+ function policy(rotate){
+  const cases=production.cases.filter(x=>x.rotate===rotate&&x.salvage)
+  const buttons=[...$('policies').children]
+  buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',!!i===rotate);b.onclick=()=>policy(!!i)})
+  const noSalvage=production.cases.find(x=>!x.salvage)
+  $('cases').innerHTML='<small class="space">No salvage · '+noSalvage.copies+' sets in the standard 2% case. With salvage, ranges cover day and night starts.</small>'+
+   [...new Set(cases.map(x=>x.grade))].map(grade=>{
+    const both=cases.filter(x=>x.grade===grade)
+    const range=values=>{const lo=Math.min(...values),hi=Math.max(...values);return lo===hi?money(lo):money(lo)+' to '+money(hi)}
+    const count=both.map(x=>x.copies).sort((a,b)=>a-b)
+    return '<details class="line"><summary><span>'+ +(grade*100).toFixed(2)+'% rare</span><span>'+[...new Set(count)].join('–')+' sets</span><b class="up">'+range(both.map(x=>x.delta.bom/production.ticks))+'</b><small>NEV / tick</small><i>+</i></summary>'+
+     both.map(x=>'<p>'+(x.phase?'Night':'Day')+' start · first set '+(x.first?'at tick +'+x.first:'not reached')+' · '+x.copies+' sets</p><small>Incremental NEV over the run · zero credit '+money(x.delta.zero)+' · materials '+money(x.delta.bom)+' · import '+money(x.delta.import)+'</small>').join('')+'</details>'
+   }).join('')+'<small class="space">Rates assume material appraisal, full stage salvage and sustained deposits. No flight costs included.</small>'
+ }
+ policy(false)
+}
+
+const watch=s.watch, pulse=watch.pulse, vessel=pulse?.ship
+$('pulseTime').textContent=pulse?'Stream tick '+pulse.tick+' · '+pulse.span+' ticks sampled':'Stream unavailable'
+$('shipPulse').innerHTML=metric('Lunar ship health',vessel?.health==null?'Unknown':Math.round(1000*vessel.health)/10+'%',vessel?.bus_temp_k==null?'Temperature pending':vessel.bus_temp_k+' K')+
+ metric('Fuel aboard',mass(vessel?.fuel_t),'Combined propellant')+
+ metric('Compute / tick',money(pulse?.compute),'Reported gross revenue')+
+ metric('Power / tick',money(pulse?.power),'Reported gross revenue')
+$('priorities').textContent=watch.reasons.join(' · ')||'No current alerts'
+$('upkeep').innerHTML=watch.maintenance.map(h=>'<div><b>'+esc(h.node.replace('_',' ').toUpperCase())+'</b>'+
+ line('Below repair threshold',h.due)+line('Parts after repair reserve',mass(h.gap),h.gap<0?'warn':'up')+
+ line('Estimated coverage',formatTicks(h.runway))+
+ '<small>'+(h.pulse?h.pulse.impaired+' of '+h.pulse.seen+' revenue stations reporting faults or low power. '+esc(h.pulse.examples.join(', ')):'Station pulse pending')+'</small></div>').join('')
+$('cargoTest').hidden=!watch.loads.length
+$('cargoRows').innerHTML='<small>Each row shows the minimum burn in 150 ticks, before waiting losses. The gap assumes no depot transfer. Day and night tests use a 2% rare grade over 410 ticks.</small>'+
+ watch.loads.map(r=>line(esc(r.name)+' · '+mass(r.payload),r.minimum==null?'No window':mass(r.minimum)+' required')+
+ '<small>Ship deficit '+mass(r.ship_gap)+' · '+r.count+' tank-compatible options · '+mass(r.cargo.structural_parts)+' parts / '+mass(r.cargo.avionics)+' avionics / '+mass(r.cargo.silicon||0)+' silicon</small>'+
+ (r.staging?'<small>Oxygen from empty depot · '+mass(r.staging.oxygen)+' · '+r.staging.stores+' lifts with 1 t tolerance · '+mass(r.staging.headroom)+' nominal margin</small><small>Final supply · '+mass(r.staging.hydrogen)+' hydrogen · '+r.staging.supply_lifts+' lifts by mass from empty · '+mass(r.staging.dry_credit)+' existing dry stock needed for one lift</small>':'')+
+ '<small>Sets at full, 90% and 75% salvage (day / night) · '+['1','0.9','0.75'].map(k=>r.copies[k].join(' / ')).join(' · ')+'</small>').join('')+
+ '<p>Other co-located rockets observed · '+(vessel?pulse.other_rockets:'unknown')+'. Fuel composition, usable depot inventory and actual salvage remain unconfirmed.</p>'
+
+if(s.research){
+ const r=s.research
+ $('upkeep').insertAdjacentHTML('afterend','<details id="research" class="line"><summary><b>Resupply study</b><span>$0 approved</span><span>Offline</span><small>Estimates</small><i>+</i></summary>'+
+ (r.options.map(h=>'<h2 class="space">'+esc(h.node.replace('_',' ').toUpperCase())+'</h2>'+
+ line('Required / maximum parts per tick',mass(h.best.fabrication_per_tick)+' / '+mass(h.capacity))+
+ line('Potential savings per tick',money(h.savings_per_tick))+
+ line('Savings under stress',money(h.stress_per_tick),h.stress_per_tick<0?'warn':'up')+
+ line('Best savings with no modeled stress loss',money(h.conservative_savings))+
+ '<small>Modeled cargo · '+mass(h.best.cargo.metals)+' metal · '+mass(h.best.cargo.silicon)+' silicon · '+mass(h.best.cargo.structural_parts)+' parts</small>').join('')||'<p>Waiting for aligned inventory and cost observations.</p>')+
+ '<p>'+esc(r.reason)+'</p><small>Flat spot prices and average lift costs. Stress assumes 75% salvage and half fabrication output. No orders issued.</small></details>')
+}
+
+if(f.phase==='Active plan'){
+ const notice=document.createElement('p')
+ notice.className='warn space'
+ notice.textContent=f.name+' is active in local configuration. This monitor has no spending authority. Check the independent controller before assuming a hold.'
+ $('priorities').after(notice)
+}

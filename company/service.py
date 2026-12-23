@@ -1,11 +1,13 @@
 """The company service: one loop, run unattended.
 
     python -m company.service              operate the company
+    python -m company.service --research   cached analysis only, no controller or network
     python -m company.service --dry-run    look, decide and print; send nothing
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -15,10 +17,13 @@ from pathlib import Path
 
 from rules import bridge
 
-from . import designs as D
+from . import board, designs as D
 from .dispatcher import Dispatcher
+from .expedition import LANDING_SHARE, ExpeditionPlanner
+from .experiment import Experiment, Probe
 from .ledger import Ledger
-from .planners import (ASCENT_SRC, FlightPlanner, GrowthPlanner, MaintenancePlanner, View, qualification_key, setup_batch)
+from .mining import MiningPlanner
+from .planners import (ASCENT_SRC, DESCENT_SRC, REENTRY_SRC, FlightPlanner, GrowthPlanner, HomePlanner, MaintenancePlanner, View, qualification_key, setup_batch)
 
 ROOT = Path(__file__).resolve().parent.parent
 BLIND_S = 60.0            # no telemetry for this long: hold all new orders
@@ -36,6 +41,10 @@ class Company:
         self.flight = FlightPlanner(ledger, self.d, log, self._qualified)
         self.maint = MaintenancePlanner(ledger, self.d, log)
         self.growth = GrowthPlanner(ledger, log)
+        self.home = HomePlanner(ledger, self.d, log, self._landing_qualified)
+        self.experiment = Experiment(ledger, self.d, log, api)
+        self.probe, self.mining = Probe(ledger, self.d, log, api), MiningPlanner(ledger, self.d, log)
+        self.expedition = ExpeditionPlanner(ledger, self.d, log, api, getattr(self.d, "sleep", time.sleep), self._descent_qualified)
         self.nodes, self.macro, self.ports, self.world_tick = {}, {}, {}, -999
         self.last_maint = -999
 
@@ -66,10 +75,16 @@ class Company:
                 self.ledger.set("setup_n", n + 1)
             if r.state != "done" or r.reason != "already settled":
                 return v
+        self._prototypes(v)
         flying = self.flight.active()
         if v.tick - self.last_maint >= 6:
             self.last_maint = v.tick
             self.maint.step(v, flying)
+        self.home.step(v)
+        self.expedition.step(v)
+        self.experiment.step(v)
+        self.probe.step(v)
+        self.mining.step(v)
         if flying:
             self.flight.step(v)
             return v
@@ -77,6 +92,17 @@ class Company:
             return v
         self._grow(v)
         return v
+
+    def _prototypes(self, v):
+        """Register designs for the test stand, each tried once. A refusal is logged and never holds up operations."""
+        tried = self.ledger.get("prototypes") or {}
+        for spec in D.PROTOTYPES:
+            if spec["name"] in v.blueprints or spec["name"] in tried:
+                continue
+            r = self.d.send(key=f"proto-{spec['name']}", planner="setup", actions=[spec], reason=f"Register prototype {spec['name']} for the test stand", tick=v.tick)
+            tried[spec["name"]] = r.state
+            self.ledger.set("prototypes", tried)
+            self.log("prototype", name=spec["name"], state=r.state, result=r.summaries()[:1])
 
     def _grow(self, v):
         plan = self.growth.best(v)
@@ -92,12 +118,65 @@ class Company:
         if "ground" in plan:
             n = self.ledger.get("ground_n", 0) + 1
             self.ledger.set("ground_n", n)
-            self.d.send(key=f"ground-{n}", planner="growth", reason=plan["reason"], cost=plan["cost"], cash=v.cash, tick=v.tick,
+            r = self.d.send(key=f"ground-{n}", planner="growth", reason=plan["reason"], cost=plan["cost"], cash=v.cash, tick=v.tick,
                         actions=[{"kind": "build_earth_pad", "spaceport_id": plan["ground"], "with_ground_dish": True}])
+            if "upgrade_from" in plan and r.state == "done":    # if the dish is no wider afterwards, do not buy it again
+                self.ledger.set("dish_tried", dict(self.ledger.get("dish_tried") or {}, **{plan["ground"]: plan["upgrade_from"]}))
             return
         if not self._qualified(v, plan["rocket"], plan["azimuth"], plan["port"]):
             return
         self.flight.approve(v, plan)
+        if plan.get("tanker_for"):
+            self.ledger.set("expeditions", [dict(e, tankers=e.get("tankers", 0) + 1) if e["id"] == plan["tanker_for"] else e for e in self.ledger.get("expeditions")])
+        if plan.get("stores"):
+            sent = self.ledger.get("stored") or {}
+            self.ledger.set("stored", dict(sent, **{plan["stores"]: sent.get(plan["stores"], 0) + 1}))
+        if plan.get("product"):
+            self.ledger.set("product", {"commodity": plan["product"], "trial": self.ledger.get("flight")["name"], "tick": v.tick})
+
+    def _landing_qualified(self, v, port, load) -> bool:
+        """The landing program must pass the stand at full load, at this port, before any ship comes home with it."""
+        key = f"landing@{port}:{hashlib.sha256(REENTRY_SRC.encode()).hexdigest()[:16]}"
+        done, tried = self.ledger.get("qualified", {}), self.ledger.get("stand_tries", {})
+        if key in done:
+            return True
+        if tried.get(key, 0) >= 2:
+            self.ledger.note(v.tick, "return", "blocked", f"landing at {port} failed qualification")
+            return False
+        tried[key] = tried.get(key, 0) + 1
+        self.ledger.set("stand_tries", tried)
+        bp = next((b.get("id") for b in v.blueprints.values() if b.get("name") == D.RETURN), D.RETURN)
+        res = self.api.stand({"blueprint_id": bp, "phase": "atmospheric_reentry", "spaceport_id": port, "payload_mass_t": D.ROCKETS[D.RETURN]["payload"],
+                              "fuel_fraction": 0.025, "entry_fpa_deg": -3.0, "script": REENTRY_SRC})
+        self.log("stand", rocket=D.RETURN, port=port, outcome=res.get("outcome"), diagnostic=str(res.get("diagnostic"))[:200])
+        if res.get("outcome") == "success":
+            done[key] = {"tick": v.tick, "diagnostic": res.get("diagnostic")}
+            self.ledger.set("qualified", done)
+            return True
+        return False
+
+    def _descent_qualified(self, v, spec, payload) -> bool:
+        """The descent program must land this load at this very site on the stand before the ship leaves low orbit."""
+        site = f"site:{spec['body']}:{spec['lat']:.1f}:{spec['lon']:.1f}" if "lat" in spec else spec["dest"]
+        key = f"descent@{site}/{payload:.0f}:{hashlib.sha256(DESCENT_SRC.encode()).hexdigest()[:16]}"
+        done, tried = self.ledger.get("qualified", {}), self.ledger.get("stand_tries", {})
+        if key in done:
+            return True
+        if tried.get(key, 0) >= 2:
+            self.ledger.note(v.tick, "expedition", "blocked", f"landing at {site} failed qualification")
+            return False
+        tried[key] = tried.get(key, 0) + 1
+        self.ledger.set("stand_tries", tried)
+        bp = next((b.get("id") for b in v.blueprints.values() if b.get("name") == D.HEAVY), D.HEAVY)
+        weight = payload + D.STAGE_DRY_T
+        res = self.api.stand({"blueprint_id": bp, "phase": "powered_descent", "body_node_id": site, "payload_mass_t": round(weight - 9.43 - 0.0, 2),
+                              "fuel_fraction": round(max(0.05, LANDING_SHARE * weight / 240.0), 4), "script": DESCENT_SRC})
+        self.log("stand", rocket=D.HEAVY, site=site, payload_t=round(payload, 1), outcome=res.get("outcome"), diagnostic=str(res.get("diagnostic"))[:200])
+        if res.get("outcome") == "success":
+            done[key] = {"tick": v.tick, "diagnostic": res.get("diagnostic")}
+            self.ledger.set("qualified", done)
+            return True
+        return False
 
     def _qualified(self, v, rocket, azimuth, port) -> bool:
         """One paid stand run per (guidance, rocket, heading), at the heaviest load it will carry."""
@@ -140,10 +219,16 @@ def status(v: View, ledger, pulses) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dry-run", action="store_true")
+    modes = ap.add_mutually_exclusive_group()
+    modes.add_argument("--dry-run", action="store_true")
+    modes.add_argument("--research", action="store_true", help="Offline only. No orders or paid requests.")
     ap.add_argument("--ledger", default=str(ROOT / "data" / "company.db"))
     ap.add_argument("--cycles", type=int, default=0, help="stop after this many cycles (0 = run on)")
     a = ap.parse_args(argv)
+    if a.research:
+        from tools.free_research import cached
+        print(json.dumps(cached(ROOT / "data/industry"), indent=2, allow_nan=False))
+        return 0
     if bridge.limits().get("engine") != "bend":
         log("fatal", error="the rules engine is not available; refusing to operate without it")
         return 2
@@ -169,8 +254,9 @@ def main(argv=None) -> int:
             ledger.db.execute("UPDATE orders SET seq0=? WHERE key=?", (-int(o["tick"]), o["key"]))
     ingest = subprocess.Popen([sys.executable, "-m", "ground_segment.ingestor"], cwd=ROOT, stdout=open(ROOT / "data" / "ingestor.log", "w"))
     api = LiveApi()
-    company, seen, seen_at, n, last_status, last_store = Company(api, ledger, cfg), None, time.monotonic(), 0, 0.0, time.monotonic()
+    company, seen, seen_at, n, last_status, last_store, last_board = Company(api, ledger, cfg), None, time.monotonic(), 0, 0.0, time.monotonic(), 0.0
     flight_mark = json.dumps(ledger.get("flight"))
+    board.seed(ledger, ROOT / "company" / "history_seed.json")
     log("start", boot=boot_id, unresolved=len(ledger.unresolved()))
     try:
         while not a.cycles or n < a.cycles:
@@ -189,12 +275,15 @@ def main(argv=None) -> int:
                 time.sleep(3)
                 continue
             try:
-                v = company.cycle(hold=store.hold())
+                held = store.hold()
+                v = company.cycle(hold=held)
                 if time.monotonic() - last_status > 120:
                     last_status = time.monotonic()
                     s = status(v, ledger, api.pulses())
                     log("status", **s)
-                    store.publish(s)
+                if time.monotonic() - last_board > 60 and store.ready():
+                    last_board = time.monotonic()
+                    store.publish(board.build(v, ledger, api, status(v, ledger, api.pulses()), held))
                 mark = json.dumps(ledger.get("flight"))
                 if mark != flight_mark or time.monotonic() - last_store > 300:
                     if store.save(ledger):

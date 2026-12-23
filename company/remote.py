@@ -84,6 +84,10 @@ class Store:
             Path(d).rmdir()
         return started
 
+    def ready(self) -> bool:
+        """True when an upload would start now rather than be skipped."""
+        return bool(self.api and self.public) and not self._busy.locked()
+
     def publish(self, status):
         if self.public:
             body = json.dumps(dict(status, at=time.time())).encode()

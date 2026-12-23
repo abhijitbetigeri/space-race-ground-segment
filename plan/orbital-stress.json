@@ -1,0 +1,478 @@
+{
+  "ticks": {
+    "catalog": 120738,
+    "book": 120738,
+    "fleet": 120737
+  },
+  "assumptions": {
+    "rate": 0.5,
+    "transit": 32,
+    "success": 0.6,
+    "haircut": 0.25
+  },
+  "orders": 0,
+  "recent_trades": 0,
+  "window": 32,
+  "supply": 28.288786351895467,
+  "capacity": 6749.625747537322,
+  "scenarios": [
+    {
+      "node": "leo_freeflyer",
+      "mode": "payload",
+      "status": "negative or flat",
+      "first_profitable_batches": null,
+      "product": "zero_g_biopharma",
+      "batches": 21,
+      "inputs_t": {
+        "refined_rare": 5.27,
+        "silicon": 4.22,
+        "water_ice": 16.82
+      },
+      "output_t": 9.45,
+      "unverified_inputs": [
+        "refined_rare",
+        "water_ice"
+      ],
+      "max_delivered_bundle_usd": 319738,
+      "max_bundle_usd_t": 14474,
+      "production_ticks": 40,
+      "cycle_ticks": 72,
+      "rocket_usd": 420000,
+      "fuel_usd": 256761,
+      "feed_usd": 372236,
+      "cost_usd": 1048997,
+      "sale_usd": 1675684,
+      "expected_net_usd": -43587,
+      "expected_per_tick": -605,
+      "break_even_success": 0.626,
+      "break_even_price": 185008.28
+    },
+    {
+      "node": "leo_return",
+      "mode": "payload",
+      "status": "reserve hold",
+      "first_profitable_batches": null,
+      "product": "zero_g_biopharma",
+      "batches": 21,
+      "inputs_t": {
+        "refined_rare": 5.27,
+        "silicon": 4.22,
+        "water_ice": 16.82
+      },
+      "output_t": 9.45,
+      "unverified_inputs": [
+        "refined_rare",
+        "water_ice"
+      ],
+      "max_delivered_bundle_usd": 264672,
+      "max_bundle_usd_t": 11981,
+      "production_ticks": 40,
+      "cycle_ticks": 72,
+      "rocket_usd": 352800,
+      "fuel_usd": 377660,
+      "feed_usd": 373602,
+      "cost_usd": 1104063,
+      "sale_usd": 1675684,
+      "expected_net_usd": -98652,
+      "expected_per_tick": -1370,
+      "break_even_success": 0.6589,
+      "break_even_price": 194720.03
+    },
+    {
+      "node": "leo_freeflyer",
+      "mode": "payload",
+      "status": "negative or flat",
+      "first_profitable_batches": null,
+      "product": "zblan_fiber",
+      "batches": 21,
+      "inputs_t": {
+        "refined_rare": 9.47,
+        "silicon": 14.72
+      },
+      "output_t": 12.6,
+      "unverified_inputs": [
+        "refined_rare"
+      ],
+      "max_delivered_bundle_usd": 261199,
+      "max_bundle_usd_t": 27581,
+      "production_ticks": 40,
+      "cycle_ticks": 72,
+      "rocket_usd": 420000,
+      "fuel_usd": 256761,
+      "feed_usd": 688173,
+      "cost_usd": 1364934,
+      "sale_usd": 1616521,
+      "expected_net_usd": -395022,
+      "expected_per_tick": -5486,
+      "break_even_success": 0.8444,
+      "break_even_price": 180546.81
+    },
+    {
+      "node": "leo_return",
+      "mode": "payload",
+      "status": "reserve hold",
+      "first_profitable_batches": null,
+      "product": "zblan_fiber",
+      "batches": 21,
+      "inputs_t": {
+        "refined_rare": 9.47,
+        "silicon": 14.72
+      },
+      "output_t": 12.6,
+      "unverified_inputs": [
+        "refined_rare"
+      ],
+      "max_delivered_bundle_usd": 202603,
+      "max_bundle_usd_t": 21394,
+      "production_ticks": 40,
+      "cycle_ticks": 72,
+      "rocket_usd": 352800,
+      "fuel_usd": 377660,
+      "feed_usd": 693070,
+      "cost_usd": 1423530,
+      "sale_usd": 1616521,
+      "expected_net_usd": -453618,
+      "expected_per_tick": -6300,
+      "break_even_success": 0.8806,
+      "break_even_price": 188297.68
+    },
+    {
+      "node": "leo_freeflyer",
+      "mode": "configured",
+      "status": "negative or flat",
+      "first_profitable_batches": null,
+      "product": "zero_g_biopharma",
+      "batches": 11,
+      "inputs_t": {
+        "refined_rare": 2.77,
+        "silicon": 2.22,
+        "water_ice": 8.82
+      },
+      "output_t": 4.95,
+      "unverified_inputs": [
+        "refined_rare",
+        "water_ice"
+      ],
+      "max_delivered_bundle_usd": -154554,
+      "max_bundle_usd_t": -13336,
+      "production_ticks": 22,
+      "cycle_ticks": 54,
+      "rocket_usd": 420000,
+      "fuel_usd": 256761,
+      "feed_usd": 194373,
+      "cost_usd": 871134,
+      "sale_usd": 878118,
+      "expected_net_usd": -344263,
+      "expected_per_tick": -6375,
+      "break_even_success": 0.992,
+      "break_even_price": 293311.0
+    },
+    {
+      "node": "leo_freeflyer",
+      "mode": "payload",
+      "status": "negative or flat",
+      "first_profitable_batches": null,
+      "product": "zero_g_semiconductors",
+      "batches": 21,
+      "inputs_t": {
+        "refined_rare": 7.37,
+        "silicon": 18.92
+      },
+      "output_t": 11.55,
+      "unverified_inputs": [
+        "refined_rare"
+      ],
+      "max_delivered_bundle_usd": -18633,
+      "max_bundle_usd_t": -2529,
+      "production_ticks": 40,
+      "cycle_ticks": 72,
+      "rocket_usd": 420000,
+      "fuel_usd": 256761,
+      "feed_usd": 549427,
+      "cost_usd": 1226188,
+      "sale_usd": 1166091,
+      "expected_net_usd": -526534,
+      "expected_per_tick": -7313,
+      "break_even_success": 1.0515,
+      "break_even_price": 176939.11
+    },
+    {
+      "node": "leo_return",
+      "mode": "configured",
+      "status": "reserve hold",
+      "first_profitable_batches": null,
+      "product": "zero_g_biopharma",
+      "batches": 11,
+      "inputs_t": {
+        "refined_rare": 2.77,
+        "silicon": 2.22,
+        "water_ice": 8.82
+      },
+      "output_t": 4.95,
+      "unverified_inputs": [
+        "refined_rare",
+        "water_ice"
+      ],
+      "max_delivered_bundle_usd": -208968,
+      "max_bundle_usd_t": -18031,
+      "production_ticks": 22,
+      "cycle_ticks": 54,
+      "rocket_usd": 352800,
+      "fuel_usd": 377660,
+      "feed_usd": 195088,
+      "cost_usd": 925548,
+      "sale_usd": 878118,
+      "expected_net_usd": -398677,
+      "expected_per_tick": -7383,
+      "break_even_success": 1.054,
+      "break_even_price": 311632.41
+    },
+    {
+      "node": "leo_return",
+      "mode": "payload",
+      "status": "reserve hold",
+      "first_profitable_batches": null,
+      "product": "zero_g_semiconductors",
+      "batches": 21,
+      "inputs_t": {
+        "refined_rare": 7.37,
+        "silicon": 18.92
+      },
+      "output_t": 11.55,
+      "unverified_inputs": [
+        "refined_rare"
+      ],
+      "max_delivered_bundle_usd": -78697,
+      "max_bundle_usd_t": -10678,
+      "production_ticks": 40,
+      "cycle_ticks": 72,
+      "rocket_usd": 352800,
+      "fuel_usd": 377660,
+      "feed_usd": 555791,
+      "cost_usd": 1286252,
+      "sale_usd": 1166091,
+      "expected_net_usd": -586597,
+      "expected_per_tick": -8147,
+      "break_even_success": 1.103,
+      "break_even_price": 185606.33
+    },
+    {
+      "node": "leo_freeflyer",
+      "mode": "configured",
+      "status": "negative or flat",
+      "first_profitable_batches": null,
+      "product": "zblan_fiber",
+      "batches": 8,
+      "inputs_t": {
+        "refined_rare": 3.62,
+        "silicon": 5.62
+      },
+      "output_t": 4.8,
+      "unverified_inputs": [
+        "refined_rare"
+      ],
+      "max_delivered_bundle_usd": -318905,
+      "max_bundle_usd_t": -88096,
+      "production_ticks": 17,
+      "cycle_ticks": 49,
+      "rocket_usd": 420000,
+      "fuel_usd": 256761,
+      "feed_usd": 258951,
+      "cost_usd": 935711,
+      "sale_usd": 616279,
+      "expected_net_usd": -565944,
+      "expected_per_tick": -11550,
+      "break_even_success": 1.5183,
+      "break_even_price": 324899.69
+    },
+    {
+      "node": "leo_freeflyer",
+      "mode": "configured",
+      "status": "negative or flat",
+      "first_profitable_batches": null,
+      "product": "zero_g_semiconductors",
+      "batches": 9,
+      "inputs_t": {
+        "refined_rare": 3.17,
+        "silicon": 8.12
+      },
+      "output_t": 4.95,
+      "unverified_inputs": [
+        "refined_rare"
+      ],
+      "max_delivered_bundle_usd": -394042,
+      "max_bundle_usd_t": -124304,
+      "production_ticks": 18,
+      "cycle_ticks": 50,
+      "rocket_usd": 420000,
+      "fuel_usd": 256761,
+      "feed_usd": 233399,
+      "cost_usd": 910160,
+      "sale_usd": 500070,
+      "expected_net_usd": -610118,
+      "expected_per_tick": -12202,
+      "break_even_success": 1.8201,
+      "break_even_price": 306451.05
+    },
+    {
+      "node": "leo_return",
+      "mode": "configured",
+      "status": "reserve hold",
+      "first_profitable_batches": null,
+      "product": "zblan_fiber",
+      "batches": 8,
+      "inputs_t": {
+        "refined_rare": 3.62,
+        "silicon": 5.62
+      },
+      "output_t": 4.8,
+      "unverified_inputs": [
+        "refined_rare"
+      ],
+      "max_delivered_bundle_usd": -374431,
+      "max_bundle_usd_t": -103434,
+      "production_ticks": 17,
+      "cycle_ticks": 49,
+      "rocket_usd": 352800,
+      "fuel_usd": 377660,
+      "feed_usd": 260776,
+      "cost_usd": 991236,
+      "sale_usd": 616279,
+      "expected_net_usd": -621469,
+      "expected_per_tick": -12683,
+      "break_even_success": 1.6084,
+      "break_even_price": 344179.31
+    },
+    {
+      "node": "leo_return",
+      "mode": "configured",
+      "status": "reserve hold",
+      "first_profitable_batches": null,
+      "product": "zero_g_semiconductors",
+      "batches": 9,
+      "inputs_t": {
+        "refined_rare": 3.17,
+        "silicon": 8.12
+      },
+      "output_t": 4.95,
+      "unverified_inputs": [
+        "refined_rare"
+      ],
+      "max_delivered_bundle_usd": -450397,
+      "max_bundle_usd_t": -142081,
+      "production_ticks": 18,
+      "cycle_ticks": 50,
+      "rocket_usd": 352800,
+      "fuel_usd": 377660,
+      "feed_usd": 236054,
+      "cost_usd": 966514,
+      "sale_usd": 500070,
+      "expected_net_usd": -666472,
+      "expected_per_tick": -13329,
+      "break_even_success": 1.9328,
+      "break_even_price": 325425.67
+    }
+  ],
+  "reserves": {
+    "leo_freeflyer": {
+      "mixes": [
+        {
+          "yards": 0,
+          "banks": 10,
+          "parts_t": 83.0,
+          "avionics_t": 16.7,
+          "earth_replacement_ex_lift_usd": 1048024,
+          "added_basis_usd": 1480000
+        },
+        {
+          "yards": 1,
+          "banks": 9,
+          "parts_t": 85.7,
+          "avionics_t": 17.7,
+          "earth_replacement_ex_lift_usd": 1104439,
+          "added_basis_usd": 1493000
+        },
+        {
+          "yards": 2,
+          "banks": 7,
+          "parts_t": 80.1,
+          "avionics_t": 17.03,
+          "earth_replacement_ex_lift_usd": 1043367,
+          "added_basis_usd": 1358000
+        },
+        {
+          "yards": 3,
+          "banks": 6,
+          "parts_t": 82.8,
+          "avionics_t": 18.03,
+          "earth_replacement_ex_lift_usd": 1099599,
+          "added_basis_usd": 1371000
+        },
+        {
+          "yards": 4,
+          "banks": 4,
+          "parts_t": 77.2,
+          "avionics_t": 17.36,
+          "earth_replacement_ex_lift_usd": 1038997,
+          "added_basis_usd": 1236000
+        },
+        {
+          "yards": 5,
+          "banks": 2,
+          "parts_t": 71.6,
+          "avionics_t": 16.69,
+          "earth_replacement_ex_lift_usd": 979463,
+          "added_basis_usd": 1101000
+        },
+        {
+          "yards": 6,
+          "banks": 1,
+          "parts_t": 74.3,
+          "avionics_t": 17.69,
+          "earth_replacement_ex_lift_usd": 1034912,
+          "added_basis_usd": 1114000
+        }
+      ],
+      "parts_surplus_t": 352.4,
+      "avionics_surplus_t": 18.04,
+      "holds": [],
+      "alternative_builds": {
+        "solar_bank_v1": 10,
+        "station_yard_v1": 6
+      }
+    },
+    "leo_return": {
+      "mixes": [],
+      "parts_surplus_t": -384.1,
+      "avionics_surplus_t": -13.96,
+      "holds": [
+        "repair parts",
+        "avionics"
+      ],
+      "alternative_builds": {
+        "solar_bank_v1": 0,
+        "station_yard_v1": 0
+      }
+    }
+  },
+  "execution": "offline only",
+  "market_changes": {
+    "beamed_energy": {
+      "supply_delta": 236.7586,
+      "price_pct": -13.192
+    },
+    "orbital_compute": {
+      "supply_delta": -31.2507,
+      "price_pct": 5.444
+    },
+    "rare_metals": {
+      "supply_delta": 0.0,
+      "price_pct": 0.0
+    },
+    "zero_g_manufacturing": {
+      "supply_delta": 27.1665,
+      "price_pct": -0.261
+    }
+  },
+  "comparison_tick": 119722
+}
