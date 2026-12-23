@@ -1,7 +1,8 @@
 """Station and rocket designs, with the masses and yields the planners reason about."""
 from __future__ import annotations
 
-HUB_COMPUTE, HUB_POWER, YARD = "station_compute_v1", "station_power_v1", "station_yard_v1"
+HUB_COMPUTE, HUB_POWER, YARD, SCOUT, BANK = "station_compute_v1", "station_power_v1", "station_yard_v1", "scout_survey_v1", "solar_bank_v1"
+MINE_KIT = "mn_factory_s_v1"
 STARTER_BP, HEAVY = "bp_starter_lifter_mk1", "lifter_heavy_v1"
 
 # modules; mass in tonnes; output per tick in low orbit at full health
@@ -11,7 +12,15 @@ STATIONS = {
     HUB_POWER: {"modules": ["solar_power_transmitter", "radiator"],
                 "mass": 7.8, "list_usd": 111_000, "pflop": 0.0, "mwh": 1.48, "prefix": "ps"},
     YARD: {"modules": ["shipyard_core", "fabricator", "solar_array", "solar_array", "radiator"],
-           "mass": 13.4, "list_usd": 161_000, "pflop": 0.0, "mwh": 0.0, "prefix": "yd"},
+           "mass": 13.4, "list_usd": 161_000, "pflop": 0.0, "mwh": 0.0, "prefix": "yd",
+           "bom": {"structural_parts": 11.0, "avionics": 2.67}},
+    BANK: {"modules": ["solar_array"] * 7 + ["radiator"],
+           "mass": 9.95, "list_usd": 148_000, "pflop": 0.0, "mwh": 0.0, "prefix": "sb",
+           "bom": {"structural_parts": 8.3, "avionics": 1.67}},
+    MINE_KIT: {"frame": "frame_static", "modules": ["fabricator"] * 2 + ["solar_array"] * 2 + ["radiator", "battery_bank"],
+               "mass": 15.7, "list_usd": 145_000, "pflop": 0.0, "mwh": 0.0, "prefix": "mnkit"},
+    SCOUT: {"modules": ["sensor_suite", "solar_array", "battery_bank", "radiator"],
+            "mass": 7.65, "list_usd": 89_000, "pflop": 0.0, "mwh": 0.0, "prefix": "sc"},
 }
 
 HEAVY_SPEC = {
@@ -25,13 +34,38 @@ HEAVY_SPEC = {
     "solar_area_m2": 14.0, "radiator_area_m2": 12.0, "cargo_capacity_t": 56.0,
 }
 
+# The heavy rocket with a heat shield on its upper stage, so the stage can bring cargo home and land on its engines.
+RETURN = "lifter_return_v1"
+
+
+def _return_spec(name, shield_m):
+    return dict(HEAVY_SPEC, name=name, heatshield={"diameter_m": shield_m, "ablator_mass_t": 1.5, "lift_to_drag": 0.3, "has_chutes": True})
+
+
+# Registered so they can be flown on the test stand. Nothing here is used in operations until a planner names it.
+PROTOTYPES = [_return_spec(RETURN, 9.0), _return_spec("lifter_return_7m_v1", 7.0)]
+
+STAGE_DRY_T, STAGE_VE = 31.2, 4.548      # the heavy upper stage as the server counts it in orbit; exhaust speed in km/s
+DV_FACTOR = 1.2                          # charged over the Lambert figure; the scout's real departure burned 1.167
+LH2_BOILOFF = 0.0023                     # per tick, a little above the published 0.0022
+HYDROLOX = {"lox": 0.857, "lh2": 0.143}
+
 ROCKETS = {
     STARTER_BP: {"payload": 13.4, "lox": 414.07, "lch4": 90.2, "lh2": 15.73},
+    RETURN: {"payload": 50.0, "lox": 650 * 0.78 + 240 * 0.857, "lch4": 650 * 0.22, "lh2": 240 * 0.143},
     HEAVY: {"payload": 54.5, "lox": 650 * 0.78 + 240 * 0.857, "lch4": 650 * 0.22, "lh2": 240 * 0.143},
 }
 
-PRICE = {"lox": 140.4, "lch4": 330.0, "lh2": 616.0, "avionics": 30_000.0, "structural_parts": 3_577.0, "silicon": 1_800.0}
-IMPACT = {"lox": 0.00026, "lch4": 0.00026, "lh2": 0.00026, "avionics": 0.0052, "structural_parts": 0.0052, "silicon": 0.0052}
+PRICE = {"lox": 140.4, "lch4": 330.0, "lh2": 616.0, "avionics": 30_000.0, "structural_parts": 3_577.0, "silicon": 1_800.0,
+         "refined_rare": 58_500.0, "water_ice": 105.0}
+IMPACT = {"lox": 0.00026, "lch4": 0.00026, "lh2": 0.00026, "avionics": 0.0052, "structural_parts": 0.0052, "silicon": 0.0052,
+          "refined_rare": 0.0052, "water_ice": 0.0052}
+
+# made by a shipyard core in orbit, sold on Earth: inputs and output in tonnes per batch, price before our own effect
+PRODUCTS = {
+    "zero_g_biopharma": {"recipe": "zero_g_biopharma", "inputs": {"refined_rare": 0.25, "silicon": 0.2, "water_ice": 0.8}, "output": 0.45, "usd_per_t": 241_787.0},
+    "metals": {"recipe": None, "inputs": {}, "output": 0.0, "usd_per_t": 650.0},       # scrap: worth little, enough to prove the way home
+}
 
 
 def buy_cost(commodity: str, tonnes: float, mult: float) -> float:

@@ -1,0 +1,275 @@
+"""Ships that go on from low orbit: wait for a cheap window, transfer, deploy, survey.
+
+A flight brings the ship and its kit to low orbit and hands them over here. Every step is
+read from the world, so a restart or a lost message resumes where things really are.
+"""
+from __future__ import annotations
+
+import math
+import time
+
+from . import astro, depot, designs as D, fuel
+from .fuel import LANDING_SHARE
+from .planners import KEEPER, MAX_TANKERS, aid, expedition_kits, fuel_t, kit_id
+
+TOFS = (60, 72, 84, 96, 108, 120, 132)      # hours to the Moon and its neighbourhood
+LOOK_TICKS = 150
+LOST_TICKS = 60             # a ship not seen for this long after leaving is gone: the longest flight takes 16
+
+
+def grid(radius):
+    """Swathe centres that cover a body, equator first."""
+    step, out = 2 * radius, []
+    lats = [0.0, step, -step] if step >= 45 else [i * step for i in (0, 1, -1, 2, -2)]
+    for lat in lats:
+        if abs(lat) > 85:
+            continue
+        n = 1 if abs(lat) > 80 else max(3, round(360 * math.cos(math.radians(lat)) / step))
+        out += [(round(lat, 1), round(-180 + 360 * (i + 0.5) / n, 1)) for i in range(n)]
+    return out + [(85.0, 0.0), (-85.0, 0.0)]
+
+
+class ExpeditionPlanner:
+    name = "expedition"
+
+    def __init__(self, ledger, dispatcher, log, api, sleep=time.sleep, qualify=lambda *a: False):
+        self.l, self.d, self.log, self.api, self.sleep, self.qualify = ledger, dispatcher, log, api, sleep, qualify
+
+    def _save(self, e):
+        self.l.set("expeditions", [x if x["name"] != e["name"] else e for x in self.l.get("expeditions") or []])
+
+    def _send(self, v, e, step, actions, reason, verified=None):
+        t = e["tries"].get(step, 0)
+        if t >= 12:
+            if self.l.note(v.tick, self.name, "stuck", f"{e['name']} {step} failed {t} times"):
+                self.log("expedition_stuck", expedition=e["name"], step=step)
+            return None
+        r = self.d.send(key=f"{e['id']}@{e['since']}-{step}-{t}", planner=self.name, actions=actions, reason=reason, tick=v.tick, depends_verified=verified)
+        if r.state == "failed" or r.reason == "already settled":
+            e["tries"][step] = t + 1
+            self._save(e)
+        return r
+
+    def step(self, v):
+        self._harvest()
+        self.allocated = {}
+        pending = self.l.get("expeditions") or []
+        for e in sorted(pending, key=lambda x: ((x.get("window") or [0, math.inf])[1], x["since"])):
+            if not e.get("done"):
+                self._one(v, e)
+
+    # ---- the way out
+    def window(self, v, origin, dest, first, rank=None):
+        """Rank achievable departure windows, or minimize delta-v for trajectory-only callers."""
+        cat, best = {"nodes": list(v.nodes.values())}, None
+        for tick in range(first, first + LOOK_TICKS):
+            for tof in TOFS:
+                try:
+                    dv = astro.transfer(cat, origin, dest, tick, float(tof)).dv_total
+                except (astro.LambertError, ValueError, ZeroDivisionError):
+                    continue
+                score = rank(dv, tick) if rank else dv
+                if score is not None and (best is None or score < best[0]):
+                    best = (score, (dv, tick, tof))
+        return best[1] if best else None
+
+    def _one(self, v, e):
+        spec = next((x for x in v.cfg.get("expeditions", []) if x["name"] == e["name"]), None)
+        if spec is None:
+            return
+        ship, names = v.asm(e["rocket"]) or v.asm(e["label"]), expedition_kits(e)
+        kits, units, dest = [v.kit(n) for n in names], [v.asm(n) for n in names], spec["dest"]
+        if spec.get("land"):
+            if ship is not None and ship.get("in_transit"):
+                return
+            if any(units) or (ship is not None and ship.get("node_id") != spec["from"]) or any(k and k.get("node_id") != spec["from"] for k in kits):
+                return self._landed(v, e, spec, ship)
+            if ship is None and not any(kits):          # nothing of it is left to see: taken apart on the ground, or lost on the way
+                if e.get("down"):
+                    return self._landed(v, e, spec, None)
+                if e.get("sent") and v.tick - e["sent"] > LOST_TICKS:
+                    e.update(done=True, lost=True)
+                    self._save(e)
+                    self.log("expedition_lost", expedition=e["name"], sent=e["sent"])
+                return
+        else:
+            probe, kit = units[0], kits[0]
+            if probe is not None and not probe.get("in_transit"):
+                return self._survey(v, e, spec, probe)
+            if ship is None or ship.get("in_transit"):
+                return
+            if kit is not None and kit.get("node_id") == dest:
+                if v.in_contact(dest):
+                    self._send(v, e, "deploy", [{"kind": "deploy_kit", "kit_id": kit_id(kit), "label": names[0]},
+                                                {"kind": "bind_site_autonomy", "assembly_id": names[0], "program_id": KEEPER}], f"Deploy {names[0]} at {dest}")
+                return
+        if ship is None or not all(kits) or ship.get("node_id") == dest:
+            return
+        if spec.get("land") and not self.qualify(v, spec, self._payload(spec)):     # before any fuel is bought for it
+            return
+        node = ship["node_id"]
+        held = self.allocated.setdefault(node, {c: 0.0 for c in fuel.CAP})
+        stock = {c: max(0, v.stock(node, c) - held[c]) for c in fuel.CAP}
+        aboard = {c: ship.get(f"fuel_{c}_t") for c in fuel.CAP}
+        payload = self._payload(spec)
+
+        def forecast(dv, tick):
+            return fuel.plan(payload, spec.get("land"), dv, tick-v.tick, aboard, stock)
+
+        def rank(dv, tick):
+            if not 0 < dv < 100:
+                return None
+            f = forecast(dv, tick)
+            if f.state == "infeasible":
+                return None
+            trips = math.ceil(sum(f.short.values()) / fuel.TANKER_LOAD)
+            late = trips * fuel.TANKER_LEAD + fuel.MIN_LEAD > tick - v.tick
+            remaining = spec.get("max_tankers", MAX_TANKERS) - e.get("tankers", 0)
+            return (trips > remaining, late, trips, sum(f.short.values()), sum(f.target.values()), tick)
+
+        try:
+            w = e.get("window")
+            if w and w[1] > v.tick:
+                f = forecast(w[0], w[1])
+            else:
+                w = None
+                first = max(v.tick + 4, e.get("look_from", 0))
+                best = self.window(v, node, spec.get("orbit", dest), first, rank=rank)
+                if best:
+                    f = forecast(best[0], best[1])
+        except ValueError as exc:
+            e.update(short={}, fuel_state="invalid")
+            self._save(e)
+            self.l.note(v.tick, self.name, "hold", f"{e['name']}: {exc}")
+            return
+        if not w:
+            if best is None:
+                e.update(window=None, short={})
+                self._save(e)
+                self.l.note(v.tick, self.name, "hold", f"{e['name']}: no tank-feasible window")
+                return
+            e["window"] = w = list(best)
+            self._save(e)
+            self.log("window", expedition=e["name"], dv_km_s=round(best[0], 3), depart_tick=best[1], tof_hours=best[2], in_ticks=best[1] - v.tick, fuel_t=round(fuel_t(ship), 1))
+        f = depot.eager(f, aboard, stock)
+        for c, qty in f.reserve.items():
+            held[c] += max(qty, f.load.get(c, 0))
+        if not self._fuelled(v, e, ship, f, w):
+            return
+        if w[1] - v.tick > 3:
+            return
+        cargo = {c: q for c, q in (spec.get("cargo") or {}).items()}
+        if any(v.stock(ship["node_id"], c) < q for c, q in cargo.items()):
+            self.l.note(v.tick, self.name, "hold", f"{e['name']}: cargo not in orbit yet")
+            return
+        now = v.tick
+        for _ in range(60):                 # the phase of a low orbit changes completely from one tick to the next
+            now = max(now, (self.api.pulse() or {}).get("tick") or 0)
+            if now >= w[1] - 1:
+                break
+            self.sleep(0.4)
+        if now != w[1] - 1:                 # missed it: the next look finds another window
+            e["window"] = None
+            self._save(e)
+            return
+        r = self._send(v, e, "depart", [{"kind": "launch_transit", "assembly_id": aid(ship), **self._target(spec),
+                                         "kits": [kit_id(k) for k in kits], "tof_hours": float(w[2]), **({"cargo": cargo} if cargo else {})}],
+                       f"Send {e['name']} from {ship['node_id']} to {dest}: {w[0]:.2f} km/s", verified=True)
+        if r is not None:
+            self.log("departure", expedition=e["name"], state=r.state, planned_tick=w[1], receipt_ticks=[x.get("tick") for x in r.receipts], result=r.summaries()[:1])
+            e["window"] = None
+            if r.ok:
+                e["sent"] = v.tick
+            self._save(e)
+
+    def _fuelled(self, v, e, ship, p, w):
+        """Use the same fuel forecast for depot allocation, top-up and dispatch."""
+        node = ship["node_id"]
+        e.update(short=p.short, fuel_tick=v.tick, fuel_state=p.state)
+        self._save(e)
+        if p.state in ("infeasible", "missed"):
+            self.l.note(v.tick, self.name, "hold", f"{e['name']}: window {p.state}, needs {p.departure_t:.0f} t")
+            self.log("window_dropped", expedition=e["name"], why=p.state, needs_t=round(p.departure_t, 1), depart_tick=w[1])
+            e.update(window=None, look_from=w[1] + 1 if p.state == "infeasible" else v.tick + 1)
+            self._save(e)
+        if p.state == "load" and v.in_contact(node):
+            r = self._send(v, e, f"refuel-{w[1]}", [{"kind": "refuel_assembly", "assembly_id": aid(ship), **{f"{c}_tonnes": q for c, q in p.load.items()}}],
+                           f"Refuel {e['name']} in orbit: {sum(p.load.values()):.1f} t")
+            if r is not None:
+                self.log("refuelled", expedition=e["name"], state=r.state, result=r.summaries()[:1])
+        return p.state == "ready"
+
+    @staticmethod
+    def _payload(spec):
+        return sum(D.STATIONS[k]["mass"] for k in expedition_kits(spec)) + sum((spec.get("cargo") or {}).values())
+
+    @staticmethod
+    def _target(spec):
+        if "lat" in spec:
+            return {"target_body": spec["body"], "target_lat_deg": spec["lat"], "target_lon_deg": spec["lon"]}
+        return {"destination_node": spec["dest"]}
+
+    def _landed(self, v, e, spec, ship):
+        """On the ground. The empty stage is worth about 60 t of metal and parts to the mine, so it is taken apart."""
+        where = ship.get("node_id") if ship is not None else spec["dest"]
+        if ship is not None:
+            built = sum(str(a.get("label")).startswith("mn-") and a.get("node_id") == where for a in v.assemblies)
+            e.setdefault("down", v.tick)
+            if built < 3 and v.tick - e["down"] < 15:       # a new site cannot store the stage's 60 t until its first machines stand
+                e["site"] = where
+                self._save(e)
+                return
+            if e["tries"].get("scrap", 0) < 4 and v.in_contact(where):
+                e["site"] = where
+                self._save(e)
+                self._send(v, e, "scrap", [{"kind": "scrap_assembly", "assembly_id": aid(ship)}], f"Take the landed stage of {e['name']} apart for the mine", verified=True)
+            if e["tries"].get("scrap", 0) < 4:
+                return
+        e["done"] = True
+        self._save(e)
+        self.log("landed", expedition=e["name"], site=e.get("site", where), ticks=v.tick - e["since"])
+
+    # ---- the survey
+    def _survey(self, v, e, spec, probe):
+        todo, done = grid(spec["radius_deg"]), e.get("scans", 0)
+        if done >= len(todo):
+            if v.tick - e["last_scan"] > 40:
+                e["done"] = True
+                self._save(e)
+                self.log("survey_done", expedition=e["name"], cells=len(self.l.get("geoscan") or {}), best=self.best())
+            return
+        if not v.in_contact(spec["dest"]) or v.tick - e.get("last_scan", -9) < 2:
+            return
+        lat, lon = todo[done]
+        r = self._send(v, e, f"scan{done}", [{"kind": "scan_surface_swathe", "assembly_id": aid(probe), "body_id": spec["body"], "center_lat_deg": lat,
+                                              "center_lon_deg": lon, "radius_deg": spec["radius_deg"]}], f"Survey {spec['body']} around {lat}, {lon}")
+        if r is None or r.ok:
+            e["scans"] = done + 1
+            if done == 0 and r is not None:
+                self.log("first_scan", result=r.summaries()[:1])
+        e["last_scan"] = v.tick
+        self._save(e)
+
+    def _harvest(self):
+        """Survey cells arrive once on the stream and are kept nowhere else."""
+        mark, new = self.l.get("geoscan_mark", 0), 0
+        cells = None
+        for rowid, p in self.api.packets("recon_geoscan", mark):
+            cells = self.l.get("geoscan") or {} if cells is None else cells
+            for c in p.get("cells") or []:
+                cells[f"{c['body_id']}:{c['lat_deg']}:{c['lon_deg']}"] = {"g": c.get("grades"), "slope": c.get("terrain_slope_deg"), "boulder": c.get("boulder_hazard"),
+                                                                           "sun": c.get("horizon_sun_mask"), "sigma": c.get("noise_sigma")}
+                new += 1
+            mark = rowid
+        if cells is not None:
+            self.l.set("geoscan", cells)
+            self.l.set("geoscan_mark", mark)
+            self.log("geoscan", new=new, total=len(cells), best=self.best())
+
+    def best(self):
+        """The richest cells seen so far, for each ore."""
+        out = {}
+        for where, c in (self.l.get("geoscan") or {}).items():
+            for ore, g in (c["g"] or {}).items():
+                out.setdefault(ore, []).append((g, where, c["slope"]))
+        return {ore: sorted(x, reverse=True)[:3] for ore, x in out.items()}

@@ -49,6 +49,7 @@ All components share one SQLite database. Control decisions are made only from p
 | `company/service.py` | Main loop: look, reconcile open orders, upkeep, flight in progress, growth |
 | `company/dispatcher.py`, `ledger.py` | Budget reservations, durable orders, receipts and recovery |
 | `company/planners.py`, `designs.py` | Flight, maintenance and growth planners; station and rocket designs |
+| `company/board.py`, `board.html` | Data and page for the operations dashboard |
 | `rules/` | Decision rules with machine-checked proofs |
 | `replay/` | Recorded run evaluated against the rules |
 
@@ -72,6 +73,8 @@ maintenance    ─┘       │
 - **Growth.** Station flights, dishes and new ground stations are ranked by measured payback time. A new orbit starts with one trial flight.
 
 The ledger is backed up to a private Hugging Face dataset when `OPS_REPO` and `HF_TOKEN` are set. A `control.json` there with `{"hold": true}` pauses new investment while upkeep continues. Run only one instance at a time.
+
+The service publishes `status.json` about once a minute when `LIVE_REPO` is set. `company/board.html` is a static page that draws it: cash and income history, the flight in progress, every station's health, recent orders and standings. `company/board.py` copies named fields only, so credentials in the raw snapshot cannot reach the page.
 
 Settings are in `company/config.json`; safety limits are in `rules/limits.json`.
 
@@ -160,7 +163,7 @@ cp .env.example .env                               # set SPACERACE_API_URL and S
 ```bash
 .venv/bin/python -m pytest tests/test_ingestor.py -q     # 34 tests against a local mock server
 .venv/bin/python -m unittest tests/test_twin.py          # 12 twin sanity tests
-.venv/bin/python -m pytest tests/test_company.py -q      # 69 service tests: lost messages and crashes at every step
+.venv/bin/python -m pytest tests/test_company.py -q      # 72 service tests: lost messages and crashes at every step
 .venv/bin/python -m pytest tests/test_rules_bridge.py -q # 122 rule tests (needs the Bend compiler for the native engine)
 .venv/bin/python -m pytest tests/test_replay_engine.py tests/test_replay_data.py -q
 ```

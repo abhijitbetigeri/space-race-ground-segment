@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Industrial watch · ExploreAGISwarm</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1016;color:#eef4f7;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;--mint:#65e4c0;--amber:#ffc283;--muted:#9aaec1;--line:#263542}
+main{width:min(1230px,94%);margin:22px auto 56px}header,.row,nav,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding-bottom:18px;border-bottom:1px solid var(--line)}nav{justify-content:start}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,32px);letter-spacing:-1px}h2{font-size:17px;letter-spacing:-.35px}
+small,button,.tag{font:12px/1.45 ui-monospace,monospace;color:var(--muted)}small{display:block}.tag{letter-spacing:1px;text-transform:uppercase}strong{display:block;font-size:clamp(22px,2.5vw,32px);letter-spacing:-1px;margin:3px 0}.up{color:var(--mint)}.warn{color:var(--amber)}
+.metrics,.grid,.two{display:grid;gap:15px}.metrics{grid-template-columns:repeat(4,1fr);padding:24px 0}.grid{grid-template-columns:1.65fr 1fr;margin-bottom:15px}.two{grid-template-columns:repeat(2,1fr)}section{min-width:0;padding:21px;background:#111b25;border:1px solid var(--line);border-radius:14px}
+button{cursor:pointer;border:0;background:transparent;padding:7px 10px;border-radius:6px}button[aria-pressed=true]{background:#254240;color:var(--mint)}button:hover{color:white}#plot{width:100%;height:206px;display:block;margin:10px 0}.line{border-top:1px solid var(--line);padding:11px 0}.line:last-child{padding-bottom:0}.space{margin:15px 0}.tag.warn{padding:4px 9px;background:#382b21;border-radius:5px}summary{cursor:pointer;display:grid;grid-template-columns:1.6fr 1fr 1fr .9fr 16px;list-style:none}summary::-webkit-details-marker{display:none}summary>*:nth-child(n+2){text-align:right}summary:hover{color:var(--mint)}details[open] summary i{transform:rotate(45deg)}details p{padding:10px 0 4px;color:var(--muted);font-size:14px}.sub{font-size:13px;color:var(--muted)}footer{margin:20px 0}#alert{margin-top:12px}
+@media(max-width:820px){.grid,.metrics{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}section{padding:15px}.row{flex-wrap:wrap}summary{grid-template-columns:1.4fr 1fr 1fr 12px;gap:6px;font-size:13px}summary>*:nth-child(4){display:none}header{flex-wrap:wrap}.tag{font-size:10px}.two{gap:9px}body{font-size:14px}main{width:94%}}
+</style>
+<main>
+<header><nav><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#65e4c0" stroke-width="2"><circle cx="24" cy="24" r="14"/><ellipse cx="24" cy="24" rx="24" ry="7" transform="rotate(-38 24 24)"/><circle cx="37" cy="9" r="3" fill="#65e4c0"/></svg><div><small class="tag">ExploreAGISwarm</small><h1>Industrial watch</h1></div></nav><div><span class="tag up">Shadow mode · $0 spent by monitor</span><small id="clock"></small></div></header>
+<small class="warn" id="alert"></small><div class="metrics" id="metrics"></div>
+<div class="grid"><section><div class="row"><h2>Company performance</h2><nav id="tabs"><button>NEV</button><button>Cash</button><button>Income</button></nav></div>
+<canvas id="plot"></canvas><div class="row" id="span"></div></section>
+<section><div class="row"><h2>Malapert Ridge</h2><span class="tag warn" id="fuel"></span></div><div id="moon"></div></section></div>
+<div class="grid"><section><h2>Orbital reserves</h2><small class="space">Surplus or shortage after reserving repair parts and avionics</small><div id="hubs"></div></section>
+<section><h2>Production &amp; settlement</h2><small class="space">Confirmed campaign receipts</small><div id="actual"></div></section></div>
+<section><div class="row"><h2>Next investment</h2><b id="pick" class="warn"></b></div><p class="sub space">Estimated incremental NEV per tick over each scenario’s duration. Expand a row for costs and constraints.</p>
+<summary class="tag"><span>Scenario</span><span>Base / tick</span><span>Low / tick</span><span>Eligibility</span><i></i></summary><div id="rows"></div></section>
+<footer><small id="sources"></small></footer>
+</main>
+<script>
+const s=__STATE__, $=id=>document.getElementById(id), money=n=>n==null?'Pending':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:2}).format(n),
+esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;'), mass=n=>n==null?'Pending':+n.toFixed(3)+' t',
+line=(a,b,c='')=>'<div class="row line"><span>'+a+'</span><b class="'+c+'">'+b+'</b></div>',
+metric=(a,b,c)=>'<div><small class="tag">'+a+'</small><strong>'+b+'</strong><small>'+c+'</small></div>'
+const last=s.history.at(-1), f=s.flight, a=s.actual
+function age(){
+ const seconds=Math.floor(Date.now()/1000-s.at)
+ $('clock').textContent='Board '+s.ticks.board+' · '+new Date(s.at*1000).toLocaleString()
+ $('alert').textContent=[...s.holds,...(seconds>300?['Board older than five minutes · historical only']:[])].join(' / ')
+ $('pick').textContent=seconds>300?'Hold cash':s.pick
+}
+age();setInterval(age,10000)
+$('metrics').innerHTML=metric('Economic value',money(s.nev),'Standings · '+s.ticks.standings)+metric('Rank','#'+s.rank,s.gap==null?'Leading':money(s.gap)+' to #'+(s.rank-1))+metric('Available cash',money(s.budget),'After promises and floor')+metric('Gross / tick',money(last[3]),'Observed · '+last[0])
+$('fuel').textContent=f.landed?'Site recorded':f.tankers>=f.limit?'Tanker limit':f.fuel_state??'Unknown'
+$('moon').innerHTML='<small class="space">Fuel estimate · '+(f.fuel_tick??'no observation')+'</small>'+line('Tankers used',(f.tankers??'—')+' / '+f.limit)+['lox','lh2'].map(k=>line(k.toUpperCase()+' deficit',mass(f.short?.[k]),'warn')).join('')+line('Transfer tick',f.window?f.window[1]+(f.window[1]<=Math.max(...Object.values(s.ticks))?' · elapsed':''):'Pending')+(f.dispatch?.length?line('Dispatch ticks',f.dispatch.join(' · ')):f.status?line('Window review',esc(f.status),'warn'):'')+(f.scan?.count?line('Best modeled gap · '+f.scan.best,mass(f.scan.total))+'<small>'+f.scan.covered+' of '+f.scan.count+' feasible transfers covered by inferred stock</small>':'')+'<small class="space">Deficits include waiting losses. Tank limits · '+mass(f.cap.lox)+' LOX / '+mass(f.cap.lh2)+' LH₂</small>'
+$('hubs').innerHTML=s.hubs.map(h=>'<div class="line"><div class="row"><b>'+esc(h.node.replace('_',' ').toUpperCase())+'</b><small>'+h.active+' active · '+h.stowed+' stowed</small></div><div class="row"><span>Parts '+mass(h.gaps.parts)+'</span><span class="'+(h.gaps.avionics<0?'warn':'')+'">Avionics '+mass(h.gaps.avionics)+'</span></div><small>'+h.risk+'% risk · '+mass(h.debris)+' debris</small><small class="warn">'+esc(h.blocks.join(' · '))+'</small></div>').join('')
+$('actual').innerHTML=line('Belt total · standings',mass(s.belt))+line('Local mine units built',s.units??'Pending')+line('Campaign extraction',mass(Object.values(a.mined).reduce((x,y)=>x+y,0)||null))+line('Manufactured / sold',mass(a.made)+' / '+mass(a.sold))+line('Recorded expenses',money(a.expenses))+line('Realized profit',money(a.profit))
+$('rows').innerHTML=s.ranked.map(r=>'<details class="line"><summary><span><b>'+esc(r.name)+'</b><small>'+esc(r.group)+'</small></span><b class="'+(r.rate>0?'up':'warn')+'">'+money(r.rate)+'</b><span>'+money(r.downside)+'</span><small>'+(r.blocks.length?'Blocked':'Eligible')+'</small><i>+</i></summary><p>'+money(r.cost)+' cost · '+r.ticks+' ticks · '+esc(r.basis)+'</p><small class="warn">'+esc(r.blocks.join(' / ')||'Eligible for shadow ranking')+'</small></details>').join('')
+$('sources').textContent=Object.entries(s.ticks).map(([k,v])=>k+' '+v).join(' · ')+' · Local snapshot generated '+new Date(s.checked*1000).toLocaleString()
+const buttons=[...$('tabs').children], canvas=$('plot'), ctx=canvas.getContext('2d')
+let metricIndex=s.history.some(r=>r[1]!=null)?1:2
+function draw(){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i+1===metricIndex))
+ const data=s.history.filter(r=>r[metricIndex]!=null), values=data.map(r=>r[metricIndex]), first=data[0], end=data.at(-1)
+ if(!first)return
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio,lo=Math.min(...values),hi=Math.max(...values)
+ canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);ctx.font='11px monospace'
+ for(let i=0;i<5;i++){const y=12+i*(h-24)/4;ctx.fillStyle='#9aaec1';ctx.fillText(money(hi-i*(hi-lo)/4),0,y+4);ctx.fillStyle='#263542';ctx.fillRect(68,y,w-68,1)}
+ ctx.beginPath();data.forEach((r,i)=>ctx.lineTo(68+(w-70)*(r[0]-first[0])/(end[0]-first[0]||1),12+(h-24)*(hi-values[i])/(hi-lo||1)))
+ ctx.lineWidth=2;ctx.strokeStyle='#65e4c0';ctx.stroke();ctx.lineTo(w-2,h);ctx.lineTo(68,h);const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#65e4c044');g.addColorStop(1,'#65e4c000');ctx.fillStyle=g;ctx.fill()
+ $('span').innerHTML='<small>Ticks '+first[0]+' – '+end[0]+'</small><small>Change '+money(values.at(-1)-values[0])+'</small>'
+}
+buttons.forEach((b,i)=>{b.disabled=i===0&&!s.history.some(r=>r[1]!=null);b.onclick=()=>{metricIndex=i+1;draw()}})
+draw();window.onresize=draw
+setInterval(()=>{if(!document.hidden && !document.querySelector('details[open]'))location.reload()},120000)
+</script></html>

@@ -13,3 +13,4 @@ deploy/
 docs-v2/
 replay/out/cache/
 rules/build/
+company/history_seed.json

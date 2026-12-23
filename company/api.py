@@ -5,7 +5,7 @@ import json
 import time
 
 from ground_segment import db as gdb
-from ground_segment.client import ApiError, SpaceRaceClient
+from ground_segment.client import MAX_ACTIONS_PER_BATCH, ApiError, SpaceRaceClient
 
 
 class LiveApi:
@@ -38,6 +38,10 @@ class LiveApi:
         rows = self.conn.execute("SELECT payload_json FROM stream_packets WHERE kind='telemetry_pulse' ORDER BY rowid DESC LIMIT ?", (n,)).fetchall()
         return [json.loads(r[0]) for r in rows][::-1]
 
+    def packets(self, kind, after=0) -> list[tuple[int, dict]]:
+        rows = self.conn.execute("SELECT rowid, payload_json FROM stream_packets WHERE kind=? AND rowid > ? ORDER BY rowid", (kind, after)).fetchall()
+        return [(r[0], json.loads(r[1])) for r in rows]
+
     def prune(self, keep_ticks=3000):
         t = (self.pulse() or {}).get("tick", 0) - keep_ticks
         with self.conn:
@@ -62,9 +66,15 @@ class LiveApi:
     def leaderboard(self) -> dict:
         return self.http._request("GET", "/v1/leaderboard", retry=True)
 
+    def own_score(self, company_id) -> dict:
+        row = next((x["score"] for x in self.leaderboard()["leaderboard"] if x["score"]["company_id"] == company_id), {})
+        return {k: round(row[k]) for k in ("net_economic_value", "physical_off_earth_assets_value", "infrastructure_value", "inventory_value") if k in row}
+
     # -- writes
     def submit(self, actions, key) -> dict:
         self._snap = (0.0, None)  # whatever we knew is about to change
+        if not 1 <= len(actions) <= MAX_ACTIONS_PER_BATCH:      # our own client would refuse it: a certain no, not an unknown
+            raise self.Rejected(f"{len(actions)} actions in one batch, the limit is {MAX_ACTIONS_PER_BATCH}")
         try:
             return self.http.submit_actions(actions, key)
         except ApiError as exc:

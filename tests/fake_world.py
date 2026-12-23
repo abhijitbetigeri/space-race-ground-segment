@@ -4,7 +4,13 @@ from __future__ import annotations
 import json
 import math
 
-from company import designs as D
+from company import designs as D, mine
+
+
+def bom_of(name):
+    if name in mine.BLUEPRINTS:
+        return mine.BLUEPRINTS[name]["bom"]
+    return D.STATIONS[name]["bom"]
 
 
 class FakeWorld:
@@ -23,8 +29,10 @@ class FakeWorld:
         self.cut_after_send = 0         # apply the next N batches, then fail the HTTP call
         self.cut_before_send = 0        # fail the next N calls before anything arrives
         self.stand_outcome = "success"
+        self.min_tof = 1.0
         self.stands = 0
         self.min_cash = cash
+        self.scan_packets = []
 
     def _asm(self, i, label, node, bp):
         return {"assembly_id": i, "label": label, "node_id": node, "blueprint_id": bp, "health": 1.0, "in_transit": False,
@@ -41,6 +49,9 @@ class FakeWorld:
     def pulse(self):
         return {"tick": self.tick, "home_weather": {"clearance": self.weather}, "orbital_compute_revenue_usd": 0, "beamed_power_revenue_usd": 0}
 
+    def packets(self, kind, after=0):
+        return [(i + 1, p) for i, p in enumerate(self.scan_packets) if i + 1 > after]
+
     def pulses(self, n=40):
         return [self.pulse()]
 
@@ -56,6 +67,9 @@ class FakeWorld:
         return {"nodes": [{"id": n, "orbital_debris_t": d, "collision_risk_pct": 5.0} for n, d in self.debris.items()],
                 "earth_spaceports": [{"id": "earth_jiuquan", "manufacturing_cost_mult": 0.84, "propellant_cost_mult": 0.88},
                                      {"id": "earth_cape_canaveral", "manufacturing_cost_mult": 1.0, "propellant_cost_mult": 1.0}]}
+
+    def own_score(self, company_id):
+        return {"net_economic_value": round(self.cash)}
 
     def macro(self):
         return {"orbital_compute": {"base_price_usd": 620.0, "tick_world_supply": 40.0, "demand_capacity": 150.0},
@@ -88,9 +102,21 @@ class FakeWorld:
     def advance(self, n=1):
         for _ in range(n):
             self.tick += 1
+            for box in [b for n, b in self.inv.items() if not n.startswith("earth")]:
+                box["lh2"] = box.get("lh2", 0.0) * (1 - 0.0022)
             for a in self.asm.values():
+                if not str(a["node_id"]).startswith("earth"):
+                    a["fuel_lh2_t"] *= 1 - 0.0022
+                p = D.PRODUCTS.get((a.get("policy") or {}).get("recipe"))
+                inv = self.inv.get(a["node_id"], {})
+                if p and all(inv.get(c, 0) >= q for c, q in p["inputs"].items()):
+                    for c, q in p["inputs"].items():
+                        inv[c] -= q
+                    inv["zero_g_biopharma"] = inv.get("zero_g_biopharma", 0.0) + p["output"]
                 if a["in_transit"] and self.tick >= a["eta"]:
                     a["in_transit"] = False
+                    for c, q in a.pop("cargo_aboard", {}).items():
+                        self.inv.setdefault(a["node_id"], {})[c] = self.inv.get(a["node_id"], {}).get(c, 0.0) + q
                     for k in a.pop("kits_aboard"):
                         self.kits[k]["node_id"] = a["node_id"]
 
@@ -112,7 +138,7 @@ class FakeWorld:
         k = a["kind"]
         self.n += 1
         if k == "register_blueprint":
-            self.bps[f"bp-{self.n}"] = {"id": f"bp-{self.n}", "name": a["name"], "import_cost": D.STATIONS[a["name"]]["list_usd"]}
+            self.bps[f"bp-{self.n}"] = {"id": f"bp-{self.n}", "name": a["name"], "import_cost": D.STATIONS.get(a["name"], {}).get("list_usd", 0)}
             return self._r(True, "registered", f"bp-{self.n}")
         if k == "design_parametric_vehicle":
             self.bps[f"bp-{self.n}"] = {"id": f"bp-{self.n}", "name": a["name"], "import_cost": 400_000.0}
@@ -123,6 +149,20 @@ class FakeWorld:
         if k == "upload_site_autonomy":
             self.ssw[f"edge-{self.n}"] = {"name": a["name"]}
             return self._r(True, "uploaded")
+        if k in ("build_assembly", "expand_facility") and a.get("use_local_fabrication"):
+            t = self._find(a.get("assembly_id"))
+            name = a.get("blueprint_id") or self.bps[t["blueprint_id"]]["name"]
+            node, units = a.get("node_id") or t["node_id"], a.get("add_units", 1)
+            inv = self.inv.setdefault(node, {})
+            if any(inv.get(c, 0.0) < q * units for c, q in bom_of(name).items()):
+                return self._r(False, "missing materials")
+            for c, q in bom_of(name).items():
+                inv[c] -= q * units
+            if t:
+                t["unit_count"] = t.get("unit_count", 1) + units
+            else:
+                self.asm[f"asm-{self.n}"] = dict(self._asm(f"asm-{self.n}", a["label"], node, next(i for i, b in self.bps.items() if b["name"] == name)), unit_count=1)
+            return self._r(True, "built from local stock")
         if k == "build_assembly":
             bp = next(b for b in self.bps.values() if a["blueprint_id"] in (b["id"], b["name"]))
             if not self._pay(bp["import_cost"] * (0.84 if a["node_id"] == "earth_jiuquan" else 1.0) * (1.08 if a.get("insured") else 1)):
@@ -134,6 +174,14 @@ class FakeWorld:
             return self._r(True, f"built {a['label']}")
         if k == "spot_trade":
             q, c = a["delta_tonnes"], a["commodity"]
+            if q < 0:
+                if self.inv.get(a["node_id"], {}).get(c, 0) + 1e-9 < -q:
+                    return self._r(False, "not in stock")
+                self.inv[a["node_id"]][c] += q
+                self.cash += -q * D.PRODUCTS[c]["usd_per_t"]
+                return self._r(True, f"sold {-q}")
+            if c in ("refined_rare", "water_ice", "rare_earths", "regolith") and not getattr(self, "earth_sells_ores", False):
+                return self._r(False, f"Earth spot market does not sell raw planetary ores ('{c}')")
             if q > 500 or not self._pay(D.PRICE[c] * 1.07 * math.exp(D.IMPACT[c] * q) * q * 0.88):
                 return self._r(False, "trade refused")
             self.inv.setdefault(a["node_id"], {}).setdefault(c, 0.0)
@@ -142,17 +190,39 @@ class FakeWorld:
         if k == "refuel_assembly":
             r = self._find(a["assembly_id"])
             for c in ("lox", "lch4", "lh2"):
-                if self.inv.get(r["node_id"], {}).get(c, 0) + 1e-9 < a[f"{c}_tonnes"]:
+                if self.inv.get(r["node_id"], {}).get(c, 0) + 1e-9 < a.get(f"{c}_tonnes", 0.0):
                     return self._r(False, f"insufficient {c}")
             for c in ("lox", "lch4", "lh2"):
-                self.inv[r["node_id"]][c] -= a[f"{c}_tonnes"]
-                r[f"fuel_{c}_t"] += a[f"{c}_tonnes"]
+                self.inv[r["node_id"]][c] = self.inv[r["node_id"]].get(c, 0.0) - a.get(f"{c}_tonnes", 0.0)
+                r[f"fuel_{c}_t"] += a.get(f"{c}_tonnes", 0.0)
             return self._r(True, "refueled")
         if k == "bind_flight_software":
-            self._find(a["assembly_id"])["flight_programs"]["ascent"] = a["program_id"]
+            self._find(a["assembly_id"])["flight_programs"][a["phase"]] = a["program_id"]
             return self._r(True, "bound")
         if k == "launch_transit":
             r = self._find(a["assembly_id"])
+            if a["destination_node"].startswith("earth"):
+                if "atmospheric_reentry" not in r["flight_programs"] or a["tof_hours"] < self.min_tof:
+                    return self._r(False, "return refused")
+                for c, q in (a.get("cargo") or {}).items():
+                    if self.inv.get(r["node_id"], {}).get(c, 0) + 1e-9 < q:
+                        return self._r(False, "cargo not here")
+                    self.inv[r["node_id"]][c] -= q
+                r.update(node_id=a["destination_node"], in_transit=True, eta=self.tick + 2, kits_aboard=[], cargo_aboard=a.get("cargo") or {})
+                return self._r(True, "RETURNING")
+            if not r["node_id"].startswith("earth"):
+                self.departures = getattr(self, "departures", []) + [(self.tick, a["destination_node"], a["tof_hours"])]
+                if any(self.kits[k]["node_id"] != r["node_id"] for k in a["kits"]):
+                    return self._r(False, "kit not here")
+                if any(self.inv[r["node_id"]].get(c, 0.0) < q for c, q in (a.get("cargo") or {}).items()):
+                    return self._r(False, "cargo not here")
+                for c, q in (a.get("cargo") or {}).items():
+                    self.inv[r["node_id"]][c] -= q
+                r["cargo_aboard"] = dict(a.get("cargo") or {})
+                r.update(node_id=a["destination_node"], in_transit=True, eta=self.tick + math.ceil(a["tof_hours"] / 8.64), kits_aboard=a["kits"])
+                for kit in a["kits"]:
+                    self.kits[kit]["node_id"] = "aboard"
+                return self._r(True, "TRANSFER")
             if not r["fuel_lox_t"] or "ascent" not in r["flight_programs"]:
                 return self._r(False, "not ready")
             site = r["node_id"]
@@ -172,6 +242,13 @@ class FakeWorld:
             i = f"asm-{self.n}"
             self.asm[i] = self._asm(i, a.get("label") or kit["label"], kit["node_id"], kit["blueprint_id"])
             return self._r(True, "deployed", i)
+        if k == "scan_surface_swathe":
+            t = self._find(a["assembly_id"])
+            if not t or t["in_transit"]:
+                return self._r(False, "no such probe")
+            self.scan_packets.append({"cells": [{"body_id": a["body_id"], "lat_deg": a["center_lat_deg"], "lon_deg": a["center_lon_deg"], "grades":
+                                                 {"regolith": 0.9, "rare_earths": 0.001 * len(self.scan_packets)}, "terrain_slope_deg": 5.0}]})
+            return self._r(True, "scanned")
         if k == "bind_site_autonomy":
             t = self._find(a["assembly_id"])
             if not t:
@@ -183,7 +260,7 @@ class FakeWorld:
             if not t:
                 return self._r(False, "gone")
             inv = self.inv.setdefault(t["node_id"], {})
-            inv["structural_parts"] = inv.get("structural_parts", 0) + 10.0
+            inv["structural_parts"] = inv.get("structural_parts", 0) + (24.0 if D.is_rocket(t["label"]) and not str(t["node_id"]).startswith(("earth", "leo")) else 10.0)
             return self._r(True, "scrapped")
         if k == "repack_assembly":
             t = self.asm.pop(a["assembly_id"])

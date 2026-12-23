@@ -1,0 +1,4421 @@
+{
+  "nodes": [
+    {
+      "ambient_temp_k": 520.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "sun",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "sun",
+      "is_market_hub": false,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "Sol Corona Solar Array (0.22 AU)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 0.22,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.04,
+        "inc_deg": 2.0,
+        "lat_deg": null,
+        "lon_asc_node_deg": 15.0,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 45.0,
+        "parent": "sun",
+        "period_hours": 905.0
+      },
+      "radius_km": 696340.0,
+      "solar_flux": 19.695131521128495,
+      "state_vector": {
+        "earth_dist_km": 118887866.07789028,
+        "helio_r_au": 0.22533079935253197,
+        "irradiance_wm2": 26805.07400025588,
+        "light_time_s": 396.56723478310545,
+        "pos_km": [
+          -13761378.413809765,
+          -913134.9067766416,
+          30758541.167106975
+        ],
+        "true_anomaly_deg": 230.91333422589463,
+        "vel_kms": [
+          57.35465449185068,
+          -1.3096794354728782,
+          23.4591875578241
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 340.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "mercury",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 3.7,
+      "has_atmosphere": false,
+      "id": "mercury",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "Mercury Polar Basin (0.39 AU)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 0.387098,
+        "arg_periapsis_deg": 29.124,
+        "e": 0.20563,
+        "inc_deg": 7.005,
+        "lat_deg": null,
+        "lon_asc_node_deg": 48.331,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 174.796,
+        "parent": "sun",
+        "period_hours": 2111.3
+      },
+      "radius_km": 2439.7,
+      "solar_flux": 4.70341690913833,
+      "state_vector": {
+        "earth_dist_km": 83671839.50172788,
+        "helio_r_au": 0.46109802488618845,
+        "irradiance_wm2": 6401.350413337266,
+        "light_time_s": 279.0992143695886,
+        "pos_km": [
+          -34736917.76101948,
+          -1677928.9883483695,
+          59570735.61355002
+        ],
+        "true_anomaly_deg": 162.38127736414629,
+        "vel_kms": [
+          32.256689801036906,
+          -4.774261357321915,
+          22.200571652537494
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 310.0,
+      "atmosphere_aerobrake_max": 0.78,
+      "body_id": "venus",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 8.87,
+      "has_atmosphere": true,
+      "id": "venus",
+      "is_market_hub": false,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Venus Aerostat Cloud Hub (0.72 AU)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 0.723332,
+        "arg_periapsis_deg": 54.884,
+        "e": 0.006772,
+        "inc_deg": 3.39458,
+        "lat_deg": 0.0,
+        "lon_asc_node_deg": 76.68,
+        "lon_deg": 0.0,
+        "mean_anomaly_0_deg": 50.115,
+        "parent": "sun",
+        "period_hours": 5392.8
+      },
+      "radius_km": 6051.8,
+      "solar_flux": 1.8902376427046363,
+      "state_vector": {
+        "earth_dist_km": 220813943.6795572,
+        "helio_r_au": 0.7273472417039154,
+        "irradiance_wm2": 2572.6134317210103,
+        "light_time_s": 736.5560333060721,
+        "pos_km": [
+          105522332.66757694,
+          -6442676.335696198,
+          25749912.262553714
+        ],
+        "true_anomaly_deg": 214.72319130347603,
+        "vel_kms": [
+          8.124395884940178,
+          -0.006138675616927047,
+          -33.865905314676205
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 290.0,
+      "atmosphere_aerobrake_max": 0.72,
+      "body_id": "venus",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "venus_orbit",
+      "is_market_hub": true,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "Venus Orbital Staging Hub (0.72 AU)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 0.723332,
+        "arg_periapsis_deg": 54.884,
+        "e": 0.006772,
+        "inc_deg": 3.39458,
+        "lat_deg": null,
+        "lon_asc_node_deg": 76.68,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 50.115,
+        "parent": "sun",
+        "period_hours": 5392.8
+      },
+      "radius_km": 6051.8,
+      "solar_flux": 1.8902376427046363,
+      "state_vector": {
+        "earth_dist_km": 220813943.6795572,
+        "helio_r_au": 0.7273472417039154,
+        "irradiance_wm2": 2572.6134317210103,
+        "light_time_s": 736.5560333060721,
+        "pos_km": [
+          105522332.66757694,
+          -6442676.335696198,
+          25749912.262553714
+        ],
+        "true_anomaly_deg": 214.72319130347603,
+        "vel_kms": [
+          8.124395884940178,
+          -0.006138675616927047,
+          -33.865905314676205
+        ]
+      },
+      "ticks_to_lighting_change": 4
+    },
+    {
+      "ambient_temp_k": 288.0,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.81,
+      "has_atmosphere": true,
+      "id": "earth",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Earth Orbital Spaceport",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.0,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0001,
+        "inc_deg": 0.0,
+        "lat_deg": null,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.934
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801088369942113,
+      "state_vector": {
+        "earth_dist_km": 6377.478825591729,
+        "helio_r_au": 1.0100964563838295,
+        "irradiance_wm2": 1333.9281271491216,
+        "light_time_s": 0.021272979541038788,
+        "pos_km": [
+          -95342808.91370073,
+          -116.5800567591714,
+          117232507.41127463
+        ],
+        "true_anomaly_deg": 324.7966032461855,
+        "vel_kms": [
+          4.557340199597544,
+          0.0,
+          -6.46041905415291
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 240.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "moon",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 1.622,
+      "has_atmosphere": false,
+      "id": "moon",
+      "is_market_hub": false,
+      "kind": "surface",
+      "lighting_mode": "standard_lunar",
+      "name": "Luna Equatorial Regolith Commons",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1737.4,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 0.0,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 0.0,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "moon",
+        "period_hours": 0.0
+      },
+      "radius_km": 1737.4,
+      "solar_flux": 0.0,
+      "state_vector": {
+        "earth_dist_km": 386057.04032396385,
+        "helio_r_au": 1.0119070864423783,
+        "irradiance_wm2": 1329.1587376230168,
+        "light_time_s": 1.2877476735053952,
+        "pos_km": [
+          -95731139.8573596,
+          30145.792562632843,
+          117265483.57678646
+        ],
+        "true_anomaly_deg": 102.33406689916761,
+        "vel_kms": [
+          0.04507777412979527,
+          0.04879721944679319,
+          1.0071761354219064
+        ]
+      },
+      "ticks_to_lighting_change": 38
+    },
+    {
+      "ambient_temp_k": 215.0,
+      "atmosphere_aerobrake_max": 0.65,
+      "body_id": "mars",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 3.721,
+      "has_atmosphere": true,
+      "id": "mars",
+      "is_market_hub": false,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Mars Arcadia & Jezero Basin (1.52 AU)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1.523679,
+        "arg_periapsis_deg": 286.502,
+        "e": 0.0934,
+        "inc_deg": 1.85,
+        "lat_deg": 18.4,
+        "lon_asc_node_deg": 49.558,
+        "lon_deg": 77.5,
+        "mean_anomaly_0_deg": 19.373,
+        "parent": "sun",
+        "period_hours": 16487.5
+      },
+      "radius_km": 3389.5,
+      "solar_flux": 0.4702378429252228,
+      "state_vector": {
+        "earth_dist_km": 135067914.56030133,
+        "helio_r_au": 1.458280980994162,
+        "irradiance_wm2": 639.9937042212282,
+        "light_time_s": 450.5380671060822,
+        "pos_km": [
+          -5565649.608690098,
+          -4431590.821277364,
+          218039691.1609564
+        ],
+        "true_anomaly_deg": 292.4924020230649,
+        "vel_kms": [
+          25.13889550333289,
+          -0.5873214785468321,
+          -1.4627484527427708
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 210.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "moon",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 1.622,
+      "has_atmosphere": false,
+      "id": "shackleton_rim",
+      "is_market_hub": false,
+      "kind": "surface",
+      "lighting_mode": "high_illumination",
+      "name": "Shackleton Crater Rim",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1737.4,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -89.85,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 0.0,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "moon",
+        "period_hours": 0.0
+      },
+      "radius_km": 1737.4,
+      "solar_flux": 0.29859105955526816,
+      "state_vector": {
+        "earth_dist_km": 387652.86839429644,
+        "helio_r_au": 1.0119152307372328,
+        "irradiance_wm2": 1329.1373425164375,
+        "light_time_s": 1.2930707829691181,
+        "pos_km": [
+          -95732864.83288752,
+          28408.398516605375,
+          117265648.60332449
+        ],
+        "true_anomaly_deg": 102.33406689916761,
+        "vel_kms": [
+          0.04507777412979527,
+          0.04879721944679319,
+          1.0071761354219064
+        ]
+      },
+      "ticks_to_lighting_change": 3
+    },
+    {
+      "ambient_temp_k": 40.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "moon",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 1.622,
+      "has_atmosphere": false,
+      "id": "shackleton_crater",
+      "is_market_hub": false,
+      "kind": "surface",
+      "lighting_mode": "permanent_shadow",
+      "name": "Shackleton PSR Cold Trap",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1737.4,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -89.65,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 129.8,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "moon",
+        "period_hours": 0.0
+      },
+      "radius_km": 1737.4,
+      "solar_flux": 0.0,
+      "state_vector": {
+        "earth_dist_km": 387664.181730044,
+        "helio_r_au": 1.0119153228066884,
+        "irradiance_wm2": 1329.1371006524332,
+        "light_time_s": 1.2931085201951413,
+        "pos_km": [
+          -95732875.34685981,
+          28408.424978623232,
+          117265657.80028914
+        ],
+        "true_anomaly_deg": 102.33406689916761,
+        "vel_kms": [
+          0.04507777412979527,
+          0.04879721944679319,
+          1.0071761354219064
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 220.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "moon",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 1.622,
+      "has_atmosphere": false,
+      "id": "malapert_ridge",
+      "is_market_hub": false,
+      "kind": "surface",
+      "lighting_mode": "high_illumination",
+      "name": "Malapert Massif",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1737.4,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -86.0,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 2.9,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "moon",
+        "period_hours": 0.0
+      },
+      "radius_km": 1737.4,
+      "solar_flux": 0.0,
+      "state_vector": {
+        "earth_dist_km": 387537.004249156,
+        "helio_r_au": 1.0119147122257142,
+        "irradiance_wm2": 1329.1387046336004,
+        "light_time_s": 1.2926843017817213,
+        "pos_km": [
+          -95732748.28722037,
+          28412.624781711424,
+          117265643.61312906
+        ],
+        "true_anomaly_deg": 102.33406689916761,
+        "vel_kms": [
+          0.04507777412979527,
+          0.04879721944679319,
+          1.0071761354219064
+        ]
+      },
+      "ticks_to_lighting_change": 20
+    },
+    {
+      "ambient_temp_k": 250.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "moon",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 1.622,
+      "has_atmosphere": false,
+      "id": "mare_tranquillitatis",
+      "is_market_hub": false,
+      "kind": "surface",
+      "lighting_mode": "standard_lunar",
+      "name": "Mare Tranquillitatis",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1737.4,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 8.5,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 31.4,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "moon",
+        "period_hours": 0.0
+      },
+      "radius_km": 1737.4,
+      "solar_flux": 0.0,
+      "state_vector": {
+        "earth_dist_km": 386348.17618619354,
+        "helio_r_au": 1.0119126138944592,
+        "irradiance_wm2": 1329.144216920214,
+        "light_time_s": 1.288718798210039,
+        "pos_km": [
+          -95731324.0975344,
+          30402.59663352943,
+          117266400.54973166
+        ],
+        "true_anomaly_deg": 102.33406689916761,
+        "vel_kms": [
+          0.04507777412979527,
+          0.04879721944679319,
+          1.0071761354219064
+        ]
+      },
+      "ticks_to_lighting_change": 30
+    },
+    {
+      "ambient_temp_k": 240.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "moon",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 1.622,
+      "has_atmosphere": false,
+      "id": "highland_basin",
+      "is_market_hub": false,
+      "kind": "surface",
+      "lighting_mode": "standard_lunar",
+      "name": "South Pole-Aitken Basin",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1737.4,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -53.0,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -169.0,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "moon",
+        "period_hours": 0.0
+      },
+      "radius_km": 1737.4,
+      "solar_flux": 0.5943183641940974,
+      "state_vector": {
+        "earth_dist_km": 388706.8950024733,
+        "helio_r_au": 1.011919129792077,
+        "irradiance_wm2": 1329.127099861155,
+        "light_time_s": 1.2965866372878312,
+        "pos_km": [
+          -95733910.07865182,
+          28758.243227476676,
+          117265548.181297
+        ],
+        "true_anomaly_deg": 102.33406689916761,
+        "vel_kms": [
+          0.04507777412979527,
+          0.04879721944679319,
+          1.0071761354219064
+        ]
+      },
+      "ticks_to_lighting_change": 35
+    },
+    {
+      "ambient_temp_k": 230.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "moon",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 1.622,
+      "has_atmosphere": false,
+      "id": "farside_relay",
+      "is_market_hub": false,
+      "kind": "surface",
+      "lighting_mode": "standard_lunar",
+      "name": "Daedalus Far-Side Crater",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1737.4,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -5.9,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 179.4,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "moon",
+        "period_hours": 0.0
+      },
+      "radius_km": 1737.4,
+      "solar_flux": 0.4578078237358303,
+      "state_vector": {
+        "earth_dist_km": 389498.1390508025,
+        "helio_r_au": 1.011923464407394,
+        "irradiance_wm2": 1329.1157131455616,
+        "light_time_s": 1.2992259433384497,
+        "pos_km": [
+          -95734587.88476032,
+          29967.20080921868,
+          117265831.62576054
+        ],
+        "true_anomaly_deg": 102.33406689916761,
+        "vel_kms": [
+          0.04507777412979527,
+          0.04879721944679319,
+          1.0071761354219064
+        ]
+      },
+      "ticks_to_lighting_change": 38
+    },
+    {
+      "ambient_temp_k": 180.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "moon",
+      "collision_risk_pct": 3.681945377556702,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "llo_depot",
+      "is_market_hub": true,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "Polar LLO Depot (100 km)",
+      "orbital_debris_t": 0.033201633830270375,
+      "orbital_elements": {
+        "a": 1837.4,
+        "arg_periapsis_deg": 90.0,
+        "e": 0.002,
+        "inc_deg": 89.2,
+        "lat_deg": null,
+        "lon_asc_node_deg": 24.0,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 15.0,
+        "parent": "moon",
+        "period_hours": 1.96
+      },
+      "radius_km": 1737.4,
+      "solar_flux": 0.0,
+      "state_vector": {
+        "earth_dist_km": 386275.88806106197,
+        "helio_r_au": 1.0119062803031456,
+        "irradiance_wm2": 1329.1608553832334,
+        "light_time_s": 1.288477670979508,
+        "pos_km": [
+          -95731483.16358696,
+          29096.59331928671,
+          117265047.89878258
+        ],
+        "true_anomaly_deg": 235.21976351977605,
+        "vel_kms": [
+          0.8408171192830909,
+          1.3418271143360123,
+          -0.39486572676677967
+        ]
+      },
+      "ticks_to_lighting_change": 1
+    },
+    {
+      "ambient_temp_k": 170.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "earth",
+      "collision_risk_pct": 0.3472241695314749,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "lunar_gateway",
+      "is_market_hub": true,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "EML-1 Gateway Station",
+      "orbital_debris_t": 0.3275418806913186,
+      "orbital_elements": {
+        "a": 326400.0,
+        "arg_periapsis_deg": 318.15,
+        "e": 0.0,
+        "inc_deg": 5.145,
+        "lat_deg": null,
+        "lon_asc_node_deg": 125.08,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 135.27,
+        "parent": "earth_moon_l1",
+        "period_hours": 655.728
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9771186302784557,
+      "state_vector": {
+        "earth_dist_km": 329232.9612539157,
+        "helio_r_au": 1.0116408389522205,
+        "irradiance_wm2": 1329.858455808978,
+        "light_time_s": 1.0982029483007063,
+        "pos_km": [
+          -95674757.11026971,
+          25576.174297104648,
+          117260089.50051889
+        ],
+        "true_anomaly_deg": 102.33406689916761,
+        "vel_kms": [
+          0.038271030236196185,
+          0.04142883931032742,
+          0.8550925389731985
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 195.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "earth",
+      "collision_risk_pct": 3.0753081088753844,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "geo_ring",
+      "is_market_hub": true,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "Earth GEO Ring (35,786 km)",
+      "orbital_debris_t": 1.6013158611575633,
+      "orbital_elements": {
+        "a": 42164.0,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0002,
+        "inc_deg": 0.2,
+        "lat_deg": null,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 65.0,
+        "parent": "earth",
+        "period_hours": 23.934
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9806136991960471,
+      "state_vector": {
+        "earth_dist_km": 42156.68295894364,
+        "helio_r_au": 1.0098364023097113,
+        "irradiance_wm2": 1334.6152446058202,
+        "light_time_s": 0.1406195580775539,
+        "pos_km": [
+          -95311443.24757002,
+          -43.41566718963304,
+          117207870.94890514
+        ],
+        "true_anomaly_deg": 29.81460221374159,
+        "vel_kms": [
+          -1.5287090434286337,
+          0.009314156321576636,
+          -2.6682983972353904
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 210.0,
+      "atmosphere_aerobrake_max": 0.65,
+      "body_id": "earth",
+      "collision_risk_pct": 63.412099460648214,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "leo_return",
+      "is_market_hub": true,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "Earth LEO Hub (400 km, 51.6\u00b0)",
+      "orbital_debris_t": 0.029183342110295152,
+      "orbital_elements": {
+        "a": 6778.0,
+        "arg_periapsis_deg": 40.0,
+        "e": 0.0006,
+        "inc_deg": 51.64,
+        "lat_deg": null,
+        "lon_asc_node_deg": 112.0,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 180.0,
+        "parent": "earth",
+        "period_hours": 1.544
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.0,
+      "state_vector": {
+        "earth_dist_km": 6781.59199830935,
+        "helio_r_au": 1.0100847576609815,
+        "irradiance_wm2": 1333.959026231025,
+        "light_time_s": 0.022620955989190863,
+        "pos_km": [
+          -95343449.47663191,
+          -5045.156199139361,
+          117229730.50635687
+        ],
+        "true_anomaly_deg": 207.94703943909985,
+        "vel_kms": [
+          -1.0066896144513942,
+          -2.25496731979195,
+          -7.25585101956189
+        ]
+      },
+      "ticks_to_lighting_change": 1
+    },
+    {
+      "ambient_temp_k": 205.0,
+      "atmosphere_aerobrake_max": 0.6,
+      "body_id": "earth",
+      "collision_risk_pct": 15.878649727291677,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "leo_freeflyer",
+      "is_market_hub": false,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "LEO Clean Microgravity Zone (560 km)",
+      "orbital_debris_t": 0.13490463515215106,
+      "orbital_elements": {
+        "a": 6938.0,
+        "arg_periapsis_deg": 20.0,
+        "e": 0.0012,
+        "inc_deg": 28.5,
+        "lat_deg": null,
+        "lon_asc_node_deg": 148.0,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 95.0,
+        "parent": "earth",
+        "period_hours": 1.598
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800342337949897,
+      "state_vector": {
+        "earth_dist_km": 6930.971130307628,
+        "helio_r_au": 1.0101349014659167,
+        "irradiance_wm2": 1333.826592194981,
+        "light_time_s": 0.023119231139255774,
+        "pos_km": [
+          -95354161.52350971,
+          2505.2585452120197,
+          117230687.32748345
+        ],
+        "true_anomaly_deg": 32.44543215808362,
+        "vel_kms": [
+          2.9430423040029847,
+          2.208530024779141,
+          6.635450440154605
+        ]
+      },
+      "ticks_to_lighting_change": 4
+    },
+    {
+      "ambient_temp_k": 212.0,
+      "atmosphere_aerobrake_max": 0.65,
+      "body_id": "earth",
+      "collision_risk_pct": 100.0,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "leo_equatorial",
+      "is_market_hub": true,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "Equatorial LEO Corridor (400 km, 2.5\u00b0)",
+      "orbital_debris_t": 58.98790621241715,
+      "orbital_elements": {
+        "a": 6778.0,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0004,
+        "inc_deg": 2.5,
+        "lat_deg": null,
+        "lon_asc_node_deg": 18.0,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 35.0,
+        "parent": "earth",
+        "period_hours": 1.544
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801791683442037,
+      "state_vector": {
+        "earth_dist_km": 6776.769128094513,
+        "helio_r_au": 1.0100602167226995,
+        "irradiance_wm2": 1334.0238481164613,
+        "light_time_s": 0.02260486862579616,
+        "pos_km": [
+          -95346960.47371137,
+          146.8472533038592,
+          117222142.67645603
+        ],
+        "true_anomaly_deg": 63.02011708674134,
+        "vel_kms": [
+          -7.57456712700701,
+          0.1518895201083352,
+          -1.196744852745245
+        ]
+      },
+      "ticks_to_lighting_change": 3
+    },
+    {
+      "ambient_temp_k": 198.0,
+      "atmosphere_aerobrake_max": 0.58,
+      "body_id": "earth",
+      "collision_risk_pct": 100.0,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "sso_polar",
+      "is_market_hub": true,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "Sun-Synchronous Dawn-Dusk LEO (620 km, 97.6\u00b0)",
+      "orbital_debris_t": 137.85147792010213,
+      "orbital_elements": {
+        "a": 6998.0,
+        "arg_periapsis_deg": 90.0,
+        "e": 0.0008,
+        "inc_deg": 97.6,
+        "lat_deg": null,
+        "lon_asc_node_deg": 78.0,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 110.0,
+        "parent": "earth",
+        "period_hours": 1.618
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9519591426336924,
+      "state_vector": {
+        "earth_dist_km": 7003.108538489106,
+        "helio_r_au": 1.0101189783679663,
+        "irradiance_wm2": 1333.8686443083059,
+        "light_time_s": 0.023359855632155715,
+        "pos_km": [
+          -95349442.02838619,
+          -6451.707697335147,
+          117231455.33722952
+        ],
+        "true_anomaly_deg": 155.8718580176114,
+        "vel_kms": [
+          1.0316831078540316,
+          -3.0580071081941833,
+          -6.816180533671133
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 196.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "earth",
+      "collision_risk_pct": 72.2852651934972,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "meo_ring",
+      "is_market_hub": true,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "Earth MEO Navigation & Beaming Ring (20,200 km, 55\u00b0)",
+      "orbital_debris_t": 31.997302623553207,
+      "orbital_elements": {
+        "a": 26578.0,
+        "arg_periapsis_deg": 15.0,
+        "e": 0.001,
+        "inc_deg": 55.0,
+        "lat_deg": null,
+        "lon_asc_node_deg": 45.0,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 210.0,
+        "parent": "earth",
+        "period_hours": 11.967
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9798016592519678,
+      "state_vector": {
+        "earth_dist_km": 26598.2532431116,
+        "helio_r_au": 1.0102547817096177,
+        "irradiance_wm2": 1333.5100582419282,
+        "light_time_s": 0.08872222276889835,
+        "pos_km": [
+          -95369634.62228322,
+          9201.365828781982,
+          117241218.48902568
+        ],
+        "true_anomaly_deg": 139.68060629139356,
+        "vel_kms": [
+          0.24645579621605473,
+          -2.86448610661561,
+          2.5900815108983624
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 165.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "earth",
+      "collision_risk_pct": 0.02612832064508576,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "eml2_halo",
+      "is_market_hub": true,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "EML-2 Far-Side Halo Relay & Staging",
+      "orbital_debris_t": 0.026467222778565537,
+      "orbital_elements": {
+        "a": 448900.0,
+        "arg_periapsis_deg": 318.15,
+        "e": 0.0,
+        "inc_deg": 5.145,
+        "lat_deg": null,
+        "lon_asc_node_deg": 125.08,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 135.27,
+        "parent": "earth_moon_l2",
+        "period_hours": 655.728
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9760426601544148,
+      "state_vector": {
+        "earth_dist_km": 448167.88377049344,
+        "helio_r_au": 1.0121982917894288,
+        "irradiance_wm2": 1328.3940604701586,
+        "light_time_s": 1.4949271464677523,
+        "pos_km": [
+          -95792790.40305452,
+          34857.64397947218,
+          117271381.61763372
+        ],
+        "true_anomaly_deg": 102.33406689916761,
+        "vel_kms": [
+          0.0520963835618044,
+          0.056394946514658886,
+          1.1639934597070971
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 168.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "earth",
+      "collision_risk_pct": 4.495631485530099,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "eml4_shipyard",
+      "is_market_hub": true,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "EML-4 Trojan Deep-Space Shipyard",
+      "orbital_debris_t": 0.013233611389282769,
+      "orbital_elements": {
+        "a": 384400.0,
+        "arg_periapsis_deg": 318.15,
+        "e": 0.0,
+        "inc_deg": 5.145,
+        "lat_deg": null,
+        "lon_asc_node_deg": 125.08,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 135.27,
+        "parent": "earth_moon_l4",
+        "period_hours": 655.728
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9752713855055323,
+      "state_vector": {
+        "earth_dist_km": 387789.1180847005,
+        "helio_r_au": 1.0125984514822506,
+        "irradiance_wm2": 1327.3443556730294,
+        "light_time_s": 1.2935252630161247,
+        "pos_km": [
+          -95507337.00215317,
+          29851.99232892417,
+          117581109.7615154
+        ],
+        "true_anomaly_deg": 162.33406689916762,
+        "vel_kms": [
+          0.8934427133565656,
+          -0.04162434168162994,
+          0.467808159654436
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 185.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "earth",
+      "collision_risk_pct": 0.2346567965167166,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "sel1_sentinel",
+      "is_market_hub": false,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "SEL-1 Solar Weather Sentinel (1.5M km Sunward)",
+      "orbital_debris_t": 0.006616805694641384,
+      "orbital_elements": {
+        "a": 1500000.0,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.5,
+        "lat_deg": null,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "sun_earth_l1",
+        "period_hours": 8766.0
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 1.0000254706434826,
+      "state_vector": {
+        "earth_dist_km": 1512749.3449067988,
+        "helio_r_au": 0.9999872649215361,
+        "irradiance_wm2": 1361.03466554578,
+        "light_time_s": 5.045988664954336,
+        "pos_km": [
+          -94393490.99161662,
+          -115.41297381095534,
+          116055253.09112489
+        ],
+        "true_anomaly_deg": 127.92964246780248,
+        "vel_kms": [
+          22.39825434760526,
+          -1.2203832980300912e-05,
+          18.718677158362556
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 175.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "nea_apophis",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.0001,
+      "has_atmosphere": false,
+      "id": "nea_apophis",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "99942 Apophis (Aten)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 0.9224,
+        "arg_periapsis_deg": 126.4,
+        "e": 0.1912,
+        "inc_deg": 3.331,
+        "lat_deg": null,
+        "lon_asc_node_deg": 204.45,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 215.5,
+        "parent": "sun",
+        "period_hours": 7771.0
+      },
+      "radius_km": 0.185,
+      "solar_flux": 0.8774244185476842,
+      "state_vector": {
+        "earth_dist_km": 252728643.9981317,
+        "helio_r_au": 1.0675670025763921,
+        "irradiance_wm2": 1194.1746336433982,
+        "light_time_s": 843.0120146589268,
+        "pos_km": [
+          -84661896.36291549,
+          -9197843.41441658,
+          -135106216.34987858
+        ],
+        "true_anomaly_deg": 151.20985298144333,
+        "vel_kms": [
+          -23.834574446604464,
+          0.034816430198920556,
+          11.49405567036466
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 150.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "nea_bennu",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.0001,
+      "has_atmosphere": false,
+      "id": "nea_bennu",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "101955 Bennu (Apollo)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1.1264,
+        "arg_periapsis_deg": 66.223,
+        "e": 0.2037,
+        "inc_deg": 6.035,
+        "lat_deg": null,
+        "lon_asc_node_deg": 2.061,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 101.7,
+        "parent": "sun",
+        "period_hours": 10488.0
+      },
+      "radius_km": 0.245,
+      "solar_flux": 1.1093384206790244,
+      "state_vector": {
+        "earth_dist_km": 246836412.13966447,
+        "helio_r_au": 0.9494409795996489,
+        "irradiance_wm2": 1509.8095905441523,
+        "light_time_s": 823.3576447732534,
+        "pos_km": [
+          -62149417.000861354,
+          13652552.84336052,
+          -126983518.7563074
+        ],
+        "true_anomaly_deg": 47.67630385158226,
+        "vel_kms": [
+          -31.19894484237077,
+          -0.9734358155942642,
+          10.336223504877335
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 148.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "nea_ryugu",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.0001,
+      "has_atmosphere": false,
+      "id": "nea_ryugu",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "162173 Ryugu (Apollo)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1.1896,
+        "arg_periapsis_deg": 211.43,
+        "e": 0.1902,
+        "inc_deg": 5.884,
+        "lat_deg": null,
+        "lon_asc_node_deg": 251.62,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 312.8,
+        "parent": "sun",
+        "period_hours": 11376.0
+      },
+      "radius_km": 0.448,
+      "solar_flux": 0.5030634006888315,
+      "state_vector": {
+        "earth_dist_km": 139212077.9213898,
+        "helio_r_au": 1.4099010658425322,
+        "irradiance_wm2": 684.6692883374997,
+        "light_time_s": 464.36150812503024,
+        "pos_km": [
+          7588092.334591329,
+          7587225.896704787,
+          210645058.87943065
+        ],
+        "true_anomaly_deg": 169.11233341037035,
+        "vel_kms": [
+          22.53452235647284,
+          2.2074369388613584,
+          0.10933083071408056
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 165.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "nea_eros",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.0059,
+      "has_atmosphere": false,
+      "id": "nea_eros",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "433 Eros (Amor)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1.458,
+        "arg_periapsis_deg": 178.82,
+        "e": 0.2226,
+        "inc_deg": 10.828,
+        "lat_deg": null,
+        "lon_asc_node_deg": 304.32,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 48.3,
+        "parent": "sun",
+        "period_hours": 15432.0
+      },
+      "radius_km": 8.42,
+      "solar_flux": 0.7541941795573925,
+      "state_vector": {
+        "earth_dist_km": 217314787.1604308,
+        "helio_r_au": 1.1514853363185227,
+        "irradiance_wm2": 1026.4582783776114,
+        "light_time_s": 724.8841035234809,
+        "pos_km": [
+          -143620034.5496387,
+          -12519525.082064409,
+          -94286638.35749839
+        ],
+        "true_anomaly_deg": 23.939969236796486,
+        "vel_kms": [
+          -18.04080129988546,
+          -5.440938558898305,
+          24.027302746349413
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 200.0,
+      "atmosphere_aerobrake_max": 0.6,
+      "body_id": "mars",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "low_mars_orbit",
+      "is_market_hub": false,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "Low Mars Orbit (250 km)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 3639.5,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.002,
+        "inc_deg": 28.0,
+        "lat_deg": null,
+        "lon_asc_node_deg": 40.0,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 30.0,
+        "parent": "mars",
+        "period_hours": 1.874
+      },
+      "radius_km": 3389.5,
+      "solar_flux": 0.0,
+      "state_vector": {
+        "earth_dist_km": 135069640.07816917,
+        "helio_r_au": 1.458275226355039,
+        "irradiance_wm2": 639.9987553117344,
+        "light_time_s": 450.5438228141456,
+        "pos_km": [
+          -5562207.943209901,
+          -4432444.966111599,
+          218038900.28369358
+        ],
+        "true_anomaly_deg": 329.9494162686323,
+        "vel_kms": [
+          -0.37318514782303014,
+          1.3972252474528226,
+          -3.1172077981173194
+        ]
+      },
+      "ticks_to_lighting_change": 1
+    },
+    {
+      "ambient_temp_k": 190.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "mars",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.0057,
+      "has_atmosphere": false,
+      "id": "mars_phobos",
+      "is_market_hub": true,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "Mars Phobos Depot (9,376 km)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 9376.0,
+        "arg_periapsis_deg": 150.0,
+        "e": 0.0151,
+        "inc_deg": 1.093,
+        "lat_deg": null,
+        "lon_asc_node_deg": 49.558,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 92.0,
+        "parent": "mars",
+        "period_hours": 7.654
+      },
+      "radius_km": 11.267,
+      "solar_flux": 0.47019886649828485,
+      "state_vector": {
+        "earth_dist_km": 135073040.1542683,
+        "helio_r_au": 1.4583414207445762,
+        "irradiance_wm2": 639.9406573041657,
+        "light_time_s": 450.5551642472217,
+        "pos_km": [
+          -5568030.5202695,
+          -4431667.437423498,
+          218048675.28816208
+        ],
+        "true_anomaly_deg": 55.603133340445254,
+        "vel_kms": [
+          2.076749914438906,
+          -0.03730307247182249,
+          0.5776007418170723
+        ]
+      },
+      "ticks_to_lighting_change": 3
+    },
+    {
+      "ambient_temp_k": 135.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "belt_vesta",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.25,
+      "has_atmosphere": false,
+      "id": "belt_vesta",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "4 Vesta (Protoplanet)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 2.3615,
+        "arg_periapsis_deg": 151.2,
+        "e": 0.0887,
+        "inc_deg": 7.142,
+        "lat_deg": null,
+        "lon_asc_node_deg": 103.85,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 20.86,
+        "parent": "sun",
+        "period_hours": 31824.0
+      },
+      "radius_km": 262.7,
+      "solar_flux": 0.21563358480837,
+      "state_vector": {
+        "earth_dist_km": 183766145.537758,
+        "helio_r_au": 2.153484739664986,
+        "irradiance_wm2": 293.47730892419156,
+        "light_time_s": 612.9778806435418,
+        "pos_km": [
+          -120919885.06873463,
+          23639243.286316454,
+          297665126.1267009
+        ],
+        "true_anomaly_deg": 352.6292608604085,
+        "vel_kms": [
+          19.538562111039983,
+          -2.1410399468645305,
+          7.867497045992691
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 130.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "belt_ceres",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.28,
+      "has_atmosphere": false,
+      "id": "belt_ceres",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "1 Ceres (Dwarf Planet)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 2.7675,
+        "arg_periapsis_deg": 73.6,
+        "e": 0.0785,
+        "inc_deg": 10.593,
+        "lat_deg": null,
+        "lon_asc_node_deg": 80.33,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 154.7,
+        "parent": "sun",
+        "period_hours": 40320.0
+      },
+      "radius_km": 469.7,
+      "solar_flux": 0.14093174289272048,
+      "state_vector": {
+        "earth_dist_km": 253478333.658638,
+        "helio_r_au": 2.6637630389720814,
+        "irradiance_wm2": 191.80810207699255,
+        "light_time_s": 845.5127101917888,
+        "pos_km": [
+          -303372085.3046781,
+          47954166.25700784,
+          253894995.91226938
+        ],
+        "true_anomaly_deg": 65.50953347691892,
+        "vel_kms": [
+          10.567975750110445,
+          -2.4226339287432306,
+          15.098603165279878
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 128.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "belt_pallas",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.2,
+      "has_atmosphere": false,
+      "id": "belt_pallas",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "2 Pallas (34.8\u00b0 Inclined)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 2.773,
+        "arg_periapsis_deg": 310.05,
+        "e": 0.2305,
+        "inc_deg": 34.837,
+        "lat_deg": null,
+        "lon_asc_node_deg": 173.09,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 248.2,
+        "parent": "sun",
+        "period_hours": 40464.0
+      },
+      "radius_km": 256.0,
+      "solar_flux": 0.08884754751229859,
+      "state_vector": {
+        "earth_dist_km": 452317836.49023867,
+        "helio_r_au": 3.3548822188841565,
+        "irradiance_wm2": 120.9215121642384,
+        "light_time_s": 1508.7698987085216,
+        "pos_km": [
+          128989340.65827993,
+          268349442.89319354,
+          404026124.73592967
+        ],
+        "true_anomaly_deg": 160.5594410764263,
+        "vel_kms": [
+          14.229843464380536,
+          -2.138658336038266,
+          -1.3708532461553027
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 125.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "belt_psyche",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.14,
+      "has_atmosphere": false,
+      "id": "belt_psyche",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "16 Psyche (Metallic Core)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 2.9252,
+        "arg_periapsis_deg": 227.3,
+        "e": 0.134,
+        "inc_deg": 3.096,
+        "lat_deg": null,
+        "lon_asc_node_deg": 150.29,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 295.4,
+        "parent": "sun",
+        "period_hours": 43824.0
+      },
+      "radius_km": 111.0,
+      "solar_flux": 0.09089862335643231,
+      "state_vector": {
+        "earth_dist_km": 383419898.07622147,
+        "helio_r_au": 3.316815750041853,
+        "irradiance_wm2": 123.71302638810437,
+        "light_time_s": 1278.951113827625,
+        "pos_km": [
+          -478024885.03037786,
+          18999324.85091253,
+          131659924.15214485
+        ],
+        "true_anomaly_deg": 177.8507218848027,
+        "vel_kms": [
+          3.974880175029046,
+          0.5831058499293683,
+          14.680494066232088
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 195.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "mars",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.003,
+      "has_atmosphere": false,
+      "id": "mars_deimos",
+      "is_market_hub": false,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "Mars Deimos Relay (23,463 km)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 23463.2,
+        "arg_periapsis_deg": 260.0,
+        "e": 0.00033,
+        "inc_deg": 1.791,
+        "lat_deg": null,
+        "lon_asc_node_deg": 49.558,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 215.0,
+        "parent": "mars",
+        "period_hours": 30.312
+      },
+      "radius_km": 6.2,
+      "solar_flux": 0.4701905556954053,
+      "state_vector": {
+        "earth_dist_km": 135061736.08769417,
+        "helio_r_au": 1.45835430906653,
+        "irradiance_wm2": 639.9293463014467,
+        "light_time_s": 450.5174579398331,
+        "pos_km": [
+          -5586660.118884735,
+          -4431302.663032715,
+          218050135.2812283
+        ],
+        "true_anomaly_deg": 256.8634098297212,
+        "vel_kms": [
+          0.6010593591895044,
+          -0.03883171884240279,
+          1.2092512468266416
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 215.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "nea_kamooalewa",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 5e-05,
+      "has_atmosphere": false,
+      "id": "nea_kamooalewa",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "469219 Kamo'oalewa (Quasi-Satellite)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1.0012,
+        "arg_periapsis_deg": 307.23,
+        "e": 0.1045,
+        "inc_deg": 7.771,
+        "lat_deg": null,
+        "lon_asc_node_deg": 66.51,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 128.4,
+        "parent": "sun",
+        "period_hours": 8782.0
+      },
+      "radius_km": 0.05,
+      "solar_flux": 0.9283474743864129,
+      "state_vector": {
+        "earth_dist_km": 71025816.22372529,
+        "helio_r_au": 1.0378742088658337,
+        "irradiance_wm2": 1263.480912639908,
+        "light_time_s": 236.91662124377157,
+        "pos_km": [
+          -33321539.812867343,
+          -4075247.0694095576,
+          151591246.9391732
+        ],
+        "true_anomaly_deg": 243.9631009945477,
+        "vel_kms": [
+          28.26976061067244,
+          -3.714201378176515,
+          3.2357644212362207
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 170.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "nea_itokawa",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9e-05,
+      "has_atmosphere": false,
+      "id": "nea_itokawa",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "25143 Itokawa (Apollo)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1.3241,
+        "arg_periapsis_deg": 162.82,
+        "e": 0.2802,
+        "inc_deg": 1.621,
+        "lat_deg": null,
+        "lon_asc_node_deg": 69.08,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 224.0,
+        "parent": "sun",
+        "period_hours": 13356.0
+      },
+      "radius_km": 0.165,
+      "solar_flux": 0.6412719045540382,
+      "state_vector": {
+        "earth_dist_km": 247691460.6596184,
+        "helio_r_au": 1.2487597540060613,
+        "irradiance_wm2": 872.771062098046,
+        "light_time_s": 826.2097796323429,
+        "pos_km": [
+          -137023859.49910104,
+          4904169.482456413,
+          -126882070.24354449
+        ],
+        "true_anomaly_deg": 265.3086982448584,
+        "vel_kms": [
+          -12.370956408105362,
+          0.07995683784992122,
+          24.449576873806784
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 158.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "nea_didymos",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.00024,
+      "has_atmosphere": false,
+      "id": "nea_didymos",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "65803 Didymos & Dimorphos (Binary)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1.6442,
+        "arg_periapsis_deg": 319.32,
+        "e": 0.3838,
+        "inc_deg": 3.408,
+        "lat_deg": null,
+        "lon_asc_node_deg": 73.2,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 88.5,
+        "parent": "sun",
+        "period_hours": 18480.0
+      },
+      "radius_km": 0.39,
+      "solar_flux": 0.4264373443816976,
+      "state_vector": {
+        "earth_dist_km": 198887750.38623682,
+        "helio_r_au": 1.5313426730674629,
+        "irradiance_wm2": 580.3812257034905,
+        "light_time_s": 663.41812503581,
+        "pos_km": [
+          77396088.15187216,
+          -8120878.553228801,
+          215462550.02938586
+        ],
+        "true_anomaly_deg": 257.2872798760194,
+        "vel_kms": [
+          18.45452998655285,
+          -0.7651377048058529,
+          -16.671008850942354
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 145.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "nea_1986da",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.0012,
+      "has_atmosphere": false,
+      "id": "nea_1986da",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "6178 1986 DA (Metallic NEA)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 2.8106,
+        "arg_periapsis_deg": 127.35,
+        "e": 0.5852,
+        "inc_deg": 4.31,
+        "lat_deg": null,
+        "lon_asc_node_deg": 65.02,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 14.0,
+        "parent": "sun",
+        "period_hours": 41285.0
+      },
+      "radius_km": 1.5,
+      "solar_flux": 0.07711757934105237,
+      "state_vector": {
+        "earth_dist_km": 689371463.0823293,
+        "helio_r_au": 3.6010015269170244,
+        "irradiance_wm2": 104.95702548317227,
+        "light_time_s": 2299.4956833848346,
+        "pos_km": [
+          373204150.1524236,
+          -13138522.999096368,
+          -388260298.7537304
+        ],
+        "true_anomaly_deg": 213.71298785401825,
+        "vel_kms": [
+          -13.00255182874491,
+          0.9728615140600587,
+          -2.6575282861645544
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 105.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "jupiter",
+      "collision_risk_pct": 0.2778469442608197,
+      "gravity_ms2": 0.0,
+      "has_atmosphere": false,
+      "id": "jupiter_orbit",
+      "is_market_hub": true,
+      "kind": "orbital",
+      "lighting_mode": "continuous_orbital",
+      "name": "Jupiter Galilean Staging Orbit (5.20 AU)",
+      "orbital_debris_t": 0.138952919587469,
+      "orbital_elements": {
+        "a": 2400000.0,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.008,
+        "inc_deg": 1.5,
+        "lat_deg": null,
+        "lon_asc_node_deg": 100.464,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 45.0,
+        "parent": "jupiter",
+        "period_hours": 581.8
+      },
+      "radius_km": 69911.0,
+      "solar_flux": 0.035174325061174135,
+      "state_vector": {
+        "earth_dist_km": 812240749.1920102,
+        "helio_r_au": 5.3319628349142825,
+        "irradiance_wm2": 47.872256408257996,
+        "light_time_s": 2709.34350587302,
+        "pos_km": [
+          -617373057.2929041,
+          11724016.44068459,
+          -504934684.4168912
+        ],
+        "true_anomaly_deg": 258.4918297609068,
+        "vel_kms": [
+          0.07477581510233544,
+          -0.03642324925828493,
+          -7.253784147245852
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 98.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "trojan_eurybates",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.018,
+      "has_atmosphere": false,
+      "id": "trojan_eurybates",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "3548 Eurybates (Jupiter L4 Greek)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 5.207,
+        "arg_periapsis_deg": 27.6,
+        "e": 0.0886,
+        "inc_deg": 8.053,
+        "lat_deg": null,
+        "lon_asc_node_deg": 43.55,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 78.0,
+        "parent": "sun",
+        "period_hours": 104090.0
+      },
+      "radius_km": 32.0,
+      "solar_flux": 0.03112350659046133,
+      "state_vector": {
+        "earth_dist_km": 708090191.9989134,
+        "helio_r_au": 5.668338000628588,
+        "irradiance_wm2": 42.35909246961787,
+        "light_time_s": 2361.9346421280334,
+        "pos_km": [
+          -278893439.22440743,
+          -54737978.1381881,
+          798922725.2763319
+        ],
+        "true_anomaly_deg": 179.83811864009786,
+        "vel_kms": [
+          11.218593472084605,
+          -1.4851105136980154,
+          3.817993533055608
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 96.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "trojan_patroclus",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 0.024,
+      "has_atmosphere": false,
+      "id": "trojan_patroclus",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "617 Patroclus-Menoetius (Jupiter L5 Trojan)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 5.218,
+        "arg_periapsis_deg": 307.6,
+        "e": 0.139,
+        "inc_deg": 22.04,
+        "lat_deg": null,
+        "lon_asc_node_deg": 44.35,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 298.0,
+        "parent": "sun",
+        "period_hours": 104420.0
+      },
+      "radius_km": 53.0,
+      "solar_flux": 0.04514827324918548,
+      "state_vector": {
+        "earth_dist_km": 854021889.9082869,
+        "helio_r_au": 4.706298049825116,
+        "irradiance_wm2": 61.446799892141435,
+        "light_time_s": 2848.7103898667356,
+        "pos_km": [
+          513751925.2369169,
+          -6039077.570841819,
+          -481364667.2769943
+        ],
+        "true_anomaly_deg": 51.09021162844233,
+        "vel_kms": [
+          -8.00066372248655,
+          5.3586065402836995,
+          -10.689141735832955
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 110.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "jupiter_io",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 1.796,
+      "has_atmosphere": false,
+      "id": "jupiter_io",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "Jupiter I Io (Volcanic Sulfur & Metals)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 421700.0,
+        "arg_periapsis_deg": 84.129,
+        "e": 0.0041,
+        "inc_deg": 0.05,
+        "lat_deg": null,
+        "lon_asc_node_deg": 43.977,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 342.021,
+        "parent": "jupiter",
+        "period_hours": 42.459
+      },
+      "radius_km": 1821.6,
+      "solar_flux": 0.03499860332880975,
+      "state_vector": {
+        "earth_dist_km": 813854231.1934001,
+        "helio_r_au": 5.3453314917481665,
+        "irradiance_wm2": 47.633099130510075,
+        "light_time_s": 2714.7255025121417,
+        "pos_km": [
+          -620118050.4090177,
+          11785725.707269654,
+          -504732758.5384749
+        ],
+        "true_anomaly_deg": 87.56770830625314,
+        "vel_kms": [
+          10.05198181167815,
+          -0.014960763764671273,
+          14.124118006175394
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 102.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "jupiter_europa",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 1.315,
+      "has_atmosphere": false,
+      "id": "jupiter_europa",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "Jupiter II Europa (Subsurface Ocean Crust)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 671034.0,
+        "arg_periapsis_deg": 88.97,
+        "e": 0.0094,
+        "inc_deg": 0.47,
+        "lat_deg": null,
+        "lon_asc_node_deg": 219.106,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 171.016,
+        "parent": "jupiter",
+        "period_hours": 85.228
+      },
+      "radius_km": 1560.8,
+      "solar_flux": 0.035033908501572675,
+      "state_vector": {
+        "earth_dist_km": 813422464.3311878,
+        "helio_r_au": 5.342637452906862,
+        "irradiance_wm2": 47.681149470640406,
+        "light_time_s": 2713.285283284838,
+        "pos_km": [
+          -619926891.5845083,
+          11789024.795612492,
+          -504328993.53045
+        ],
+        "true_anomaly_deg": 308.81085439755884,
+        "vel_kms": [
+          13.483944389133876,
+          0.08910461022429894,
+          3.037502167025111
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 110.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "jupiter_ganymede",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 1.428,
+      "has_atmosphere": false,
+      "id": "jupiter_ganymede",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "Jupiter III Ganymede (Differentiated Core)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1070412.0,
+        "arg_periapsis_deg": 192.417,
+        "e": 0.0013,
+        "inc_deg": 0.204,
+        "lat_deg": null,
+        "lon_asc_node_deg": 63.552,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 317.54,
+        "parent": "jupiter",
+        "period_hours": 171.709
+      },
+      "radius_km": 2634.1,
+      "solar_flux": 0.03507048672200654,
+      "state_vector": {
+        "earth_dist_km": 813273097.8689355,
+        "helio_r_au": 5.33985056324905,
+        "irradiance_wm2": 47.7309324286509,
+        "light_time_s": 2712.7870503964964,
+        "pos_km": [
+          -618718659.6224811,
+          11782577.762148736,
+          -505151658.3602228
+        ],
+        "true_anomaly_deg": 113.32832383904659,
+        "vel_kms": [
+          -1.7438343246465493,
+          0.022578812196356463,
+          -10.732666685039923
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 108.0,
+      "atmosphere_aerobrake_max": 0.0,
+      "body_id": "jupiter_callisto",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 1.235,
+      "has_atmosphere": false,
+      "id": "jupiter_callisto",
+      "is_market_hub": false,
+      "kind": "asteroid",
+      "lighting_mode": "continuous_orbital",
+      "name": "Jupiter IV Callisto (Low-Rad Ice & Rock)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 1882709.0,
+        "arg_periapsis_deg": 52.643,
+        "e": 0.0074,
+        "inc_deg": 0.192,
+        "lat_deg": null,
+        "lon_asc_node_deg": 298.848,
+        "lon_deg": null,
+        "mean_anomaly_0_deg": 181.408,
+        "parent": "jupiter",
+        "period_hours": 400.536
+      },
+      "radius_km": 2410.3,
+      "solar_flux": 0.035151158442272575,
+      "state_vector": {
+        "earth_dist_km": 812393759.6428185,
+        "helio_r_au": 5.333719579370281,
+        "irradiance_wm2": 47.84072663993297,
+        "light_time_s": 2709.853893798818,
+        "pos_km": [
+          -617933711.7028487,
+          11790567.530402342,
+          -504662474.1537911
+        ],
+        "true_anomaly_deg": 358.76899510750764,
+        "vel_kms": [
+          1.3967612696007636,
+          0.017268931910822297,
+          -8.145018835028349
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.909,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_kourou",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Guiana Space Centre (Kourou, French Guiana)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.151,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 5.236,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -52.768,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801606446280551,
+      "state_vector": {
+        "earth_dist_km": 6378.15099999455,
+        "helio_r_au": 1.0100697610665028,
+        "irradiance_wm2": 1333.998637338783,
+        "light_time_s": 0.021275221673503708,
+        "pos_km": [
+          -95348756.58189948,
+          465.47912804258135,
+          117222522.23343182
+        ],
+        "true_anomaly_deg": 263.34065834927605,
+        "vel_kms": [
+          0.4600365389325981,
+          0.0,
+          -0.05371094342565915
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.727,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_alcantara",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Alcantara Launch Center (Maranhao, Brazil)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.179,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -2.373,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -44.396,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801688492954648,
+      "state_vector": {
+        "earth_dist_km": 6378.179000004602,
+        "helio_r_au": 1.010065533578658,
+        "irradiance_wm2": 1334.0098038911276,
+        "light_time_s": 0.021275315071483895,
+        "pos_km": [
+          -95347829.55838683,
+          -380.66743286009654,
+          117222461.05483696
+        ],
+        "true_anomaly_deg": 271.71265834925,
+        "vel_kms": [
+          0.46449775287139033,
+          0.0,
+          0.013888683969105609
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.948,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_malindi",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Broglio Equatorial Space Center (Malindi, Kenya)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.1449999999995,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -2.996,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 40.194,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801593455016293,
+      "state_vector": {
+        "earth_dist_km": 6378.144999996435,
+        "helio_r_au": 1.0100704304514807,
+        "irradiance_wm2": 1333.9968692277175,
+        "light_time_s": 0.021275201659664286,
+        "pos_km": [
+          -95341663.85002865,
+          -449.9417052942778,
+          117228420.1785023
+        ],
+        "true_anomaly_deg": 356.3026583492174,
+        "vel_kms": [
+          0.02995155864256353,
+          0.0,
+          0.46349927308242095
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.883,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_biak",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Biak Equatorial Spaceport (Papua, Indonesia)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.155,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -1.19,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 136.082,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800370638540209,
+      "state_vector": {
+        "earth_dist_km": 6378.15500000379,
+        "helio_r_au": 1.0101334429784932,
+        "irradiance_wm2": 1333.8304439053225,
+        "light_time_s": 0.021275235016098338,
+        "pos_km": [
+          -95348263.77170333,
+          -249.0411009147087,
+          117235203.03642768
+        ],
+        "true_anomaly_deg": 92.19065834931098,
+        "vel_kms": [
+          -0.4646622911420786,
+          0.0,
+          -0.01777465358900856
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.22,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_christmas_island",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Christmas Island Spaceport (Indian Ocean, Australia)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.257,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -10.447,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 105.69,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800718142250949,
+      "state_vector": {
+        "earth_dist_km": 6378.256999993564,
+        "helio_r_au": 1.0101155346871664,
+        "irradiance_wm2": 1333.8777391603542,
+        "light_time_s": 0.02127557525144133,
+        "pos_km": [
+          -95345055.80410147,
+          -1273.1233291808512,
+          117234358.84597574
+        ],
+        "true_anomaly_deg": 61.79865834926022,
+        "vel_kms": [
+          -0.4031029463977533,
+          0.0,
+          0.21615405655133077
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.857,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_pacific_sea_alpha",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Odyssey Sea-Launch Alpha (Central Equatorial Pacific)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.159,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 0.05,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -154.0,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800337847875645,
+      "state_vector": {
+        "earth_dist_km": 6378.158999997496,
+        "helio_r_au": 1.010135132865092,
+        "irradiance_wm2": 1333.8259810958752,
+        "light_time_s": 0.02127524835864115,
+        "pos_km": [
+          -95354089.73431274,
+          -111.0140637273437,
+          117230790.36885813
+        ],
+        "true_anomaly_deg": 162.1086583492579,
+        "vel_kms": [
+          -0.14288546514739847,
+          0.0,
+          -0.44261058951079063
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.857,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_pacific_sea_beta",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Horizon Sea-Launch Beta (Eastern Equatorial Pacific)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.159,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 0.2,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -120.5,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800701717992946,
+      "state_vector": {
+        "earth_dist_km": 6378.158999994755,
+        "helio_r_au": 1.0101163810750926,
+        "irradiance_wm2": 1333.87550381884,
+        "light_time_s": 0.021275248358632006,
+        "pos_km": [
+          -95354162.92733864,
+          -94.31612701929942,
+          117227114.78619942
+        ],
+        "true_anomaly_deg": 195.6086583492579,
+        "vel_kms": [
+          0.12514227611265197,
+          0.0,
+          -0.44794790966655845
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.961,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_omelek",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Kwajalein Omelek Complex (Marshall Islands)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.143,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 9.048,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 167.743,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800218251771344,
+      "state_vector": {
+        "earth_dist_km": 6378.14300000551,
+        "helio_r_au": 1.0101412963940584,
+        "irradiance_wm2": 1333.80970406608,
+        "light_time_s": 0.02127519498841265,
+        "pos_km": [
+          -95351528.72115302,
+          886.4585358401782,
+          117234061.94393426
+        ],
+        "true_anomaly_deg": 123.85165834927466,
+        "vel_kms": [
+          -0.38145250592498414,
+          0.0,
+          -0.2558585460175938
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.935,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_sriharikota",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Satish Dhawan Space Centre (Sriharikota, India)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.147,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 13.72,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 80.23,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801070863461441,
+      "state_vector": {
+        "earth_dist_km": 6378.147000002114,
+        "helio_r_au": 1.0100973584906727,
+        "irradiance_wm2": 1333.9257445171022,
+        "light_time_s": 0.02127520833096513,
+        "pos_km": [
+          -95343028.83926442,
+          1396.1714124382975,
+          117232502.4915758
+        ],
+        "true_anomaly_deg": 36.33865834923927,
+        "vel_kms": [
+          -0.2677354351768605,
+          0.0,
+          0.36396267829434553
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.8375,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_wenchang",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Wenchang Space Launch Site (Hainan, China)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.161999999999,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 19.614,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 110.951,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800666697598279,
+      "state_vector": {
+        "earth_dist_km": 6378.162000005768,
+        "helio_r_au": 1.0101181857810282,
+        "irradiance_wm2": 1333.8707375431259,
+        "light_time_s": 0.0212752583655916,
+        "pos_km": [
+          -95345678.23903328,
+          2024.4525111141756,
+          117234363.81828533
+        ],
+        "true_anomaly_deg": 67.05965834925883,
+        "vel_kms": [
+          -0.4034655329668367,
+          0.0,
+          0.1707653809727137
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.974,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_boca_chica",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Starbase Boca Chica (Texas, USA)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.141,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 25.997,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -97.157,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801029590172976,
+      "state_vector": {
+        "earth_dist_km": 6378.140999998897,
+        "helio_r_au": 1.0100994853078291,
+        "irradiance_wm2": 1333.920127222542,
+        "light_time_s": 0.02127518831710869,
+        "pos_km": [
+          -95352478.27041814,
+          2679.112763885783,
+          117225226.92135037
+        ],
+        "true_anomaly_deg": 218.95165834925137,
+        "vel_kms": [
+          0.2628075657496619,
+          0.0,
+          -0.32510077735277965
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.9675,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_cape_canaveral",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Cape Canaveral & KSC LC-39 (Florida, USA)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.142,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 28.573,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -80.649,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801236201182469,
+      "state_vector": {
+        "earth_dist_km": 6378.1419999941845,
+        "helio_r_au": 1.0100888387541742,
+        "irradiance_wm2": 1333.948246980934,
+        "light_time_s": 0.02127519165273392,
+        "pos_km": [
+          -95351195.90241256,
+          2933.9453577773957,
+          117224216.94288316
+        ],
+        "true_anomaly_deg": 235.4596583492821,
+        "vel_kms": [
+          0.3364563644365419,
+          0.0,
+          -0.23158901828993766
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.272,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_vandenberg",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Vandenberg Space Force Base (California, USA)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.249,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 34.742,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -120.572,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800759775789976,
+      "state_vector": {
+        "earth_dist_km": 6378.248999998517,
+        "helio_r_au": 1.010113389204053,
+        "irradiance_wm2": 1333.8834054850156,
+        "light_time_s": 0.021275548566330238,
+        "pos_km": [
+          -95353069.67998366,
+          3518.2694534385614,
+          117227427.04288319
+        ],
+        "true_anomaly_deg": 195.53665834927233,
+        "vel_kms": [
+          0.10237215735506787,
+          0.0,
+          -0.36822704731496736
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.922,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_wallops",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Mid-Atlantic Regional Spaceport (Wallops Island, USA)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.148999999999,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 37.843,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -75.478,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801271366486609,
+      "state_vector": {
+        "earth_dist_km": 6378.149000002984,
+        "helio_r_au": 1.0100870267385818,
+        "irradiance_wm2": 1333.9530329788274,
+        "light_time_s": 0.02127521500224994,
+        "pos_km": [
+          -95350490.2513296,
+          3796.4136255497,
+          117224441.4730018
+        ],
+        "true_anomaly_deg": 240.6306583492551,
+        "vel_kms": [
+          0.3200833683344847,
+          0.0,
+          -0.1801321246632004
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 282.4685,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_mojave",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Mojave Air & Space Port (California, USA)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.987999999999,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 35.059,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -118.151,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800787255131935,
+      "state_vector": {
+        "earth_dist_km": 6378.987999999344,
+        "helio_r_au": 1.0101119731305288,
+        "irradiance_wm2": 1333.8871454234563,
+        "light_time_s": 0.021278013604996506,
+        "pos_km": [
+          -95352987.23889276,
+          3547.6359925413817,
+          117227221.02753963
+        ],
+        "true_anomaly_deg": 197.95765834930353,
+        "vel_kms": [
+          0.11739503463089762,
+          0.0,
+          -0.3622153475568868
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.415,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_baikonur",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Baikonur Cosmodrome (Kyzylorda, Kazakhstan)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.227,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 45.965,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 63.305,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801225780186764,
+      "state_vector": {
+        "earth_dist_km": 6378.227000004044,
+        "helio_r_au": 1.0100893757343892,
+        "irradiance_wm2": 1333.9468286834185,
+        "light_time_s": 0.02127547518224773,
+        "pos_km": [
+          -95343838.60235718,
+          4468.825070308682,
+          117230304.54753858
+        ],
+        "true_anomaly_deg": 19.41365834925091,
+        "vel_kms": [
+          -0.10745881228048758,
+          0.0,
+          0.3049138164233523
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 281.5,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_jiuquan",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Jiuquan Satellite Launch Center (Gobi Desert, China)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6379.137,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 40.96,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 100.298,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.980084615930826,
+      "state_vector": {
+        "earth_dist_km": 6379.136999995973,
+        "helio_r_au": 1.0101089376832721,
+        "irradiance_wm2": 1333.8951622818543,
+        "light_time_s": 0.02127851061548711,
+        "pos_km": [
+          -95345354.62416817,
+          4065.148267316784,
+          117232843.67234711
+        ],
+        "true_anomaly_deg": 56.40665834926767,
+        "vel_kms": [
+          -0.2926147318730978,
+          0.0,
+          0.19436375145953033
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.7725,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_tanegashima",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Tanegashima Space Center (Kagoshima, Japan)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.172,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 30.4,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 130.97,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800501883915951,
+      "state_vector": {
+        "earth_dist_km": 6378.1719999985735,
+        "helio_r_au": 1.0101266792541095,
+        "irradiance_wm2": 1333.8483064009608,
+        "light_time_s": 0.021275291721977122,
+        "pos_km": [
+          -95347739.64861527,
+          3110.9903286130398,
+          117234325.02877195
+        ],
+        "true_anomaly_deg": 87.07865834928816,
+        "vel_kms": [
+          -0.4006369567602185,
+          0.0,
+          0.020445008565301754
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 286.635,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_uchinoura",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Uchinoura Space Center (Kyushu, Japan)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.347,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 31.251,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 131.079,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800505645241921,
+      "state_vector": {
+        "earth_dist_km": 6378.347000003985,
+        "helio_r_au": 1.0101264854163519,
+        "irradiance_wm2": 1333.8488183174254,
+        "light_time_s": 0.02127587545916177,
+        "pos_km": [
+          -95347752.4755963,
+          3192.4309690927666,
+          117234277.2167752
+        ],
+        "true_anomaly_deg": 87.1876583492849,
+        "vel_kms": [
+          -0.39715045062290394,
+          0.0,
+          0.01950965026379259
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.5775,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_naro",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Naro Space Center (Goheung, South Korea)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.201999999999,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 34.431,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 127.535,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800553338472742,
+      "state_vector": {
+        "earth_dist_km": 6378.202000003777,
+        "helio_r_au": 1.0101240275829737,
+        "irradiance_wm2": 1333.85530936614,
+        "light_time_s": 0.02127539179122304,
+        "pos_km": [
+          -95347437.58919394,
+          3489.740503511847,
+          117234059.36721748
+        ],
+        "true_anomaly_deg": 83.64365834929049,
+        "vel_kms": [
+          -0.38126460875510876,
+          0.0,
+          0.04247153114450688
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.3175,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_mahia",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Mahia Launch Complex 1 (Hawke's Bay, New Zealand)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.241999999999,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -39.262,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 177.865,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800393531862244,
+      "state_vector": {
+        "earth_dist_km": 6378.24199999678,
+        "helio_r_au": 1.0101322631624154,
+        "irradiance_wm2": 1333.8335596864515,
+        "light_time_s": 0.021275525216837777,
+        "pos_km": [
+          -95351448.900125,
+          -4153.162145470926,
+          117232384.89512575
+        ],
+        "true_anomaly_deg": 133.97365834924858,
+        "vel_kms": [
+          -0.25916016594360436,
+          0.0,
+          -0.25003790427713113
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 286.9145,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_woomera",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Woomera Range Complex (South Australia)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.304,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -30.955,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 136.532,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800461337027244,
+      "state_vector": {
+        "earth_dist_km": 6378.304000005106,
+        "helio_r_au": 1.0101287688216447,
+        "irradiance_wm2": 1333.842787969408,
+        "light_time_s": 0.02127573202660457,
+        "pos_km": [
+          -95348272.02633876,
+          -3397.354470691705,
+          117234294.9611787
+        ],
+        "true_anomaly_deg": 92.64065834926441,
+        "vel_kms": [
+          -0.3984443930626237,
+          0.0,
+          -0.018376591157149222
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.6425,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_arnhem",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Arnhem Space Centre (Northern Territory, Australia)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.192,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -12.388,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 136.805,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800379813370541,
+      "state_vector": {
+        "earth_dist_km": 6378.191999993084,
+        "helio_r_au": 1.0101329701496182,
+        "irradiance_wm2": 1333.8316925997306,
+        "light_time_s": 0.02127535843477785,
+        "pos_km": [
+          -95348336.68151398,
+          -1484.8984894050482,
+          117235052.55415046
+        ],
+        "true_anomaly_deg": 92.91365834925091,
+        "vel_kms": [
+          -0.4536889493337911,
+          0.0,
+          -0.023091321360656784
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 280.655,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_semnan",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Semnan Orbital Complex (Semnan, Iran)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6379.267,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 35.234,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 53.921,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801360487989962,
+      "state_vector": {
+        "earth_dist_km": 6379.2670000004255,
+        "helio_r_au": 1.0100824344843184,
+        "irradiance_wm2": 1333.9651624154337,
+        "light_time_s": 0.021278944248825718,
+        "pos_km": [
+          -95342889.04738438,
+          3563.728277068193,
+          117229738.3851584
+        ],
+        "true_anomaly_deg": 10.029658349289093,
+        "vel_kms": [
+          -0.06617359629320065,
+          0.0,
+          0.3741564639692942
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 286.18,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_yasny",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Dombarovsky Yasny Cosmodrome (Orenburg, Russia)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.4169999999995,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 51.094,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 59.842,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801236305678654,
+      "state_vector": {
+        "earth_dist_km": 6378.417000001339,
+        "helio_r_au": 1.0100888333696274,
+        "irradiance_wm2": 1333.9482612028648,
+        "light_time_s": 0.02127610895401958,
+        "pos_km": [
+          -95344168.32346162,
+          4846.959799135814,
+          117229931.7848312
+        ],
+        "true_anomaly_deg": 15.950658349262085,
+        "vel_kms": [
+          -0.08027652425671539,
+          0.0,
+          0.28087017189808183
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 286.375,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_vostochny",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Vostochny Cosmodrome (Amur, Russia)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.387,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 51.884,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 128.334,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800668683789873,
+      "state_vector": {
+        "earth_dist_km": 6378.3869999985745,
+        "helio_r_au": 1.0101180834263617,
+        "irradiance_wm2": 1333.8710078638017,
+        "light_time_s": 0.021276008884781802,
+        "pos_km": [
+          -95347638.74427477,
+          4901.696808479399,
+          117232749.50734118
+        ],
+        "true_anomaly_deg": 84.44265834928956,
+        "vel_kms": [
+          -0.28574811066188305,
+          0.0,
+          0.027803069852369088
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.2265,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_cornwall",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Spaceport Cornwall (Newquay, United Kingdom)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.255999999999,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 50.44,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -4.995,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801558484647718,
+      "state_vector": {
+        "earth_dist_km": 6378.256000001938,
+        "helio_r_au": 1.010072232333487,
+        "irradiance_wm2": 1333.9921097605543,
+        "light_time_s": 0.021275571915828313,
+        "pos_km": [
+          -95345348.88659266,
+          4800.787820697145,
+          117225770.41276193
+        ],
+        "true_anomaly_deg": 311.11365834926255,
+        "vel_kms": [
+          0.22317554303085582,
+          0.0,
+          0.19478214210600317
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 284.23,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_sardinia",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Salto di Quirra Spaceport (Sardinia, Italy)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.717,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 39.66,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 9.45,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801642839531834,
+      "state_vector": {
+        "earth_dist_km": 6378.71699999386,
+        "helio_r_au": 1.010067885883059,
+        "irradiance_wm2": 1334.0035904602826,
+        "light_time_s": 0.021277109646280226,
+        "pos_km": [
+          -95343970.19962902,
+          3954.5118090133615,
+          117226053.65327336
+        ],
+        "true_anomaly_deg": 325.55865834926954,
+        "vel_kms": [
+          0.2025213171408428,
+          0.0,
+          0.2953175910624385
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.389,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_azores",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Santa Maria Atlantic Spaceport (Azores, Portugal)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.231,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 36.997,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -25.171,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801659662203678,
+      "state_vector": {
+        "earth_dist_km": 6378.231000004389,
+        "helio_r_au": 1.0100670190886354,
+        "irradiance_wm2": 1334.0058800259205,
+        "light_time_s": 0.021275488524812685,
+        "pos_km": [
+          -95346199.63968831,
+          3721.668459887638,
+          117224073.19798577
+        ],
+        "true_anomaly_deg": 290.9376583492849,
+        "vel_kms": [
+          0.3469384087111139,
+          0.0,
+          0.1327442417862413
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.7075,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_baja",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Punta Colonet Pacific Spaceport (Baja California, Mexico)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.182,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 30.97,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -116.29,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800797291433594,
+      "state_vector": {
+        "earth_dist_km": 6378.182000005148,
+        "helio_r_au": 1.0101114559383675,
+        "irradiance_wm2": 1333.8885113641122,
+        "light_time_s": 0.021275325078408572,
+        "pos_km": [
+          -95353164.98834383,
+          3165.563468756303,
+          117226976.72202706
+        ],
+        "true_anomaly_deg": 199.81865834927885,
+        "vel_kms": [
+          0.13521007534365825,
+          0.0,
+          -0.37517704323976864
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.883,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_andoya",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Andoya Spaceport (Nordland, Norway)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.155,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 69.294,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 16.02,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801301098092404,
+      "state_vector": {
+        "earth_dist_km": 6378.155000001063,
+        "helio_r_au": 1.010085494720956,
+        "irradiance_wm2": 1333.957079450376,
+        "light_time_s": 0.02127523501608924,
+        "pos_km": [
+          -95346026.47536385,
+          5849.590840480454,
+          117227776.66620544
+        ],
+        "true_anomaly_deg": 332.1286583492765,
+        "vel_kms": [
+          0.07687722007351999,
+          0.0,
+          0.1453715847304817
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 285.855,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_esrange",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Esrange Space Center (Kiruna, Sweden)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.467,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 67.893,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 21.065,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801306637264213,
+      "state_vector": {
+        "earth_dist_km": 6378.466999999645,
+        "helio_r_au": 1.010085209297895,
+        "irradiance_wm2": 1333.9578333316595,
+        "light_time_s": 0.02127627573606153,
+        "pos_km": [
+          -95345807.55595492,
+          5792.959012884875,
+          117227899.68602937
+        ],
+        "true_anomaly_deg": 337.1736583492602,
+        "vel_kms": [
+          0.06790647213986505,
+          0.0,
+          0.16133544138768768
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.5775,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_saxavord",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "SaxaVord Spaceport (Shetland, United Kingdom)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.201999999999,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 60.819,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -0.771,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.980143287328685,
+      "state_vector": {
+        "earth_dist_km": 6378.202000002651,
+        "helio_r_au": 1.0100787046596673,
+        "irradiance_wm2": 1333.9750140543404,
+        "light_time_s": 0.021275391791219282,
+        "pos_km": [
+          -95345808.12368783,
+          5452.124844182086,
+          117226644.9391644
+        ],
+        "true_anomaly_deg": 315.33765834925,
+        "vel_kms": [
+          0.1594040656642576,
+          0.0,
+          0.16129404164623243
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.688,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_kodiak",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Pacific Spaceport Complex Alaska (Kodiak, Alaska, USA)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.1849999999995,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 57.435,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -152.339,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800665454393358,
+      "state_vector": {
+        "earth_dist_km": 6378.185000000193,
+        "helio_r_au": 1.010118249847283,
+        "irradiance_wm2": 1333.870568342936,
+        "light_time_s": 0.0212753350853149,
+        "pos_km": [
+          -95351316.29346696,
+          5258.835347299672,
+          117229790.46660666
+        ],
+        "true_anomaly_deg": 163.76965834922157,
+        "vel_kms": [
+          -0.06997143577435226,
+          0.0,
+          -0.24036807330558208
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.8115,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_churchill",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Churchill Rocket Range (Manitoba, Canada)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.166,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 58.735,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -93.82,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801055528704786,
+      "state_vector": {
+        "earth_dist_km": 6378.16600000296,
+        "helio_r_au": 1.0100981486908245,
+        "irradiance_wm2": 1333.9236574567215,
+        "light_time_s": 0.02127527170814604,
+        "pos_km": [
+          -95350468.82435824,
+          5335.32333534718,
+          117226603.56288204
+        ],
+        "true_anomaly_deg": 222.2886583492509,
+        "vel_kms": [
+          0.16242127205947232,
+          0.0,
+          -0.1785696451136948
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.155,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_plesetsk",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Plesetsk Cosmodrome (Arkhangelsk, Russia)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.267,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 62.927,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 40.575,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801285937046916,
+      "state_vector": {
+        "earth_dist_km": 6378.267000002037,
+        "helio_r_au": 1.010086275942232,
+        "irradiance_wm2": 1333.9550160320853,
+        "light_time_s": 0.021275608607879113,
+        "pos_km": [
+          -95345121.97034958,
+          5562.803493010488,
+          117228662.98761505
+        ],
+        "true_anomaly_deg": 356.68365834926954,
+        "vel_kms": [
+          0.012245637136420255,
+          0.0,
+          0.21132913716331814
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.727,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_svalbard",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "SvalRak Arctic Complex (Finnmark-Svalbard Sector, Norway)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.179,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 71.09,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 25.78,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801257300305412,
+      "state_vector": {
+        "earth_dist_km": 6378.1789999999755,
+        "helio_r_au": 1.0100877515467166,
+        "irradiance_wm2": 1333.9511185715664,
+        "light_time_s": 0.021275315071468463,
+        "pos_km": [
+          -95346055.37754346,
+          5917.361033621334,
+          117228188.34281678
+        ],
+        "true_anomaly_deg": 341.88865834928583,
+        "vel_kms": [
+          0.04685728513709002,
+          0.0,
+          0.14326400434432987
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.74,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_reykjavik",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Langanes Geothermal Spaceport (Northeast Iceland)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.177,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 66.379,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -14.532,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801360477707886,
+      "state_vector": {
+        "earth_dist_km": 6378.176999999177,
+        "helio_r_au": 1.0100824350141298,
+        "irradiance_wm2": 1333.9651610160433,
+        "light_time_s": 0.021275308400183893,
+        "pos_km": [
+          -95346681.7880851,
+          5727.207330504915,
+          117226653.66548838
+        ],
+        "true_anomaly_deg": 301.5766583492514,
+        "vel_kms": [
+          0.1587677320216585,
+          0.0,
+          0.09758542269681066
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.753,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_punta_arenas",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Magallanes Polar Spaceport (Punta Arenas, Chile)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.174999999999,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -53.164,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -70.917,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801249802967523,
+      "state_vector": {
+        "earth_dist_km": 6378.174999996985,
+        "helio_r_au": 1.0100881378733522,
+        "irradiance_wm2": 1333.9500981838798,
+        "light_time_s": 0.02127530172889468,
+        "pos_km": [
+          -95349624.46214685,
+          -5221.383258323367,
+          117225359.91382071
+        ],
+        "true_anomaly_deg": 245.19165834924206,
+        "vel_kms": [
+          0.25310960089906437,
+          0.0,
+          -0.1169977754706298
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.922,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_invercargill",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Southland Tiwai Polar Complex (Invercargill, New Zealand)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.148999999999,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -46.591,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 168.379,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800465128708777,
+      "state_vector": {
+        "earth_dist_km": 6378.149000000632,
+        "helio_r_au": 1.0101285734183185,
+        "irradiance_wm2": 1333.8433040172645,
+        "light_time_s": 0.021275215002242092,
+        "pos_km": [
+          -95350501.8425812,
+          -4750.093133287063,
+          117232443.65851729
+        ],
+        "true_anomaly_deg": 124.48765834927326,
+        "vel_kms": [
+          -0.263445260461642,
+          0.0,
+          -0.1809773721444145
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.831,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_ushuaia",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Tierra del Fuego Austral Spaceport (Ushuaia, Argentina)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.163,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -54.801,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -68.303,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801260721109503,
+      "state_vector": {
+        "earth_dist_km": 6378.162999999854,
+        "helio_r_au": 1.0100875752779328,
+        "irradiance_wm2": 1333.9515841430034,
+        "light_time_s": 0.021275261701212824,
+        "pos_km": [
+          -95349408.81110115,
+          -5328.5275805787205,
+          117225426.82789233
+        ],
+        "true_anomaly_deg": 247.80565834930167,
+        "vel_kms": [
+          0.24823014935594004,
+          0.0,
+          -0.1012722516433668
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 287.844,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_tromso",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Tromso Arctic Orbital Complex (Troms, Norway)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6378.161,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 69.649,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 18.955,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801290573316651,
+      "state_vector": {
+        "earth_dist_km": 6378.161000002084,
+        "helio_r_au": 1.0100860370434386,
+        "irradiance_wm2": 1333.9556470283962,
+        "light_time_s": 0.021275255029938357,
+        "pos_km": [
+          -95346008.66649932,
+          5863.454535657519,
+          117227895.72710526
+        ],
+        "true_anomaly_deg": 335.0636583492742,
+        "vel_kms": [
+          0.06819516146800653,
+          0.0,
+          0.1466702277424264
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 270.775,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_atacama",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Atacama Altiplano Spaceport (Antofagasta, Chile)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6380.786999999999,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -23.863,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -69.132,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801385493231074,
+      "state_vector": {
+        "earth_dist_km": 6380.7870000072135,
+        "helio_r_au": 1.010081146025103,
+        "irradiance_wm2": 1333.9685656287493,
+        "light_time_s": 0.02128401442309537,
+        "pos_km": [
+          -95350302.2523839,
+          -2697.934474985542,
+          117223460.39906377
+        ],
+        "true_anomaly_deg": 246.97665834927466,
+        "vel_kms": [
+          0.39162441530173303,
+          0.0,
+          -0.16642302396934708
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 278.8935,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_spaceport_america",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Spaceport America (New Mexico, USA)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6379.538,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 32.99,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -106.975,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800911408189433,
+      "state_vector": {
+        "earth_dist_km": 6379.53799999929,
+        "helio_r_au": 1.0101055753129273,
+        "irradiance_wm2": 1333.9040426545819,
+        "light_time_s": 0.02127984820751992,
+        "pos_km": [
+          -95352693.99068671,
+          3357.0315016089885,
+          117226225.82124102
+        ],
+        "true_anomaly_deg": 209.13365834928118,
+        "vel_kms": [
+          0.18996662968723693,
+          0.0,
+          -0.34083134899263157
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 269.67,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_qinghai",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Lenghu Qaidam High-Altitude Complex (Qinghai, China)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6380.956999999999,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 38.606,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 93.335,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800915932301546,
+      "state_vector": {
+        "earth_dist_km": 6380.9570000044705,
+        "helio_r_au": 1.0101053421800534,
+        "irradiance_wm2": 1333.9046583862403,
+        "light_time_s": 0.02128458148204806,
+        "pos_km": [
+          -95344777.8647511,
+          3864.8910227486026,
+          117232619.44345613
+        ],
+        "true_anomaly_deg": 49.44365834927885,
+        "vel_kms": [
+          -0.2762637016395415,
+          0.0,
+          0.23642171564120967
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 265.575,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_ladakh",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Hanle High-Altitude Spaceport (Ladakh, India)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6381.5869999999995,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 32.779,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 78.964,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801080979828902,
+      "state_vector": {
+        "earth_dist_km": 6381.586999996809,
+        "helio_r_au": 1.0100968371951795,
+        "irradiance_wm2": 1333.9271213547136,
+        "light_time_s": 0.021286682935822254,
+        "pos_km": [
+          -95343628.8350524,
+          3338.4117203602023,
+          117231913.9644529
+        ],
+        "true_anomaly_deg": 35.07265834923601,
+        "vel_kms": [
+          -0.22481935626726843,
+          0.0,
+          0.32021029105425947
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 272.465,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_tenerife",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Teide Atlantic Summit Complex (Tenerife, Canary Islands)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6380.527,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 28.3,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -16.51,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801750587082806,
+      "state_vector": {
+        "earth_dist_km": 6380.526999998186,
+        "helio_r_au": 1.0100623341890456,
+        "irradiance_wm2": 1334.0182549019698,
+        "light_time_s": 0.021283147156417746,
+        "pos_km": [
+          -95345245.21370219,
+          2908.3525614475984,
+          117223946.10861444
+        ],
+        "true_anomaly_deg": 299.5986583493068,
+        "vel_kms": [
+          0.3562059127503394,
+          0.0,
+          0.20234208926104358
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 276.56,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_sutherland",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Karoo Plateau Spaceport (Sutherland, South Africa)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6379.897,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -32.376,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 20.811,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9801650161566215,
+      "state_vector": {
+        "earth_dist_km": 6379.897000003245,
+        "helio_r_au": 1.01006750861224,
+        "irradiance_wm2": 1334.004586989162,
+        "light_time_s": 0.021281045702634872,
+        "pos_km": [
+          -95343063.15268002,
+          -3532.8431325502484,
+          117226718.64417797
+        ],
+        "true_anomaly_deg": 336.91965834930306,
+        "vel_kms": [
+          0.15402941077562954,
+          0.0,
+          0.3614605043169324
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 279.94,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_alice_springs",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "MacDonnell Arid Spaceport (Alice Springs, Australia)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6379.3769999999995,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": -23.7,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": 133.88,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800444089631902,
+      "state_vector": {
+        "earth_dist_km": 6379.377000004467,
+        "helio_r_au": 1.0101296576631298,
+        "irradiance_wm2": 1333.8404405989018,
+        "light_time_s": 0.021279311169343916,
+        "pos_km": [
+          -95348018.8637456,
+          -2680.75645835934,
+          117234672.27421264
+        ],
+        "true_anomaly_deg": 89.98865834926255,
+        "vel_kms": [
+          -0.4259584961655131,
+          0.0,
+          8.431812271116103e-05
+        ]
+      },
+      "ticks_to_lighting_change": null
+    },
+    {
+      "ambient_temp_k": 277.73,
+      "atmosphere_aerobrake_max": 0.9,
+      "body_id": "earth",
+      "collision_risk_pct": 0.0,
+      "gravity_ms2": 9.80665,
+      "has_atmosphere": true,
+      "id": "earth_sonora",
+      "is_market_hub": true,
+      "kind": "surface",
+      "lighting_mode": "continuous_orbital",
+      "name": "Sierra Madre Arid Spaceport (Sonora, Mexico)",
+      "orbital_debris_t": 0.0,
+      "orbital_elements": {
+        "a": 6379.717,
+        "arg_periapsis_deg": 0.0,
+        "e": 0.0,
+        "inc_deg": 0.0,
+        "lat_deg": 30.985,
+        "lon_asc_node_deg": 0.0,
+        "lon_deg": -110.285,
+        "mean_anomaly_0_deg": 0.0,
+        "parent": "earth",
+        "period_hours": 23.93447
+      },
+      "radius_km": 6371.0,
+      "solar_flux": 0.9800868606450588,
+      "state_vector": {
+        "earth_dist_km": 6379.717000001676,
+        "helio_r_au": 1.0101077809453858,
+        "irradiance_wm2": 1333.898217337925,
+        "light_time_s": 0.02128044528725828,
+        "pos_km": [
+          -95352943.19051993,
+          3167.7853468327717,
+          117226448.45541576
+        ],
+        "true_anomaly_deg": 205.8236583492835,
+        "vel_kms": [
+          0.173731888008042,
+          0.0,
+          -0.35900328923222846
+        ]
+      },
+      "ticks_to_lighting_change": null
+    }
+  ],
+  "tick": 3407
+}

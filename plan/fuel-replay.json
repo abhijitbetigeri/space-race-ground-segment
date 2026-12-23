@@ -1,0 +1,61 @@
+{
+  "start": 120878,
+  "departure": 120990,
+  "hours": 96,
+  "payload_t": 36,
+  "dv_kms": 3.925974858419072,
+  "initial_ship_t": {
+    "lox": 36.8,
+    "lh2": 5.68
+  },
+  "initial_depot_t": {
+    "lox": 220,
+    "lh2": 54
+  },
+  "limits_t": {
+    "lox": 205.68,
+    "lh2": 34.32
+  },
+  "modeled_loads": [
+    {
+      "request": 120974,
+      "applied": 120975,
+      "added_t": {
+        "lox": 161.932,
+        "lh2": 29.764
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "tick": 120878,
+      "state": "wait",
+      "short_t": {}
+    },
+    {
+      "tick": 120974,
+      "state": "load",
+      "short_t": {}
+    },
+    {
+      "tick": 120975,
+      "state": "ready",
+      "short_t": {}
+    }
+  ],
+  "required_at_departure_t": 220.8494980315275,
+  "initial_target_t": {
+    "lox": 189.269,
+    "lh2": 40.861
+  },
+  "first_fit_tick": 120954,
+  "departure_ship_t": {
+    "lox": 198.73199999999997,
+    "lh2": 33.1447499482775
+  },
+  "departure_margin_t": {
+    "lox": 9.463980186980905,
+    "lh2": 1.5632717297690704
+  },
+  "fuel_ready": true
+}

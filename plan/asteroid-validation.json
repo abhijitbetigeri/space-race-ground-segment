@@ -1,0 +1,394 @@
+{
+  "scenario": "Vesta offline sensitivity only",
+  "cases": [
+    {
+      "grade": 0.004,
+      "exponent": 0.0,
+      "builds_per_tick": 1,
+      "units": 4,
+      "first_copy": 124106,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": -3878659,
+        "materials": -4205425,
+        "zero": -4637659
+      },
+      "required_credit_per_copy_usd_ex_inventory": 1546426
+    },
+    {
+      "grade": 0.004,
+      "exponent": 0.0,
+      "builds_per_tick": 3,
+      "units": 4,
+      "first_copy": 124106,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": -3878655,
+        "materials": -4205421,
+        "zero": -4637655
+      },
+      "required_credit_per_copy_usd_ex_inventory": 1546426
+    },
+    {
+      "grade": 0.004,
+      "exponent": 0.0,
+      "builds_per_tick": 10000,
+      "units": 4,
+      "first_copy": 124106,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": -3878655,
+        "materials": -4205421,
+        "zero": -4637655
+      },
+      "required_credit_per_copy_usd_ex_inventory": 1546426
+    },
+    {
+      "grade": 0.004,
+      "exponent": 0.5,
+      "builds_per_tick": 1,
+      "units": 4,
+      "first_copy": 124106,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": -3853379,
+        "materials": -4180145,
+        "zero": -4612379
+      },
+      "required_credit_per_copy_usd_ex_inventory": 1546426
+    },
+    {
+      "grade": 0.004,
+      "exponent": 0.5,
+      "builds_per_tick": 3,
+      "units": 4,
+      "first_copy": 124106,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": -3853006,
+        "materials": -4179772,
+        "zero": -4612006
+      },
+      "required_credit_per_copy_usd_ex_inventory": 1546426
+    },
+    {
+      "grade": 0.004,
+      "exponent": 0.5,
+      "builds_per_tick": 10000,
+      "units": 4,
+      "first_copy": 124106,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": -3853006,
+        "materials": -4179772,
+        "zero": -4612006
+      },
+      "required_credit_per_copy_usd_ex_inventory": 1546426
+    },
+    {
+      "grade": 0.004,
+      "exponent": 1.0,
+      "builds_per_tick": 1,
+      "units": 13,
+      "first_copy": 124106,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": -1597785,
+        "materials": -2904849,
+        "zero": -4633785
+      },
+      "required_credit_per_copy_usd_ex_inventory": 386607
+    },
+    {
+      "grade": 0.004,
+      "exponent": 1.0,
+      "builds_per_tick": 3,
+      "units": 13,
+      "first_copy": 124106,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": -1597491,
+        "materials": -2904555,
+        "zero": -4633491
+      },
+      "required_credit_per_copy_usd_ex_inventory": 386607
+    },
+    {
+      "grade": 0.004,
+      "exponent": 1.0,
+      "builds_per_tick": 10000,
+      "units": 13,
+      "first_copy": 124106,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": -1597449,
+        "materials": -2904513,
+        "zero": -4633449
+      },
+      "required_credit_per_copy_usd_ex_inventory": 386607
+    },
+    {
+      "grade": 0.02,
+      "exponent": 0.0,
+      "builds_per_tick": 1,
+      "units": 13,
+      "first_copy": 123711,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": -1599165,
+        "materials": -2906229,
+        "zero": -4635165
+      },
+      "required_credit_per_copy_usd_ex_inventory": 386607
+    },
+    {
+      "grade": 0.02,
+      "exponent": 0.0,
+      "builds_per_tick": 3,
+      "units": 13,
+      "first_copy": 123711,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": -1599052,
+        "materials": -2906116,
+        "zero": -4635052
+      },
+      "required_credit_per_copy_usd_ex_inventory": 386607
+    },
+    {
+      "grade": 0.02,
+      "exponent": 0.0,
+      "builds_per_tick": 10000,
+      "units": 13,
+      "first_copy": 123711,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": -1599036,
+        "materials": -2906100,
+        "zero": -4635036
+      },
+      "required_credit_per_copy_usd_ex_inventory": 386607
+    },
+    {
+      "grade": 0.02,
+      "exponent": 0.5,
+      "builds_per_tick": 1,
+      "units": 42,
+      "first_copy": 123711,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": 5754679,
+        "materials": 1288877,
+        "zero": -4618321
+      },
+      "required_credit_per_copy_usd_ex_inventory": 113154
+    },
+    {
+      "grade": 0.02,
+      "exponent": 0.5,
+      "builds_per_tick": 3,
+      "units": 44,
+      "first_copy": 123711,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": 6242397,
+        "materials": 1558751,
+        "zero": -4636603
+      },
+      "required_credit_per_copy_usd_ex_inventory": 107891
+    },
+    {
+      "grade": 0.02,
+      "exponent": 0.5,
+      "builds_per_tick": 10000,
+      "units": 44,
+      "first_copy": 123711,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": 6243466,
+        "materials": 1559820,
+        "zero": -4635534
+      },
+      "required_credit_per_copy_usd_ex_inventory": 107891
+    },
+    {
+      "grade": 0.02,
+      "exponent": 1.0,
+      "builds_per_tick": 1,
+      "units": 598,
+      "first_copy": 123711,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": 149398545,
+        "materials": 84372111,
+        "zero": -1642455
+      },
+      "required_credit_per_copy_usd_ex_inventory": 7771
+    },
+    {
+      "grade": 0.02,
+      "exponent": 1.0,
+      "builds_per_tick": 3,
+      "units": 1370,
+      "first_copy": 123711,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": 344243017,
+        "materials": 195128799,
+        "zero": -2113983
+      },
+      "required_credit_per_copy_usd_ex_inventory": 3389
+    },
+    {
+      "grade": 0.02,
+      "exponent": 1.0,
+      "builds_per_tick": 10000,
+      "units": 10000,
+      "first_copy": 123711,
+      "stop": "unit cap",
+      "nev_delta_usd": {
+        "import_cost": 2525107722,
+        "materials": 1435996644,
+        "zero": -4639278
+      },
+      "required_credit_per_copy_usd_ex_inventory": 464
+    },
+    {
+      "grade": 0.08,
+      "exponent": 0.0,
+      "builds_per_tick": 1,
+      "units": 24,
+      "first_copy": 123637,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": 1193979,
+        "materials": -1311227,
+        "zero": -4625021
+      },
+      "required_credit_per_copy_usd_ex_inventory": 201708
+    },
+    {
+      "grade": 0.08,
+      "exponent": 0.0,
+      "builds_per_tick": 3,
+      "units": 24,
+      "first_copy": 123637,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": 1194882,
+        "materials": -1310324,
+        "zero": -4624118
+      },
+      "required_credit_per_copy_usd_ex_inventory": 201708
+    },
+    {
+      "grade": 0.08,
+      "exponent": 0.0,
+      "builds_per_tick": 10000,
+      "units": 24,
+      "first_copy": 123637,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": 1195140,
+        "materials": -1310066,
+        "zero": -4623860
+      },
+      "required_credit_per_copy_usd_ex_inventory": 201708
+    },
+    {
+      "grade": 0.08,
+      "exponent": 0.5,
+      "builds_per_tick": 1,
+      "units": 80,
+      "first_copy": 123637,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": 15746074,
+        "materials": 7141236,
+        "zero": -4240926
+      },
+      "required_credit_per_copy_usd_ex_inventory": 58726
+    },
+    {
+      "grade": 0.08,
+      "exponent": 0.5,
+      "builds_per_tick": 3,
+      "units": 80,
+      "first_copy": 123637,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": 15926315,
+        "materials": 7321477,
+        "zero": -4060685
+      },
+      "required_credit_per_copy_usd_ex_inventory": 58726
+    },
+    {
+      "grade": 0.08,
+      "exponent": 0.5,
+      "builds_per_tick": 10000,
+      "units": 80,
+      "first_copy": 123637,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": 15961320,
+        "materials": 7356482,
+        "zero": -4025680
+      },
+      "required_credit_per_copy_usd_ex_inventory": 58726
+    },
+    {
+      "grade": 0.08,
+      "exponent": 1.0,
+      "builds_per_tick": 1,
+      "units": 1216,
+      "first_copy": 123637,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": 306894690,
+        "materials": 174554460,
+        "zero": -500310
+      },
+      "required_credit_per_copy_usd_ex_inventory": 3819
+    },
+    {
+      "grade": 0.08,
+      "exponent": 1.0,
+      "builds_per_tick": 3,
+      "units": 3170,
+      "first_copy": 123637,
+      "stop": "horizon",
+      "nev_delta_usd": {
+        "import_cost": 819971113,
+        "materials": 474797295,
+        "zero": 18214113
+      },
+      "required_credit_per_copy_usd_ex_inventory": 1464
+    },
+    {
+      "grade": 0.08,
+      "exponent": 1.0,
+      "builds_per_tick": 10000,
+      "units": 10000,
+      "first_copy": 123637,
+      "stop": "unit cap",
+      "nev_delta_usd": {
+        "import_cost": 2525107722,
+        "materials": 1435996644,
+        "zero": -4639278
+      },
+      "required_credit_per_copy_usd_ex_inventory": 464
+    }
+  ],
+  "historical_evidence": {
+    "assay_count": 102,
+    "ticks": [
+      4470,
+      4736
+    ],
+    "destination": "belt_vesta",
+    "direct_rows": 0,
+    "matching_cells": 0,
+    "latest_direct_by_ore": {}
+  }
+}

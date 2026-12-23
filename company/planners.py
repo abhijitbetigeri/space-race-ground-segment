@@ -11,13 +11,20 @@ from pathlib import Path
 
 from rules import bridge
 
-from . import designs as D
+from . import depot, designs as D, fuel
 
 ROOT = Path(__file__).resolve().parent.parent
 ASCENT, KEEPER = "ascent_v1", "site_fdir_v4"
 ASCENT_SRC = (ROOT / "flight_sw" / f"{ASCENT}.py").read_text()
 KEEPER_SRC = (ROOT / "flight_sw" / f"{KEEPER}.py").read_text()
+REENTRY, CARRIER = "reentry_v1", "site_carrier_v1"
+REENTRY_SRC = (ROOT / "flight_sw" / f"{REENTRY}.py").read_text()
+CARRIER_SRC = (ROOT / "flight_sw" / f"{CARRIER}.py").read_text()
+DESCENT = "descent_v1"
+DESCENT_SRC = (ROOT / "flight_sw" / f"{DESCENT}.py").read_text()
+LANDING_FUEL_T = 6.5        # the stand used up to 5.4 t with a full load, and leaving orbit takes some more
 MAX_TRIES = 4
+MAX_TANKERS = 3
 
 
 class View:
@@ -102,12 +109,18 @@ def qualification_key(rocket, azimuth, port):
 # ------------------------------------------------------------------ setup
 def setup_batch(v: View):
     """Everything the company needs registered once. Free, and safe to repeat after a reset."""
-    acts = [{"kind": "register_blueprint", "name": n, "frame": "frame_orbital", "modules": s["modules"]}
+    acts = [{"kind": "register_blueprint", "name": n, "frame": s.get("frame", "frame_orbital"), "modules": s["modules"]}
             for n, s in D.STATIONS.items() if n not in v.blueprints]
     if D.HEAVY not in v.blueprints:
         acts.append(D.HEAVY_SPEC)
     if ASCENT not in v.flight_sw:
         acts.append({"kind": "upload_flight_software", "name": ASCENT, "phase": "ascent", "source": ASCENT_SRC})
+    if REENTRY not in v.flight_sw:
+        acts.append({"kind": "upload_flight_software", "name": REENTRY, "phase": "atmospheric_reentry", "source": REENTRY_SRC})
+    if DESCENT not in v.flight_sw:
+        acts.append({"kind": "upload_flight_software", "name": DESCENT, "phase": "powered_descent", "source": DESCENT_SRC})
+    if CARRIER not in v.site_sw:
+        acts.append({"kind": "upload_site_autonomy", "name": CARRIER, "source": CARRIER_SRC})
     if KEEPER not in v.site_sw:
         acts.append({"kind": "upload_site_autonomy", "name": KEEPER, "source": KEEPER_SRC})
     return acts
@@ -127,11 +140,12 @@ class FlightPlanner:
         n = self.l.get("next_flight", 1)
         name = f"f{n}"
         letters = "abcdefghij"
-        kits = [{"label": f"{D.STATIONS[bp]['prefix']}-{n}{letters[i]}", "bp": bp} for i, bp in enumerate(plan["kits"])]
+        kits = [{"label": (plan.get("labels") or {}).get(bp) or f"{D.STATIONS[bp]['prefix']}-{n}{letters[i]}", "bp": bp} for i, bp in enumerate(plan["kits"])]
         starter = next((a for a in v.assemblies if (a.get("label") or "").startswith("Starter")), None)
         rocket = aid(starter) if plan["rocket"] == D.STARTER_BP and plan.get("own_starter") and starter else f"lift-{n}"
         f = {"n": n, "name": name, "rocket_bp": plan["rocket"], "rocket": rocket, "kits": kits, "cargo": plan["cargo"],
-             "dest": plan["dest"], "port": plan["port"], "azimuth": plan["azimuth"], "tries": {}, "approved_tick": v.tick, "launched": False}
+             "dest": plan["dest"], "port": plan["port"], "azimuth": plan["azimuth"], "tries": {}, "approved_tick": v.tick, "launched": False,
+             "home": bool(plan.get("home")), "expedition": plan.get("expedition")}
         self.l.commit(name, plan["cost"], plan["reason"], v.tick)
         self.l.set("next_flight", n + 1)
         self.l.set("flight", f)
@@ -148,7 +162,7 @@ class FlightPlanner:
             if self.l.note(v.tick, self.name, "stuck", f"{f['name']} {step} failed {t} times"):
                 self.log("flight_stuck", flight=f["name"], step=step)
             return None
-        r = self.d.send(key=f"{f['name']}-{step}-{t}", planner=self.name, actions=actions, reason=reason, cost=cost,
+        r = self.d.send(key=f"{f['name']}@{f['approved_tick']}-{step}-{t}", planner=self.name, actions=actions, reason=reason, cost=cost,
                         commitment=f["name"], cash=v.cash, tick=v.tick, depends_verified=verified)
         if r.state == "failed" or r.reason == "already settled":
             # Settled, yet the world still calls for this step: the next attempt is a new order with its own key.
@@ -175,6 +189,16 @@ class FlightPlanner:
         if not f["launched"] and (off_earth or any(up.values())):
             f["launched"] = True
             self.l.set("flight", f)
+        on_pad = f["launched"] and rocket is not None and not off_earth and fuel_t(rocket) > 100.0
+        if not on_pad and f.pop("on_pad", None) is not None:
+            self.l.set("flight", f)
+        elif on_pad and v.tick - f.setdefault("on_pad", v.tick) > 6:      # reported launched, yet it stands there with full tanks
+            f.pop("on_pad")
+            f["launched"], f["tries"]["launch"] = False, f["tries"].get("launch", 0) + 1
+            self.log("launch_disproved", flight=f["name"])
+            self.l.set("flight", f)
+        elif on_pad:
+            self.l.set("flight", f)
         if not f["launched"]:
             # 1. hardware on the pad
             if missing or rocket is None:
@@ -184,7 +208,7 @@ class FlightPlanner:
                 if rocket is None:
                     acts.append({"kind": "build_assembly", "blueprint_id": f["rocket_bp"], "node_id": home, "label": f["rocket"]})
                     cost += rocket_cost(v, f["rocket_bp"], home)
-                return self._send(v, f, "build", acts, f"Build {len(missing)} station kits and the rocket for {f['name']}", cost * 1.01)
+                return self._send(v, f, "build", acts, f"Build {f'{len(missing)} station kits and ' if missing else ''}the rocket for {f['name']}", cost * 1.01)
             # 2. propellant and cargo at the pad
             need = {c: D.ROCKETS[f["rocket_bp"]][c] for c in ("lox", "lch4", "lh2")}
             room = D.ROCKETS[f["rocket_bp"]]["payload"] - sum(D.STATIONS[k["bp"]]["mass"] for k in f["kits"])
@@ -192,9 +216,16 @@ class FlightPlanner:
             if f["kits"] and wanted.get("avionics", 0) > f["cargo"].get("avionics", 0) + 0.2:     # needs changed while it stood on the pad
                 f["cargo"] = wanted
                 self.l.set("flight", f)
+            if f.get("home") and f["tries"].get("supply", 0) >= MAX_TRIES and not f.get("swapped"):
+                # The port does not sell this cargo. Repair parts are always wanted, and the way home still gets tested.
+                f.update(cargo={"structural_parts": round(room - 0.5, 2)}, swapped=True)
+                self.l.set("flight", f)
+                self.log("cargo_swapped", flight=f["name"], cargo=f["cargo"])
             loaded = fuel_t(rocket) >= 0.985 * sum(need.values())
-            short = {} if loaded else {c: q * 1.0005 + 0.05 - v.stock(home, c) for c, q in need.items()}
-            short.update({c: q - v.stock(home, c) for c, q in f["cargo"].items()})
+            want = {} if loaded else {c: q * 1.0005 + 0.05 for c, q in need.items()}
+            for c, q in f["cargo"].items():         # a tanker carries what it also burns
+                want[c] = want.get(c, 0.0) + q
+            short = {c: q - v.stock(home, c) for c, q in want.items()}
             short = {c: q for c, q in short.items() if q > 0.005}
             if short:
                 acts = []
@@ -204,7 +235,7 @@ class FlightPlanner:
                         acts.append({"kind": "spot_trade", "node_id": home, "commodity": c, "delta_tonnes": round(lot + 0.0005, 3)})
                         q -= lot
                 cost = sum(D.buy_cost(c, q, v.fuel_mult(home) if c in need else v.mfg(home)) for c, q in short.items())
-                return self._send(v, f, "supply", acts, f"Buy propellant and cargo for {f['name']}", cost)
+                return self._send(v, f, "restock" if f.get("swapped") else "supply", acts, f"Buy propellant and cargo for {f['name']}", cost)
             # 3. tanks full, software bound
             bound = "ascent" in (rocket.get("flight_programs") or {})
             if not loaded or not bound:
@@ -242,6 +273,18 @@ class FlightPlanner:
         # 5. in flight
         if rocket is not None and (rocket.get("in_transit") or not off_earth):
             return None
+        if f.get("expedition") and rocket is not None:      # the ship and its kit go on from here; ExpeditionPlanner takes over
+            if not v.in_contact(dest):
+                return None
+            carrier = (v.site_sw.get(CARRIER) or {}).get("id")
+            acts = [{"kind": "bind_site_autonomy", "assembly_id": aid(rocket), "program_id": CARRIER}] if rocket.get("site_autonomy_program_id") != carrier else []
+            if "powered_descent" not in (rocket.get("flight_programs") or {}):
+                acts.append({"kind": "bind_flight_software", "assembly_id": aid(rocket), "phase": "powered_descent", "program_id": DESCENT})
+            if f["tries"].get("park", 0) < MAX_TRIES and acts:
+                return self._send(v, f, "park", acts, f"Prepare {f['name']} for the way on")
+            e = {"id": f["name"], "name": f["expedition"], "rocket": aid(rocket), "label": f["rocket"], "kits": [k["label"] for k in f["kits"]], "since": v.tick, "tries": {}}
+            self.l.set("expeditions", [x for x in self.l.get("expeditions") or [] if x["id"] != f["name"]] + [e])
+            return self._finish(v, f, [])
         waiting = [k for k in f["kits"] if kits[k["label"]] is not None]
         if waiting:
             if not v.in_contact(dest):
@@ -256,6 +299,23 @@ class FlightPlanner:
             f.setdefault("lost_since", v.tick)
             self.l.set("flight", f)
         confirmed = not lost or v.tick - f["lost_since"] > 30
+        # 6a. a stage with a heat shield waits in orbit for its return cargo; HomePlanner takes it from here
+        if rocket is not None and f.get("home") and confirmed:
+            if not v.in_contact(dest):
+                return None
+            if "atmospheric_reentry" not in (rocket.get("flight_programs") or {}):
+                r = self._send(v, f, "park", [{"kind": "bind_site_autonomy", "assembly_id": aid(rocket), "program_id": CARRIER},
+                                              {"kind": "bind_flight_software", "assembly_id": aid(rocket), "phase": "atmospheric_reentry", "program_id": REENTRY}],
+                               f"Prepare {f['name']} to wait in orbit and fly home")
+                if r is None:           # it cannot be prepared: treat it as any other spent stage
+                    f["home"] = False
+                    self.l.set("flight", f)
+                return r
+            homes = self.l.get("homes") or []
+            if f["name"] not in [h["name"] for h in homes]:
+                self.l.set("homes", homes + [{"name": f["name"], "rocket": aid(rocket), "label": f["rocket"], "node": dest, "port": f["port"],
+                                              "since": v.tick, "tries": {}, "sold": False}])
+            rocket = None
         # 6. the spent stage goes last, and only once every kit is seen deployed
         if rocket is not None:
             if not v.in_contact(dest):
@@ -266,6 +326,9 @@ class FlightPlanner:
             first = self.l.get("first_unit", {})
             first[dest] = v.tick
             self.l.set("first_unit", first)
+        return self._finish(v, f, lost)
+
+    def _finish(self, v, f, lost):
         self.l.close(f["name"])
         self.l.set("flight", None)
         self.l.set("flights_done", self.l.get("flights_done", 0) + 1)
@@ -282,6 +345,10 @@ def spare_cargo(v, node, room):
             cargo[com] = round(want, 2)
             room -= want
     return cargo
+
+
+def expedition_kits(e):
+    return e["kits"] if "kits" in e else [e["kit"]]     # the first scout names a single kit; a cargo ship has none
 
 
 def kit_id(k):
@@ -305,6 +372,8 @@ class MaintenancePlanner:
         out, flight_labels = [], set()
         if flying:
             flight_labels = {flying["rocket"]} | {k["label"] for k in flying["kits"]}
+        flight_labels |= {h[k] for h in self.l.get("homes") or [] for k in ("rocket", "label")}
+        flight_labels |= {x for e in self.l.get("expeditions") or [] for x in [e["rocket"], e["label"], *expedition_kits(e)]}
         nodes = {a["node_id"] for a in v.assemblies if not str(a.get("node_id")).startswith("earth") and not a.get("in_transit")}
         nodes |= {k.get("node_id") for k in v.kits if k.get("node_id") and not str(k.get("node_id")).startswith("earth")}
         keeper = (v.site_sw.get(KEEPER) or {}).get("id")
@@ -344,9 +413,11 @@ class MaintenancePlanner:
                     continue
                 if keeper and a.get("site_autonomy_program_id") != keeper:
                     bind.append(a)
-                if D.kind_of(label) == D.YARD and (a.get("policy") or {}).get("recipe") != "fabricate_parts":
-                    out.append((node, [{"kind": "set_policy", "assembly_id": aid(a), "recipe": "fabricate_parts", "enabled": True,
-                                        "duty_cycle": 1.0}], "Set the yard to make repair parts from scrap metal"))
+                recipe = (self.l.get("yard_recipe") or {}).get(node, "fabricate_parts")
+                if D.kind_of(label) == D.YARD and (a.get("policy") or {}).get("recipe") != recipe:
+                    what = "repair parts from scrap metal" if recipe == "fabricate_parts" else recipe
+                    out.append((node, [{"kind": "set_policy", "assembly_id": aid(a), "recipe": recipe, "enabled": True,
+                                        "duty_cycle": 1.0}], f"Set the yard to make {what}"))
                 if health < v.cfg["repair_below"] and yard and parts >= 1.1:
                     if health >= 0.66:
                         repair.append(a)
@@ -399,6 +470,99 @@ class MaintenancePlanner:
             self.d.send(key=f"m{n}-{v.tick}", planner=self.name, actions=actions, reason=f"{node}: {reason}", tick=v.tick)
 
 
+# ------------------------------------------------------------------ return flights
+class HomePlanner:
+    """Stages waiting in orbit: load what the yard made, fly home, sell it. Each step is read from the world."""
+    name = "return"
+    TOF_HOURS = (1.0, 1.5, 3.0, 6.0)        # the server wants a transfer time and does not say which it accepts from low orbit
+
+    def __init__(self, ledger, dispatcher, log, qualify_landing):
+        self.l, self.d, self.log, self.qualify = ledger, dispatcher, log, qualify_landing
+
+    def recipe(self, v):
+        """Run the product recipe while its ingredients last, repair parts otherwise."""
+        p = v.cfg.get("product")
+        if not p:
+            return
+        made = D.PRODUCTS[p["commodity"]]
+        have = bool(made["inputs"]) and all(v.stock(p["node"], c) >= q for c, q in made["inputs"].items())
+        want = {p["node"]: made["recipe"]} if have else {}
+        if want != (self.l.get("yard_recipe") or {}):
+            self.l.set("yard_recipe", want)
+
+    def step(self, v):
+        self.recipe(v)
+        for h in list(self.l.get("homes") or []):
+            self._one(v, h)
+
+    def _save(self, h, drop=False):
+        self.l.set("homes", [x for x in self.l.get("homes") or [] if x["name"] != h["name"]] + ([] if drop else [h]))
+
+    def _send(self, v, h, step, actions, reason, verified=None):
+        t = h["tries"].get(step, 0)
+        r = self.d.send(key=f"{h['name']}@{h['since']}-{step}-{t}", planner=self.name, actions=actions, reason=reason, tick=v.tick, depends_verified=verified)
+        if r.state == "failed" or r.reason == "already settled":
+            h["tries"][step] = t + 1
+            self._save(h)
+        return r
+
+    def _one(self, v, h):
+        p, ship = v.cfg["product"], v.asm(h["rocket"]) or v.asm(h["label"])
+        com, made = p["commodity"], D.PRODUCTS[p["commodity"]]
+        down = v.stock(h["port"], com)
+        if ship is None or str(ship.get("node_id")).startswith("earth"):
+            if ship is not None and ship.get("in_transit"):
+                return
+            if down > 0.01:
+                if h["tries"].get("sell", 0) >= 6:
+                    if self.l.note(v.tick, self.name, "stuck", f"{h['name']} cannot sell {com}"):
+                        self.log("return_stuck", flight=h["name"], step="sell")
+                    return
+                r = self._send(v, h, "sell", [{"kind": "spot_trade", "node_id": h["port"], "commodity": com, "delta_tonnes": -round(min(down, 499.0) - 0.0005, 3)}],
+                               f"Sell {down:.2f} t of {com} brought back by {h['name']}")
+                if r.ok and r.reason != "already settled":
+                    h["sold"] = True
+                    self._save(h)
+                    self.log("sold", flight=h["name"], tonnes=round(down, 3), result=r.summaries()[:1])
+                return
+            if ship is not None:
+                if h["tries"].get("clear", 0) < 3:
+                    self._send(v, h, "clear", [{"kind": "scrap_assembly", "assembly_id": aid(ship)}], f"Scrap the landed stage of {h['name']}", verified=True)
+                    return
+            trial = dict(self.l.get("product") or {}, last=h["name"], last_sold=h["sold"])
+            self.l.set("product", trial)
+            self._save(h, drop=True)
+            self.log("return_done", flight=h["name"], sold=h["sold"], ticks=v.tick - h["since"])
+            return
+        if ship.get("in_transit") or not v.in_contact(h["node"]):
+            return
+        stock = v.stock(h["node"], com)
+        making = bool(made["inputs"]) and all(v.stock(h["node"], c) >= q for c, q in made["inputs"].items())
+        waited = v.tick - h["since"]
+        load = min(stock, D.ROCKETS[D.RETURN]["payload"], p.get("return_t", 1e9))
+        if (making and waited < p["max_wait_ticks"] and load < D.ROCKETS[D.RETURN]["payload"] - 1.0) or (load < 0.2 and waited < p["max_wait_ticks"]):
+            return
+        why = None
+        if load < 0.2:
+            why = "nothing was made"
+        elif fuel_t(ship) < LANDING_FUEL_T - 3.0 + 0.05 * load:
+            why = f"only {fuel_t(ship):.1f} t of fuel left"
+        elif h["tries"].get("home", 0) >= len(self.TOF_HOURS):
+            why = "the return was refused every time"
+        if why:                                 # maintenance scraps a stage nobody is waiting for; the goods stay for the next one
+            self.log("return_given_up", flight=h["name"], reason=why)
+            self.l.note(v.tick, self.name, "stuck", f"{h['name']}: {why}")
+            self._save(h, drop=True)
+            return
+        if not self.qualify(v, h["port"], load):
+            return
+        cargo = {com: round(load - 0.0005, 3)}
+        r = self._send(v, h, "home", [{"kind": "launch_transit", "assembly_id": aid(ship), "destination_node": h["port"], "cargo": cargo,
+                                       "tof_hours": self.TOF_HOURS[h["tries"].get("home", 0)], "entry_fpa_deg": -3.0}],
+                       f"Fly {h['name']} home to {h['port']} with {load:.2f} t of {com}", verified=True)
+        self.log("homeward", flight=h["name"], state=r.state, result=r.summaries()[:1])
+
+
 # ------------------------------------------------------------------ growth
 def price(sector, extra=0.0):
     q = float(sector["tick_world_supply"]) + extra
@@ -445,7 +609,13 @@ class GrowthPlanner:
         supply = self._supply(v)            # keeping what we have outranks adding to it
         if supply:
             return supply
-        options, blocked = [], []
+        trial = self._product_trial(v)
+        if trial:
+            return trial
+        onward = self._tanker(v) or self._expedition(v)
+        if onward:
+            return onward
+        options, blocked, compute_flights = [], [], []
         total = sum(len(v.at(h["node"])) for h in cfg["hubs"])
         for hub in cfg["hubs"]:
             node, port = hub["node"], hub["port"]
@@ -464,8 +634,11 @@ class GrowthPlanner:
             if not gate["allow"]:
                 blocked.append(f"{node}: {gate['reason']}")
                 continue
-            if len(here) >= hub["max_stations"] or (total >= 8 and len(here) > cfg["max_share_per_hub"] * total):
-                blocked.append(f"{node}: full share")
+            if len(here) >= hub["max_stations"]:
+                blocked.append(f"{node}: at its limit of {hub['max_stations']} stations")
+                continue
+            if total >= 8 and len(here) > cfg["max_share_per_hub"] * total:
+                blocked.append(f"{node}: already holds {100 * len(here) // total}% of the fleet")
                 continue
             manifests = [[D.HUB_COMPUTE] * 4, [D.HUB_COMPUTE] * 2 + [D.HUB_POWER] * 3, [D.HUB_POWER] * 6]
             if not yard:        # nothing goes to a hub without the means to repair it
@@ -478,14 +651,23 @@ class GrowthPlanner:
                 cost = (kit_cost(v, kits, port) + rocket_cost(v, D.HEAVY, port) + D.fuel_cost(D.HEAVY, v.fuel_mult(port))
                         + sum(D.buy_cost(x, q, v.mfg(port)) for x, q in cargo.items()))
                 gain = income(v, dict(fleet, **{node: (c + kits.count(D.HUB_COMPUTE), p + kits.count(D.HUB_POWER))}), dishes, mbps) - base
+                gain -= cfg["upkeep_usd_per_station_tick"] * len(kits)      # each station also eats repair parts, for good
                 options.append(("flight", cost, gain, kits, cargo, hub))
+                if kits.count(D.HUB_COMPUTE) == len(kits):
+                    compute_flights.append((cost, len(kits), node))
         second = cfg["second_port"]
         if second not in v.pads and any(c for c, _ in fleet.values()):
             options.append(("dish", 900_000.0, income(v, fleet, 2, mbps) - base, second, None, None))
-        for p, m in dish.items():
-            if 0 < m < 450 and m == mbps:
-                others = [x for q, x in dish.items() if q != p and x > 0]
-                options.append(("upgrade", 250_000.0, income(v, fleet, dishes, min([m + 150] + others)) - base, p, None, None))
+        # The smallest dish sets the capacity, so all of the smallest are one step, and wider dishes earn nothing
+        # until there are stations to use them: value the step together with the next compute flight.
+        low = [p for p, m in dish.items() if 0 < m < 450 and m == mbps]
+        if low and not any((self.l.get("dish_tried") or {}).get(p) == dish[p] for p in low):   # bought before and nothing changed
+            wider = min([mbps + 150] + [m for m in dish.values() if m > mbps])
+            bill = 250_000.0 * len(low)
+            options.append(("upgrade", bill, income(v, fleet, dishes, wider) - base, low[0], None, None))
+            for cost, n, node in compute_flights:
+                gain = income(v, dict(fleet, **{node: (fleet[node][0] + n, fleet[node][1])}), dishes, wider) - base
+                options.append(("upgrade", bill + cost, gain - cfg["upkeep_usd_per_station_tick"] * n, low[0], None, None))
         options = [o for o in options if o[2] > 1.0]
         if not any(o[0] == "flight" for o in options) and any("trial" in b or "debris" in b or "construction" in b for b in blocked):
             return {"wait": "; ".join(blocked)}     # a short hold: keep the money for the next flight
@@ -497,8 +679,80 @@ class GrowthPlanner:
             return {"wait": f"best option repays in {payback:.0f} ticks"}
         if kind == "flight":
             return self._flight(hub, D.HEAVY, what, cargo, cost, gain, f"{len(what)} modules to {hub['node']} on the heavy rocket")
+        if kind == "upgrade":       # one dish at a time; the payback above is for the whole step
+            return {"ground": what, "cost": 250_000.0, "payback": payback, "upgrade_from": dish[what],
+                    "reason": f"Larger dish at {what}: with the stations it makes room for, +${gain:,.0f} per tick, repays in {payback:.0f} ticks"}
         return {"ground": what, "cost": cost, "payback": payback,
-                "reason": f"{'Second ground station' if kind == 'dish' else 'Larger dish'} at {what}: +${gain:,.0f} per tick, repays in {payback:.0f} ticks"}
+                "reason": f"Second ground station at {what}: +${gain:,.0f} per tick, repays in {payback:.0f} ticks"}
+
+    def _product_trial(self, v):
+        """One capped flight that makes, returns and sells a small batch, to measure the trade before scaling it."""
+        p = v.cfg.get("product")
+        if not p or (self.l.get("product") or {}).get("trial"):
+            return None
+        hub = next(h for h in v.cfg["hubs"] if h["node"] == p["node"])
+        port, made = hub["port"], D.PRODUCTS[p["commodity"]]
+        if not v.at(p["node"], D.YARD) or not v.pad_ready(port) or D.RETURN not in v.blueprints:
+            return None
+        cargo = {c: round(q * p["trial_batches"] + 0.02, 2) for c, q in made["inputs"].items()} or {"structural_parts": D.ROCKETS[D.RETURN]["payload"] - 0.5}
+        cost = rocket_cost(v, D.RETURN, port) + D.fuel_cost(D.RETURN, v.fuel_mult(port)) + sum(D.buy_cost(c, q, v.mfg(port)) for c, q in cargo.items())
+        if cost > p["trial_cap_usd"]:
+            return None
+        out = made["output"] * p["trial_batches"] if made["inputs"] else p["return_t"]
+        plan = self._flight(hub, D.RETURN, [], cargo, cost, 1.0, "")
+        plan.update(home=True, product=p["commodity"],
+                    reason=f"Trial: bring {out:.1f} t of {p['commodity']} home from {p['node']} and sell it; ${cost:,.0f} against about ${out * made['usd_per_t']:,.0f}")
+        return plan
+
+    def _tanker(self, v):
+        """Fuel for an expedition that waits in low orbit with too little. At most MAX_TANKERS each: more means the plan is wrong."""
+        for e in self.l.get("expeditions") or []:
+            ship, short = v.asm(e["rocket"]), e.get("short")
+            if e.get("done") or not short or ship is None or ship.get("in_transit"):
+                continue
+            hub = next((h for h in v.cfg["hubs"] if h["node"] == ship.get("node_id")), None)
+            if hub is None or not v.pad_ready(hub["port"]):
+                continue
+            spec = next((s for s in v.cfg.get("expeditions") or [] if s["name"] == e["name"]), {})
+            if e.get("tankers", 0) >= spec.get("max_tankers", MAX_TANKERS):
+                self.l.note(v.tick, self.name, "stuck", f"{e['name']}: still short of fuel after {e['tankers']} tankers")
+                continue
+            if not e.get("window") or e.get("fuel_tick") != v.tick:
+                continue
+            cargo = depot.tanker(short, e["window"][1] - v.tick)
+            if not cargo:
+                continue
+            port = hub["port"]
+            cost = rocket_cost(v, D.HEAVY, port) + D.fuel_cost(D.HEAVY, v.fuel_mult(port)) + sum(D.buy_cost(c, q, v.fuel_mult(port)) for c, q in cargo.items())
+            plan = self._flight(hub, D.HEAVY, [], cargo, cost, 1.0, "")
+            plan.update(tanker_for=e["id"], reason=f"Tanker for {e['name']}: {', '.join(f'{q:.1f} t {c}' for c, q in short.items())} missing at {hub['node']}; ${cost:,.0f}")
+            return plan
+        return None
+
+    def _expedition(self, v):
+        """The next survey or landing that has not left yet. Each leaves once."""
+        gone = {e["name"] for e in self.l.get("expeditions") or []}
+        for spec in v.cfg.get("expeditions") or []:
+            hub = next(h for h in v.cfg["hubs"] if h["node"] == spec["from"])
+            if spec["name"] in gone or not v.pad_ready(hub["port"]) or v.site_sw.get(CARRIER) is None:
+                continue
+            port, kits = hub["port"], expedition_kits(spec)
+            if any(k not in v.blueprints for k in kits):
+                continue
+            # the first launch brings what low orbit lacks; the rest of the manifest is loaded from stock there
+            up = {c: round(max(0.0, q + spec.get("keep", {}).get(c, 0.0) - v.stock(spec["from"], c)), 2) for c, q in (spec.get("cargo") or {}).items()}
+            up = {c: q for c, q in up.items() if q > 0.05}
+            if sum(D.STATIONS[k]["mass"] for k in kits) + sum(up.values()) > D.ROCKETS[D.HEAVY]["payload"]:
+                self.l.note(v.tick, self.name, "stuck", f"{spec['name']} does not fit on one launch")
+                continue
+            cost = (kit_cost(v, kits, port) + rocket_cost(v, D.HEAVY, port) + D.fuel_cost(D.HEAVY, v.fuel_mult(port))
+                    + sum(D.buy_cost(c, q, v.mfg(port)) for c, q in up.items()))
+            if cost > spec["cap_usd"]:
+                continue
+            plan = self._flight(hub, D.HEAVY, kits, up, cost, 1.0, "")
+            plan.update(expedition=spec["name"], labels=spec.get("labels"), reason=f"Expedition {spec['name']}: {', '.join(kits)} to {spec['dest']}; ${cost:,.0f}")
+            return plan
+        return None
 
     def _supply(self, v):
         """A cargo flight for the hub that will run out of repair parts first, sent while there is still time."""
