@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import math
 
-from . import mine
+from . import bodies, mine
 
 SURVEY_REACH_DEG = 15.0
 
@@ -49,7 +49,7 @@ class MiningPlanner:
         for spec in v.cfg.get("expeditions") or []:
             e = next((e for e in self.l.get("expeditions") or [] if e["name"] == spec["name"]), None)
             if spec.get("mine") and e and e.get("site"):
-                grades = spec["mine"].get("grades") or surveyed(self.l.get("geoscan"), v.nodes.get(e["site"]))
+                grades = spec["mine"].get("grades") or surveyed(self.l.get("geoscan"), v.nodes.get(e["site"])) or bodies.grades(v.intel, e["site"])
                 self._site(v, dict(spec["mine"], node=e["site"], grades=grades))
 
     def _site(self, v, site):
@@ -64,6 +64,7 @@ class MiningPlanner:
                 taken |= set((self.l.get(f"mine:{e['site']}:memory") or {}).get("opened") or ())
         here = [a for a in v.assemblies if a.get("node_id") == node]
         sun = v.nodes.get(node) or {}
+        site = dict(site, dark_ticks=bodies.dark_ticks(site.get("dark_ticks"), sun))
         view = {"light": {"flux": sun.get("solar_flux"), "change": sun.get("ticks_to_lighting_change")}, "tick": v.tick, "taken": sorted(x for x in taken if x), "in_contact": v.in_contact(node), "inventory": v.inventories.get(node) or {},
                 "assemblies": [dict(a, blueprint=names.get(a.get("blueprint_id"))) for a in here],
                 "kits": [{"kit_id": k.get("kit_id") or k.get("id"), "label": k.get("label")} for k in v.kits if k.get("node_id") == node],

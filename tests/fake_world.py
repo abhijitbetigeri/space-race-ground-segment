@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import math
 
-from company import designs as D, mine
+from company import astro, designs as D, mine
 
 
 def bom_of(name):
@@ -36,6 +36,28 @@ class FakeWorld:
         self.asteroids = {"comet_234": {"id": "comet_234", "remaining_reserves_t": 4.06e6}}
 
     sunrise = None
+    solar_factor, solar_keep = 1.0, 0.05        # what a flight around the Sun is charged over the plan, and kept for its landing per tonne
+
+    def _solar(self, r, a):
+        """A flight to coordinates on a small body: (node it ends on, refusal or None). Priced like the published transfer."""
+        body = self.asteroids.get(a["target_body"])
+        if not body or body["gravity_ms2"] >= 0.05 or not 0.5 <= a["tof_hours"] <= 45_000:
+            return None, "no such target"
+        if not str(self.fsw.get(r["flight_programs"].get("powered_descent"), {}).get("name") or r["flight_programs"].get("powered_descent")).startswith("descent_micro"):
+            return None, "no powered_descent program that knows the grapple"
+        dv = self.solar_factor * astro.transfer({"nodes": [self.orbits[r["node_id"]], dict(body, kind="asteroid", radius_km=0.3)]}, r["node_id"], body["id"],
+                                                self.tick, a["tof_hours"]).dv_total
+        dry = 27.43 + 11.0 * len(a.get("kits") or ()) + sum((a.get("cargo") or {}).values())
+        keep = self.solar_keep * dry
+        cruise = (dry + keep) * math.expm1(dv / D.STAGE_VE)
+        aboard = r["fuel_lox_t"] + r["fuel_lh2_t"]
+        self.charged = getattr(self, "charged", []) + [(self.tick, a["tof_hours"], cruise + keep, aboard)]
+        if cruise + keep > 240.0:
+            return None, (f"Lambert mission requires {cruise + keep:.1f}t propellant (cruise {cruise:.1f}t + arrival EDL reserve {keep:.1f}t, \u0394v {1000 * dv:.0f} m/s), "
+                          "exceeding active tank capacity 240.0t \u2014 wait for optimal synodic window, use a slower tof_hours, or stage at an orbital depot")
+        if cruise + keep > aboard:
+            return None, f"insufficient propellant aboard: need {cruise + keep:.1f}t, have {aboard:.1f}t"
+        return f"site:{body['id']}:{a['target_lat_deg']:.1f}:{a['target_lon_deg']:.1f}", None
 
     def _asm(self, i, label, node, bp):
         return {"assembly_id": i, "label": label, "node_id": node, "blueprint_id": bp, "health": 1.0, "in_transit": False,
@@ -225,6 +247,11 @@ class FakeWorld:
             return self._r(True, "bound")
         if k == "launch_transit":
             r = self._find(a["assembly_id"])
+            if a.get("target_body") in self.asteroids:
+                node, refused = self._solar(r, a)
+                if refused:
+                    return self._r(False, refused)
+                a = dict(a, destination_node=node)
             if a["destination_node"].startswith("earth"):
                 if "atmospheric_reentry" not in r["flight_programs"] or a["tof_hours"] < self.min_tof:
                     return self._r(False, "return refused")

@@ -17,13 +17,14 @@ from pathlib import Path
 
 from rules import bridge
 
-from . import approvals, board, designs as D, growth_review
+from . import approvals, board, bodies, designs as D, growth_review
 from .dispatcher import Dispatcher
 from .expedition import LANDING_SHARE, ExpeditionPlanner
-from .experiment import BeltScan, Experiment, Probe
+from .fuel import MICRO_SHARE
+from .experiment import BeltScan, ChargeProbe, Experiment, Probe
 from .ledger import Ledger
 from .mining import MiningPlanner
-from .planners import (ASCENT_SRC, DESCENT_SRC, REENTRY_SRC, FlightPlanner, GrowthPlanner, HomePlanner, MaintenancePlanner, View, qualification_key, setup_batch)
+from .planners import (ASCENT_SRC, DESCENT_SRC, MICRO_SRC, REENTRY_SRC, FlightPlanner, GrowthPlanner, HomePlanner, MaintenancePlanner, View, qualification_key, setup_batch)
 
 ROOT = Path(__file__).resolve().parent.parent
 BLIND_S = 60.0            # no telemetry for this long: hold all new orders
@@ -41,6 +42,14 @@ def _spot(cat):
     return next((x["spot_prices_by_hub"] or {} for x in cat.values() if isinstance(x, dict) and "spot_prices_by_hub" in x), {})
 
 
+def descent_request(blueprint, site, payload, src=DESCENT_SRC):
+    """One paid run of the flight stand, $2,000. The stage there is built lighter than the real one; its payload makes up for it."""
+    weight = payload + D.STAGE_DRY_T
+    share = LANDING_SHARE if src is DESCENT_SRC else MICRO_SHARE
+    return {"blueprint_id": blueprint, "phase": "powered_descent", "body_node_id": site, "payload_mass_t": round(weight - 9.43 - 0.0, 2),
+            "fuel_fraction": round(max(0.05, share * weight / 240.0), 4), "script": src}
+
+
 class Company:
     def __init__(self, api, ledger, cfg, *, log=log, dispatcher=None, review_growth=True):
         self.review_growth = review_growth
@@ -52,7 +61,7 @@ class Company:
         self.home = HomePlanner(ledger, self.d, log, self._landing_qualified)
         self.experiment = Experiment(ledger, self.d, log, api)
         self.probe, self.mining = Probe(ledger, self.d, log, api), MiningPlanner(ledger, self.d, log)
-        self.belt_scan = BeltScan(ledger, self.d, log)
+        self.belt_scan, self.charge_probe = BeltScan(ledger, self.d, log), ChargeProbe(ledger, self.d, log)
         self.expedition = ExpeditionPlanner(ledger, self.d, log, api, getattr(self.d, "sleep", time.sleep), self._descent_qualified)
         self.nodes, self.macro, self.ports, self.world_tick = {}, {}, {}, -999
         self.last_maint = -999
@@ -72,7 +81,7 @@ class Company:
             self.world_tick = tick
             self.ledger.world_sample(tick, [(n["id"], n.get("collision_risk_pct"), n.get("orbital_debris_t")) for n in nodes
                                             if n.get("collision_risk_pct") is not None and not n["id"].startswith("earth")])
-        return View(snap, self.api.pulse(), self.macro, self.nodes, self.cfg, self.ports)
+        return View(snap, self.api.pulse(), self.macro, dict(self.nodes, **bodies.nodes(snap, self.cfg, self.nodes)), self.cfg, self.ports)
 
     def cycle(self, hold=False) -> View:
         """Look once, then act in order of urgency: open orders, safety, the flight in progress, growth."""
@@ -96,6 +105,7 @@ class Company:
         self.experiment.step(v)
         self.probe.step(v)
         self.belt_scan.step(v)
+        self.charge_probe.step(v)
         self.mining.step(v)
         if flying:
             self.flight.step(v)
@@ -174,7 +184,8 @@ class Company:
     def _descent_qualified(self, v, spec, payload) -> bool:
         """The descent program must land this load at this very site on the stand before the ship leaves low orbit."""
         site = f"site:{spec['body']}:{spec['lat']:.1f}:{spec['lon']:.1f}" if "lat" in spec else spec["dest"]
-        key = f"descent@{site}/{payload:.0f}:{hashlib.sha256(DESCENT_SRC.encode()).hexdigest()[:16]}"
+        src = MICRO_SRC if bodies.micro(spec, v.nodes) else DESCENT_SRC
+        key = f"descent@{site}/{payload:.0f}:{hashlib.sha256(src.encode()).hexdigest()[:16]}"
         done, tried = self.ledger.get("qualified", {}), self.ledger.get("stand_tries", {})
         if key in done:
             return True
@@ -184,9 +195,7 @@ class Company:
         tried[key] = tried.get(key, 0) + 1
         self.ledger.set("stand_tries", tried)
         bp = next((b.get("id") for b in v.blueprints.values() if b.get("name") == D.HEAVY), D.HEAVY)
-        weight = payload + D.STAGE_DRY_T
-        res = self.api.stand({"blueprint_id": bp, "phase": "powered_descent", "body_node_id": site, "payload_mass_t": round(weight - 9.43 - 0.0, 2),
-                              "fuel_fraction": round(max(0.05, LANDING_SHARE * weight / 240.0), 4), "script": DESCENT_SRC})
+        res = self.api.stand(descent_request(bp, site, payload, src))
         self.log("stand", rocket=D.HEAVY, site=site, payload_t=round(payload, 1), outcome=res.get("outcome"), diagnostic=str(res.get("diagnostic"))[:200])
         if res.get("outcome") == "success":
             done[key] = {"tick": v.tick, "diagnostic": res.get("diagnostic")}

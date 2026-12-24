@@ -10,7 +10,7 @@ from dataclasses import replace
 
 from rules import bridge
 
-from . import astro, designs as D, fuel
+from . import astro, designs as D, fuel, routes
 
 MIN_LOAD = 0.2              # tonnes: not worth an order below this
 KEEP = 0.95                 # share of the depot's hydrogen that is surely still there when the order runs
@@ -36,6 +36,12 @@ def eager(plan, aboard, stock):
     if load and SHARE[0] - 1e-3 <= after["lox"] / sum(after.values()) <= SHARE[1] + 1e-3:
         return replace(plan, state="load", load=load)
     return plan if plan.state != "load" else replace(plan, state="wait", load={})
+
+
+def payload(spec):
+    """Tonnes a ship takes along: its machines and its cargo."""
+    kits = spec["kits"] if "kits" in spec else [spec["kit"]]
+    return sum(D.STATIONS[k]["mass"] for k in kits) + sum((spec.get("cargo") or {}).values())
 
 
 def lacking(spec, stock):
@@ -154,6 +160,8 @@ def lands_in_light(v, spec, tick, tof):
 
 def window_near(v, spec, tofs):
     """A cheap enough departure at the right distance, or None."""
+    if routes.solar(spec):
+        return routes.near(v, spec, payload(spec), AHEAD)
     cat = {"nodes": list(v.nodes.values())}
     for tick in range(v.tick + AHEAD[0], v.tick + AHEAD[1]):
         for tof in tofs:

@@ -146,6 +146,7 @@
       "give_up_ticks": 250
     }
   ],
+  "charge_probe": {"name": "sun-1", "from": "leo_freeflyer", "body": "ast_c_0048", "lat": 0.0, "lon": 0.0},
   "belt_scan": {
     "name": "nea-low",
     "node": "leo_freeflyer",

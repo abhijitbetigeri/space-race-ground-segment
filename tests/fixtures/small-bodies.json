@@ -1,0 +1,100 @@
+{
+ "ast_c_0048": {
+  "ambient_temp_k": 260.0,
+  "capturable": true,
+  "captured_at_orbit_node": null,
+  "commodity_reserves_t": {
+   "metals": 109515.15151515152,
+   "pgms": 735.7,
+   "rare_earths": 280106.06060606067,
+   "regolith": 267469.696969697,
+   "water_ice": 593909.0909090909
+  },
+  "gravity_ms2": 0.00018571305042852624,
+  "id": "ast_c_0048",
+  "in_redirect_transit": false,
+  "initial_reserves_t": 1251000.0,
+  "name": "2029 BW49 (C-type NEA)",
+  "orbital_elements": {
+   "a": 1.1256,
+   "arg_periapsis_deg": 274.7,
+   "e": 0.1608,
+   "inc_deg": 0.19,
+   "lat_deg": null,
+   "lon_asc_node_deg": 66.92,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 298.03,
+   "parent": "sun",
+   "period_hours": 10467.74792579165
+  },
+  "remaining_reserves_t": 1251735.7,
+  "spectral_class": "C",
+  "state_vector": {
+   "earth_dist_km": 59667351.06413122,
+   "helio_r_au": 0.9701225040871295,
+   "irradiance_wm2": 1446.1221127763133,
+   "light_time_s": 199.02885970577427,
+   "pos_km": [
+    84742031.7907818,
+    -411682.8127618361,
+    117816937.17661303
+   ],
+   "true_anomaly_deg": 324.10642105112754,
+   "vel_kms": [
+    24.533315104757083,
+    -0.04761028789668997,
+    -20.949345235224744
+   ]
+  },
+  "surveyed": true
+ },
+ "ast_m_0119": {
+  "ambient_temp_k": 260.0,
+  "capturable": true,
+  "captured_at_orbit_node": null,
+  "commodity_reserves_t": {
+   "metals": 783635.8907672302,
+   "pgms": 835630.6892067621,
+   "rare_earths": 646221.066319896,
+   "regolith": 259973.99219765927,
+   "thorium_isotopes": 330538.36150845257
+  },
+  "gravity_ms2": 0.000244535953495187,
+  "id": "ast_m_0119",
+  "in_redirect_transit": false,
+  "initial_reserves_t": 2856000.0,
+  "name": "2028 EP23 (M-type NEA)",
+  "orbital_elements": {
+   "a": 1.1001,
+   "arg_periapsis_deg": 160.81,
+   "e": 0.0939,
+   "inc_deg": 0.2,
+   "lat_deg": null,
+   "lon_asc_node_deg": 198.08,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 212.88,
+   "parent": "sun",
+   "period_hours": 10113.937379808662
+  },
+  "remaining_reserves_t": 2856000.0,
+  "spectral_class": "M",
+  "state_vector": {
+   "earth_dist_km": 181714072.21657333,
+   "helio_r_au": 1.1081469431345123,
+   "irradiance_wm2": 1108.31553236946,
+   "light_time_s": 606.1329008369295,
+   "pos_km": [
+    -31432777.923446372,
+    506065.7118250169,
+    162768384.00170138
+   ],
+   "true_anomaly_deg": 260.18010292555726,
+   "vel_kms": [
+    28.0577726829845,
+    0.03945544928458818,
+    2.730341994649209
+   ]
+  },
+  "surveyed": true
+ }
+}

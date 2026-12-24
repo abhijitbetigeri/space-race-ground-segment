@@ -12,7 +12,7 @@ from pathlib import Path
 
 from rules import bridge
 
-from . import approvals, depot, designs as D, evidence, fuel
+from . import approvals, bodies, depot, designs as D, evidence, fuel, routes
 
 ROOT = Path(__file__).resolve().parent.parent
 ASCENT, KEEPER = "ascent_v1", "site_fdir_v4"
@@ -23,6 +23,8 @@ REENTRY_SRC = (ROOT / "flight_sw" / f"{REENTRY}.py").read_text()
 CARRIER_SRC = (ROOT / "flight_sw" / f"{CARRIER}.py").read_text()
 DESCENT = "descent_v1"
 DESCENT_SRC = (ROOT / "flight_sw" / f"{DESCENT}.py").read_text()
+MICRO = "descent_micro_v1"              # for bodies with almost no gravity; registered once a mission lands on one
+MICRO_SRC = (ROOT / "flight_sw" / f"{MICRO}.py").read_text()
 LANDING_FUEL_T = 6.5        # the stand used up to 5.4 t with a full load, and leaving orbit takes some more
 MAX_TRIES = 4
 MAX_TANKERS = 3
@@ -43,6 +45,7 @@ class View:
         self.inventories = snap.get("inventories") or {}
         self.pads = snap.get("earth_pads") or {}
         self.discovered = snap.get("discovered_asteroids") or {}
+        self.intel = (snap.get("company") or {}).get("intel") or snap.get("intel") or {}
         self.links = snap.get("node_links") or {}
         self.blueprints = {b.get("name"): b for b in _values(snap.get("blueprints"))}
         self.flight_sw = {p.get("name"): p for p in _values(snap.get("flight_software"))}
@@ -122,6 +125,8 @@ def setup_batch(v: View):
         acts.append({"kind": "upload_flight_software", "name": REENTRY, "phase": "atmospheric_reentry", "source": REENTRY_SRC})
     if DESCENT not in v.flight_sw:
         acts.append({"kind": "upload_flight_software", "name": DESCENT, "phase": "powered_descent", "source": DESCENT_SRC})
+    if MICRO not in v.flight_sw and bodies.lands_softly(v.cfg, v.nodes):
+        acts.append({"kind": "upload_flight_software", "name": MICRO, "phase": "powered_descent", "source": MICRO_SRC})
     if CARRIER not in v.site_sw:
         acts.append({"kind": "upload_site_autonomy", "name": CARRIER, "source": CARRIER_SRC})
     if KEEPER not in v.site_sw:
@@ -282,7 +287,9 @@ class FlightPlanner:
             carrier = (v.site_sw.get(CARRIER) or {}).get("id")
             acts = [{"kind": "bind_site_autonomy", "assembly_id": aid(rocket), "program_id": CARRIER}] if rocket.get("site_autonomy_program_id") != carrier else []
             if "powered_descent" not in (rocket.get("flight_programs") or {}):
-                acts.append({"kind": "bind_flight_software", "assembly_id": aid(rocket), "phase": "powered_descent", "program_id": DESCENT})
+                spec = next((s for s in v.cfg.get("expeditions") or [] if s["name"] == f["expedition"]), None)
+                acts.append({"kind": "bind_flight_software", "assembly_id": aid(rocket), "phase": "powered_descent",
+                             "program_id": MICRO if spec and bodies.micro(spec, v.nodes) else DESCENT})
             if f["tries"].get("park", 0) < MAX_TRIES and acts:
                 return self._send(v, f, "park", acts, f"Prepare {f['name']} for the way on")
             e = {"id": f["name"], "name": f["expedition"], "rocket": aid(rocket), "label": f["rocket"], "kits": f.get("stowed", []) + [k["label"] for k in f["kits"]], "since": v.tick, "tries": {}}
@@ -775,7 +782,7 @@ class GrowthPlanner:
                     + sum(D.buy_cost(c, q, v.mfg(port)) for c, q in up.items()))
             if cost > spec["cap_usd"]:
                 continue
-            if spec.get("max_dv_km_s"):                 # the ship goes up when a cheap window is close enough
+            if spec.get("max_dv_km_s") or routes.solar(spec):        # the ship goes up when a cheap window is close enough
                 if not depot.window_near(v, spec, TOFS):
                     continue
                 up = {}                                 # what is missing comes with the hydrogen

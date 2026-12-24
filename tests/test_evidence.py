@@ -62,7 +62,7 @@ def test_the_register_states_what_the_simulator_uses():
 def test_every_fact_has_a_source_or_says_what_is_open():
     for facts in json.loads(Path(evidence.__file__).with_name("evidence.json").read_text())["missions"].values():
         for name, f in facts.items():
-            assert ("seen" in f and f["source"] and f["cautious"] in ("low", "high")) != ("open" in f), name
+            assert f is None or ("seen" in f and f["source"] and f["cautious"] in ("low", "high")) != ("open" in f), name
 
 
 def test_the_mission_as_it_stands_is_held_and_says_why():

@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 import time
 
-from . import astro, depot, designs as D, evidence, fuel
+from . import astro, depot, designs as D, evidence, fuel, routes
 from .fuel import LANDING_SHARE
 from .planners import CARRIER, KEEPER, MAX_TANKERS, TOFS, aid, expedition_kits, fuel_t, kit_id
 
@@ -60,8 +60,11 @@ class ExpeditionPlanner:
                 self._one(v, e)
 
     # ---- the way out
-    def window(self, v, origin, dest, first, rank=None):
+    def window(self, v, origin, dest, first, rank=None, spec=None):
         """Rank achievable departure windows, or minimize delta-v for trajectory-only callers."""
+        if spec and routes.solar(spec):
+            seen = [(rank(*x), x) for x in routes.flights(v.nodes, spec, origin, first, first + spec.get("look_ticks", routes.LOOK_TICKS))]
+            return min((x for x in seen if x[0] is not None), default=(None, None))[1]
         cat, best = {"nodes": list(v.nodes.values())}, None
         for tick in range(first, first + LOOK_TICKS):
             for tof in TOFS:
@@ -88,7 +91,7 @@ class ExpeditionPlanner:
             if ship is None and not any(kits):          # nothing of it is left to see: taken apart on the ground, or lost on the way
                 if e.get("down"):
                     return self._landed(v, e, spec, None)
-                if e.get("sent") and v.tick - e["sent"] > LOST_TICKS:
+                if e.get("sent") and v.tick - e["sent"] > LOST_TICKS + e.get("flight_ticks", 0):
                     e.update(done=True, lost=True)
                     self._save(e)
                     self.log("expedition_lost", expedition=e["name"], sent=e["sent"])
@@ -132,10 +135,12 @@ class ExpeditionPlanner:
             e.update(payload=payload, window=None)
 
         def forecast(dv, tick):
-            return fuel.plan(payload, spec.get("land"), dv, tick-v.tick, aboard, stock)
+            return fuel.plan(payload, spec.get("land"), dv, tick-v.tick, aboard, stock, **routes.terms(spec))
 
         def rank(dv, tick, tof):
             if not 0 < dv < 100 or not depot.lands_in_light(v, spec, tick, tof):
+                return None
+            if routes.solar(spec) and not routes.lands(spec, payload, tof):
                 return None
             f = forecast(dv, tick)
             if f.state == "infeasible":
@@ -145,6 +150,8 @@ class ExpeditionPlanner:
             remaining = spec.get("max_tankers", MAX_TANKERS) - depot.sent(self.l, e)
             over = trips > remaining
             dear = dv > spec.get("max_dv_km_s", 100.0)          # an early but expensive window only wastes the fuel aboard
+            if routes.solar(spec):                              # months lie between two windows: what counts is when it lands
+                return (over, dear, late, sum(f.short.values()) if over else 0.0, routes.arrival(tick, tof), sum(f.target.values()))
             return (over, dear, late, sum(f.short.values()) if over else 0.0, trips, tick, sum(f.target.values()))
 
         try:
@@ -154,7 +161,7 @@ class ExpeditionPlanner:
             else:
                 w = None
                 first = max(v.tick + 4, e.get("look_from", 0), spec.get("not_before_tick", 0))
-                best = self.window(v, node, spec.get("orbit", dest), first, rank=rank)
+                best = self.window(v, node, spec.get("orbit", dest), first, rank=rank, **({"spec": spec} if routes.solar(spec) else {}))
                 if best:
                     f = forecast(best[0], best[1])
         except ValueError as exc:
@@ -208,6 +215,8 @@ class ExpeditionPlanner:
             e["window"] = None
             if r.ok:
                 e["sent"] = v.tick
+                if routes.solar(spec):
+                    e["flight_ticks"] = routes.arrival(0, w[2])
             self._save(e)
 
     def _abandon(self, v, e, worn=False):
@@ -242,7 +251,7 @@ class ExpeditionPlanner:
 
     @staticmethod
     def _payload(spec):
-        return sum(D.STATIONS[k]["mass"] for k in expedition_kits(spec)) + sum((spec.get("cargo") or {}).values())
+        return depot.payload(spec)
 
     @staticmethod
     def _target(spec):
@@ -252,7 +261,8 @@ class ExpeditionPlanner:
 
     def _landed(self, v, e, spec, ship, names=()):
         """On the ground. The empty stage is worth about 60 t of metal and parts to the mine, so it is taken apart."""
-        where = ship.get("node_id") if ship is not None else spec["dest"]
+        there = [x["node_id"] for x in [v.kit(n) or v.asm(n) for n in names] if x and str(x.get("node_id")).startswith("site:")]
+        where = ship.get("node_id") if ship is not None else e.get("site") or (there + [spec["dest"]])[0]      # coordinates get a node of their own
         if ship is not None:
             built = sum(str(a.get("label")).startswith("mn-") and a.get("node_id") == where for a in v.assemblies)
             e.setdefault("down", v.tick)

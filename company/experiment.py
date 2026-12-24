@@ -1,8 +1,10 @@
 """One question put to the live world at a time: build a unit from local stock, expand it, and record what it is worth."""
 from __future__ import annotations
 
-from . import designs as D
-from .planners import aid
+import re
+
+from . import designs as D, routes
+from .planners import MICRO, aid
 
 WATCH_TICKS = 8
 
@@ -167,3 +169,67 @@ class BeltScan:
             st["scans"] += 1
         if what == "build" and r.ok:
             st["built"] = True
+
+
+QUOTE = re.compile(r"requires ([\d.]+)t propellant \(cruise ([\d.]+)t(?: \+ arrival EDL reserve ([\d.]+)t)?, .v ([\d.]+) m/s\)")
+
+
+class ChargeProbe:
+    """What does the server charge for a flight around the Sun, and what does it keep back for the landing? A refusal says both.
+
+    A spent stage that is waiting to be scrapped asks for a landing that no ship of ours can fly: even empty it would need
+    1.3 full tanks under the cheapest charging rule we know. Free, and nothing leaves. Off unless the configuration has
+        "charge_probe": {"name": "sun-1", "from": "leo_freeflyer", "body": "ast_c_0048", "lat": 0.0, "lon": 0.0}
+    The answer is logged and kept in the ledger; "route_margin" and "landing_share" of a mission are then set by hand.
+    """
+    name = "experiment"
+    TRIES = 3
+
+    def __init__(self, ledger, dispatcher, log):
+        self.l, self.d, self.log = ledger, dispatcher, log
+
+    def step(self, v):
+        spec = v.cfg.get("charge_probe")
+        if not spec or not v.in_contact(spec["from"]) or not {spec["from"], spec["body"]} <= set(v.nodes) or MICRO not in v.flight_sw:
+            return
+        key = f"charge_probe:{spec['name']}"
+        st = self.l.get(key) or {"tries": 0}
+        if st.get("answer") or st["tries"] >= self.TRIES:
+            return
+        ship = self._ship(v, spec["from"])
+        if ship is None:
+            return
+        ask = st.get("ask")                                     # an order that got no answer goes out again as it was
+        if not ask:
+            best = routes.impossible(v.nodes, spec["from"], spec["body"], v.tick)
+            if not best:
+                return
+            ask = st["ask"] = {"ship": aid(ship), "hours": best[0], "least_km_s": round(best[1], 3), "tick": v.tick}
+            self.l.set(key, st)
+        r = self.d.send(key=f"charge-{spec['name']}-{st['tries']}", planner=self.name, tick=v.tick, depends_verified=True,
+                        reason=f"Charge probe {spec['name']}: ask for a flight to {spec['body']} that must be refused",
+                        actions=[{"kind": "bind_flight_software", "assembly_id": ask["ship"], "phase": "powered_descent", "program_id": MICRO},
+                                 {"kind": "launch_transit", "assembly_id": ask["ship"], "target_body": spec["body"], "target_lat_deg": spec["lat"],
+                                  "target_lon_deg": spec["lon"], "tof_hours": float(ask["hours"])}])
+        if r.state not in ("done", "failed"):
+            return
+        st.update(tries=st["tries"] + 1, ask=None)
+        said = next((q for q in map(QUOTE.search, r.summaries()) if q), None)
+        if said:
+            need, cruise, keep, dv = (float(x or 0.0) for x in said.groups())
+            tick = next((x.get("tick") for x in reversed(r.receipts) if x.get("tick")), ask["tick"])
+            plan = routes.astro.transfer({"nodes": [v.nodes[spec["from"]], v.nodes[spec["body"]]]}, spec["from"], spec["body"], tick, float(ask["hours"])).dv_total
+            st["answer"] = {"tick": tick, "hours": ask["hours"], "need_t": need, "cruise_t": cruise, "reserve_t": keep, "charged_km_s": dv / 1000,
+                            "planned_km_s": round(plan, 3), "margin": round(dv / 1000 / plan, 3), "landing_share": round(keep / D.STAGE_DRY_T, 4)}
+        elif r.ok:                                              # it was not refused after all: do not ask again
+            st["tries"] = self.TRIES
+        self.l.set(key, st)
+        self.log("charge_probe", state=r.state, answer=st.get("answer"), result=r.summaries()[-1:])
+
+    def _ship(self, v, node):
+        """A spent heavy stage at the depot that belongs to no mission."""
+        heavy = (v.blueprints.get(D.HEAVY) or {}).get("id")
+        busy = {x for e in self.l.get("expeditions") or [] if not e.get("done") for x in (e.get("rocket"), e.get("label"))}
+        ours = (self.l.get("flight") or {}).get("expedition") and (self.l.get("flight") or {}).get("rocket")
+        return next((a for a in v.assemblies if D.is_rocket(a.get("label")) and a.get("node_id") == node and not a.get("in_transit")
+                     and a.get("blueprint_id") in (heavy, D.HEAVY) and not {aid(a), a.get("label")} & busy and ours not in (aid(a), a.get("label"))), None)

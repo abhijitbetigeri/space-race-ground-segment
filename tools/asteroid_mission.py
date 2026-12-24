@@ -25,6 +25,7 @@ import math
 import urllib.request
 
 from company import astro, designs as D
+from company.routes import hop as slow_hop
 from tests import test_mine_planner as twin
 
 M, P = twin.M, twin.P
@@ -95,18 +96,7 @@ def routes(dest, first, last=END - STAY, cat=M.CAT):
 
 def hop(dest, cat=M.CAT):
     """(dv, hours) of the slow flight if the server charges flights around the Sun as it does those to the Moon (astro._Hop)."""
-    r, ends = astro._Route(cat, "leo_freeflyer", dest), []
-    for end in (r.a, r.b):
-        x, v = end.state(0.0)
-        h = astro._cross(x, v)
-        ends.append((-r.mu / (astro._norm(v) ** 2 - 2 * r.mu / astro._norm(x)), [q / astro._norm(h) for q in h]))
-    (r1, n1), (r2, n2) = ends
-    lo, hi, am = min(r1, r2), max(r1, r2), (r1 + r2) / 2
-    inner = math.sqrt(r.mu * (2 / lo - 1 / am)) - math.sqrt(r.mu / lo)
-    va, vc = math.sqrt(r.mu * (2 / hi - 1 / am)), math.sqrt(r.mu / hi)
-    outer = math.sqrt(va * va + vc * vc - 2 * va * vc * astro._dot(n1, n2))
-    climb = sum((math.sqrt(2) - 1) * math.sqrt(m / q) for end in (r.a, r.b) for m, q in end.wells)
-    return inner + outer + climb, math.pi * math.sqrt(am ** 3 / r.mu) / 3600
+    return slow_hop(astro._Route(cat, "leo_freeflyer", dest))
 
 
 def hop_routes(dest, first, last=END - STAY, cat=M.CAT):

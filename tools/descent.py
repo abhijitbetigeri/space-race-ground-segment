@@ -44,6 +44,24 @@ DIVERT_DEG, DIVERT_ISP, SLOPE_MIN, SLOPE_MAX = 0.3692, 320.0, 2.0, 28.0
 PAYLOADS = (0.0, 5.0, 15.0, 30.0, 50.0, 80.0)
 
 
+@dataclass(frozen=True)
+class Body:
+    """A small body. Published: gravity, the touchdown limit and that the grapple must be armed below 40 m on it.
+    Not published: the radius of a scanned body, the height the descent starts from, and its rotation."""
+    id: str
+    g_ms2: float
+    radius_m: float
+    rot_ms: float = 0.05
+
+    @property
+    def mu(self):
+        return self.g_ms2 * self.radius_m ** 2
+
+    @property
+    def limit(self):
+        return 7.5 if self.g_ms2 >= 0.05 else min(4.5, max(1.2, 0.45 * math.sqrt(2 * self.g_ms2 * self.radius_m)))
+
+
 def dry_of(fuel_t):
     return DRY_T + TANK_FRAC * fuel_t
 
@@ -61,27 +79,31 @@ class Case:
     isp: float = 1.0
     slope_deg: float = 10.4
     boulders: float = 0.46
+    body: object = None             # None: the Moon
 
 
 def fly(step, c, trace=None):
+    body = c.body or Body("moon", MU / R_BODY ** 2, R_BODY, ROT)
+    R, mu, rot, limit, micro = body.radius_m, MU if c.body is None else body.mu, body.rot_ms, body.limit, body.g_ms2 < 0.05
     f_vac = STAGE.engines * STAGE.thrust_vac_kn * 1000.0
     isp = STAGE.isp_vac() * c.isp
     ve = isp * G0
-    r = R_BODY + c.alt_m
-    y = (r, 0.0, c.dvr_ms, math.sqrt(MU / r) + c.dvt_ms, c.fuel_t * 1000.0)
+    r = R + c.alt_m
+    y = (r, 0.0, c.dvr_ms, math.sqrt(mu / r) + c.dvt_ms, c.fuel_t * 1000.0)
     base = ((c.dry_t or dry_of(c.fuel_t)) + c.payload_t) * 1000.0
-    mem, t, dv, peak_g, slope, side_t = {}, 0.0, 0.0, 0.0, c.slope_deg, 0.0
+    mem, t, dv, peak_g, slope, side_t, armed = {}, 0.0, 0.0, 0.0, c.slope_deg, 0.0, False
     shown = f_vac * (c.thrust if c.thrust_known else 1.0) / 1000.0
     while t < T_MAX:
         r, th, vr, vt, fuel = y
         m = base + fuel
-        vh = vt - ROT
-        telem = {"phase": "powered_descent", "body_id": "moon", "t": t, "alt_m": r - R_BODY, "r_m": r, "body_radius_m": R_BODY, "body_mu_m3_s2": MU,
-                 "body_g_ms2": 1.625, "local_g_ms2": MU / r ** 2, "rot_vel_ms": ROT, "v_radial_ms": vr, "v_tangential_ms": vt, "v_rel_tangential_ms": vh,
+        vh = vt - rot
+        telem = {"phase": "powered_descent", "body_id": body.id, "t": t, "alt_m": r - R, "r_m": r, "body_radius_m": R, "body_mu_m3_s2": mu,
+                 "body_g_ms2": 1.625 if c.body is None else body.g_ms2, "local_g_ms2": mu / r ** 2, "rot_vel_ms": rot, "v_radial_ms": vr, "v_tangential_ms": vt, "v_rel_tangential_ms": vh,
                  "v_surface_ms": math.hypot(vr, vh), "mass_t": m / 1000.0, "stage_fuel_t": fuel / 1000.0, "engine_count": STAGE.engines, "min_throttle": 0.32,
-                 "max_thrust_kn": shown, "single_engine_thrust_kn": shown / STAGE.engines, "isp_eff_s": isp, "max_touchdown_speed_ms": 7.5,
+                 "max_thrust_kn": shown, "single_engine_thrust_kn": shown / STAGE.engines, "isp_eff_s": isp, "max_touchdown_speed_ms": limit,
                  "terrain_slope_deg": slope, "boulder_hazard": c.boulders}
         cmd = step(telem, mem) or {}
+        armed = r - R < 40.0 and cmd.get("anchor_grapple") is True
         thr = cmd.get("throttle", 0.0) or 0.0
         f = 0.0
         if thr > 0.0 and fuel > 0.0:
@@ -91,7 +113,7 @@ def fly(step, c, trace=None):
         fr, ft, mdot = f * math.sin(p), f * math.cos(p), -f / ve
 
         def deriv(s):
-            return (s[2], s[3] / s[0] - ROT / R_BODY, fr / m - MU / s[0] ** 2 + s[3] ** 2 / s[0], ft / m - s[2] * s[3] / s[0], mdot)
+            return (s[2], s[3] / s[0] - rot / R, fr / m - mu / s[0] ** 2 + s[3] ** 2 / s[0], ft / m - s[2] * s[3] / s[0], mdot)
 
         k1 = deriv(y)
         k2 = deriv([a + DT / 2 * b for a, b in zip(y, k1)])
@@ -102,21 +124,21 @@ def fly(step, c, trace=None):
         dv += f / m * DT
         peak_g = max(peak_g, f / m / G0)
         if trace is not None:
-            trace.append((t, r - R_BODY, vr, vh, m / 1000.0, thr, cmd.get("active_engines", 0) if thr else 0, cmd.get("pitch_deg", 90.0)))
+            trace.append((t, r - R, vr, vh, m / 1000.0, thr, cmd.get("active_engines", 0) if thr else 0, cmd.get("pitch_deg", 90.0)))
         side = min(12.0, max(0.0, cmd.get("divert_cmd_ms", 0.0) or 0.0))
-        if side > 0.0 and r - R_BODY < 800.0 and new[4] > 0.0:
+        if side > 0.0 and r - R < 800.0 and new[4] > 0.0:
             slope = max(min(slope, SLOPE_MIN), slope - DIVERT_DEG * side * DT)
             lost = min(new[4], (base + new[4]) * side * DT / (DIVERT_ISP * G0))
             new[4] -= lost
             side_t += lost / 1000.0
         t += DT
         y = new
-        if y[0] <= R_BODY:
-            vs = math.hypot(y[2], y[3] - ROT)
-            ok = vs <= 7.5 and slope <= SLOPE_MAX
-            why = "landed" if ok else f"tipped over on a slope of {slope:.0f} deg" if vs <= 7.5 else ("out of fuel, " if y[4] <= 0.0 else "") + f"hit the ground at {vs:.1f} m/s"
+        if y[0] <= R:
+            vs = math.hypot(y[2], y[3] - rot)
+            ok = vs <= limit and slope <= SLOPE_MAX and (armed or not micro)
+            why = "landed" if ok else f"tipped over on a slope of {slope:.0f} deg" if vs <= limit and slope > SLOPE_MAX else "bounced off: no grapple" if vs <= limit else ("out of fuel, " if y[4] <= 0.0 else "") + f"hit the ground at {vs:.1f} m/s"
             return {"ok": ok, "why": why, "touchdown": vs, "slope": slope, "t": t, "fuel_left_t": y[4] / 1000.0, "used_t": c.fuel_t - y[4] / 1000.0, "divert_t": side_t, "dv": dv, "peak_g": peak_g}
-        if y[0] > R_BODY + 400_000.0:
+        if y[0] > R + 400_000.0:
             break
     return {"ok": False, "why": f"not down after {t:.0f} s", "touchdown": 999.0, "slope": slope, "t": t, "fuel_left_t": y[4] / 1000.0, "used_t": c.fuel_t - y[4] / 1000.0, "divert_t": side_t, "dv": dv, "peak_g": peak_g}
 
@@ -146,6 +168,17 @@ def shaken(seed):
     return Case(payload_t=payload, dry_t=dry, fuel_t=min(TANK_T, need * r.choice([r.uniform(1.02, 1.1), r.uniform(1.1, 2.0), r.uniform(2.0, 5.0)])),
                 alt_m=100_000.0 + r.uniform(-15_000.0, 15_000.0), dvr_ms=r.uniform(-15.0, 15.0), dvt_ms=r.uniform(-15.0, 15.0),
                 thrust=r.uniform(0.99, 1.01), thrust_known=r.random() < 0.5, slope_deg=r.uniform(0.0, 40.0), boulders=r.random())
+
+
+def small(seed):
+    """A small body and a ship, both within what is not known about them."""
+    r = random.Random(seed)
+    g = 10 ** r.uniform(-4.3, -2.2)
+    radius = 10 ** r.uniform(1.7, 4.0)
+    body = Body("ast", g, radius, r.uniform(-0.8, 0.8) * math.sqrt(g * radius))         # spun any faster it would fly apart
+    fuel = r.uniform(12.0, 60.0)
+    return Case(payload_t=r.uniform(26.0, 60.0), fuel_t=fuel, dry_t=r.choice([0.0, FULL_DRY_T]), alt_m=10 ** r.uniform(3.3, 5.0), dvr_ms=r.uniform(-2.0, 2.0), dvt_ms=r.uniform(-2.0, 2.0),
+                thrust=r.uniform(0.99, 1.01), thrust_known=r.random() < 0.5, slope_deg=r.uniform(0.0, 40.0), boulders=r.random(), body=body)
 
 
 def _one(a):

@@ -1,0 +1,120 @@
+"""Flights around the Sun: long, slow to compute, and the same however often one looks. So the table is kept.
+
+The delta-v is the published Lambert transfer (astro). No such flight of ours was ever charged, so the fuel is planned with a
+margin on it until the server has quoted one (experiment.ChargeProbe). Nothing here is used by a mission without `tof_hours`.
+"""
+from __future__ import annotations
+
+import math
+
+from . import astro, designs as D, fuel
+
+STEP = 10                   # ticks between the departures looked at; the cheapest one changes by less than 1% in that time
+LOOK_TICKS = 1500
+DV_MOST = 7.5               # km/s; an empty ship on full tanks could pay more, one with a mine aboard cannot
+MARGIN = 1.2
+BURN_T = 2.9                # what a landing on a small body took at most from 100 km up in our own simulator (tools/descent.py)
+
+_TABLE = {}                 # {route: {departure tick: [(dv, hours), ...]}}
+
+
+def solar(spec):
+    return bool(spec.get("tof_hours"))
+
+
+def terms(spec):
+    """How the fuel of a mission is planned, for fuel.plan: nothing special for the Moon."""
+    if not solar(spec):
+        return {}
+    return {"share": spec.get("landing_share", fuel.RESERVE_SHARE), "margin": spec.get("route_margin", MARGIN)}
+
+
+def arrival(tick, hours):
+    return tick + math.ceil(hours / astro.TICK_H - 1e-9)
+
+
+def table(known, origin, dest, ticks, hours):
+    """[(dv, departure, hours)] for these departures, below DV_MOST. Each departure is computed once in the life of the service."""
+    if origin not in known or dest not in known:
+        return []
+    key = (origin, dest, tuple(hours), *(tuple(sorted((k, x) for k, x in known[n]["orbital_elements"].items() if x is not None)) for n in (origin, dest)))
+    kept = _TABLE.setdefault(key, {})
+    route = None
+    for t in ticks:
+        if t not in kept:
+            route = route or astro._Route({"nodes": [known[origin], known[dest]]}, origin, dest)
+            dep, row = route.a.state(t * astro.TICK_H), []
+            for h in hours:
+                try:
+                    dv = route.cost(t, float(h), dep)
+                except (ValueError, ZeroDivisionError):
+                    continue
+                if 0 < dv <= DV_MOST:
+                    row.append((dv, h))
+            kept[t] = row
+    for t in [t for t in kept if ticks and t < ticks[0] - 100]:
+        del kept[t]
+    return [(dv, t, h) for t in ticks for dv, h in kept[t]]
+
+
+def flights(known, spec, origin, first, last):
+    """Every flight of a mission that leaves between two ticks."""
+    lo, hi, step = spec["tof_hours"]
+    start = -(-first // STEP) * STEP
+    return table(known, origin, spec["dest"], range(start, last, STEP), range(int(lo), int(hi) + 1, int(step)))
+
+
+def burn_left(spec, payload, hours, loss=D.LH2_BOILOFF):
+    """Tonnes the landing reserve still burns after the coast. Its hydrogen boils off for months, and oxygen alone does not burn."""
+    return terms(spec)["share"] * (D.STAGE_DRY_T + payload) * math.exp(-loss * arrival(0, hours))
+
+
+def lands(spec, payload, hours):
+    """Is there enough left to stop? `landing_burn_t` 0 switches this off, once a tank has been seen to stay cold on the way."""
+    return not spec.get("land") or burn_left(spec, payload, hours) >= spec.get("landing_burn_t", BURN_T)
+
+
+def fits(spec, payload, dv):
+    """Could full tanks pay for it, with the margin and the landing reserve? What boils off before departure comes on top."""
+    return fuel.departure_fuel(payload, spec.get("land"), dv, **terms(spec)) <= fuel.TANK and dv <= spec.get("max_dv_km_s", DV_MOST)
+
+
+def hop(route):
+    """(dv, hours) of the slow flight, if the server charges flights around the Sun by the rule it has for the Moon (astro._Hop)."""
+    ends = []
+    for end in (route.a, route.b):
+        x, u = end.state(0.0)
+        h = astro._cross(x, u)
+        ends.append((-route.mu / (astro._norm(u) ** 2 - 2 * route.mu / astro._norm(x)), [q / astro._norm(h) for q in h]))
+    (r1, n1), (r2, n2) = ends
+    lo, hi, am = min(r1, r2), max(r1, r2), (r1 + r2) / 2
+    inner = math.sqrt(route.mu * (2 / lo - 1 / am)) - math.sqrt(route.mu / lo)
+    va, vc = math.sqrt(route.mu * (2 / hi - 1 / am)), math.sqrt(route.mu / hi)
+    outer = math.sqrt(va * va + vc * vc - 2 * va * vc * astro._dot(n1, n2))
+    climb = sum((math.sqrt(2) - 1) * math.sqrt(m / q) for end in (route.a, route.b) for m, q in end.wells)
+    return inner + outer + climb, math.pi * math.sqrt(am ** 3 / route.mu) / 3600
+
+
+EMPTY_T, SURE = 27.0, 1.3   # an empty stage weighs 27.4 t on the receipts; ask only for what even that could not do with 1.3 tanks
+
+
+def impossible(known, origin, dest, tick):
+    """(hours, least dv) of the longest flight that no ship of ours can make under either charging rule, or None."""
+    route, best = astro._Route({"nodes": [known[origin], known[dest]]}, origin, dest), None
+    base, slow = hop(route)
+    for h in range(240, 11_001, 40):
+        # the order may run a tick or two later than asked: the cheapest of these counts
+        dv = min([route.cost(t, float(h)) for t in range(tick, tick + 6)] + [base * (1 + astro.FAST_PENALTY * max(0.0, slow / h - 1))])
+        if math.isfinite(dv) and EMPTY_T * math.expm1(dv / D.STAGE_VE) > SURE * fuel.TANK:
+            best = h, dv
+    return best
+
+
+def near(v, spec, payload, ahead):
+    """The flight that arrives first among those leaving at the right distance, or None: then the ship is not bought yet."""
+    first = max(v.tick + ahead[0], spec.get("not_before_tick", 0))
+    ok = [(arrival(t, h), dv, t, h) for dv, t, h in flights(v.nodes, spec, spec["from"], first, v.tick + ahead[1]) if lands(spec, payload, h) and fits(spec, payload, dv)]
+    if not ok:
+        return None
+    _, dv, t, h = min(ok)
+    return round(dv, 3), t, h

@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from . import designs as D
 
 LANDING_SHARE = 0.51        # what our descent program burns, per tonne landed
+MICRO_SHARE = 0.085         # the same for descent_micro_v1: the worst of 400 simulated landings, from up to 100 km
 RESERVE_SHARE = 0.584       # what the server holds back for it: 33.5 t for the stage and 26.2 t, refusal at tick 135790
 TANK = D.HEAVY_SPEC["stages"][1]["propellant_mass_t"]
 CAP = {c: round(TANK * ratio, 3) for c, ratio in D.HYDROLOX.items()}
@@ -24,11 +25,16 @@ def ceil_kg(value):
     return math.ceil(max(0, value) * 1000 - 1e-9) / 1000
 
 
-def departure_fuel(payload, landing, dv):
-    """Unclipped requirement. A full tank is not a substitute for a feasible trajectory."""
+def departure_fuel(payload, landing, dv, share=RESERVE_SHARE, margin=1.0):
+    """Unclipped requirement. A full tank is not a substitute for a feasible trajectory.
+
+    `share` is the landing reserve the server keeps, per tonne that lands: the Moon's, unless it has quoted another for the body.
+    `margin` multiplies a delta-v whose charge was never seen, as for a flight around the Sun."""
+    if not (0.0 <= share <= 2.0 and 1.0 <= margin <= 2.0):
+        raise ValueError("invalid landing share or margin")
     mass = D.STAGE_DRY_T + payload
-    reserve = RESERVE_SHARE * mass if landing else 0.0
-    return reserve + 1.01 * (mass + reserve) * math.expm1(D.DV_FACTOR * dv / D.STAGE_VE) + 0.3
+    reserve = share * mass if landing else 0.0
+    return reserve + 1.01 * (mass + reserve) * math.expm1(margin * D.DV_FACTOR * dv / D.STAGE_VE) + 0.3
 
 
 @dataclass(frozen=True)
@@ -42,7 +48,7 @@ class Plan:
     earliest_lead: int
 
 
-def plan(payload, landing, dv, wait, aboard, stock):
+def plan(payload, landing, dv, wait, aboard, stock, share=RESERVE_SHARE, margin=1.0):
     """Project both depot and onboard LH2 losses. Keep the excess in depot until it fits."""
     if not (math.isfinite(payload) and 0 <= payload <= D.ROCKETS[D.HEAVY]["payload"]
             and math.isfinite(dv) and 0 < dv < 100 and 0 < wait <= 10000):
@@ -52,7 +58,7 @@ def plan(payload, landing, dv, wait, aboard, stock):
             raise ValueError("invalid fuel observation")
     if any(aboard[c] > CAP[c] + 1e-8 for c in CAP):
         raise ValueError("invalid upper-stage loading")
-    burn = departure_fuel(payload, landing, dv)
+    burn = departure_fuel(payload, landing, dv, share, margin)
     need = {c: burn * ratio for c, ratio in D.HYDROLOX.items()}
     max_wait = math.floor(math.log((CAP["lh2"] - KG) / need["lh2"]) / D.LH2_BOILOFF)
     need["lh2"] *= math.exp(D.LH2_BOILOFF * wait)

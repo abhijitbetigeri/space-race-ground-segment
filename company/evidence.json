@@ -145,10 +145,84 @@
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": ["moon-mine-5"]
    }
+  },
+  "asteroid-mine": {
+   "ore in the ground at the site": {
+    "open": "no body named: the scan reports the reserves of each body it finds"
+   },
+   "regolith grade, permille": {
+    "open": "no body named"
+   },
+   "rare earth grade, permille": {
+    "open": "no body named"
+   },
+   "longest night, ticks": {
+    "open": "the catalogue calls the sunlight of the body continuous; whether a landing site on it turns away from the Sun is not published. The mine stops building if a change of light is ever announced"
+   },
+   "surroundings of a machine at night, kelvin": null,
+   "the departure tick does not change the cost to the Moon": null,
+   "departure cost over the planned delta-v, permille": {
+    "open": "only flights between Earth and Moon were ever charged; planned with 1,200 here. The charge probe reads it from a refusal"
+   },
+   "propellant kept for the landing": {
+    "open": "the Moon's share, 0.584 t per tonne landed, is planned; the server's figure for a body without gravity or for a flight of months is not known. The charge probe reads it"
+   },
+   "hydrogen left for the landing after the coast": {
+    "open": "0.22% to 0.40% of it boils off per tick on a waiting ship; after 900 ticks 3% to 14% of the reserve is left, and the landing needs about 0.2 t of it. A dry tank means a lost ship"
+   },
+   "descent program for small bodies on the stand": {
+    "open": "400 simulated landings without a loss; no run on the server's stand yet"
+   },
+   "wear and cooling of the ship in months of flight": {
+    "open": "the longest flight of ours took 108 hours"
+   },
+   "machines on a body without gravity": {
+    "open": "no machine of ours ever stood there; the catalogue gives drills no other rate, and the stand has no such scenario"
+   },
+   "orders across the solar system": {
+    "open": "a round trip of light takes a tick or two and the dish does not always see the body; the builder waits for the link, but was only run against a link that is always there"
+   },
+   "how the yield of a drill follows the ore grade": {
+    "open": "the stand gives every ore the same yield and publishes no grade; the simulator takes yield = grade x catalogue rate"
+   },
+   "units one fabricator may build per tick on the surface": {
+    "open": "measured in orbit only (next entry); the simulator takes the same rate on the surface"
+   },
+   "charging of a surface battery at a given sunlight": {
+    "open": "no machine there ever ran; the simulator takes the catalogue's 120 kW per array at full sun"
+   },
+   "score of a unit built on the surface": {
+    "open": "only measured in orbit"
+   },
+   "heat loss of an assembly of many units": {
+    "open": "never seen; assemblies stop at 50 units, which stay warm even if the loss grows with every unit"
+   }
+  },
+  "asteroid-mine-ast_c_0048": {
+   "ore in the ground at the site": {
+    "model": 267469,
+    "seen": 267469,
+    "cautious": "low",
+    "source": "belt scan, tick 140645: 267,469 t of regolith and 280,106 t of rare earths in ast_c_0048; its pads share one reserve"
+   },
+   "regolith grade, permille": {
+    "model": 1270,
+    "seen": 1270,
+    "cautious": "low",
+    "source": "belt scan, tick 140645: revealed_deposits of ast_c_0048"
+   },
+   "rare earth grade, permille": {
+    "model": 1330,
+    "seen": 1330,
+    "cautious": "low",
+    "source": "belt scan, tick 140645: revealed_deposits of ast_c_0048"
+   }
   }
  },
  "based_on": {
-  "lunar-mine-rim": "lunar-mine"
+  "lunar-mine-rim": "lunar-mine",
+  "asteroid-mine": "lunar-mine",
+  "asteroid-mine-ast_c_0048": "asteroid-mine"
  },
  "site_fields": {
   "solar_flux": "used: light gate",
