@@ -111,8 +111,52 @@
       },
       "max_dv_km_s": 4.6,
       "give_up_ticks": 250
+    },
+    {
+      "name": "moon-mine-5",
+      "evidence": "lunar-mine-rim",
+      "kits": [
+        "mn_seed_v3"
+      ],
+      "labels": {
+        "mn_seed_v3": "mn-parts-s-901"
+      },
+      "from": "leo_freeflyer",
+      "dest": "shackleton_rim",
+      "orbit": "llo_depot",
+      "land": true,
+      "body": "moon",
+      "cargo": {
+        "structural_parts": 5.0,
+        "avionics": 7.0,
+        "silicon": 3.0
+      },
+      "keep": {
+        "avionics": 5.0,
+        "silicon": 1.0
+      },
+      "cap_usd": 4000000,
+      "max_tankers": 5,
+      "mine": {
+        "grades": null,
+        "dark_ticks": 28,
+        "arrival_light_ticks": 40
+      },
+      "max_dv_km_s": 4.6,
+      "give_up_ticks": 250
     }
   ],
+  "belt_scan": {
+    "name": "nea-low",
+    "node": "leo_freeflyer",
+    "label": "sc-belt-1",
+    "sector_band": "nea",
+    "inclination_band": "low",
+    "scans": 5,
+    "gap_ticks": 8,
+    "keep_avionics_t": 20.0,
+    "keep_parts_t": 200.0
+  },
   "experiment": {
     "name": "seed-in-orbit",
     "node": "leo_freeflyer",
@@ -142,6 +186,14 @@
       "max_usd": 4600000
     },
     "moon-mine-4": {
+      "ships": 1,
+      "tankers": 5,
+      "max_usd": 4600000,
+      "kits": [
+        "mn_seed_v3"
+      ]
+    },
+    "moon-mine-5": {
       "ships": 1,
       "tankers": 5,
       "max_usd": 4600000,

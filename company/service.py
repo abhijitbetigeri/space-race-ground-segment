@@ -20,7 +20,7 @@ from rules import bridge
 from . import approvals, board, designs as D, growth_review
 from .dispatcher import Dispatcher
 from .expedition import LANDING_SHARE, ExpeditionPlanner
-from .experiment import Experiment, Probe
+from .experiment import BeltScan, Experiment, Probe
 from .ledger import Ledger
 from .mining import MiningPlanner
 from .planners import (ASCENT_SRC, DESCENT_SRC, REENTRY_SRC, FlightPlanner, GrowthPlanner, HomePlanner, MaintenancePlanner, View, qualification_key, setup_batch)
@@ -52,6 +52,7 @@ class Company:
         self.home = HomePlanner(ledger, self.d, log, self._landing_qualified)
         self.experiment = Experiment(ledger, self.d, log, api)
         self.probe, self.mining = Probe(ledger, self.d, log, api), MiningPlanner(ledger, self.d, log)
+        self.belt_scan = BeltScan(ledger, self.d, log)
         self.expedition = ExpeditionPlanner(ledger, self.d, log, api, getattr(self.d, "sleep", time.sleep), self._descent_qualified)
         self.nodes, self.macro, self.ports, self.world_tick = {}, {}, {}, -999
         self.last_maint = -999
@@ -94,6 +95,7 @@ class Company:
         self.expedition.step(v)
         self.experiment.step(v)
         self.probe.step(v)
+        self.belt_scan.step(v)
         self.mining.step(v)
         if flying:
             self.flight.step(v)

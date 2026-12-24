@@ -18,6 +18,8 @@ from rules import bridge
 from .mine import BLUEPRINTS, night_ok
 
 BOOK = json.loads((Path(__file__).parent / "evidence.json").read_text())
+for _name, _base in BOOK["based_on"].items():          # a second site of the same kind states only what differs there
+    BOOK["missions"][_name] = {**BOOK["missions"][_base], **BOOK["missions"][_name]}
 
 
 def _row(f, mission):

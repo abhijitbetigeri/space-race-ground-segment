@@ -33,13 +33,14 @@ class FakeWorld:
         self.stands = 0
         self.min_cash = cash
         self.scan_packets = []
+        self.asteroids = {"comet_234": {"id": "comet_234", "remaining_reserves_t": 4.06e6}}
 
     sunrise = None
 
     def _asm(self, i, label, node, bp):
         return {"assembly_id": i, "label": label, "node_id": node, "blueprint_id": bp, "health": 1.0, "in_transit": False,
                 "flight_programs": {}, "site_autonomy_program_id": None, "hardware": {"bus_temp_k": 290.0},
-                "fuel_lox_t": 0.0, "fuel_lch4_t": 0.0, "fuel_lh2_t": 0.0}
+                "fuel_lox_t": 0.0, "fuel_lch4_t": 0.0, "fuel_lh2_t": 0.0, "battery_kwh": 50.0}
 
     # ---- the interface of company.api.LiveApi
     def latest_seq(self):
@@ -61,7 +62,7 @@ class FakeWorld:
         self.advance()
         return json.loads(json.dumps({
             "tick": self.tick, "cash_usd": self.cash, "credit_debt": 0.0, "assemblies": self.asm, "payload_kits": self.kits,
-            "inventories": self.inv, "earth_pads": self.pads, "node_links": {n: {"tier": self.tier} for n in self.debris},
+            "discovered_asteroids": self.asteroids, "inventories": self.inv, "earth_pads": self.pads, "node_links": {n: {"tier": self.tier} for n in self.debris},
             "blueprints": self.bps, "flight_software": self.fsw, "site_autonomy_programs": self.ssw, "home_spaceport_id": "earth_jiuquan",
             "home_spaceport": {"manufacturing_cost_mult": 0.84, "propellant_cost_mult": 0.88}}))
 
@@ -72,7 +73,7 @@ class FakeWorld:
 
     def sun(self, node):
         """Always lit; with `sunrise` set, dark until that tick, then 54 ticks of light and 28 of night in turn."""
-        if node != "malapert_ridge":
+        if node not in ("malapert_ridge", "shackleton_rim"):
             return {}
         if self.sunrise is None:
             return {"solar_flux": 1.0, "ticks_to_lighting_change": None}
@@ -275,6 +276,13 @@ class FakeWorld:
             self.scan_packets.append({"cells": [{"body_id": a["body_id"], "lat_deg": a["center_lat_deg"], "lon_deg": a["center_lon_deg"], "grades":
                                                  {"regolith": 0.9, "rare_earths": 0.001 * len(self.scan_packets)}, "terrain_slope_deg": 5.0}]})
             return self._r(True, "scanned")
+        if k == "scan_belt_sector":
+            t = self._find(a["assembly_id"])
+            if set(a) - {"kind", "assembly_id", "sector_band", "inclination_band"} or not t or t["battery_kwh"] < 12.0 or str(t["node_id"]).startswith("earth"):
+                return self._r(False, "scan refused")
+            i, self.belt_scans = f"ast_x{self.n}", getattr(self, "belt_scans", []) + [(self.tick, a["sector_band"], a["inclination_band"])]
+            self.asteroids[i] = {"id": i, "spectral_class": "C", "remaining_reserves_t": 2.5e6, "commodity_reserves_t": {"regolith": 2.5e6}, "capturable": True}
+            return self._r(True, "found 1")
         if k == "bind_site_autonomy":
             t = self._find(a["assembly_id"])
             if not t:

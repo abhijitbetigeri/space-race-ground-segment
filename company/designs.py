@@ -22,7 +22,8 @@ STATIONS = {
     MINE_KIT: {"frame": "frame_static", "modules": ["fabricator", "solar_array", "radiator"] + ["battery_bank"] * 3,
                "mass": 15.35, "list_usd": 126_000, "pflop": 0.0, "mwh": 0.0, "prefix": "mnkit", "bom": {"structural_parts": 11.0, "avionics": 1.69}},
     SCOUT: {"modules": ["sensor_suite", "solar_array", "battery_bank", "radiator"],
-            "mass": 7.65, "list_usd": 89_000, "pflop": 0.0, "mwh": 0.0, "prefix": "sc"},
+            "mass": 7.65, "list_usd": 89_000, "pflop": 0.0, "mwh": 0.0, "prefix": "sc",
+            "bom": {"structural_parts": 6.0, "avionics": 1.58}},
 }
 
 HEAVY_SPEC = {

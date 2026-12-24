@@ -75,12 +75,12 @@
    "how the yield of a drill follows the ore grade": {
     "open": "the stand gives every ore the same yield and publishes no grade; the simulator takes yield = grade x catalogue rate",
     "accepted_by": "the operator, 2026-12-24",
-    "accepted_for": ["moon-mine-4"]
+    "accepted_for": ["moon-mine-4", "moon-mine-5"]
    },
    "units one fabricator may build per tick on the surface": {
     "open": "measured in orbit only (next entry); the simulator takes the same rate on the surface",
     "accepted_by": "the operator, 2026-12-24",
-    "accepted_for": ["moon-mine-4"]
+    "accepted_for": ["moon-mine-4", "moon-mine-5"]
    },
    "units one fabricator may build per tick in orbit, thousandths": {
     "model": 1000,
@@ -97,7 +97,7 @@
    "charging of a surface battery at a given sunlight": {
     "open": "no machine there ever ran; the simulator takes the catalogue's 120 kW per array at full sun",
     "accepted_by": "the operator, 2026-12-24",
-    "accepted_for": ["moon-mine-4"]
+    "accepted_for": ["moon-mine-4", "moon-mine-5"]
    },
    "score of a unit built in orbit, permille of list": {
     "model": 790,
@@ -114,19 +114,41 @@
    "score of a unit built on the surface": {
     "open": "only measured in orbit",
     "accepted_by": "the operator, 2026-12-24",
-    "accepted_for": ["moon-mine-4"]
+    "accepted_for": ["moon-mine-4", "moon-mine-5"]
    },
    "heat loss of an assembly of many units": {
     "open": "never seen; assemblies stop at 50 units, which stay warm even if the loss grows with every unit",
     "accepted_by": "the operator, 2026-12-24",
-    "accepted_for": ["moon-mine-4"]
+    "accepted_for": ["moon-mine-4", "moon-mine-5"]
    },
    "the departure tick does not change the cost to the Moon": {
     "open": "measured on another route only; a ship short of propellant is refused and stays in orbit",
     "accepted_by": "the operator, 2026-12-24",
-    "accepted_for": ["moon-mine-4"]
+    "accepted_for": ["moon-mine-4", "moon-mine-5"]
+   }
+  },
+  "lunar-mine-rim": {
+   "regolith grade, permille": {
+    "model": 940,
+    "seen": 940,
+    "cautious": "low",
+    "source": "survey cell nearest shackleton_rim, tick 120898"
+   },
+   "rare earth grade, permille": {
+    "model": 200,
+    "seen": 200,
+    "cautious": "low",
+    "source": "survey cell nearest shackleton_rim, tick 120898"
+   },
+   "ore in the ground at the site": {
+    "open": "unknown, and it may share the deposit of malapert_ridge, which held about 2,100 t",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": ["moon-mine-5"]
    }
   }
+ },
+ "based_on": {
+  "lunar-mine-rim": "lunar-mine"
  },
  "site_fields": {
   "solar_flux": "used: light gate",

@@ -108,3 +108,62 @@ class Probe:
             else:
                 self.l.set(f"probe:{spec['name']}", i + 1)
             self.log("probe", probe=spec["name"], step=i, state=r.state, result=r.summaries()[:1])
+
+
+class BeltScan:
+    """Builds one scout from local stock and looks for asteroids with it. What they hold goes into the log and the ledger.
+
+    Off unless the configuration has a `belt_scan`:
+        {"name": "nea-low", "node": "leo_freeflyer", "label": "sc-belt-1", "sector_band": "nea", "inclination_band": "low", "scans": 1,
+         "gap_ticks": 8, "keep_avionics_t": 20.0, "keep_parts_t": 200.0}
+    The number of scans is a hard limit, raised by hand. The documents name no price and no waiting time for a scan.
+    """
+    name = "experiment"
+    TRIES, WAIT, MIN_KWH = 2, 8, 12.0
+
+    def __init__(self, ledger, dispatcher, log):
+        self.l, self.d, self.log = ledger, dispatcher, log
+
+    def step(self, v):
+        spec = v.cfg.get("belt_scan")
+        if not spec or not v.in_contact(spec["node"]):
+            return
+        key = f"belt_scan:{spec['name']}"
+        st = self.l.get(key) or {"built": False, "scans": 0, "tries": 0, "at": -999, "known": sorted(v.discovered), "found": {}}
+        self._note(v, st)
+        if st["tries"] < self.TRIES and v.tick - st["at"] >= (spec["gap_ticks"] if st["scans"] else self.WAIT):
+            self._act(v, spec, st)
+        if st != self.l.get(key):
+            self.l.set(key, st)
+
+    def _note(self, v, st):
+        for i, a in v.discovered.items():
+            if i not in st["known"]:
+                st["known"].append(i)
+                st["found"][i] = {k: a.get(k) for k in ("spectral_class", "remaining_reserves_t", "commodity_reserves_t", "orbital_elements", "capturable")}
+                self.log("asteroid_found", id=i, tick=v.tick, **st["found"][i])
+
+    def _act(self, v, spec, st):
+        unit = v.asm(spec["label"])
+        if unit is None:
+            bom, keep = D.STATIONS[D.SCOUT]["bom"], {"structural_parts": spec["keep_parts_t"], "avionics": spec["keep_avionics_t"]}
+            if st["built"] or D.SCOUT not in v.blueprints or any(v.stock(spec["node"], c) < q + keep[c] for c, q in bom.items()):
+                return                                      # a scout that was lost is not replaced by itself
+            what, acts = "build", [{"kind": "build_assembly", "blueprint_id": D.SCOUT, "node_id": spec["node"],
+                                    "use_local_fabrication": True, "label": spec["label"]}]
+        else:
+            st["built"] = True                              # maintenance gives it its controller and repairs it, like any station
+            if st["scans"] >= spec["scans"] or float(unit.get("battery_kwh") or 0.0) < self.MIN_KWH:
+                return
+            what, acts = "scan", [{"kind": "scan_belt_sector", "assembly_id": aid(unit), "sector_band": spec["sector_band"],
+                                   "inclination_band": spec["inclination_band"]}]
+        r = self.d.send(key=f"belt-{spec['name']}-{what}-{st['scans']}-{st['tries']}", planner=self.name, actions=acts, tick=v.tick,
+                        reason=f"Belt scan {spec['name']}: {what} with {spec['label']} at {spec['node']}")
+        if r.state not in ("done", "failed"):
+            return                                          # not settled: the same key goes out again
+        self.log("belt_scan", step=what, state=r.state, result=r.summaries()[:1])
+        st.update(at=v.tick, tries=0 if r.ok else st["tries"] + 1)
+        if what == "scan" and r.ok:
+            st["scans"] += 1
+        if what == "build" and r.ok:
+            st["built"] = True

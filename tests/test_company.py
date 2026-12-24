@@ -29,7 +29,7 @@ class Clock:
 def make(world, path, one_flight=False):
     led, clk = Ledger(path), Clock()
     quiet = lambda *a, **k: None
-    c = Company(world, led, dict(CFG, trial_ticks=10**9, expeditions=[], experiment=None, probe=None) if one_flight else dict(CFG, expeditions=[], experiment=None, probe=None), review_growth=False, log=quiet, dispatcher=Dispatcher(world, led, quiet, sleep=clk.sleep, clock=clk))
+    c = Company(world, led, dict(CFG, trial_ticks=10**9, expeditions=[], experiment=None, probe=None, belt_scan=None) if one_flight else dict(CFG, expeditions=[], experiment=None, probe=None, belt_scan=None), review_growth=False, log=quiet, dispatcher=Dispatcher(world, led, quiet, sleep=clk.sleep, clock=clk))
     return c, led
 
 
@@ -574,6 +574,65 @@ def test_the_experiment_never_takes_the_repair_avionics(w, tmp_path):
     assert w._find("sb-1") is None and w.inv["leo_freeflyer"]["avionics"] == 21.0
 
 
+BELT = {"name": "nea-low", "node": "leo_freeflyer", "label": "sc-belt-1", "sector_band": "nea", "inclination_band": "low", "scans": 2,
+        "gap_ticks": 8, "keep_avionics_t": 20.0, "keep_parts_t": 200.0}
+
+
+def belt(w, tmp_path, stock=(300.0, 45.0), spec=BELT):
+    c, led = trade(w, tmp_path, product=None)
+    c.growth.best = lambda v: {"wait": "test"}
+    c.cfg = dict(c.cfg, belt_scan=spec)
+    w.inv["leo_freeflyer"] = {"structural_parts": stock[0], "avionics": stock[1]}
+    return c, led
+
+
+@pytest.mark.parametrize("kind", [None, "lose_receipts", "cut_after_send", "cut_before_send"])
+@pytest.mark.parametrize("at", [1, 12])
+def test_the_belt_scan_builds_one_scout_from_stock_and_stops_after_its_scans(w, tmp_path, kind, at):
+    c, led = belt(w, tmp_path)
+    cash = w.cash
+    run(c, at)
+    if kind:
+        setattr(w, kind, 1)
+    run(c, 120)
+    st, scouts = led.get("belt_scan:nea-low"), [a for a in w.asm.values() if a["label"].startswith("sc-")]
+    assert [a["label"] for a in scouts] == ["sc-belt-1"] and scouts[0]["site_autonomy_program_id"] in w.ssw
+    assert w.cash == cash and w.inv["leo_freeflyer"]["avionics"] == pytest.approx(45.0 - 1.58)
+    assert st["scans"] == 2 and 2 <= len(w.belt_scans) <= 3 and {x[1:] for x in w.belt_scans} == {("nea", "low")}
+    assert set(st["found"]) == set(w.asteroids) - {"comet_234"}
+    assert all(a["commodity_reserves_t"] == {"regolith": 2.5e6} for a in st["found"].values())
+    assert not led.unresolved()
+
+
+def test_the_scout_leaves_the_repair_stock_alone_and_can_be_switched_off(w, tmp_path):
+    c, led = belt(w, tmp_path, stock=(300.0, 21.0))
+    run(c, 40)
+    assert w._find("sc-belt-1") is None and CFG["belt_scan"] == dict(BELT, scans=5)
+    c.cfg = dict(c.cfg, belt_scan=None)
+    w.inv["leo_freeflyer"]["avionics"] = 45.0
+    run(c, 40)
+    assert w._find("sc-belt-1") is None
+
+
+def test_a_refused_scan_is_tried_twice_and_a_lost_scout_is_not_replaced(w, tmp_path):
+    c, led = belt(w, tmp_path, spec=dict(BELT, sector_band="nowhere"))
+    real = w._apply
+    w._apply = lambda a: w._r(False, "scan refused") if a["kind"] == "scan_belt_sector" else real(a)
+    run(c, 90)
+    assert sum("scan_belt_sector" in json.dumps(a) for a in w.keys.values()) == 2 and led.get("belt_scan:nea-low")["scans"] == 0
+    w.asm = {k: a for k, a in w.asm.items() if a["label"] != "sc-belt-1"}
+    run(c, 40)
+    assert w._find("sc-belt-1") is None
+
+
+def test_the_scout_bill_matches_the_catalogue():
+    """Tonnes of parts, avionics and mass per module, from the published catalogue."""
+    module = {"frame_orbital": (2.5, 0.75, 3.0), "sensor_suite": (0.5, 0.45, 0.8), "solar_array": (0.7, 0.12, 0.85), "battery_bank": (1.4, 0.18, 2.0), "radiator": (0.9, 0.08, 1.0)}
+    s = D.STATIONS[D.SCOUT]
+    parts, avionics, mass = map(sum, zip(*(module[k] for k in ["frame_orbital"] + s["modules"])))
+    assert (parts, avionics, mass) == pytest.approx((s["bom"]["structural_parts"], s["bom"]["avionics"], s["mass"]))
+
+
 @pytest.mark.parametrize("wait", [9, 60, 150])
 def test_boiling_hydrogen_never_starts_a_chain_of_tankers(w, tmp_path, wait):
     """Seen live: fuel kept slipping under a fixed target while the ship waited, and every slip ordered another tanker."""
@@ -765,7 +824,7 @@ def second(w, tmp_path, monkeypatch, wear=0.0005, dodging=0.43):
     from company.expedition import ExpeditionPlanner
     cat = json.loads((Path(__file__).parent / "fixtures/nodes.json").read_text())
     nodes = {n["id"]: n for n in cat["nodes"]}
-    ridge = lambda v: {"malapert_ridge": dict(nodes["malapert_ridge"], **(v.nodes.get("malapert_ridge") or {}))}
+    ridge = lambda v: {n: dict(nodes[n], **(v.nodes.get(n) or {})) for n in ("malapert_ridge", "shackleton_rim")}
     real, near = lambda v: SimpleNamespace(nodes=dict(nodes, **ridge(v)), tick=v.tick), depot.window_near
     monkeypatch.setattr(depot, "window_near", lambda v, spec, tofs: near(real(v), spec, tofs))
     c, led = landing(w, tmp_path)
@@ -915,9 +974,9 @@ def test_the_fourth_mission_has_its_approval_and_the_next_one_does_not(w, tmp_pa
     from company import evidence
     assert evidence.ready(FOURTH, {"solar_flux": 0.5}) == (True, "")
     assert CFG["approved_missions"]["moon-mine-4"] == {"ships": 1, "tankers": 5, "max_usd": 4_600_000, "kits": FOURTH["kits"]}
-    ok, why = evidence.ready(dict(FOURTH, name="moon-mine-5"), {"solar_flux": 0.5})
+    ok, why = evidence.ready(dict(FOURTH, name="moon-mine-6"), {"solar_flux": 0.5})
     assert not ok and "guessed" in why and "rosier" not in why
-    assert "moon-mine-5" not in CFG["approved_missions"]
+    assert "moon-mine-6" not in CFG["approved_missions"]
 
 
 @pytest.mark.parametrize("first,wear,kind", [(0, 0.0005, None), (27, 0.0005, "lose_receipts"), (55, 0.0022, None), (70, 0.0005, "cut_after_send")])
@@ -943,6 +1002,54 @@ def test_the_fourth_mission_as_configured_lands_by_day_and_starts_a_mine(w, tmp_
     run(c, 60)
     site = {a["label"] for a in w.asm.values() if a["node_id"] == "malapert_ridge"}
     assert "mn-parts-s-2" in site and {x.split("-")[1] for x in site} >= {"parts", "ore", "smelt"}
+
+
+FIFTH = next(e for e in CFG["expeditions"] if e["name"] == "moon-mine-5")
+
+
+@pytest.mark.parametrize("first,wear,kind", [(0, 0.0005, None), (27, 0.0022, "lose_receipts"), (55, 0.0005, "cut_after_send")])
+def test_the_fifth_mission_starts_a_second_mine_and_leaves_the_first_alone(w, tmp_path, monkeypatch, first, wear, kind):
+    """As live: the first mine still runs. Every machine gets its own label, so no order for one site reaches the other."""
+    c, led = second(w, tmp_path, monkeypatch, wear)
+    w.debris["shackleton_rim"] = 0.0
+    w.sunrise = w.tick + first
+    c.review_growth = True
+    run(c, 3)
+    ids = {b["name"]: n for n, b in w.bps.items()}
+    first_mine = {"mn-parts-s-2": D.MINE_KIT, "mn-ore-s-1": "mn_miner_s_v3", "mn-smelt-s-1": "mn_refinery_s_v3", "mn-ore-f-1": "mn_miner_v3"}
+    for n, (label, bp) in enumerate(first_mine.items()):
+        w.asm[f"asm-m{n}"] = dict(w._asm(f"asm-m{n}", label, "malapert_ridge", ids[bp]), site_autonomy_program_id=next(
+            i for i, p in w.ssw.items() if p["name"] == {"parts": "mine_parts_v2", "ore": "mine_ore_v2", "smelt": "mine_smelt_v2"}[label.split("-")[1]]))
+    before = {a["label"]: a["site_autonomy_program_id"] for a in w.asm.values() if a["node_id"] == "malapert_ridge"}
+    led.set("expeditions", [{"id": "f-old", "name": "moon-mine-4", "rocket": "x", "label": "x", "kits": [], "tries": {}, "done": True, "site": "malapert_ridge", "since": 0}])
+    c.cfg = dict(c.cfg, expeditions=[dict(FOURTH, evidence="test"), dict(FIFTH, evidence="test")], abandoned=[])
+    if kind:
+        run(c, 60)
+        setattr(w, kind, 2)
+    for _ in range(12):
+        e = next((e for e in led.get("expeditions") if e["name"] == "moon-mine-5"), None)
+        if e and e.get("done"):
+            break
+        run(c, 60)
+    assert e["done"] and not e.get("lost") and len(w.departures) == 1 and w.departures[0][1] == "shackleton_rim" and e["tankers"] <= 5
+    assert 0 <= (e["down"] - w.sunrise) % 82 <= 15 and led.get("mission_spend")["moon-mine-5"]["usd"] <= 4_600_000
+    for x, q in {"structural_parts": 60.0, "avionics": 10.0}.items():       # this world has no smelting: what the first machines would make
+        w.inv["shackleton_rim"][x] = w.inv["shackleton_rim"].get(x, 0.0) + q
+    run(c, 90)
+    rim = [a for a in w.asm.values() if a["node_id"] == "shackleton_rim"]
+    assert "mn-parts-s-901" in {a["label"] for a in rim} and {a["label"].split("-")[1] for a in rim} >= {"parts", "ore", "smelt"}
+    assert all(a.get("site_autonomy_program_id") for a in rim)                        # nobody was left without a controller
+    mines = [a["label"] for a in w.asm.values() if str(a["label"]).startswith("mn-")]
+    assert len(mines) == len(set(mines))
+    now = {a["label"]: a["site_autonomy_program_id"] for a in w.asm.values() if a["node_id"] == "malapert_ridge"}
+    assert {k: now[k] for k in before} == before
+
+
+def test_the_fifth_mission_has_its_approval_and_facts_of_its_own():
+    from company import evidence
+    assert evidence.ready(FIFTH, {"solar_flux": 0.5}) == (True, "") and not evidence.ready(dict(FIFTH, name="moon-mine-6"), {"solar_flux": 0.5})[0]
+    assert not evidence.ready(dict(FIFTH, evidence="lunar-mine"), {"solar_flux": 0.5})[0]        # the ore at the other site was accepted for the other mission
+    assert CFG["approved_missions"]["moon-mine-5"] == {"ships": 1, "tankers": 5, "max_usd": 4_600_000, "kits": FIFTH["kits"]}
 
 
 def test_one_seed_factory_is_built_in_orbit_and_the_rate_is_asked_once(w, tmp_path):

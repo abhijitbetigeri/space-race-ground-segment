@@ -13,6 +13,7 @@ view    {"tick": int, "in_contact": bool,
          "inventory": {commodity: tonnes},                                    # at site["node"]
          "assemblies": [{"assembly_id", "label", "unit_count", "health", "policy", "blueprint",
                          "site_autonomy_program_id", "last_output_note", "in_transit"}],
+         "taken": [label],                                                   # machines and kits of the company elsewhere
          "kits": [{"kit_id", "label"}],                                       # stowed at site["node"]
          "programs": {program name: edge id},
          "light": {"flux", "change"},                                        # sunlight now, ticks until it starts or stops
@@ -224,7 +225,7 @@ def plan(site, view, memory=None):
         return [], mem
 
     stock = {c: max(0.0, float(x or 0.0) - (site.get("keep") or {}).get(c, 0.0)) for c, x in (view.get("inventory") or {}).items()}
-    names, live = set(), []
+    names, live = set(view.get("taken") or ()), []           # labels in use at the company's other sites: one label, one machine
     for a in view.get("assemblies") or ():
         role = _role(a.get("label"))
         names.add(a.get("label"))
@@ -295,7 +296,7 @@ def night_ok(blueprint, dark_ticks):
 
 
 def _free(task, size, names):
-    """The next label nobody at the site carries, not even a wreck: orders find an assembly by its label."""
+    """The next label nobody in the company carries, not even a wreck: orders find an assembly by its label."""
     n = 1
     while f"{PREFIX}{task}-{size}-{n}" in names:
         n += 1
@@ -304,7 +305,7 @@ def _free(task, size, names):
 
 
 def _wake(view, live, kits, names):
-    acts, taken = [], {a.get("label") for a in view.get("assemblies") or ()}
+    acts, taken = [], {a.get("label") for a in view.get("assemblies") or ()} | set(view.get("taken") or ())
     for k in kits if daylight(view) else ():
         label = _free(*_role(k["label"])[:2], names) if k["label"] in taken else k["label"]
         taken.add(label)

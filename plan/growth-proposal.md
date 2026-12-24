@@ -36,6 +36,12 @@ Nothing is approved now. A was approved, flown and lost. C is the current propos
 
 **Tick 140,309.** The ship landed at tick 140,128 after two tankers, booked at $2.26M in all. The factory grew to 43 machines and lost none through its first two nights. Up to 6 units were built in one tick, so the limit of 3 does not hold on the surface. The value of our hardware and stock away from Earth rose from $31.7M to $41.1M. By then the regolith was gone: the rigs report 0.0 t remaining after roughly 2,000 t (estimate from the simulator and the machines built). Rare earths still came up. Growth therefore ends near this size, and every figure above that assumes a large deposit is void for this site.
 
+## D. Second lunar site and a search for large deposits, approved 2026-12-24
+
+* `moon-mine-5` to `shackleton_rim`, up to $4.6M, with 5 t of parts, 7 t of avionics and 3 t of silicon. It tests whether another lunar site has ore of its own. Simulated with 2,350 t of ore: $6.5M after 300 ticks. It stays at two machines if the landed stage yields half of what was seen.
+* `belt_scan`: one scout built from stock in orbit (6 t of parts, 1.6 t of avionics, no cash) and at most five scans of the near-Earth band. A scan reports the orbit and the tonnes of each ore, so a deposit is known before a flight is paid for.
+* Labels of machines are unique in the whole company, because orders address a machine by its label.
+
 ## Result of A
 
 A was approved, flown and lost. Simulation dollars throughout.

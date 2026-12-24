@@ -42,6 +42,7 @@ class View:
         self.kits = list(_values(snap.get("payload_kits")))
         self.inventories = snap.get("inventories") or {}
         self.pads = snap.get("earth_pads") or {}
+        self.discovered = snap.get("discovered_asteroids") or {}
         self.links = snap.get("node_links") or {}
         self.blueprints = {b.get("name"): b for b in _values(snap.get("blueprints"))}
         self.flight_sw = {p.get("name"): p for p in _values(snap.get("flight_software"))}

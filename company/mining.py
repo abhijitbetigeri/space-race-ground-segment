@@ -58,9 +58,13 @@ class MiningPlanner:
             return
         self.l.set(f"{key}:tick", v.tick)
         names = {b.get("id"): b.get("name") for b in v.blueprints.values()}
+        taken = {x.get("label") for x in [*v.assemblies, *v.kits] if x.get("node_id") != node}
+        for e in self.l.get("expeditions") or []:           # what another mine ordered a moment ago is not in the snapshot yet
+            if e.get("site") not in (None, node):
+                taken |= set((self.l.get(f"mine:{e['site']}:memory") or {}).get("opened") or ())
         here = [a for a in v.assemblies if a.get("node_id") == node]
         sun = v.nodes.get(node) or {}
-        view = {"light": {"flux": sun.get("solar_flux"), "change": sun.get("ticks_to_lighting_change")}, "tick": v.tick, "in_contact": v.in_contact(node), "inventory": v.inventories.get(node) or {},
+        view = {"light": {"flux": sun.get("solar_flux"), "change": sun.get("ticks_to_lighting_change")}, "tick": v.tick, "taken": sorted(x for x in taken if x), "in_contact": v.in_contact(node), "inventory": v.inventories.get(node) or {},
                 "assemblies": [dict(a, blueprint=names.get(a.get("blueprint_id"))) for a in here],
                 "kits": [{"kit_id": k.get("kit_id") or k.get("id"), "label": k.get("label")} for k in v.kits if k.get("node_id") == node],
                 "programs": {n: p["id"] for n, p in v.site_sw.items()}, "refusals": self.l.get(f"{key}:refusals") or []}

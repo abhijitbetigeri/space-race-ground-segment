@@ -76,7 +76,7 @@ def test_with_everything_measured_or_accepted_it_may_leave():
 
 def test_a_risk_is_accepted_for_the_named_mission_only():
     assert evidence.ready(dict(LANDER, name="moon-mine-4"), NODE) == (True, "")
-    for other in ("moon-mine-5", None):
+    for other in ("moon-mine-6", None):
         assert "guessed" in evidence.ready(dict(LANDER, name=other), NODE)[1]
     book = sound()
     book["missions"]["lunar-mine"]["score of a unit built on the surface"].pop("accepted_by")       # a mission named, but by nobody
