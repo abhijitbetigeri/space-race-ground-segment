@@ -1,0 +1,51 @@
+{
+ "ast_s_0026": {
+  "ambient_temp_k": 260.0,
+  "capturable": true,
+  "captured_at_orbit_node": null,
+  "commodity_reserves_t": {
+   "metals": 1134526.627218935,
+   "pgms": 914940.8284023667,
+   "rare_earths": 1183323.4714003943,
+   "regolith": 1451706.114398422,
+   "silicon": 1500502.9585798816
+  },
+  "gravity_ms2": 0.0003163757747257355,
+  "id": "ast_s_0026",
+  "in_redirect_transit": false,
+  "initial_reserves_t": 6185000.0,
+  "name": "2034 BA27 (S-type NEA)",
+  "orbital_elements": {
+   "a": 0.9172,
+   "arg_periapsis_deg": 169.9,
+   "e": 0.3058,
+   "inc_deg": 6.62,
+   "lat_deg": null,
+   "lon_asc_node_deg": 262.55,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 102.17,
+   "parent": "sun",
+   "period_hours": 7700.069130244163
+  },
+  "remaining_reserves_t": 6185000.0,
+  "spectral_class": "S",
+  "state_vector": {
+   "earth_dist_km": 197145088.48442584,
+   "helio_r_au": 1.1881698300916301,
+   "irradiance_wm2": 964.053385242514,
+   "light_time_s": 657.6052306306714,
+   "pos_km": [
+    -20481475.82282947,
+    299986.61673242506,
+    176563460.8207544
+   ],
+   "true_anomaly_deg": 190.9388174352323,
+   "vel_kms": [
+    22.77274477586295,
+    2.63161123682782,
+    0.728967270744592
+   ]
+  },
+  "surveyed": true
+ }
+}

@@ -147,7 +147,7 @@
     },
     {
       "name": "ast-mine-1",
-      "evidence": "asteroid-mine-ast_s_0169",
+      "evidence": "asteroid-mine-ast_c_0167",
       "kits": [
         "mn_seed_v3"
       ],
@@ -155,35 +155,80 @@
         "mn_seed_v3": "mn-parts-s-951"
       },
       "from": "leo_freeflyer",
-      "dest": "ast_s_0169",
+      "dest": "ast_c_0167",
       "land": true,
-      "body": "ast_s_0169",
+      "body": "ast_c_0167",
       "lat": 0.0,
       "lon": 0.0,
       "cargo": {
-        "avionics": 5.0,
-        "silicon": 3.0
+        "avionics": 4.7,
+        "silicon": 3.3
       },
       "keep": {
         "avionics": 5.0,
-        "silicon": 1.0
+        "silicon": 0.5
       },
       "cap_usd": 4000000,
       "max_tankers": 6,
       "tof_hours": [
-        2000,
-        6000,
+        1000,
+        4000,
         100
       ],
       "look_ticks": 1500,
-      "max_dv_km_s": 6.3,
+      "max_dv_km_s": 5.76,
+      "landing_share": 0.11,
+      "mine": {
+        "grades": null,
+        "dark_ticks": 28
+      }
+    },
+    {
+      "name": "ast-mine-2",
+      "evidence": "asteroid-mine-ast_s_0026",
+      "kits": [
+        "mn_seed_v3"
+      ],
+      "labels": {
+        "mn_seed_v3": "mn-parts-s-952"
+      },
+      "from": "leo_freeflyer",
+      "dest": "ast_s_0026",
+      "land": true,
+      "body": "ast_s_0026",
+      "lat": 0.0,
+      "lon": 0.0,
+      "cargo": {
+        "avionics": 4.7,
+        "silicon": 3.3
+      },
+      "keep": {
+        "avionics": 5.0,
+        "silicon": 0.5
+      },
+      "cap_usd": 4000000,
+      "max_tankers": 6,
+      "tof_hours": [
+        1000,
+        4000,
+        100
+      ],
+      "look_ticks": 1500,
+      "max_dv_km_s": 5.9,
+      "landing_share": 0.11,
       "mine": {
         "grades": null,
         "dark_ticks": 28
       }
     }
   ],
-  "charge_probe": {"name": "sun-1", "from": "leo_freeflyer", "body": "ast_c_0048", "lat": 0.0, "lon": 0.0},
+  "charge_probe": {
+    "name": "sun-1",
+    "from": "leo_freeflyer",
+    "body": "ast_c_0048",
+    "lat": 0.0,
+    "lon": 0.0
+  },
   "belt_scan": {
     "name": "nea-low",
     "node": "leo_freeflyer",
@@ -243,6 +288,16 @@
       "ships": 1,
       "tankers": 6,
       "max_usd": 5000000,
+      "share_supply": true,
+      "kits": [
+        "mn_seed_v3"
+      ]
+    },
+    "ast-mine-2": {
+      "ships": 1,
+      "tankers": 6,
+      "max_usd": 5500000,
+      "share_supply": true,
       "kits": [
         "mn_seed_v3"
       ]

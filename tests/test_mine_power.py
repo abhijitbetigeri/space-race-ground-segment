@@ -110,8 +110,8 @@ def test_the_unit_limit_holds_when_the_loss_grows_with_the_units():
 
 
 def test_the_planner_keeps_assemblies_small():
-    x = {"assembly_id": "a", "label": "mn-ore-f-1", "unit_count": P.NIGHT_UNITS, "health": 1.0, "battery_kwh": 2550.0 * P.NIGHT_UNITS, "blueprint": "mn_miner_v3", "site_autonomy_program_id": "mine_ore_v3"}
-    y = dict(x, assembly_id="b", label="mn-parts-f-1", blueprint="mn_factory_v3", site_autonomy_program_id="mine_parts_v3")
+    x = {"assembly_id": "a", "label": "mn-ore-f-1", "unit_count": P.NIGHT_UNITS, "health": 1.0, "battery_kwh": 2550.0 * P.NIGHT_UNITS, "blueprint": "mn_miner_v3", "site_autonomy_program_id": "mine_ore_v4"}
+    y = dict(x, assembly_id="b", label="mn-parts-f-1", blueprint="mn_factory_v3", site_autonomy_program_id="mine_parts_v4")
     view = {"light": {"flux": 1.0}, "tick": 5, "kits": [], "inventory": {"structural_parts": 9000.0, "avionics": 2000.0}, "assemblies": [x, y]}
     site = {"node": "site", "dark_ticks": 28, "grades": GRADES}
     kinds = lambda s: [a["kind"] for acts, _ in P.plan(s, view)[0] for a in acts]

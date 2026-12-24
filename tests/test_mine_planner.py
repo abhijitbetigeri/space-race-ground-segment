@@ -240,7 +240,7 @@ class Cap(unittest.TestCase):
             return sum(a.get("add_units", 1) for a in acts if a["kind"] in ("expand_facility", "build_assembly"))
         view = {"light": {"flux": 1.0}, "tick": 10, "inventory": {"structural_parts": 1e5, "avionics": 1e4}, "programs": {}, "assemblies": [
             {"assembly_id": "a", "label": "mn-parts-f-1", "unit_count": 2, "health": 1.0, "battery_kwh": 5100.0, "blueprint": "mn_factory_v3",
-             "site_autonomy_program_id": "mine_parts_v3"}]}
+             "site_autonomy_program_id": "mine_parts_v4"}]}
         batches, _ = P.plan({"node": "site", "dark_ticks": 28}, view)
         self.assertTrue(0 < sum(units(a) for a, _ in batches) <= 10)
 
@@ -268,7 +268,7 @@ class Robust(unittest.TestCase):
         self.assertIn("no fabricator", mem["alarms"][0])
 
     def test_wrecks_are_not_expanded_and_their_label_is_not_reused(self):
-        good = {"assembly_id": "b", "label": "mn-parts-f-1", "unit_count": 1, "health": 1.0, "battery_kwh": 2550.0, "site_autonomy_program_id": "mine_parts_v3"}
+        good = {"assembly_id": "b", "label": "mn-parts-f-1", "unit_count": 1, "health": 1.0, "battery_kwh": 2550.0, "site_autonomy_program_id": "mine_parts_v4"}
         view = {"light": {"flux": 1.0}, "tick": 5, "inventory": {"structural_parts": 60.0, "avionics": 20.0}, "kits": [],
                 "assemblies": [dict(good, assembly_id="w", label="mn-ore-f-1", health=0.03), good]}
         acts = [a for b, _ in P.plan({"node": "site", "dark_ticks": 28}, view)[0] for a in b]
@@ -487,7 +487,7 @@ def test_idle_drills_go_to_the_rare_earths_and_no_drill_is_added():
     bound = lambda acts: {a["assembly_id"]: a["program_id"] for a in acts if a["kind"] == "bind_site_autonomy" and not a["assembly_id"].startswith("mn-")}
     stock = dict(structural_parts=900.0, avionics=90.0)
     assert not bound(orders(rigs("nominal", **stock)))
-    assert bound(orders(rigs(gone, **stock))) == {"ore": "mine_rare_v3"}
+    assert bound(orders(rigs(gone, **stock))) == {"ore": "mine_rare_v4"}
     built = [a for a in orders(rigs(gone, **stock)) if a["kind"] in ("build_assembly", "expand_facility")]
     assert built and all(a.get("blueprint_id") == "mn_bank_v3" for a in built)
     assert bound(orders(rigs("nominal", **stock), {"spent": True}))          # a drill at other work no longer says it
@@ -502,7 +502,7 @@ def test_a_look_opens_as_many_assemblies_as_the_order_limit_allows_and_leaves_pl
     acts = [a for b, _ in batches for a in b]
     assert sum(a["kind"] == "build_assembly" for a in acts) == P.MAX_OPEN == 48 and len(acts) <= P.MAX_ACTIONS
     view["assemblies"] += [dict(view["assemblies"][0], assembly_id=f"b{n}", label=f"mn-bank-f-{n}", blueprint="mn_bank_v3", unit_count=50, battery_kwh=127500.0,
-                                site_autonomy_program_id="mine_bank_v3") for n in range(P.MAX_SITE - 16)]
+                                site_autonomy_program_id="mine_bank_v4") for n in range(P.MAX_SITE - 16)]
     acts = [a for b, _ in P.plan(where, view)[0] for a in b]
     assert sum(a["kind"] == "build_assembly" for a in acts) == 10
     assert {a["blueprint_id"] for a in acts if a["kind"] == "build_assembly"} == {"mn_factory_v3"}       # places run out before the material

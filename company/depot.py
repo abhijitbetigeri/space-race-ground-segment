@@ -111,7 +111,7 @@ def leftover(v, ledger, node, rocket):
     return {}
 
 
-PAUSE = 1200                # ticks at most
+PAUSE = 1800                # ticks at most
 
 
 def waiting(v, ledger, node):

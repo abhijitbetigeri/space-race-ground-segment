@@ -1,0 +1,1600 @@
+{
+ "generated_from_tick": 143635,
+ "epoch_end_tick": 151200,
+ "go_tick": 144250,
+ "payload_t": 23.35,
+ "first_site": {
+  "body": "ast_c_0167",
+  "land": 144190
+ },
+ "assumptions": {
+  "slot_ticks": 12,
+  "station_share_of_slots": 0.23,
+  "ship_usd": 830000,
+  "tanker_usd": 750000,
+  "places_left": 1540,
+  "units_per_assembly": 50,
+  "appraisal": [
+   0.79,
+   0.0
+  ],
+  "build_laws": {
+   "flat3": "3 per tick per site",
+   "per_fab": "1 per tick per fabricator"
+  }
+ },
+ "windows": {
+  "ast_c_0018": {
+   "reserves_kt": 334,
+   "regolith_kt": 0,
+   "rare_kt": 8,
+   "grades": {
+    "rare_earths": 1.47,
+    "regolith": 1.41
+   },
+   "least_dv": 3.94,
+   "departures": 1320,
+   "first": [
+    146658,
+    145963,
+    6000,
+    4.99,
+    216,
+    0.57,
+    5
+   ],
+   "soonest_landing": [
+    146656,
+    145973,
+    5900,
+    5.08,
+    216,
+    0.54,
+    5
+   ],
+   "last_departure": 148412,
+   "open": [
+    [
+     145963,
+     146260
+    ],
+    [
+     146885,
+     147330
+    ],
+    [
+     147837,
+     148412
+    ]
+   ]
+  },
+  "ast_c_0059": {
+   "reserves_kt": 6005,
+   "regolith_kt": 1285,
+   "rare_kt": 1343,
+   "grades": {
+    "rare_earths": 1.4,
+    "regolith": 1.34
+   },
+   "least_dv": null,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "ast_c_0084": {
+   "reserves_kt": 1274,
+   "regolith_kt": 272,
+   "rare_kt": 285,
+   "grades": {
+    "rare_earths": 1.05,
+    "regolith": 1.0
+   },
+   "least_dv": 4.41,
+   "departures": 399,
+   "first": [
+    146673,
+    146082,
+    5100,
+    5.56,
+    216,
+    0.38,
+    5
+   ],
+   "soonest_landing": [
+    146624,
+    146114,
+    4400,
+    5.9,
+    215,
+    0.27,
+    5
+   ],
+   "last_departure": 146739,
+   "open": [
+    [
+     146082,
+     146133
+    ],
+    [
+     146393,
+     146739
+    ]
+   ]
+  },
+  "ast_c_0100": {
+   "reserves_kt": 2820,
+   "regolith_kt": 602,
+   "rare_kt": 629,
+   "grades": {
+    "rare_earths": 1.14,
+    "regolith": 1.09
+   },
+   "least_dv": 6.76,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "ast_c_0131": {
+   "reserves_kt": 1924,
+   "regolith_kt": 410,
+   "rare_kt": 429,
+   "grades": {
+    "rare_earths": 1.15,
+    "regolith": 1.1
+   },
+   "least_dv": 6.39,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "ast_c_0167": {
+   "reserves_kt": 1698,
+   "regolith_kt": 362,
+   "rare_kt": 378,
+   "grades": {
+    "rare_earths": 1.19,
+    "regolith": 1.14
+   },
+   "least_dv": 6.01,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "ast_m_0119": {
+   "reserves_kt": 2856,
+   "regolith_kt": 260,
+   "rare_kt": 646,
+   "grades": {
+    "rare_earths": 1.74,
+    "regolith": 0.7
+   },
+   "least_dv": 3.78,
+   "departures": 1080,
+   "first": [
+    146756,
+    146061,
+    6000,
+    4.99,
+    216,
+    0.57,
+    5
+   ],
+   "soonest_landing": [
+    146709,
+    146165,
+    4700,
+    5.78,
+    216,
+    0.31,
+    5
+   ],
+   "last_departure": 147140,
+   "open": [
+    [
+     146061,
+     147140
+    ]
+   ]
+  },
+  "ast_m_0183": {
+   "reserves_kt": 345,
+   "regolith_kt": 32,
+   "rare_kt": 78,
+   "grades": {
+    "rare_earths": 2.22,
+    "regolith": 0.9
+   },
+   "least_dv": 5.34,
+   "departures": 98,
+   "first": [
+    145864,
+    145262,
+    5200,
+    5.52,
+    216,
+    0.39,
+    5
+   ],
+   "soonest_landing": [
+    145813,
+    145292,
+    4500,
+    5.88,
+    216,
+    0.28,
+    5
+   ],
+   "last_departure": 145359,
+   "open": [
+    [
+     145262,
+     145359
+    ]
+   ]
+  },
+  "ast_s_0034": {
+   "reserves_kt": 3419,
+   "regolith_kt": 800,
+   "rare_kt": 654,
+   "grades": {
+    "rare_earths": 1.42,
+    "regolith": 1.74
+   },
+   "least_dv": 5.27,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "ast_s_0113": {
+   "reserves_kt": 271,
+   "regolith_kt": 64,
+   "rare_kt": 52,
+   "grades": {
+    "rare_earths": 1.16,
+    "regolith": 1.43
+   },
+   "least_dv": 6.79,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "ast_s_0127": {
+   "reserves_kt": 821,
+   "regolith_kt": 193,
+   "rare_kt": 157,
+   "grades": {
+    "rare_earths": 1.3,
+    "regolith": 1.6
+   },
+   "least_dv": null,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "ast_s_0143": {
+   "reserves_kt": 5559,
+   "regolith_kt": 1307,
+   "rare_kt": 1066,
+   "grades": {
+    "rare_earths": 0.97,
+    "regolith": 1.19
+   },
+   "least_dv": 6.29,
+   "departures": 94,
+   "first": [
+    145765,
+    145406,
+    3100,
+    6.35,
+    216,
+    0.15,
+    5
+   ],
+   "soonest_landing": [
+    145737,
+    145459,
+    2400,
+    6.5,
+    216,
+    0.11,
+    5
+   ],
+   "last_departure": 145499,
+   "open": [
+    [
+     145406,
+     145499
+    ]
+   ]
+  },
+  "ast_s_0180": {
+   "reserves_kt": 439,
+   "regolith_kt": 103,
+   "rare_kt": 84,
+   "grades": {
+    "rare_earths": 1.16,
+    "regolith": 1.43
+   },
+   "least_dv": 6.76,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "nea_apophis": {
+   "reserves_kt": null,
+   "regolith_kt": null,
+   "rare_kt": null,
+   "grades": null,
+   "least_dv": 5.15,
+   "departures": 271,
+   "first": [
+    148270,
+    147841,
+    3700,
+    6.16,
+    216,
+    0.2,
+    5
+   ],
+   "soonest_landing": [
+    148219,
+    147918,
+    2600,
+    6.46,
+    216,
+    0.12,
+    5
+   ],
+   "last_departure": 148500,
+   "open": [
+    [
+     147841,
+     148090
+    ],
+    [
+     148480,
+     148500
+    ]
+   ]
+  },
+  "nea_ryugu": {
+   "reserves_kt": null,
+   "regolith_kt": null,
+   "rare_kt": null,
+   "grades": null,
+   "least_dv": 6.53,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "nea_kamooalewa": {
+   "reserves_kt": null,
+   "regolith_kt": null,
+   "rare_kt": null,
+   "grades": null,
+   "least_dv": null,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "nea_didymos": {
+   "reserves_kt": null,
+   "regolith_kt": null,
+   "rare_kt": null,
+   "grades": null,
+   "least_dv": 6.09,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "ast_c_0048": {
+   "reserves_kt": 1252,
+   "regolith_kt": 267,
+   "rare_kt": 280,
+   "grades": {
+    "rare_earths": 1.33,
+    "regolith": 1.27
+   },
+   "least_dv": 3.83,
+   "departures": 654,
+   "first": [
+    146740,
+    146045,
+    6000,
+    4.99,
+    216,
+    0.57,
+    5
+   ],
+   "soonest_landing": [
+    146620,
+    146226,
+    3400,
+    6.27,
+    216,
+    0.17,
+    5
+   ],
+   "last_departure": 146991,
+   "open": [
+    [
+     146045,
+     146293
+    ],
+    [
+     146587,
+     146991
+    ]
+   ]
+  },
+  "ast_c_0082": {
+   "reserves_kt": 3065,
+   "regolith_kt": 0,
+   "rare_kt": 593,
+   "grades": {
+    "rare_earths": 1.47,
+    "regolith": 1.4
+   },
+   "least_dv": 4.93,
+   "departures": 364,
+   "first": [
+    147425,
+    146776,
+    5600,
+    5.28,
+    216,
+    0.47,
+    5
+   ],
+   "soonest_landing": [
+    147321,
+    146811,
+    4400,
+    5.92,
+    216,
+    0.27,
+    5
+   ],
+   "last_departure": 148068,
+   "open": [
+    [
+     146776,
+     146831
+    ],
+    [
+     147761,
+     148068
+    ]
+   ]
+  },
+  "ast_c_0091": {
+   "reserves_kt": 275,
+   "regolith_kt": 58,
+   "rare_kt": 62,
+   "grades": {
+    "rare_earths": 1.02,
+    "regolith": 0.97
+   },
+   "least_dv": 5.92,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "ast_c_0106": {
+   "reserves_kt": 2103,
+   "regolith_kt": 450,
+   "rare_kt": 469,
+   "grades": {
+    "rare_earths": 0.99,
+    "regolith": 0.95
+   },
+   "least_dv": 5.22,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "ast_c_0150": {
+   "reserves_kt": 386,
+   "regolith_kt": 82,
+   "rare_kt": 86,
+   "grades": {
+    "rare_earths": 1.49,
+    "regolith": 1.42
+   },
+   "least_dv": 6.52,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "ast_c_0225": {
+   "reserves_kt": 3775,
+   "regolith_kt": 808,
+   "rare_kt": 843,
+   "grades": {
+    "rare_earths": 1.21,
+    "regolith": 1.16
+   },
+   "least_dv": 6.58,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "ast_m_0155": {
+   "reserves_kt": 2323,
+   "regolith_kt": 213,
+   "rare_kt": 525,
+   "grades": {
+    "rare_earths": 1.92,
+    "regolith": 0.78
+   },
+   "least_dv": 4.02,
+   "departures": 454,
+   "first": [
+    144548,
+    144200,
+    3000,
+    6.35,
+    216,
+    0.15,
+    5
+   ],
+   "soonest_landing": [
+    144505,
+    144250,
+    2200,
+    6.54,
+    215,
+    0.1,
+    5
+   ],
+   "last_departure": 144840,
+   "open": [
+    [
+     144200,
+     144461
+    ],
+    [
+     144649,
+     144840
+    ]
+   ]
+  },
+  "ast_s_0026": {
+   "reserves_kt": 6185,
+   "regolith_kt": 1452,
+   "rare_kt": 1183,
+   "grades": {
+    "rare_earths": 0.97,
+    "regolith": 1.19
+   },
+   "least_dv": 5.57,
+   "departures": 102,
+   "first": [
+    145828,
+    145503,
+    2800,
+    6.4,
+    214,
+    0.13,
+    5
+   ],
+   "soonest_landing": [
+    145782,
+    145562,
+    1900,
+    6.53,
+    215,
+    0.1,
+    5
+   ],
+   "last_departure": 145604,
+   "open": [
+    [
+     145503,
+     145604
+    ]
+   ]
+  },
+  "ast_s_0063": {
+   "reserves_kt": 6428,
+   "regolith_kt": 1508,
+   "rare_kt": 1228,
+   "grades": {
+    "rare_earths": 1.18,
+    "regolith": 1.45
+   },
+   "least_dv": 5.32,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "ast_s_0116": {
+   "reserves_kt": 887,
+   "regolith_kt": 208,
+   "rare_kt": 169,
+   "grades": {
+    "rare_earths": 1.13,
+    "regolith": 1.39
+   },
+   "least_dv": 4.57,
+   "departures": 431,
+   "first": [
+    145896,
+    145294,
+    5200,
+    5.52,
+    216,
+    0.39,
+    5
+   ],
+   "soonest_landing": [
+    145896,
+    145294,
+    5200,
+    5.52,
+    216,
+    0.39,
+    5
+   ],
+   "last_departure": 146207,
+   "open": [
+    [
+     145294,
+     145300
+    ],
+    [
+     145784,
+     146207
+    ]
+   ]
+  },
+  "ast_s_0129": {
+   "reserves_kt": 270,
+   "regolith_kt": 63,
+   "rare_kt": 52,
+   "grades": {
+    "rare_earths": 1.16,
+    "regolith": 1.42
+   },
+   "least_dv": null,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "ast_s_0169": {
+   "reserves_kt": 1730,
+   "regolith_kt": 407,
+   "rare_kt": 331,
+   "grades": {
+    "rare_earths": 1.18,
+    "regolith": 1.45
+   },
+   "least_dv": 4.93,
+   "departures": 204,
+   "first": [
+    147651,
+    147083,
+    4900,
+    5.67,
+    215,
+    0.34,
+    5
+   ],
+   "soonest_landing": [
+    147574,
+    147111,
+    4000,
+    6.05,
+    216,
+    0.23,
+    5
+   ],
+   "last_departure": 147674,
+   "open": [
+    [
+     147083,
+     147118
+    ],
+    [
+     147507,
+     147674
+    ]
+   ]
+  },
+  "ast_s_0198": {
+   "reserves_kt": 1420,
+   "regolith_kt": 334,
+   "rare_kt": 271,
+   "grades": {
+    "rare_earths": 1.34,
+    "regolith": 1.65
+   },
+   "least_dv": 7.22,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "nea_bennu": {
+   "reserves_kt": null,
+   "regolith_kt": null,
+   "rare_kt": null,
+   "grades": null,
+   "least_dv": 6.2,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "nea_eros": {
+   "reserves_kt": null,
+   "regolith_kt": null,
+   "rare_kt": null,
+   "grades": null,
+   "least_dv": null,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "nea_itokawa": {
+   "reserves_kt": null,
+   "regolith_kt": null,
+   "rare_kt": null,
+   "grades": null,
+   "least_dv": 5.97,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  },
+  "nea_1986da": {
+   "reserves_kt": null,
+   "regolith_kt": null,
+   "rare_kt": null,
+   "grades": null,
+   "least_dv": null,
+   "departures": 0,
+   "first": null,
+   "soonest_landing": null,
+   "last_departure": null,
+   "open": []
+  }
+ },
+ "schedules": {
+  "3_sites_1_lanes": {
+   "missions": [
+    {
+     "body": "ast_s_0143",
+     "first_launch": 145224,
+     "last_launch": 145304,
+     "depart": 145421,
+     "land": 145746,
+     "hours": 2800,
+     "dv_km_s": 6.43,
+     "fuel_t": 216,
+     "landing_share": 0.13,
+     "tankers": 5,
+     "waits_docked": 185,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0026",
+     "first_launch": 145416,
+     "last_launch": 145496,
+     "depart": 145519,
+     "land": 145797,
+     "hours": 2400,
+     "dv_km_s": 6.5,
+     "fuel_t": 215,
+     "landing_share": 0.11,
+     "tankers": 5,
+     "waits_docked": 91,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0026",
+     "first_launch": 145320,
+     "last_launch": 145400,
+     "depart": 145529,
+     "land": 145796,
+     "hours": 2300,
+     "dv_km_s": 6.4,
+     "fuel_t": 209,
+     "landing_share": 0.11,
+     "tankers": 5,
+     "waits_docked": 197,
+     "usd": 4580000
+    }
+   ],
+   "sites": 3,
+   "launches": 18,
+   "usd": 13740000,
+   "most_docked": 2,
+   "last_land": 145797,
+   "value_usd": {
+    "flat3": {
+     "added_at_0.79": 4445556730,
+     "added_at_0": 0,
+     "units_with_first": 30049,
+     "places_wanted": 622
+    },
+    "per_fab": {
+     "added_at_0.79": 10088572550,
+     "added_at_0": 0,
+     "units_with_first": 66679,
+     "places_wanted": 1357
+    }
+   },
+   "one_look_in_8_ticks_usd": {
+    "flat3": 578584940,
+    "per_fab": 10177102320
+   }
+  },
+  "7_sites_1_lanes": {
+   "missions": [
+    {
+     "body": "ast_s_0143",
+     "first_launch": 145128,
+     "last_launch": 145208,
+     "depart": 145408,
+     "land": 145767,
+     "hours": 3100,
+     "dv_km_s": 6.34,
+     "fuel_t": 215,
+     "landing_share": 0.15,
+     "tankers": 5,
+     "waits_docked": 268,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0143",
+     "first_launch": 145224,
+     "last_launch": 145304,
+     "depart": 145421,
+     "land": 145746,
+     "hours": 2800,
+     "dv_km_s": 6.43,
+     "fuel_t": 216,
+     "landing_share": 0.13,
+     "tankers": 5,
+     "waits_docked": 185,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0026",
+     "first_launch": 145416,
+     "last_launch": 145496,
+     "depart": 145519,
+     "land": 145797,
+     "hours": 2400,
+     "dv_km_s": 6.5,
+     "fuel_t": 215,
+     "landing_share": 0.11,
+     "tankers": 5,
+     "waits_docked": 91,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0026",
+     "first_launch": 145320,
+     "last_launch": 145400,
+     "depart": 145529,
+     "land": 145796,
+     "hours": 2300,
+     "dv_km_s": 6.4,
+     "fuel_t": 209,
+     "landing_share": 0.11,
+     "tankers": 5,
+     "waits_docked": 197,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_c_0048",
+     "first_launch": 145942,
+     "last_launch": 146022,
+     "depart": 146045,
+     "land": 146740,
+     "hours": 6000,
+     "dv_km_s": 4.99,
+     "fuel_t": 216,
+     "landing_share": 0.57,
+     "tankers": 5,
+     "waits_docked": 91,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_c_0084",
+     "first_launch": 145878,
+     "last_launch": 146059,
+     "depart": 146082,
+     "land": 146673,
+     "hours": 5100,
+     "dv_km_s": 5.56,
+     "fuel_t": 216,
+     "landing_share": 0.38,
+     "tankers": 5,
+     "waits_docked": 192,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0169",
+     "first_launch": 147007,
+     "last_launch": 147087,
+     "depart": 147110,
+     "land": 147585,
+     "hours": 4100,
+     "dv_km_s": 5.93,
+     "fuel_t": 210,
+     "landing_share": 0.24,
+     "tankers": 5,
+     "waits_docked": 91,
+     "usd": 4580000
+    }
+   ],
+   "sites": 7,
+   "launches": 42,
+   "usd": 32060000,
+   "most_docked": 3,
+   "last_land": 147585,
+   "value_usd": {
+    "flat3": {
+     "added_at_0.79": 8279611590,
+     "added_at_0": 0,
+     "units_with_first": 52308,
+     "places_wanted": 1090
+    },
+    "per_fab": {
+     "added_at_0.79": 11530540184,
+     "added_at_0": 0,
+     "units_with_first": 75005,
+     "places_wanted": 1781
+    }
+   },
+   "one_look_in_8_ticks_usd": {
+    "flat3": 1801158920,
+    "per_fab": 11109045089
+   }
+  },
+  "12_sites_1_lanes": {
+   "missions": [
+    {
+     "body": "ast_m_0155",
+     "first_launch": 144250,
+     "last_launch": 144330,
+     "depart": 144353,
+     "land": 144527,
+     "hours": 1500,
+     "dv_km_s": 6.36,
+     "fuel_t": 205,
+     "landing_share": 0.1,
+     "tankers": 5,
+     "waits_docked": 91,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0116",
+     "first_launch": 145032,
+     "last_launch": 145112,
+     "depart": 145294,
+     "land": 145896,
+     "hours": 5200,
+     "dv_km_s": 5.52,
+     "fuel_t": 216,
+     "landing_share": 0.39,
+     "tankers": 5,
+     "waits_docked": 250,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0143",
+     "first_launch": 145128,
+     "last_launch": 145208,
+     "depart": 145408,
+     "land": 145767,
+     "hours": 3100,
+     "dv_km_s": 6.34,
+     "fuel_t": 215,
+     "landing_share": 0.15,
+     "tankers": 5,
+     "waits_docked": 268,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0143",
+     "first_launch": 145224,
+     "last_launch": 145304,
+     "depart": 145421,
+     "land": 145746,
+     "hours": 2800,
+     "dv_km_s": 6.43,
+     "fuel_t": 216,
+     "landing_share": 0.13,
+     "tankers": 5,
+     "waits_docked": 185,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0026",
+     "first_launch": 145416,
+     "last_launch": 145496,
+     "depart": 145519,
+     "land": 145797,
+     "hours": 2400,
+     "dv_km_s": 6.5,
+     "fuel_t": 215,
+     "landing_share": 0.11,
+     "tankers": 5,
+     "waits_docked": 91,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0026",
+     "first_launch": 145320,
+     "last_launch": 145400,
+     "depart": 145529,
+     "land": 145796,
+     "hours": 2300,
+     "dv_km_s": 6.4,
+     "fuel_t": 209,
+     "landing_share": 0.11,
+     "tankers": 5,
+     "waits_docked": 197,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_c_0048",
+     "first_launch": 145942,
+     "last_launch": 146022,
+     "depart": 146045,
+     "land": 146740,
+     "hours": 6000,
+     "dv_km_s": 4.99,
+     "fuel_t": 216,
+     "landing_share": 0.57,
+     "tankers": 5,
+     "waits_docked": 91,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_m_0119",
+     "first_launch": 145782,
+     "last_launch": 145862,
+     "depart": 146061,
+     "land": 146756,
+     "hours": 6000,
+     "dv_km_s": 4.99,
+     "fuel_t": 216,
+     "landing_share": 0.57,
+     "tankers": 5,
+     "waits_docked": 267,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_c_0084",
+     "first_launch": 145878,
+     "last_launch": 146059,
+     "depart": 146082,
+     "land": 146673,
+     "hours": 5100,
+     "dv_km_s": 5.56,
+     "fuel_t": 216,
+     "landing_share": 0.38,
+     "tankers": 5,
+     "waits_docked": 192,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0169",
+     "first_launch": 147007,
+     "last_launch": 147087,
+     "depart": 147110,
+     "land": 147585,
+     "hours": 4100,
+     "dv_km_s": 5.93,
+     "fuel_t": 210,
+     "landing_share": 0.24,
+     "tankers": 5,
+     "waits_docked": 91,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0169",
+     "first_launch": 147569,
+     "last_launch": 147649,
+     "depart": 147672,
+     "land": 148008,
+     "hours": 2900,
+     "dv_km_s": 6.38,
+     "fuel_t": 216,
+     "landing_share": 0.14,
+     "tankers": 5,
+     "waits_docked": 91,
+     "usd": 4580000
+    }
+   ],
+   "sites": 11,
+   "launches": 66,
+   "usd": 50380000,
+   "most_docked": 3,
+   "last_land": 148008,
+   "value_usd": {
+    "flat3": {
+     "added_at_0.79": 10470029282,
+     "added_at_0": 0,
+     "units_with_first": 65578,
+     "places_wanted": 1377
+    },
+    "per_fab": {
+     "added_at_0.79": 11444730864,
+     "added_at_0": 0,
+     "units_with_first": 74475,
+     "places_wanted": 2091
+    }
+   },
+   "one_look_in_8_ticks_usd": {
+    "flat3": 3066565910,
+    "per_fab": 11032585985
+   }
+  },
+  "3_sites_4_lanes": {
+   "missions": [
+    {
+     "body": "ast_s_0143",
+     "first_launch": 145388,
+     "last_launch": 145401,
+     "depart": 145421,
+     "land": 145746,
+     "hours": 2800,
+     "dv_km_s": 6.43,
+     "fuel_t": 216,
+     "landing_share": 0.13,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0026",
+     "first_launch": 145486,
+     "last_launch": 145499,
+     "depart": 145519,
+     "land": 145797,
+     "hours": 2400,
+     "dv_km_s": 6.5,
+     "fuel_t": 215,
+     "landing_share": 0.11,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0026",
+     "first_launch": 145473,
+     "last_launch": 145486,
+     "depart": 145529,
+     "land": 145796,
+     "hours": 2300,
+     "dv_km_s": 6.4,
+     "fuel_t": 209,
+     "landing_share": 0.11,
+     "tankers": 5,
+     "waits_docked": 44,
+     "usd": 4580000
+    }
+   ],
+   "sites": 3,
+   "launches": 18,
+   "usd": 13740000,
+   "most_docked": 2,
+   "last_land": 145797,
+   "value_usd": {
+    "flat3": {
+     "added_at_0.79": 4445556730,
+     "added_at_0": 0,
+     "units_with_first": 30049,
+     "places_wanted": 622
+    },
+    "per_fab": {
+     "added_at_0.79": 10088572550,
+     "added_at_0": 0,
+     "units_with_first": 66679,
+     "places_wanted": 1357
+    }
+   },
+   "one_look_in_8_ticks_usd": {
+    "flat3": 578584940,
+    "per_fab": 10177102320
+   }
+  },
+  "7_sites_4_lanes": {
+   "missions": [
+    {
+     "body": "ast_s_0143",
+     "first_launch": 145388,
+     "last_launch": 145401,
+     "depart": 145421,
+     "land": 145746,
+     "hours": 2800,
+     "dv_km_s": 6.43,
+     "fuel_t": 216,
+     "landing_share": 0.13,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0143",
+     "first_launch": 145388,
+     "last_launch": 145414,
+     "depart": 145434,
+     "land": 145747,
+     "hours": 2700,
+     "dv_km_s": 6.42,
+     "fuel_t": 216,
+     "landing_share": 0.13,
+     "tankers": 5,
+     "waits_docked": 34,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0026",
+     "first_launch": 145486,
+     "last_launch": 145499,
+     "depart": 145519,
+     "land": 145797,
+     "hours": 2400,
+     "dv_km_s": 6.5,
+     "fuel_t": 215,
+     "landing_share": 0.11,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0026",
+     "first_launch": 145473,
+     "last_launch": 145486,
+     "depart": 145529,
+     "land": 145796,
+     "hours": 2300,
+     "dv_km_s": 6.4,
+     "fuel_t": 209,
+     "landing_share": 0.11,
+     "tankers": 5,
+     "waits_docked": 44,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_c_0048",
+     "first_launch": 146012,
+     "last_launch": 146025,
+     "depart": 146045,
+     "land": 146740,
+     "hours": 6000,
+     "dv_km_s": 4.99,
+     "fuel_t": 216,
+     "landing_share": 0.57,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_c_0084",
+     "first_launch": 146049,
+     "last_launch": 146062,
+     "depart": 146082,
+     "land": 146673,
+     "hours": 5100,
+     "dv_km_s": 5.56,
+     "fuel_t": 216,
+     "landing_share": 0.38,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0169",
+     "first_launch": 147077,
+     "last_launch": 147090,
+     "depart": 147110,
+     "land": 147585,
+     "hours": 4100,
+     "dv_km_s": 5.93,
+     "fuel_t": 210,
+     "landing_share": 0.24,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    }
+   ],
+   "sites": 7,
+   "launches": 42,
+   "usd": 32060000,
+   "most_docked": 2,
+   "last_land": 147585,
+   "value_usd": {
+    "flat3": {
+     "added_at_0.79": 8291165340,
+     "added_at_0": 0,
+     "units_with_first": 52383,
+     "places_wanted": 1091
+    },
+    "per_fab": {
+     "added_at_0.79": 11530540184,
+     "added_at_0": 0,
+     "units_with_first": 75005,
+     "places_wanted": 1781
+    }
+   },
+   "one_look_in_8_ticks_usd": {
+    "flat3": 1805078900,
+    "per_fab": 11109045089
+   }
+  },
+  "12_sites_4_lanes": {
+   "missions": [
+    {
+     "body": "ast_m_0155",
+     "first_launch": 144250,
+     "last_launch": 144263,
+     "depart": 144283,
+     "land": 144515,
+     "hours": 2000,
+     "dv_km_s": 6.38,
+     "fuel_t": 206,
+     "landing_share": 0.1,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_m_0183",
+     "first_launch": 145229,
+     "last_launch": 145242,
+     "depart": 145262,
+     "land": 145864,
+     "hours": 5200,
+     "dv_km_s": 5.52,
+     "fuel_t": 216,
+     "landing_share": 0.39,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0116",
+     "first_launch": 145261,
+     "last_launch": 145274,
+     "depart": 145294,
+     "land": 145896,
+     "hours": 5200,
+     "dv_km_s": 5.52,
+     "fuel_t": 216,
+     "landing_share": 0.39,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0143",
+     "first_launch": 145388,
+     "last_launch": 145401,
+     "depart": 145421,
+     "land": 145746,
+     "hours": 2800,
+     "dv_km_s": 6.43,
+     "fuel_t": 216,
+     "landing_share": 0.13,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0143",
+     "first_launch": 145388,
+     "last_launch": 145414,
+     "depart": 145434,
+     "land": 145747,
+     "hours": 2700,
+     "dv_km_s": 6.42,
+     "fuel_t": 216,
+     "landing_share": 0.13,
+     "tankers": 5,
+     "waits_docked": 34,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0026",
+     "first_launch": 145486,
+     "last_launch": 145499,
+     "depart": 145519,
+     "land": 145797,
+     "hours": 2400,
+     "dv_km_s": 6.5,
+     "fuel_t": 215,
+     "landing_share": 0.11,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0026",
+     "first_launch": 145473,
+     "last_launch": 145486,
+     "depart": 145529,
+     "land": 145796,
+     "hours": 2300,
+     "dv_km_s": 6.4,
+     "fuel_t": 209,
+     "landing_share": 0.11,
+     "tankers": 5,
+     "waits_docked": 44,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_c_0048",
+     "first_launch": 146012,
+     "last_launch": 146025,
+     "depart": 146045,
+     "land": 146740,
+     "hours": 6000,
+     "dv_km_s": 4.99,
+     "fuel_t": 216,
+     "landing_share": 0.57,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_m_0119",
+     "first_launch": 145999,
+     "last_launch": 146041,
+     "depart": 146061,
+     "land": 146756,
+     "hours": 6000,
+     "dv_km_s": 4.99,
+     "fuel_t": 216,
+     "landing_share": 0.57,
+     "tankers": 5,
+     "waits_docked": 50,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_c_0084",
+     "first_launch": 146049,
+     "last_launch": 146062,
+     "depart": 146082,
+     "land": 146673,
+     "hours": 5100,
+     "dv_km_s": 5.56,
+     "fuel_t": 216,
+     "landing_share": 0.38,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0169",
+     "first_launch": 147077,
+     "last_launch": 147090,
+     "depart": 147110,
+     "land": 147585,
+     "hours": 4100,
+     "dv_km_s": 5.93,
+     "fuel_t": 210,
+     "landing_share": 0.24,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    },
+    {
+     "body": "ast_s_0169",
+     "first_launch": 147639,
+     "last_launch": 147652,
+     "depart": 147672,
+     "land": 148008,
+     "hours": 2900,
+     "dv_km_s": 6.38,
+     "fuel_t": 216,
+     "landing_share": 0.14,
+     "tankers": 5,
+     "waits_docked": 21,
+     "usd": 4580000
+    }
+   ],
+   "sites": 12,
+   "launches": 72,
+   "usd": 54960000,
+   "most_docked": 2,
+   "last_land": 148008,
+   "value_usd": {
+    "flat3": {
+     "added_at_0.79": 10575821342,
+     "added_at_0": 0,
+     "units_with_first": 66222,
+     "places_wanted": 1395
+    },
+    "per_fab": {
+     "added_at_0.79": 11417211560,
+     "added_at_0": 0,
+     "units_with_first": 74312,
+     "places_wanted": 2108
+    }
+   },
+   "one_look_in_8_ticks_usd": {
+    "flat3": 3163570010,
+    "per_fab": 11007296312
+   }
+  }
+ },
+ "delay": {
+  "1_lanes_7_sites": {
+   "144250": 8279611590,
+   "144500": 8279611590,
+   "144750": 8279611590,
+   "145000": 8279611590,
+   "145250": 6654158150,
+   "145500": 5415422052,
+   "145750": 3943103792
+  },
+  "4_lanes_7_sites": {
+   "144250": 8291165340,
+   "144500": 8291165340,
+   "144750": 8291165340,
+   "145000": 8291165340,
+   "145250": 8291165340,
+   "145500": 6654158150,
+   "145750": 3943103792
+  }
+ },
+ "first_site_alone": {
+  "flat3": {
+   "list_usd": 1274718000.0,
+   "units": 6123,
+   "places": 128
+  },
+  "per_fab": {
+   "list_usd": 1728894000.0,
+   "units": 8055,
+   "places": 167
+  }
+ }
+}

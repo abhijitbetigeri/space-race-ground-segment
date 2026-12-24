@@ -1,0 +1,50 @@
+{
+ "ast_c_0167": {
+  "ambient_temp_k": 255.94816682432642,
+  "capturable": true,
+  "captured_at_orbit_node": null,
+  "commodity_reserves_t": {
+   "metals": 149449.43820224717,
+   "rare_earths": 378393.25842696626,
+   "regolith": 362494.3820224719,
+   "water_ice": 807662.9213483146
+  },
+  "gravity_ms2": 0.00020562182793984482,
+  "id": "ast_c_0167",
+  "in_redirect_transit": false,
+  "initial_reserves_t": 1698000.0,
+  "name": "2031 GL71 (C-type NEA)",
+  "orbital_elements": {
+   "a": 1.1797,
+   "arg_periapsis_deg": 122.05,
+   "e": 0.1438,
+   "inc_deg": 6.06,
+   "lat_deg": null,
+   "lon_asc_node_deg": 257.51,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 126.01,
+   "parent": "sun",
+   "period_hours": 11232.586818536007
+  },
+  "remaining_reserves_t": 1698000.0,
+  "spectral_class": "C",
+  "state_vector": {
+   "earth_dist_km": 19714405.283297557,
+   "helio_r_au": 1.1157483232215364,
+   "irradiance_wm2": 1093.2654903239977,
+   "light_time_s": 65.76017760692818,
+   "pos_km": [
+    92275358.69162273,
+    12744394.449794436,
+    138502633.80385795
+   ],
+   "true_anomaly_deg": 284.2733429112873,
+   "vel_kms": [
+    21.591089561318476,
+    1.7970092982941148,
+    -19.204026920303555
+   ]
+  },
+  "surveyed": true
+ }
+}

@@ -182,7 +182,8 @@
     "open": "the catalogue calls the sunlight of the body continuous and tells no change of light, but the rules give surface sites real nights. Planned for 28 dark ticks and 5 spare, like the Moon; a longer night would freeze the mine",
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
-     "ast-mine-1"
+     "ast-mine-1",
+     "ast-mine-2"
     ]
    },
    "surroundings of a machine at night, kelvin": null,
@@ -215,64 +216,93 @@
     "open": "seen on waiting ships only; a flight that would keep less than 1.9 t to burn at the worst of those rates is not flown",
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
-     "ast-mine-1"
+     "ast-mine-1",
+     "ast-mine-2"
     ]
    },
    "wear and cooling of the ship in months of flight": {
     "open": "the longest flight of ours took 108 hours",
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
-     "ast-mine-1"
+     "ast-mine-1",
+     "ast-mine-2"
     ]
    },
    "machines on a body without gravity": {
     "open": "no machine of ours ever stood there and the stand has no such scenario; other companies have dug six small bodies nearly or wholly empty (our scan records, tick 141583)",
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
-     "ast-mine-1"
+     "ast-mine-1",
+     "ast-mine-2"
     ]
    },
    "orders across the solar system": {
     "open": "a round trip of light takes a tick or two and the dish does not always see the body; the builder waits for the link, but was only run against a link that is always there",
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
-     "ast-mine-1"
+     "ast-mine-1",
+     "ast-mine-2"
     ]
    },
    "how the yield of a drill follows the ore grade": {
     "open": "the stand gives every ore the same yield and publishes no grade; the simulator takes yield = grade x catalogue rate",
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
-     "ast-mine-1"
+     "ast-mine-1",
+     "ast-mine-2"
     ]
    },
    "units one fabricator may build per tick on the surface": {
     "open": "measured in orbit only (next entry); the simulator takes the same rate on the surface",
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
-     "ast-mine-1"
+     "ast-mine-1",
+     "ast-mine-2"
     ]
    },
    "charging of a surface battery at a given sunlight": {
     "open": "no machine there ever ran; the simulator takes the catalogue's 120 kW per array at full sun",
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
-     "ast-mine-1"
+     "ast-mine-1",
+     "ast-mine-2"
     ]
    },
    "score of a unit built on the surface": {
     "open": "only measured in orbit",
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
-     "ast-mine-1"
+     "ast-mine-1",
+     "ast-mine-2"
     ]
    },
    "heat loss of an assembly of many units": {
     "open": "never seen; assemblies stop at 50 units, which stay warm even if the loss grows with every unit",
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
-     "ast-mine-1"
+     "ast-mine-1",
+     "ast-mine-2"
     ]
+   }
+  },
+  "asteroid-mine-ast_c_0167": {
+   "ore in the ground at the site": {
+    "model": 362000,
+    "seen": 362000,
+    "cautious": "low",
+    "source": "belt scan, tick 143634: 362,000 t of regolith and 378,000 t of rare earths in ast_c_0167, untouched; its pads share one reserve"
+   },
+   "regolith grade, permille": {
+    "model": 1140,
+    "seen": 1140,
+    "cautious": "low",
+    "source": "belt scan, tick 143634: revealed_deposits of ast_c_0167"
+   },
+   "rare earth grade, permille": {
+    "model": 1190,
+    "seen": 1190,
+    "cautious": "low",
+    "source": "belt scan, tick 143634: revealed_deposits of ast_c_0167"
    }
   },
   "asteroid-mine-ast_s_0169": {
@@ -314,13 +344,35 @@
     "cautious": "low",
     "source": "belt scan, tick 140645: revealed_deposits of ast_c_0048"
    }
+  },
+  "asteroid-mine-ast_s_0026": {
+   "ore in the ground at the site": {
+    "model": 1451000,
+    "seen": 1451706,
+    "cautious": "low",
+    "source": "belt scan, tick 143726: 1,451,706 t of regolith and 1,183,323 t of rare earths in ast_s_0026, untouched; its pads share one reserve"
+   },
+   "regolith grade, permille": {
+    "model": 1190,
+    "seen": 1190,
+    "cautious": "low",
+    "source": "belt scan, tick 143726: revealed_deposits of ast_s_0026"
+   },
+   "rare earth grade, permille": {
+    "model": 970,
+    "seen": 970,
+    "cautious": "low",
+    "source": "belt scan, tick 143726: revealed_deposits of ast_s_0026"
+   }
   }
  },
  "based_on": {
   "lunar-mine-rim": "lunar-mine",
   "asteroid-mine": "lunar-mine",
   "asteroid-mine-ast_c_0048": "asteroid-mine",
-  "asteroid-mine-ast_s_0169": "asteroid-mine"
+  "asteroid-mine-ast_s_0169": "asteroid-mine",
+  "asteroid-mine-ast_c_0167": "asteroid-mine",
+  "asteroid-mine-ast_s_0026": "asteroid-mine"
  },
  "site_fields": {
   "solar_flux": "used: light gate",

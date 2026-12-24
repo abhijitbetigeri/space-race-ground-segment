@@ -16,6 +16,7 @@ LOOK_TICKS = 1500
 DV_MOST = 7.5               # km/s; an empty ship on full tanks could pay more, one with a mine aboard cannot
 MARGIN = 1.03
 RESERVE = 0.3               # tonnes kept for the landing, per tonne that lands
+ROOM = 0.9                  # of the tanks a plan may fill: hydrogen boils off while the ship waits, and a flight that needed 99% was missed
 LOSS = 0.0040               # of the hydrogen, per tick: the worst seen on a ship of ours (0.0022 is published)
 BURN_T = 1.9                # what descent_micro_v2 burns at most from 100 km up in our simulator (tools/descent.py). The server's stand
                             # starts it at 0.35 km, where it took 0.1 t: this holds even if a real flight starts at the greater height
@@ -79,9 +80,16 @@ def lands(spec, payload, hours):
     return not spec.get("land") or burn_left(spec, payload, hours) >= spec.get("landing_burn_t", BURN_T)
 
 
+def least(spec, payload, hours):
+    """The terms for the moment of departure: what the landing needs after the worst loss on the way, instead of the reserve that was
+    aimed at. A ship that has this leaves; one that waits for its last tonnes misses the window and loses more."""
+    share = spec.get("landing_burn_t", BURN_T) * math.exp(LOSS * arrival(0, hours)) / (D.STAGE_DRY_T + payload)
+    return dict(terms(spec), share=min(terms(spec)["share"], share))
+
+
 def fits(spec, payload, dv):
     """Could full tanks pay for it, with the margin and the landing reserve? What boils off before departure comes on top."""
-    return fuel.departure_fuel(payload, spec.get("land"), dv, **terms(spec)) <= fuel.TANK and dv <= spec.get("max_dv_km_s", DV_MOST)
+    return fuel.departure_fuel(payload, spec.get("land"), dv, **terms(spec)) <= ROOM * fuel.TANK and dv <= spec.get("max_dv_km_s", DV_MOST)
 
 
 def hop(route):

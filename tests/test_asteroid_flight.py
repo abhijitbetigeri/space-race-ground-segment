@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from company import astro, bodies, depot, designs as D, evidence, fuel, mine, routes
+from company import approvals, astro, bodies, depot, designs as D, evidence, fuel, mine, routes
 from company.planners import DESCENT, MICRO, MICRO_SRC, View, setup_batch
 from company.service import descent_request
 from tests.fake_world import FakeWorld
@@ -17,13 +17,15 @@ CFG = {k: x for k, x in LIVE.items() if k != "charge_probe"}          # as live,
 CFG["expeditions"] = [x for x in LIVE["expeditions"] if not x.get("tof_hours")]
 UNTAKEN = json.loads(json.dumps(evidence.BOOK))                          # the evidence before anybody took a risk for this mission
 for _f in (f for m in UNTAKEN["missions"].values() for f in m.values() if f):
-    _f["accepted_for"] = [n for n in _f.get("accepted_for", ()) if n != "ast-mine-1"]
+    _f["accepted_for"] = [n for n in _f.get("accepted_for", ()) if n not in ("ast-mine-1", "ast-mine-2")]
 
 HERE, PROGRAMS = Path(__file__).parent / "fixtures", Path(__file__).parent.parent / "flight_sw"
 FOUND = json.loads((HERE / "small-bodies.json").read_text())             # two bodies as our scan reported them, ticks 140615-140645
 ORBITS = {n["id"]: n for n in json.loads((HERE / "nodes.json").read_text())["nodes"]}
 GOAL = json.loads((HERE / "ast-s-0169.json").read_text())                # the body chosen for the first mission, tick 141583
-KNOWN = {**ORBITS, **{k: bodies.node(x) for k, x in {**FOUND, **GOAL}.items()}}
+NEXT = json.loads((HERE / "ast-c-0167.json").read_text())                # where that ship went after it missed its only window
+LARGE = json.loads((HERE / "ast-s-0026.json").read_text())               # the second mission's body, tick 143726
+KNOWN = {**ORBITS, **{k: bodies.node(x) for k, x in {**FOUND, **GOAL, **NEXT, **LARGE}.items()}}
 DEST, SITE = "ast_c_0048", "site:ast_c_0048:0.0:0.0"
 MISSION = {"name": "ast-mine-1", "evidence": "test", "kits": [D.MINE_KIT], "labels": {D.MINE_KIT: "mn-parts-s-951"}, "from": "leo_freeflyer", "dest": DEST,
            "land": True, "body": DEST, "lat": 0.0, "lon": 0.0, "cargo": {"structural_parts": 5.0, "avionics": 7.0, "silicon": 3.0},
@@ -76,7 +78,7 @@ def test_the_table_is_the_published_transfer_and_is_computed_once():
 def test_the_ship_is_bought_only_when_a_flight_that_fits_is_near():
     at = lambda tick, **k: depot.window_near(SimpleNamespace(nodes=KNOWN, tick=tick, cfg={}), dict(MISSION, **k), (90,))
     payload, seen = depot.payload(MISSION), [t for t in range(140_500, 142_000, 50) if at(t)]
-    assert seen == list(range(140_500, 140_800, 50))            # nothing else keeps enough for the landing before 142,000
+    assert seen == list(range(140_550, 140_750, 50))            # nothing else keeps enough for the landing, with room in the tanks, before 142,000
     small = [t for t in range(140_850, 142_000, 50) if at(t, landing_share=0.05, landing_burn_t=0.0)]
     assert {141_450, 141_600} <= set(small) and not set(small) & set(seen)
     dv, t, h = at(seen[0])
@@ -150,16 +152,37 @@ def test_an_asteroid_mine_is_held_by_what_nobody_measured():
     assert evidence.ready(dict(MISSION, evidence="asteroid-mine-ast_c_0048"), KNOWN[DEST], book) == (True, "")
 
 
-def test_the_first_target_can_be_reached_and_keeps_enough_to_land_at_the_worst_loss():
-    held = evidence.BOOK["missions"]["asteroid-mine-ast_s_0169"]
-    assert held["ore in the ground at the site"]["model"] <= GOAL["ast_s_0169"]["commodity_reserves_t"]["regolith"]
-    ok, why = evidence.ready(FIRST, KNOWN["ast_s_0169"], UNTAKEN)
+def test_the_target_can_be_reached_and_keeps_enough_to_land_at_the_worst_loss():
+    spec = next(x for x in LIVE["expeditions"] if x["name"] == "ast-mine-1")
+    held = evidence.BOOK["missions"][spec["evidence"]]
+    assert held["ore in the ground at the site"]["model"] <= NEXT[spec["dest"]]["commodity_reserves_t"]["regolith"]
+    ok, why = evidence.ready(spec, KNOWN[spec["dest"]], UNTAKEN)
     assert not ok and "rosier" not in why and "longest night, ticks (guessed)" in why           # a person has to take what is still open
-    for tick, there in ((142_300, False), (142_400, True), (142_550, True), (142_700, False)):
-        near = depot.window_near(SimpleNamespace(nodes=KNOWN, tick=tick, cfg={}), FIRST, ())
+    for tick, there in ((143_600, False), (143_800, True), (143_850, True), (144_000, False)):
+        near = depot.window_near(SimpleNamespace(nodes=KNOWN, tick=tick, cfg={}), spec, ())
         assert bool(near) is there, tick
         if near:
-            assert routes.burn_left(FIRST, depot.payload(FIRST), near[2]) > 1.2 * routes.BURN_T and routes.arrival(near[1], near[2]) < 143_050
+            assert routes.burn_left(spec, depot.payload(spec), near[2]) >= routes.BURN_T and routes.arrival(near[1], near[2]) < 144_300
+
+
+def test_no_plan_needs_nearly_full_tanks():
+    """The first ship needed 236 to 238 of 240 t and lost 0.3 t too much while it waited."""
+    load = depot.payload(FIRST)
+    need = {dv: fuel.departure_fuel(load, True, dv, **routes.terms(FIRST)) for dv, _, _ in routes.flights(KNOWN, FIRST, FIRST["from"], 142_450, 142_700)}
+    near_full = [dv for dv, t in need.items() if 0.95 * fuel.TANK < t <= fuel.TANK and dv <= FIRST["max_dv_km_s"]]
+    assert near_full and not any(routes.fits(FIRST, load, dv) for dv in near_full)
+    assert all(routes.fits(FIRST, load, dv) for dv, t in need.items() if t <= 0.9 * fuel.TANK)
+
+
+def test_a_ship_leaves_with_what_the_landing_needs_and_never_with_less():
+    load, dv, hours = depot.payload(FIRST), 5.7, 2200
+    full, enough = routes.terms(FIRST), routes.least(FIRST, load, hours)
+    assert 0 < enough["share"] < full["share"] and enough["margin"] == full["margin"]
+    assert routes.burn_left(dict(FIRST, landing_share=enough["share"]), load, hours) == pytest.approx(routes.BURN_T)
+    assert routes.least(dict(FIRST, landing_share=0.01), load, hours)["share"] == 0.01          # never more than was planned
+    need = fuel.departure_fuel(load, True, dv, **enough)
+    state = lambda q: fuel.plan(load, True, dv, 1, {c: q * r for c, r in D.HYDROLOX.items()}, {"lox": 0.0, "lh2": 0.0}, **enough).state
+    assert state(need * 1.005) == "ready" and state(need * 0.99) == "missed"
 
 
 def test_a_site_planned_without_nights_stops_building_when_one_is_announced():
@@ -172,7 +195,7 @@ def test_a_site_planned_without_nights_stops_building_when_one_is_announced():
 # ---- the charge probe
 def sky(w, tick=START):
     """The fake world with real orbits and the bodies our scan found."""
-    w.tick, w.orbits, w.asteroids = tick, ORBITS, json.loads(json.dumps({**FOUND, **GOAL}))
+    w.tick, w.orbits, w.asteroids = tick, ORBITS, json.loads(json.dumps({**FOUND, **GOAL, **NEXT, **LARGE}))
     plain, snap = w.catalog, w.snapshot
     w.catalog = lambda: (lambda c: dict(c, nodes=[dict(ORBITS.get(n["id"], {}), **n) for n in c["nodes"]]))(plain())
     w.snapshot = lambda max_age=0: dict(snap(max_age), intel={DEST: {"revealed_deposits": {"regolith": 1.27, "rare_earths": 1.33, "metals": 0.52}}})
@@ -257,7 +280,7 @@ def test_an_ore_that_runs_out_ends_the_growth_of_the_simulated_mine():
 
 
 # ---- the whole mission
-@pytest.mark.parametrize("spec,start,kind,at", [(MISSION, START, None, 0), (LATE, 141_350, None, 0), (dict(FIRST, evidence="test"), 142_300, None, 0)] + [
+@pytest.mark.parametrize("spec,start,kind,at", [(MISSION, START, None, 0), (LATE, 141_350, None, 0)] + [
     (MISSION, START, kind, at) for kind in ("lose_receipts", "cut_after_send", "cut_before_send") for at in (2, 20, 40, 60, 80, 200, 640)])
 def test_a_mission_flies_to_the_asteroid_and_starts_a_mine(w, tmp_path, spec, start, kind, at):
     sky(w, start)
@@ -290,6 +313,78 @@ def test_a_mission_flies_to_the_asteroid_and_starts_a_mine(w, tmp_path, spec, st
     there = [a for a in w.asm.values() if a["node_id"] == home]
     assert "mn-parts-s-951" in {a["label"] for a in there} and {a["label"].split("-")[1] for a in there} >= {"parts", "ore", "smelt"}
     assert not any(D.is_rocket(a["label"]) for a in there) and min(w.inv[home].values()) > -1e-6
+
+
+STRANDED = dict(fuel_lox_t=154.7, fuel_lh2_t=2.9, health=0.68, flight_programs={"ascent": "a"})       # tick 143,694
+
+
+@pytest.mark.parametrize("start,leak,kind", [(143_760, 0.0040, None), (143_800, 0.0022, None), (143_800, 0.0040, "lose_receipts"),
+                                             (143_760, 0.0030, "cut_after_send"), (143_800, 0.0040, "cut_before_send")])
+def test_the_ship_that_missed_its_window_leaves_for_another_body_within_what_was_approved(w, tmp_path, start, leak, kind):
+    sky(w, start)
+    c, led = landing(w, tmp_path)
+    del c.expedition.window
+    spec = next(x for x in LIVE["expeditions"] if x["name"] == "ast-mine-1")
+    c.cfg = dict(LIVE, expeditions=[spec])
+    w.inv["leo_freeflyer"] = {"structural_parts": 2327.0, "avionics": 76.0, "lox": 55.0, "silicon": 4.0, "metals": 4139.0}
+    w.strict_mix, w.dodging, w.tank_leak, w.solar_factor = True, 0.43, leak, 1.03
+    c.growth.best = lambda v: {"wait": "test"}
+    run(c, 2)
+    ids = {b["name"]: i for i, b in w.bps.items()}
+    soft = next(i for i, p in w.fsw.items() if p["name"] == MICRO)
+    w.asm["ship"] = dict(w._asm("ship", "lift-880", "leo_freeflyer", ids[D.HEAVY]), **dict(STRANDED, flight_programs={"ascent": "a", "powered_descent": soft}))
+    w.asm["yard"] = w._asm("yard", "yd-9a", "leo_freeflyer", "x")
+    w.kits["kk"] = {"kit_id": "kk", "label": "mn-parts-s-951", "node_id": "leo_freeflyer", "blueprint_id": ids[D.MINE_KIT]}
+    led.set("expeditions", [{"id": "f880", "name": "ast-mine-1", "rocket": "ship", "label": "lift-880", "kits": ["mn-parts-s-951"], "since": 142_402,
+                             "tries": {"fuel-142570": 4}, "tankers": 5}])
+    led.set("mission_spend", {"ast-mine-1": {"ships": 1, "tankers": 5, "usd": 4_607_740.0}})
+    vars(c.growth).pop("_supply", None)
+
+    def best(v):
+        p = c.growth._supply(v) or c.growth._tanker(v)
+        return p if p and (approvals.mission(led, p, c.cfg) or not p.get("tanker_for")) else {"wait": "test"}
+    c.growth.best = best
+    if kind:
+        run(c, 80)
+        setattr(w, kind, 2)
+    for _ in range(8):
+        run(c, 60)
+        e = led.get("expeditions")[0]
+        if e.get("down"):
+            break
+    used = led.get("mission_spend")["ast-mine-1"]
+    assert e.get("down") and not e.get("lost") and [x[1] for x in w.departures] == [f"site:{spec['dest']}:0.0:0.0"], (e, used, w.departures)
+    assert used["usd"] <= 5_000_000 and used["ships"] == 1 and used["tankers"] <= 6
+    assert len([x for x in w.charged if x[2] <= x[3]]) == 1
+
+
+@pytest.mark.parametrize("start,leak,kind,at", [(145_380, 0.0022, None, 0), (145_400, 0.0040, None, 0), (145_430, 0.0040, None, 0), (145_390, 0.0030, "lose_receipts", 40),
+                                                (145_390, 0.0030, "cut_after_send", 60), (145_390, 0.0030, "cut_before_send", 90)])
+def test_the_second_mine_is_flown_as_configured_and_approved(w, tmp_path, start, leak, kind, at):
+    sky(w, start)
+    c, led = landing(w, tmp_path)
+    del c.expedition.window
+    spec = next(x for x in LIVE["expeditions"] if x["name"] == "ast-mine-2")
+    c.cfg = dict(LIVE, expeditions=[spec])
+    home = f"site:{spec['dest']}:0.0:0.0"
+    w.inv["leo_freeflyer"] = {"structural_parts": 2300.0, "avionics": 70.0, "lox": 60.0, "silicon": 0.7, "metals": 4100.0}
+    w.strict_mix, w.dodging, w.tank_leak, w.solar_factor = True, 0.43, leak, 1.03
+    c.review_growth = True                                      # as live: only the named approval lets the ship and its tankers fly
+    seen = []
+    c.expedition.log = lambda event, **k: seen.append((event, k))
+    run(c, at)
+    if kind:
+        setattr(w, kind, 2)
+    for _ in range(12):
+        run(c, 60)
+        e = next((e for e in led.get("expeditions") or [] if e["name"] == "ast-mine-2"), {})
+        if e.get("down"):
+            break
+    used = (led.get("mission_spend") or {}).get("ast-mine-2")
+    print(start, leak, kind, "sent", e.get("sent"), "down", e.get("down"), "spend", used, "charged", [tuple(round(y, 1) for y in x[2:]) for x in w.charged])
+    assert e.get("down") and not e.get("lost") and [x[1] for x in w.departures if x[1] == home] == [home], (e, used, seen[-4:])
+    assert used["ships"] == 1 and used["tankers"] <= 6 and used["usd"] <= LIVE["approved_missions"]["ast-mine-2"]["max_usd"]
+    assert len([x for x in w.charged if x[2] <= x[3]]) == 1
 
 
 def test_a_ship_in_flight_for_months_is_not_called_lost(w, tmp_path):

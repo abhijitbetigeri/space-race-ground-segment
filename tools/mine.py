@@ -464,7 +464,7 @@ def search_mixed(site, import_av=False):
 VM_BUILTINS = {"abs": abs, "min": min, "max": max, "sum": sum, "len": len, "int": int, "float": float, "bool": bool,
                "round": round, "range": range, "clamp": lambda x, lo, hi: max(lo, min(hi, x)), "math": math,
                "sqrt": math.sqrt, "floor": math.floor, "ceil": math.ceil, "exp": math.exp, "log": math.log}
-PROGRAM = ROOT / "flight_sw" / "miner_v3.py"
+PROGRAM = ROOT / "flight_sw" / "miner_v4.py"
 MOST_OPS = 1045                           # `load` counted this for the longest tick the stand has run, and about 1,450 for one it refused (its own limit is 2,400)
 
 

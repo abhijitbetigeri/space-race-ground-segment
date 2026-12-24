@@ -14,6 +14,7 @@ from .planners import CARRIER, KEEPER, MAX_TANKERS, TOFS, aid, expedition_kits, 
 
 LOOK_TICKS = 150
 REPAIR_SHIP, MAX_REPAIRS = 0.42, 1      # one repair adds 25% and takes 8.3 t of parts, about $67k
+FRESH, FRESH_REPAIRS = 0.97, 5          # a hull taken apart yields its health times 60.6 t: 36.3 fresh, 10.8 at 0.30, 9.6 at 0.26. A mine far away starts on it
 WRECK = 0.3                 # a waiting ship this worn is taken apart: its debris would hit a hundred stations
 LOST_TICKS = 60             # a ship not seen for this long after leaving is gone: the longest flight takes 16
 
@@ -114,7 +115,8 @@ class ExpeditionPlanner:
             e["worn"] = True
             self._save(e)
             return self._abandon(v, e, worn=True)
-        if ship.get("health") is not None and ship["health"] < REPAIR_SHIP and e.get("repairs", 0) < MAX_REPAIRS and v.in_contact(ship["node_id"]) \
+        worn, most = (FRESH, FRESH_REPAIRS) if routes.solar(spec) and spec.get("land") else (REPAIR_SHIP, MAX_REPAIRS)
+        if ship.get("health") is not None and ship["health"] < worn and e.get("repairs", 0) < most and v.in_contact(ship["node_id"]) \
                 and v.at(ship["node_id"], D.YARD) and v.stock(ship["node_id"], "structural_parts") > 150 and v.tick - e.get("repaired", -99) > 10:
             e.update(repairs=e.get("repairs", 0) + 1, repaired=v.tick)
             self._save(e)
@@ -140,7 +142,7 @@ class ExpeditionPlanner:
         def rank(dv, tick, tof):
             if not 0 < dv < 100 or not depot.lands_in_light(v, spec, tick, tof):
                 return None
-            if routes.solar(spec) and not routes.lands(spec, payload, tof):
+            if routes.solar(spec) and not (routes.lands(spec, payload, tof) and routes.fits(spec, payload, dv)):
                 return None
             f = forecast(dv, tick)
             if f.state == "infeasible":
@@ -179,6 +181,9 @@ class ExpeditionPlanner:
             self._save(e)
             self.log("window", expedition=e["name"], dv_km_s=round(best[0], 3), depart_tick=best[1], tof_hours=best[2], in_ticks=best[1] - v.tick, fuel_t=round(fuel_t(ship), 1))
         f = depot.eager(f, aboard, stock)
+        if routes.solar(spec) and f.state != "ready" and w[1] - v.tick <= fuel.MIN_LEAD:
+            g = fuel.plan(payload, spec.get("land"), w[0], w[1] - v.tick, aboard, stock, **routes.least(spec, payload, w[2]))
+            f = g if g.state == "ready" else f
         for c, qty in f.reserve.items():
             held[c] += max(qty, f.load.get(c, 0))
         if not self._fuelled(v, e, ship, f, w):
