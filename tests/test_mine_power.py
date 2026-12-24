@@ -16,7 +16,7 @@ import surface_stand as S  # noqa: E402
 from company import mine as P  # noqa: E402
 from test_mine_planner import BPS, Server  # noqa: E402
 
-V1, V2 = ROOT / "flight_sw" / "miner_v1.py", ROOT / "flight_sw" / "miner_v2.py"
+V1, V2, V3 = (ROOT / "flight_sw" / f"miner_v{n}.py" for n in (1, 2, 3))
 NEW = [n for n in P.BLUEPRINTS if n.endswith("_v3")]
 GRADES = {"regolith": 0.87, "rare_earths": 0.23}
 LEFT = {"metals": 33.37, "structural_parts": 25.25, "avionics": 4.82, "silicon": 3.0}       # what lies at the site
@@ -110,13 +110,57 @@ def test_the_unit_limit_holds_when_the_loss_grows_with_the_units():
 
 
 def test_the_planner_keeps_assemblies_small():
-    x = {"assembly_id": "a", "label": "mn-ore-f-1", "unit_count": P.NIGHT_UNITS, "health": 1.0, "blueprint": "mn_miner_v3", "site_autonomy_program_id": "mine_ore_v2"}
-    y = dict(x, assembly_id="b", label="mn-parts-f-1", blueprint="mn_factory_v3", site_autonomy_program_id="mine_parts_v2")
+    x = {"assembly_id": "a", "label": "mn-ore-f-1", "unit_count": P.NIGHT_UNITS, "health": 1.0, "blueprint": "mn_miner_v3", "site_autonomy_program_id": "mine_ore_v3"}
+    y = dict(x, assembly_id="b", label="mn-parts-f-1", blueprint="mn_factory_v3", site_autonomy_program_id="mine_parts_v3")
     view = {"light": {"flux": 1.0}, "tick": 5, "kits": [], "inventory": {"structural_parts": 9000.0, "avionics": 2000.0}, "assemblies": [x, y]}
     site = {"node": "site", "dark_ticks": 28, "grades": GRADES}
     kinds = lambda s: [a["kind"] for acts, _ in P.plan(s, view)[0] for a in acts]
     assert "expand_facility" not in kinds(site) and "build_assembly" in kinds(site)
     assert "expand_facility" in kinds(dict(site, night_units=10_000))
+
+
+# ------------------------------------------------------------------ one charge for the whole site
+def site_through_dusk(path, left, batt, days=1, stock=True):
+    """The mix of the second site: idle and busy machines on one charge, working at 1.5 times the draw their sensor tells."""
+    cx = M.Complex(ridge(), {}, start_tick=54 - left, path=path, pool=True, draw=1.5)
+    if stock:
+        for c, t in {"regolith": 8.0, "rare_earths": 8.0, "metals": 8.0, "silicon": 4.0, "refined_rare": 2.0, "structural_parts": 5.0}.items():
+            cx.add(c, t, "in")
+    for name, task, units in (("mn_factory_s_v3", "parts", 1), ("mn_miner_s_v3", "ore", 1), ("mn_refinery_s_v3", "smelt", 1), ("mn_factory_v3", "avionics", 1),
+                              ("mn_refinery_v3", "refine", 1), ("mn_miner_v3", "rare", 1), ("mn_refinery_v3", "smelt", 3), ("mn_miner_v3", "ore", 4)):
+        cx.asms.append(M.Assembly(BPS[name], task, units, batt=batt, temp=270.0))
+    dusk = []
+    for i in range(left + 28 + 82 * (days - 1)):
+        if cx.site.light(cx.tick) <= 0.0 and cx.site.light(cx.tick - 1) > 0.0:
+            dusk.append(cx.stored() / sum(a.bp.batt * a.units for a in cx.asms))
+        cx.step()
+    return dusk, min(a.health for a in cx.asms), min(a.temp for a in cx.asms)
+
+
+@pytest.mark.parametrize("stock", (True, False))
+@pytest.mark.parametrize("left,batt,days", ((40, 0.0, 1), (18, 0.0, 1), (30, 2550.0, 3)))
+def test_a_shared_charge_is_full_at_dusk(left, batt, days, stock):
+    dusk, health, _ = site_through_dusk(V3, left, batt, days, stock)
+    assert len(dusk) == days and min(dusk) > 0.95 and health > 0.95
+
+
+def test_the_last_controller_emptied_the_shared_charge():
+    full, spent = (min(site_through_dusk(p, 30, 2550.0, 1)[0]) for p in (V3, V2))
+    assert spent < 0.8 * full
+
+
+def test_nobody_works_in_the_low_sun_before_dark():
+    step = M.program("ore", V3)
+    for left, works in ((9.0, True), (8.0, False), (1.0, False), (None, True)):
+        assert (step(dict(GOOD, bus_temp_k=290.0, ticks_to_lighting_change=left), {"u": 1.0})["duty_cycle"] > 0.0) is works, left
+
+
+def test_a_starved_machine_stops_and_starts_again_with_its_input():
+    step, mem = M.program("smelt", V3), {"u": 1.0}
+    dry = dict(GOOD, bus_temp_k=290.0, inv_regolith=0.0, inv_metals=0.0, inv_silicon=0.0, ticks_to_lighting_change=30.0)
+    duty = [step(dry, mem)["duty_cycle"] for _ in range(20)]
+    assert duty[0] > 0.0 and duty[-1] == 0.0
+    assert step(dict(dry, inv_regolith=5.0), mem)["duty_cycle"] > 0.0
 
 
 # ------------------------------------------------------------------ sunrise and blind sensors

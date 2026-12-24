@@ -464,7 +464,7 @@ def search_mixed(site, import_av=False):
 VM_BUILTINS = {"abs": abs, "min": min, "max": max, "sum": sum, "len": len, "int": int, "float": float, "bool": bool,
                "round": round, "range": range, "clamp": lambda x, lo, hi: max(lo, min(hi, x)), "math": math,
                "sqrt": math.sqrt, "floor": math.floor, "ceil": math.ceil, "exp": math.exp, "log": math.log}
-PROGRAM = ROOT / "flight_sw" / "miner_v2.py"
+PROGRAM = ROOT / "flight_sw" / "miner_v3.py"
 MOST_OPS = 1045                           # `load` counted this for the longest tick the stand has run, and about 1,450 for one it refused (its own limit is 2,400)
 
 
@@ -540,7 +540,9 @@ class Complex:
     """Every assembly at one node, one shared inventory, stepped once per tick."""
 
     def __init__(self, site, lib, seed=(), cargo=None, wear=5.0, basis="import", cash=0.0, bank=None, start_tick=0, law="sum",
-                 idle_heat=1.0, idle_kw=None, path=None):
+                 idle_heat=1.0, idle_kw=None, path=None, pool=False, draw=1.0):
+        self.pool = pool                                  # one charge for all machines, as at Malapert; see `share`
+        self.draw = draw                                  # true draw at work over what the sensor reports (Malapert: 1.5)
         self.idle_kw = idle_kw                            # draw of a unit at rest; None is the catalogue's, the stand's machine took 0.3
         self.path = path                                  # another site program than PROGRAM
         self.idle_heat = idle_heat                        # share of the idle draw that warms the bus in the dark
@@ -648,6 +650,19 @@ class Complex:
             home.units += k
             units -= k
 
+    def share(self, kwh):
+        """One charge for the whole site, as seen at Malapert: batteries fill, and empty, one assembly after another."""
+        for a in self.asms:
+            if a.health <= 0.05:
+                continue
+            if kwh >= 0.0:
+                put = min(kwh, (a.bp.batt - a.batt) * a.units / ONE_WAY)
+                a.batt += put * ONE_WAY / a.units
+            else:
+                put = -min(-kwh, a.batt * a.units * ONE_WAY)
+                a.batt = max(0.0, a.batt + put / ONE_WAY / a.units)
+            kwh -= put
+
     # -- one tick
     def telemetry(self, a, flux, cap, used):
         bp = a.bp
@@ -699,14 +714,18 @@ class Complex:
             gen = (120.0 * bp.S * flux + 320.0 * bp.N) * H
             heater = cmd.get("heater_kw", 0.0) / max(u, 1)
             base = bp.base_kw if self.idle_kw is None else self.idle_kw
+            kw *= self.draw
             fixed, want = (base + heater) * H, duty * kw * H
-            avail = gen + min(a.batt * ONE_WAY, cell_kw(bp.batt, a.temp) * H)
+            have = sum(b.batt * b.units for b in self.asms if b.health > 0.05) / u if self.pool else a.batt
+            avail = gen + (have * ONE_WAY if self.pool else min(a.batt * ONE_WAY, cell_kw(bp.batt, a.temp) * H))
             if fixed + want > avail:
                 duty *= max(0.0, avail - fixed) / want if want else 0.0
                 want = duty * kw * H
             spent = min(avail, fixed + want)
             left = gen - spent
-            if left >= 0:
+            if self.pool:
+                self.share(left * u)
+            elif left >= 0:
                 store = min(left, (bp.batt - a.batt) / ONE_WAY)
                 a.batt += ONE_WAY * store
                 self.energy["loss"] += (1.0 - ONE_WAY) * store * u

@@ -202,7 +202,7 @@ class Physics(unittest.TestCase):
 
 
 class Program(unittest.TestCase):
-    SRC = (ROOT / "flight_sw" / "miner_v2.py").read_text()
+    SRC = (ROOT / "flight_sw" / "miner_v3.py").read_text()
     ROLES = ("ore", "rare", "smelt", "refine", "thorium", "parts", "avionics", "throw", "bank", "auto")
 
     def test_lints_without_warnings(self):

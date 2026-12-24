@@ -100,8 +100,8 @@ _POLICY = {"ore": {"extract_target": "regolith"}, "rare": {"extract_target": "ra
            "parts": {"recipe": "fabricate_parts"}, "avionics": {"recipe": "fabricate_avionics"}, "bank": {}}
 
 # One program per task: telemetry does not say which blueprint or label it runs on.
-_SRC = (Path(__file__).resolve().parent.parent / "flight_sw" / "miner_v2.py").read_text()
-PROGRAMS = {f"mine_{t}_v2": _SRC.replace('return "auto"', f'return "{t}"', 1) for t in TASKS + ("bank",)}
+_SRC = (Path(__file__).resolve().parent.parent / "flight_sw" / "miner_v3.py").read_text()
+PROGRAMS = {f"mine_{t}_v3": _SRC.replace('return "auto"', f'return "{t}"', 1) for t in TASKS + ("bank",)}
 
 # Six ships of 36 t. The first three work whether or not a landed hull can be scrapped for metals and parts.
 FACTORY_KIT = {"blueprint": "mn_factory_s_v3", "label": "mn-parts-s-1", "mass_t": 19.7}
@@ -116,7 +116,7 @@ def blueprint_for(task, size="f"):
 
 
 def program_for(task):
-    return f"mine_{task}_v2"
+    return f"mine_{task}_v3"
 
 
 def setup_actions(blueprint_names, program_names):

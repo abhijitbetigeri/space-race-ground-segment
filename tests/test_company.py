@@ -1019,7 +1019,7 @@ def test_the_fifth_mission_starts_a_second_mine_and_leaves_the_first_alone(w, tm
     first_mine = {"mn-parts-s-2": D.MINE_KIT, "mn-ore-s-1": "mn_miner_s_v3", "mn-smelt-s-1": "mn_refinery_s_v3", "mn-ore-f-1": "mn_miner_v3"}
     for n, (label, bp) in enumerate(first_mine.items()):
         w.asm[f"asm-m{n}"] = dict(w._asm(f"asm-m{n}", label, "malapert_ridge", ids[bp]), site_autonomy_program_id=next(
-            i for i, p in w.ssw.items() if p["name"] == {"parts": "mine_parts_v2", "ore": "mine_ore_v2", "smelt": "mine_smelt_v2"}[label.split("-")[1]]))
+            i for i, p in w.ssw.items() if p["name"] == {"parts": "mine_parts_v3", "ore": "mine_ore_v3", "smelt": "mine_smelt_v3"}[label.split("-")[1]]))
     before = {a["label"]: a["site_autonomy_program_id"] for a in w.asm.values() if a["node_id"] == "malapert_ridge"}
     led.set("expeditions", [{"id": "f-old", "name": "moon-mine-4", "rocket": "x", "label": "x", "kits": [], "tries": {}, "done": True, "site": "malapert_ridge", "since": 0}])
     c.cfg = dict(c.cfg, expeditions=[dict(FOURTH, evidence="test"), dict(FIFTH, evidence="test")], abandoned=[])
