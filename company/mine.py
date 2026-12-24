@@ -39,8 +39,10 @@ NIGHT_UNITS = 50          # until an assembly of many units has been seen throug
 MAX_ACTIONS = 200
 LABEL = re.compile(r"^mn-(ore|rare|smelt|refine|parts|avionics|bank)-([sf])-(\d+)$")
 CAP_TEXT = re.compile(r">\s*(\d+)\s*builds/tick")
+SPENT_TEXT = "regolith reserves depleted"      # in the note of a drill
 UNIT_TEXT = re.compile(r"exceeds max unit_count \((\d+)\)")
-MAX_OPEN = 8              # new assemblies of one kind per look
+MAX_OPEN = 48             # new assemblies per look, all kinds together: three orders each now and one at the next look, of 256 a tick
+MAX_SITE = 1800           # labels in use, other sites included: the company may hold 2,048 assemblies, and ships need places too
 
 _IDLE_KW = {"frame": 2.0, "radiator": 1.5}          # drawn day and night; the other modules draw only at work
 _BOM = {"frame": (2.6, 0.25), "extractor": (2.0, 0.25), "processor": (2.4, 0.4), "fabricator": (2.6, 0.7),
@@ -243,7 +245,8 @@ def plan(site, view, memory=None):
     names |= set(recent)
 
     batches = []
-    first = _wake(view, live, kits, names)
+    mem["spent"] = bool(mem.get("spent")) or any(SPENT_TEXT in str(x["a"].get("last_output_note")).lower() for x in live)
+    first = _wake(view, live, kits, names, mem["spent"])
     if first:
         batches.append((first[:MAX_ACTIONS], f"Start {len(kits) if daylight(view) else 0} landed kits and set up {len(first)} controls"))
     fix = _repairs(live, stock)
@@ -253,7 +256,7 @@ def plan(site, view, memory=None):
     if not fabs and not any(_role(k["label"])[0] in ("parts", "avionics") for k in kits):
         mem["alarms"].append("no fabricator at the site: send a factory kit")
     mem["trim"] = _trim(site, live, stock, mem, tick)
-    grow, why = _grow(site, live, stock, names, build_cap(fabs, mem["cap_seen"]), mem["trim"], min(mem["unit_cap"], site.get("night_units", NIGHT_UNITS)))
+    grow, why = _grow(site, live, stock, names, build_cap(fabs, mem["cap_seen"]), mem["trim"], min(mem["unit_cap"], site.get("night_units", NIGHT_UNITS)), mem["spent"])
     weak = sorted({b for t in TASKS + ("bank",) for z in "sf" for b in [blueprint_for(t, z)] if not night_ok(b, site.get("dark_ticks"))})
     if weak:
         mem["alarms"].append(f"nothing is built: {', '.join(weak)} would not outlast a night of {site.get('dark_ticks')} ticks")
@@ -304,7 +307,7 @@ def _free(task, size, names):
     return f"{PREFIX}{task}-{size}-{n}"
 
 
-def _wake(view, live, kits, names):
+def _wake(view, live, kits, names, spent=False):
     acts, taken = [], {a.get("label") for a in view.get("assemblies") or ()} | set(view.get("taken") or ())
     for k in kits if daylight(view) else ():
         label = _free(*_role(k["label"])[:2], names) if k["label"] in taken else k["label"]
@@ -313,11 +316,12 @@ def _wake(view, live, kits, names):
         acts += _start(label, _role(label)[0])
     ids = view.get("programs") or {}
     for x in live:
-        want = program_for(x["task"])
+        task = "rare" if spent and x["task"] == "ore" else x["task"]        # an idle drill can still dig the rare earths
+        want = program_for(task)
         if x["a"].get("site_autonomy_program_id") not in (want, ids.get(want, want)):
-            acts += _start(x["id"], x["task"])
+            acts += _start(x["id"], task)
         elif (x["a"].get("policy") or {}).get("enabled") is False:
-            acts += _start(x["id"], x["task"])[1:]
+            acts += _start(x["id"], task)[1:]
     return acts
 
 
@@ -366,7 +370,7 @@ def _trim(site, live, stock, mem, tick):
     return trim
 
 
-def _grow(site, live, stock, names, cap, trim, unit_cap=MAX_UNITS):
+def _grow(site, live, stock, names, cap, trim, unit_cap=MAX_UNITS, spent=False):
     """Expand what the balanced mix lacks most, within the stock and the build cap."""
     units = sum(x["units"] for x in live if x["task"] != "bank")
     have, orders = _modules(live), {}
@@ -382,10 +386,11 @@ def _grow(site, live, stock, names, cap, trim, unit_cap=MAX_UNITS):
         for c, q in BLUEPRINTS[bp]["bom"].items():
             stock[c] = stock[c] - q * k
 
-    if units >= site.get("switch_units", 20_000):
-        k = min(room("mn_bank_v3"), cap)
+    if spent or units >= site.get("switch_units", 20_000):             # a bank scores most per tonne, a factory most per place
+        last = "parts" if 2 * len(names) > MAX_SITE and not spent else "bank"
+        k = min(room(blueprint_for(last)), cap)
         if k > 0:
-            buy("bank", "mn_bank_v3", k)
+            buy(last, blueprint_for(last), k)
     else:
         grades = site.get("grades") or {"regolith": 0.9, "rare_earths": 0.02}
         real = {"regolith": grades.get("regolith", 0.0) * trim["ore"], "rare_earths": grades.get("rare_earths", 0.0) * trim["rare"]}
@@ -425,7 +430,7 @@ def _grow(site, live, stock, names, cap, trim, unit_cap=MAX_UNITS):
             buy(t, bp, k)
             have[t] += k * size
 
-    acts, said = [], []
+    acts, said, free = [], [], max(0, min(MAX_OPEN, MAX_SITE - len(names)))
     for (task, bp), k in orders.items():
         said.append(f"{k} {task}")
         size = "s" if "_s_v" in bp else "f"
@@ -434,7 +439,9 @@ def _grow(site, live, stock, names, cap, trim, unit_cap=MAX_UNITS):
                 add = min(k, unit_cap - x["units"])
                 acts.append({"kind": "expand_facility", "assembly_id": x["id"], "add_units": add, "use_local_fabrication": True})
                 k -= add
-        for _ in range(min(MAX_OPEN, math.ceil(k / unit_cap))):  # then open new assemblies; they expand on a later look
+        new = min(free, math.ceil(k / unit_cap))                 # then open new assemblies; they expand on a later look
+        free -= new
+        for _ in range(new):
             label = _free(task, size, names)
             acts.append({"kind": "build_assembly", "blueprint_id": bp, "node_id": site["node"], "use_local_fabrication": True, "label": label})
             acts += _start(label, task)

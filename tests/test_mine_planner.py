@@ -58,7 +58,8 @@ class Server:
         out = []
         for a in self.cx.asms:
             out.append({"assembly_id": a.aid, "label": a.label, "unit_count": a.units, "health": a.health,
-                        "policy": {"enabled": True}, "blueprint": a.bp.name, "last_output_note": "nominal",
+                        "policy": {"enabled": True}, "blueprint": a.bp.name,
+                        "last_output_note": "regolith reserves depleted" if a.task == "ore" and not self.cx.site.f("regolith") else "nominal",
                         "site_autonomy_program_id": "edge-" + a.task if a.bound else None, "in_transit": False})
         lit = lambda t: self.cx.site.light(t) > 0
         now = self.cx.tick
@@ -104,8 +105,9 @@ class Server:
             self.cx.asms = others
         elif k == "bind_site_autonomy":
             t = self.find(a["assembly_id"])
-            assert a["program_id"] == P.program_for(t.task)
-            t.bound = True
+            task = a["program_id"].split("_")[1]
+            assert a["program_id"] == P.program_for(task) and P._KIND.get(task) == P._KIND.get(t.task)
+            t.task, t.bound = task, True
         elif k == "set_policy":
             self.find(a["assembly_id"])
         elif k == "repair_assembly":
@@ -431,3 +433,64 @@ def test_the_fourth_mission_grows_from_every_landing_it_is_allowed():
     for phase, stock, hull, flux in [(p, 1.0, 1.0, 1.0) for p in range(5, 15, 3)] + [(5, 0.0, 1.0, 0.75), (14, 0.0, 1.0, 0.75), (14, 1.0, 0.0, 0.75)]:
         alive, lost, low = fourth(phase, stock, hull, flux)
         assert alive > 20 and lost == 0 and low > 0.1, (phase, stock, hull, flux, alive, lost, low)
+
+
+def dig_out(tonnes, tell=True, ticks=500):
+    """Value of a mine whose regolith ends after `tonnes`, while the rare earths last; and its server and memory."""
+    site = M.make_site("ridge", {"regolith": 0.87, "rare_earths": 0.23})
+    ship = [{"kits": [dict(P.SEED_KIT, label="mn-parts-s-2")], "cargo": {"structural_parts": 3.0, "avionics": 5.0, "silicon": 3.0}}]
+    with patch.object(M, "SCRAP", SALVAGE), patch.object(P, "SPENT_TEXT", P.SPENT_TEXT if tell else "never said"):
+        srv, mem = Server(site, ships=1, manifest=ship), {}
+        yields = site.f
+        site.f = lambda ore: 0.0 if ore == "regolith" and srv.cx.led["mined"].get(ore, 0.0) >= tonnes else yields(ore)
+        srv.cx.tick = srv.cx.landed = 8
+        for c, q in STOCK.items():
+            srv.cx.add(c, q, "in")
+        for i in range(ticks):
+            srv.arrive(i)
+            batches, mem = P.plan({"node": "site", "grades": site.grades, "dark_ticks": 28}, srv.view(), mem)
+            for acts, _ in batches:
+                srv.apply(acts)
+            srv.cx.step()
+    return srv.cx.value(), srv, mem
+
+
+def test_when_the_regolith_ends_the_rest_becomes_banks():
+    for tonnes, gain in ((2000, 1.15), (5000, 1.15)):
+        (told, srv, mem), (untold, _, _) = dig_out(tonnes), dig_out(tonnes, tell=False)
+        assert mem["spent"] and told > gain * untold, (tonnes, told, untold)
+        assert srv.over == 0 and srv.duplicates == 0 and srv.cx.mass_error() < 1e-3
+        assert not any(a.task == "ore" for a in srv.cx.asms) and sum(a.units for a in srv.cx.asms if a.task == "bank") > 10
+
+
+def rigs(note, **stock):
+    line = lambda t: {"assembly_id": t, "label": f"mn-{t}-f-1", "unit_count": 9, "health": 1.0, "blueprint": P.blueprint_for(t),
+                      "site_autonomy_program_id": P.program_for(t), "last_output_note": note if t == "ore" else "nominal"}
+    return {"light": {"flux": 1.0}, "tick": 50, "inventory": stock, "programs": {}, "kits": [], "assemblies": [line(t) for t in P.TASKS]}
+
+
+def test_idle_drills_go_to_the_rare_earths_and_no_drill_is_added():
+    where, gone = {"node": "site", "dark_ticks": 28, "grades": {"regolith": 0.87, "rare_earths": 0.23}}, "Regolith reserves depleted at site"
+    orders = lambda view, mem=None: [a for acts, _ in P.plan(where, view, mem)[0] for a in acts]
+    bound = lambda acts: {a["assembly_id"]: a["program_id"] for a in acts if a["kind"] == "bind_site_autonomy" and not a["assembly_id"].startswith("mn-")}
+    stock = dict(structural_parts=900.0, avionics=90.0)
+    assert not bound(orders(rigs("nominal", **stock)))
+    assert bound(orders(rigs(gone, **stock))) == {"ore": "mine_rare_v2"}
+    built = [a for a in orders(rigs(gone, **stock)) if a["kind"] in ("build_assembly", "expand_facility")]
+    assert built and all(a.get("blueprint_id") == "mn_bank_v3" for a in built)
+    assert bound(orders(rigs("nominal", **stock), {"spent": True}))          # a drill at other work no longer says it
+
+
+def test_a_look_opens_as_many_assemblies_as_the_order_limit_allows_and_leaves_places_for_ships():
+    view = rigs("nominal", structural_parts=1e5, avionics=2e4)
+    for a in view["assemblies"]:
+        a["unit_count"] = 5000
+    where = {"node": "site", "dark_ticks": 28, "switch_units": 1}
+    batches, _ = P.plan(where, view)
+    acts = [a for b, _ in batches for a in b]
+    assert sum(a["kind"] == "build_assembly" for a in acts) == P.MAX_OPEN == 48 and len(acts) <= P.MAX_ACTIONS
+    view["assemblies"] += [dict(view["assemblies"][0], assembly_id=f"b{n}", label=f"mn-bank-f-{n}", blueprint="mn_bank_v3", unit_count=50,
+                                site_autonomy_program_id="mine_bank_v2") for n in range(P.MAX_SITE - 16)]
+    acts = [a for b, _ in P.plan(where, view)[0] for a in b]
+    assert sum(a["kind"] == "build_assembly" for a in acts) == 10
+    assert {a["blueprint_id"] for a in acts if a["kind"] == "build_assembly"} == {"mn_factory_v3"}       # places run out before the material

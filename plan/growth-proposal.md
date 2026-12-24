@@ -39,7 +39,9 @@ Nothing is approved now. A was approved, flown and lost. C is the current propos
 ## D. Second lunar site and a search for large deposits, approved 2026-12-24
 
 * `moon-mine-5` to `shackleton_rim`, up to $4.6M, with 5 t of parts, 7 t of avionics and 3 t of silicon. It tests whether another lunar site has ore of its own. Simulated with 2,350 t of ore: $6.5M after 300 ticks. It stays at two machines if the landed stage yields half of what was seen.
-* `belt_scan`: one scout built from stock in orbit (6 t of parts, 1.6 t of avionics, no cash) and at most five scans of the near-Earth band. A scan reports the orbit and the tonnes of each ore, so a deposit is known before a flight is paid for.
+* `belt_scan`: one scout built from stock in orbit (6 t of parts, 1.6 t of avionics, no cash) and at most 40 scans of the near-Earth band. A scan reports the orbit and the tonnes of each ore, so a deposit is known before a flight is paid for.
+* Results by tick 140,645. The new site has ore of its own: its rig dug while the first site read zero. The first five scans found one body each, up to 2.86 Mt. The nearest to reach, `ast_c_0048` (1.25 Mt), has a window that closes near tick 140,850 and opens again near 141,600. Flying there needs new flight and landing code.
+* When a site's regolith is gone, the mine moves its drills to rare earths and builds only banks.
 * Labels of machines are unique in the whole company, because orders address a machine by its label.
 
 ## Result of A

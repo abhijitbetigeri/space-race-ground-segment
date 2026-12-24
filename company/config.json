@@ -152,7 +152,7 @@
     "label": "sc-belt-1",
     "sector_band": "nea",
     "inclination_band": "low",
-    "scans": 5,
+    "scans": 40,
     "gap_ticks": 8,
     "keep_avionics_t": 20.0,
     "keep_parts_t": 200.0
