@@ -2,7 +2,7 @@
 
     .venv/bin/python -m tools.rank_bodies --live                              one read of our own telemetry
     .venv/bin/python -m tools.rank_bodies --file bodies.json --tick 140800    a saved snapshot, or its discovered_asteroids
-    options: --payload 30.35  --shares 0.584,0.2,0.05  --margin 1.2  --at 143500  --builds 3  --also nea_apophis  --json
+    options: --payload 30.35  --shares 0.3,0.2,0.05  --margin 1.03  --at 143500  --builds 3  --also nea_apophis  --json
 
 It orders nothing and runs no stand. For each body and each landing reserve the server might ask for ("share", tonnes per
 tonne landed; 0.584 is the Moon's) it lists the flight that lands first among those the service itself would accept
@@ -57,7 +57,7 @@ def worth(flux, ambient, grades, ores, ticks, builds=3):
     return out
 
 
-def rank(snap, tick, payload=PAYLOAD_T, shares=(fuel.RESERVE_SHARE, 0.2, 0.05), margin=routes.MARGIN, at=None, builds=3, also=(), hours=(1000, 11000, 200), look=3000):
+def rank(snap, tick, payload=PAYLOAD_T, shares=(routes.RESERVE, 0.2, 0.05), margin=routes.MARGIN, at=None, builds=3, also=(), hours=(1000, 11000, 200), look=3000):
     """Rows, best first: by the simulated value at `at` under the Moon's landing reserve, then under the smaller ones."""
     at = at or tick + 3000
     found = snap.get("discovered_asteroids", snap)
@@ -115,7 +115,7 @@ def main(argv=None):
     src.add_argument("--file")
     ap.add_argument("--tick", type=int)
     ap.add_argument("--payload", type=float, default=PAYLOAD_T)
-    ap.add_argument("--shares", default=f"{fuel.RESERVE_SHARE},0.2,0.05")
+    ap.add_argument("--shares", default=f"{routes.RESERVE},0.2,0.05")
     ap.add_argument("--margin", type=float, default=routes.MARGIN)
     ap.add_argument("--at", type=int)
     ap.add_argument("--builds", type=int, default=3)

@@ -62,7 +62,7 @@ class FakeWorld:
     def _asm(self, i, label, node, bp):
         return {"assembly_id": i, "label": label, "node_id": node, "blueprint_id": bp, "health": 1.0, "in_transit": False,
                 "flight_programs": {}, "site_autonomy_program_id": None, "hardware": {"bus_temp_k": 290.0},
-                "fuel_lox_t": 0.0, "fuel_lch4_t": 0.0, "fuel_lh2_t": 0.0, "battery_kwh": 50.0}
+                "fuel_lox_t": 0.0, "fuel_lch4_t": 0.0, "fuel_lh2_t": 0.0, "battery_kwh": 2550.0 if str(label).startswith("mn-") else 50.0}
 
     # ---- the interface of company.api.LiveApi
     def latest_seq(self):
@@ -199,6 +199,7 @@ class FakeWorld:
             for c, q in bom_of(name).items():
                 inv[c] -= q * units
             if t:
+                t["battery_kwh"] *= (t.get("unit_count", 1) + units) / t.get("unit_count", 1)        # a sunny place: they charge at once
                 t["unit_count"] = t.get("unit_count", 1) + units
             else:
                 self.asm[f"asm-{self.n}"] = dict(self._asm(f"asm-{self.n}", a["label"], node, next(i for i, b in self.bps.items() if b["name"] == name)), unit_count=1)

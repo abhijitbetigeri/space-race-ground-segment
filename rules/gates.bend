@@ -24,6 +24,8 @@ type Reason is Data:
   NoLight{}               # it is dark there
   Dusk{}                  # too little light is left to charge for the night
   NoPower{}               # the battery cannot carry the machine through the night
+  UnknownCharge{}         # nobody read the batteries of the site
+  Uncharged{}             # the site would not enter the night with enough charge for every machine
   NoEvidence{}            # a mission without a single checked assumption
   Guessed{}               # an assumption nobody measured and no person accepted
   Rosier{}                # the plan assumes something better than what was measured
@@ -352,6 +354,47 @@ def night_decision(battery: Nat, idle: Nat, dark_ticks: Nat, spare_ticks: Nat) -
   night_pick(Nat.is_ge(battery, Nat.mul(Nat.add(dark_ticks, spare_ticks), idle)))
 
 # ---------------------------------------------------------------------------
+# 8b. Charge: will the whole site enter the night with enough in its batteries?
+# ---------------------------------------------------------------------------
+# The night rule above looks at one machine that starts the night full. The
+# machines of a site share one charge, and work drains it by day: this rule asks
+# for the charge that was measured, for all machines, the ones to be added too.
+
+type Charge is Data:
+  NoGauge{}          # nobody read the batteries
+  Stored{kwh: Nat}   # what all batteries of the site hold now
+
+def least_pick(full: Bool, cap: Nat, kwh: Nat) -> Nat:
+  match full:
+    case True{}:
+      cap
+    case False{}:
+      kwh
+
+def least(+cap: Nat, +kwh: Nat) -> Nat:
+  least_pick(Nat.is_ge(kwh, cap), cap, kwh)
+
+# What the site holds at dusk: the charge now, and what it gains on each tick of
+# rest before dark, but never more than the batteries hold.
+def at_dusk(kwh: Nat, gain: Nat, rest_ticks: Nat, cap: Nat) -> Nat:
+  least(cap, Nat.add(kwh, Nat.mul(rest_ticks, gain)))
+
+def charge_pick(enough: Bool) -> Decision:
+  match enough:
+    case True{}:
+      Allow{}
+    case False{}:
+      Deny{Uncharged{}}
+
+# draw  what all machines together lose on a dark tick, those to be added included
+def charge_decision(c: Charge, gain: Nat, rest_ticks: Nat, cap: Nat, draw: Nat, dark_ticks: Nat, spare_ticks: Nat) -> Decision:
+  match c:
+    case NoGauge{}:
+      Deny{UnknownCharge{}}
+    case Stored{kwh}:
+      charge_pick(Nat.is_ge(at_dusk(kwh, gain, rest_ticks, cap), Nat.mul(Nat.add(dark_ticks, spare_ticks), draw)))
+
+# ---------------------------------------------------------------------------
 # 9. Evidence: may a mission leave on what its simulation assumed?
 # ---------------------------------------------------------------------------
 
@@ -538,6 +581,10 @@ def reason_text(r: Reason) -> String:
       "dusk"
     case NoPower{}:
       "no_power"
+    case UnknownCharge{}:
+      "unknown_charge"
+    case Uncharged{}:
+      "uncharged"
     case NoEvidence{}:
       "no_evidence"
     case Guessed{}:

@@ -256,7 +256,10 @@ def plan(site, view, memory=None):
     if not fabs and not any(_role(k["label"])[0] in ("parts", "avionics") for k in kits):
         mem["alarms"].append("no fabricator at the site: send a factory kit")
     mem["trim"] = _trim(site, live, stock, mem, tick)
-    grow, why = _grow(site, live, stock, names, build_cap(fabs, mem["cap_seen"]), mem["trim"], min(mem["unit_cap"], site.get("night_units", NIGHT_UNITS)), mem["spent"])
+    room = build_cap(fabs, mem["cap_seen"])
+    if room and daylight(view, "build"):
+        room = charge_room(live, view.get("light"), site.get("dark_ticks"), room)
+    grow, why = _grow(site, live, stock, names, room, mem["trim"], min(mem["unit_cap"], site.get("night_units", NIGHT_UNITS)), mem["spent"])
     weak = sorted({b for t in TASKS + ("bank",) for z in "sf" for b in [blueprint_for(t, z)] if not night_ok(b, site.get("dark_ticks"))})
     if weak:
         mem["alarms"].append(f"nothing is built: {', '.join(weak)} would not outlast a night of {site.get('dark_ticks')} ticks")
@@ -296,6 +299,36 @@ def night_ok(blueprint, dark_ticks):
     """Does this design outlast the longest night of the site, with ticks to spare? An unknown night is a no."""
     b = BLUEPRINTS[blueprint]
     return dark_ticks is not None and _ask("night", battery_kwh=b["battery_kwh"], idle_kwh=b["idle_kwh"], dark_ticks=dark_ticks)
+
+
+REST_TICKS = 6            # counted here of the 8 for which the controller rests the mine before dusk (flight_sw/miner_v3.py)
+NIGHT_DRAW_KWH = 50       # per unit and dark tick: 41 to 43 were measured over a whole night at two sites (43 and 13 units)
+DUSK_SUN = 0.2            # sunlight in that time over the sunlight now: a site's day is half a sine wave, 0.23 of its peak at the end
+
+
+def charge_room(live, light, dark_ticks, most):
+    """How many machines, up to `most`, may join so that the whole site still enters the night with enough charge?
+
+    The machines of a site share one charge, so all are counted, each new one with an empty battery.
+    A machine whose battery nobody read stops the growth."""
+    flux = (light or {}).get("flux")
+    if most <= 0 or dark_ticks is None or flux is None:
+        return 0
+    read = all(x["a"].get("battery_kwh") is not None for x in live)
+    new = [BLUEPRINTS[blueprint_for(t, z)] for t in TASKS + ("bank",) for z in "sf"]
+    cells, arrays = min(b["battery_kwh"] for b in new), min(b["modules"].count("solar_array") for b in new)
+    here = [(BLUEPRINTS[x["bp"]], x["units"]) for x in live]
+    kwh = sum(max(0.0, float(x["a"]["battery_kwh"])) for x in live) if read else 0.0
+    sun = 120.0 * 8.64 * 0.92 ** 0.5 * DUSK_SUN * max(0.0, flux)               # kWh per array and tick of rest
+
+    def ask(n):
+        draw = NIGHT_DRAW_KWH * (sum(u for _, u in here) + n)
+        power = sun * (sum(b["modules"].count("solar_array") * u for b, u in here) + arrays * n)
+        return dict(state="read" if read else "unknown", kwh=int(kwh), gain_kwh=min(10 ** 8, max(0, int(power - draw))), rest_ticks=REST_TICKS,
+                    cap_kwh=sum(b["battery_kwh"] * u for b, u in here) + cells * n, draw_kwh=draw, dark_ticks=int(dark_ticks))
+
+    tries = sorted({most} | {max(1, most * k // 40) for k in range(1, 40)}, reverse=True)
+    return next((n for n, d in zip(tries, bridge.decide_many("charge", [ask(n) for n in tries])) if d["allow"]), 0)
 
 
 def _free(task, size, names):

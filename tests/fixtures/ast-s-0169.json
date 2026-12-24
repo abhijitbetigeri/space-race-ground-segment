@@ -1,0 +1,51 @@
+{
+ "ast_s_0169": {
+  "ambient_temp_k": 257.3478995828378,
+  "capturable": true,
+  "captured_at_orbit_node": null,
+  "commodity_reserves_t": {
+   "metals": 316839.54619124794,
+   "pgms": 255153.97082658025,
+   "rare_earths": 330858.9951377634,
+   "regolith": 406564.0194489465,
+   "silicon": 420583.4683954619
+  },
+  "gravity_ms2": 0.00020690549335557394,
+  "id": "ast_s_0169",
+  "in_redirect_transit": false,
+  "initial_reserves_t": 1730000.0,
+  "name": "2033 GN73 (S-type NEA)",
+  "orbital_elements": {
+   "a": 1.1669,
+   "arg_periapsis_deg": 120.2,
+   "e": 0.0721,
+   "inc_deg": 6.5,
+   "lat_deg": null,
+   "lon_asc_node_deg": 98.5,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 267.94,
+   "parent": "sun",
+   "period_hours": 11050.29749266971
+  },
+  "remaining_reserves_t": 1730000.0,
+  "spectral_class": "S",
+  "state_vector": {
+   "earth_dist_km": 228800846.68860492,
+   "helio_r_au": 1.2467076049963988,
+   "irradiance_wm2": 875.646684821335,
+   "light_time_s": 763.1974740625561,
+   "pos_km": [
+    172356816.82378924,
+    -20570758.763074968,
+    -68220328.01903807
+   ],
+   "true_anomaly_deg": 162.8127931515774,
+   "vel_kms": [
+    -8.858058563520997,
+    0.5911541888794328,
+    -24.168059965018692
+   ]
+  },
+  "surveyed": true
+ }
+}

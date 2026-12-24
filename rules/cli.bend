@@ -13,6 +13,7 @@
 #   retire       health_permille temp_k can_pack retire_health_permille retire_temp_k
 #   light        unknown|dark|lit|always ticks_left need_ticks
 #   night        battery_kwh idle_kwh_per_tick dark_ticks spare_ticks      (idle is 1 or more: zero is a missing reading)
+#   charge       unknown|read kwh gain_kwh_per_tick rest_ticks cap_kwh draw_kwh_per_tick dark_ticks spare_ticks   (draw is 1 or more)
 #   evidence     one group of four per assumption: measured|accepted|guess model seen low_is_safe
 #   spend        used granted spent cost max_usd
 #
@@ -38,6 +39,7 @@ type Rule is Data:
   KRetire{}
   KLight{}
   KNight{}
+  KCharge{}
   KEvidence{}
   KSpend{}
 
@@ -87,9 +89,16 @@ def kind_pick(launch: Bool, shelter: Bool, borrow: Bool, irreversible: Bool, res
                         case False{}:
                           more
 
+def charge_or(charge: Bool, more: Maybe<&2, Rule>) -> Maybe<&2, Rule>:
+  match charge:
+    case True{}:
+      Some{KCharge{}}
+    case False{}:
+      more
+
 def kind_of(+s: String) -> Maybe<&2, Rule>:
   kind_pick(String.eq(s, "launch"), String.eq(s, "shelter"), String.eq(s, "borrow"), String.eq(s, "irreversible"), String.eq(s, "reserve"), String.eq(s, "retire"),
-    kind_more(String.eq(s, "light"), String.eq(s, "night"), String.eq(s, "evidence"), String.eq(s, "spend")))
+    charge_or(String.eq(s, "charge"), kind_more(String.eq(s, "light"), String.eq(s, "night"), String.eq(s, "evidence"), String.eq(s, "spend"))))
 
 def flag_pick(is_one: Bool, is_zero: Bool) -> Maybe<&2, Bool>:
   match is_one is_zero:
@@ -283,6 +292,34 @@ def run_night(fields: List<&2, String>) -> Maybe<&2, String>:
     case _:
       None{}
 
+def charge_state(unknown: Bool, read: Bool, kwh: Nat) -> Maybe<&2, Gates.Charge>:
+  match unknown read:
+    case True{} False{}:
+      Some{Gates.NoGauge{}}
+    case False{} True{}:
+      Some{Gates.Stored{kwh}}
+    case _ _:
+      None{}
+
+def read_charge(+s: String, kwh: Nat) -> Maybe<&2, Gates.Charge>:
+  charge_state(String.eq(s, "unknown"), String.eq(s, "read"), kwh)
+
+def run_charge(fields: List<&2, String>) -> Maybe<&2, String>:
+  match fields:
+    case Con{a, Con{b, Con{c, Con{d, Con{e, Con{f, Con{g, Con{h, Nil{}}}}}}}}}:
+      do Maybe<&2, String>:
+        kwh    : Nat          <- read_amount(b)
+        gain   : Nat          <- in_range(Nat.read(c), 0n, 100000000n)
+        rest   : Nat          <- in_range(Nat.read(d), 0n, 1000n)
+        cap    : Nat          <- read_amount(e)
+        draw   : Nat          <- in_range(Nat.read(f), 1n, 100000000n)
+        dark   : Nat          <- in_range(Nat.read(g), 0n, 100000n)
+        spare  : Nat          <- in_range(Nat.read(h), 0n, 100000n)
+        charge : Gates.Charge <- read_charge(a, kwh)
+        return Gates.decision_text(Gates.charge_decision(charge, gain, rest, cap, draw, dark, spare))
+    case _:
+      None{}
+
 def fact_pick(measured: Bool, accepted: Bool, guess: Bool, model: Nat, seen: Nat, low: Bool) -> Maybe<&2, Gates.Fact>:
   match measured accepted guess:
     case True{} False{} False{}:
@@ -349,6 +386,8 @@ def run(kind: Rule, fields: List<&2, String>) -> Maybe<&2, String>:
       run_light(fields)
     case KNight{}:
       run_night(fields)
+    case KCharge{}:
+      run_charge(fields)
     case KEvidence{}:
       run_evidence(fields)
     case KSpend{}:

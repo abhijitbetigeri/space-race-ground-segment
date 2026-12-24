@@ -13,17 +13,26 @@ from tests.fake_world import FakeWorld
 from tests.test_company import CFG as LIVE, landing, make, run
 from tools import descent as stand, twin
 
-CFG = {k: x for k, x in LIVE.items() if k != "charge_probe"}          # as live, with nothing to ask
+CFG = {k: x for k, x in LIVE.items() if k != "charge_probe"}          # as live, with nothing to ask and no flight around the Sun
+CFG["expeditions"] = [x for x in LIVE["expeditions"] if not x.get("tof_hours")]
+UNTAKEN = json.loads(json.dumps(evidence.BOOK))                          # the evidence before anybody took a risk for this mission
+for _f in (f for m in UNTAKEN["missions"].values() for f in m.values() if f):
+    _f["accepted_for"] = [n for n in _f.get("accepted_for", ()) if n != "ast-mine-1"]
 
 HERE, PROGRAMS = Path(__file__).parent / "fixtures", Path(__file__).parent.parent / "flight_sw"
 FOUND = json.loads((HERE / "small-bodies.json").read_text())             # two bodies as our scan reported them, ticks 140615-140645
 ORBITS = {n["id"]: n for n in json.loads((HERE / "nodes.json").read_text())["nodes"]}
-KNOWN = {**ORBITS, **{k: bodies.node(x) for k, x in FOUND.items()}}
+GOAL = json.loads((HERE / "ast-s-0169.json").read_text())                # the body chosen for the first mission, tick 141583
+KNOWN = {**ORBITS, **{k: bodies.node(x) for k, x in {**FOUND, **GOAL}.items()}}
 DEST, SITE = "ast_c_0048", "site:ast_c_0048:0.0:0.0"
 MISSION = {"name": "ast-mine-1", "evidence": "test", "kits": [D.MINE_KIT], "labels": {D.MINE_KIT: "mn-parts-s-951"}, "from": "leo_freeflyer", "dest": DEST,
            "land": True, "body": DEST, "lat": 0.0, "lon": 0.0, "cargo": {"structural_parts": 5.0, "avionics": 7.0, "silicon": 3.0},
            "keep": {"avionics": 5.0, "silicon": 1.0}, "cap_usd": 4_000_000, "max_tankers": 5, "tof_hours": [1000, 11000, 200], "look_ticks": 1500,
-           "mine": {"grades": None, "dark_ticks": 0}}
+           "mine": {"grades": None, "dark_ticks": 28}}
+FIRST = {"name": "ast-mine-1", "evidence": "asteroid-mine-ast_s_0169", "kits": [D.MINE_KIT], "labels": {D.MINE_KIT: "mn-parts-s-951"}, "from": "leo_freeflyer",
+         "dest": "ast_s_0169", "land": True, "body": "ast_s_0169", "lat": 0.0, "lon": 0.0, "cargo": {"avionics": 5.0, "silicon": 3.0},
+         "keep": {"avionics": 5.0, "silicon": 1.0}, "cap_usd": 4_000_000, "max_tankers": 5, "tof_hours": [2000, 6000, 100], "look_ticks": 1500,
+         "max_dv_km_s": 6.3, "mine": {"grades": None, "dark_ticks": 28}}
 PROBE = {"name": "sun-1", "from": "leo_freeflyer", "body": DEST, "lat": 0.0, "lon": 0.0}
 START = 140_560                         # the window that closes at 140,800
 LATE = dict(MISSION, landing_share=0.05, max_dv_km_s=5.8, landing_burn_t=0.0)      # what a small reserve would open if no hydrogen boiled off: 141,570 to 141,760
@@ -67,18 +76,18 @@ def test_the_table_is_the_published_transfer_and_is_computed_once():
 def test_the_ship_is_bought_only_when_a_flight_that_fits_is_near():
     at = lambda tick, **k: depot.window_near(SimpleNamespace(nodes=KNOWN, tick=tick, cfg={}), dict(MISSION, **k), (90,))
     payload, seen = depot.payload(MISSION), [t for t in range(140_500, 142_000, 50) if at(t)]
-    assert seen == list(range(140_500, 140_750, 50))            # with the Moon's reserve and the margin nothing else fits before 143,000
+    assert seen == list(range(140_500, 140_800, 50))            # nothing else keeps enough for the landing before 142,000
     small = [t for t in range(140_850, 142_000, 50) if at(t, landing_share=0.05, landing_burn_t=0.0)]
-    assert small and 141_440 <= small[0] and small[-1] <= 141_700
+    assert {141_450, 141_600} <= set(small) and not set(small) & set(seen)
     dv, t, h = at(seen[0])
-    assert fuel.departure_fuel(payload, True, dv, margin=1.2) <= fuel.TANK and t - seen[0] >= depot.AHEAD[0]
+    assert fuel.departure_fuel(payload, True, dv, **routes.terms(MISSION)) <= fuel.TANK and t - seen[0] >= depot.AHEAD[0]
     assert at(seen[0], not_before_tick=seen[0] + 10_000) is None
 
 
 def test_a_flight_whose_reserve_boils_off_on_the_way_is_not_flown():
     payload = depot.payload(MISSION)
-    assert routes.lands(MISSION, payload, 6400) and not routes.lands(MISSION, payload, 10_400)
-    assert not any(routes.lands(dict(MISSION, landing_share=0.05), payload, h) for h in range(1000, 11_001, 200))
+    assert routes.lands(MISSION, payload, 4400) and not routes.lands(MISSION, payload, 6400)
+    assert not any(routes.lands(dict(MISSION, landing_share=0.05), payload, h) for h in range(1200, 11_001, 200))
     now = SimpleNamespace(nodes=KNOWN, tick=141_500, cfg={})
     assert depot.window_near(now, LATE, ()) and depot.window_near(now, dict(LATE, landing_burn_t=routes.BURN_T), ()) is None
 
@@ -86,7 +95,7 @@ def test_a_flight_whose_reserve_boils_off_on_the_way_is_not_flown():
 # ---- fuel
 def test_the_moon_is_planned_as_before_and_the_sun_with_a_margin():
     assert routes.terms(CFG["expeditions"][-1]) == {}
-    assert routes.terms(MISSION) == {"share": fuel.RESERVE_SHARE, "margin": 1.2}
+    assert routes.terms(MISSION) == {"share": 0.3, "margin": 1.03}
     assert routes.terms(dict(MISSION, landing_share=0.05, route_margin=1.05)) == {"share": 0.05, "margin": 1.05}
     plain = fuel.departure_fuel(26.0, True, 4.0)
     assert fuel.departure_fuel(26.0, True, 4.0, margin=1.2) == pytest.approx(fuel.departure_fuel(26.0, True, 4.8))
@@ -124,18 +133,33 @@ def test_the_stand_is_asked_about_the_body_itself():
 def test_an_asteroid_mine_is_held_by_what_nobody_measured():
     facts = evidence.BOOK["missions"]["asteroid-mine-ast_c_0048"]
     still = {n for n, f in facts.items() if "open" in f}
-    assert {"descent program for small bodies on the stand", "propellant kept for the landing", "longest night, ticks",
-            "departure cost over the planned delta-v, permille", "hydrogen left for the landing after the coast"} <= still
-    assert not any(f.get("accepted_by") for f in facts.values()) and all(facts.values())
+    assert {"longest night, ticks", "hydrogen that boils off per tick on the way", "machines on a body without gravity"} <= still
+    assert facts["departure cost over the planned delta-v, permille"]["model"] == 1000 * routes.MARGIN
+    assert facts["propellant a landing burns, kg"]["model"] == 1000 * routes.BURN_T
+    assert facts["hydrogen that boils off per tick, millionths"]["model"] == 1e6 * routes.LOSS
+    assert facts["propellant the server keeps for the landing, kg"]["model"] <= 1000 * routes.RESERVE * (D.STAGE_DRY_T + depot.payload(FIRST))
+    assert all(facts.values())
     assert facts["regolith grade, permille"]["seen"] == round(1000 * 1.27)
     assert facts["battery at unpacking, percent"] == evidence.BOOK["missions"]["lunar-mine"]["battery at unpacking, percent"]
-    ok, why = evidence.ready(dict(MISSION, evidence="asteroid-mine-ast_c_0048"), KNOWN[DEST])
+    ok, why = evidence.ready(dict(MISSION, evidence="asteroid-mine-ast_c_0048"), KNOWN[DEST], UNTAKEN)
     assert not ok and all(f"{n} (guessed)" in why for n in still) and "site field" not in why
     book = json.loads(json.dumps(evidence.BOOK))
     for f in book["missions"]["asteroid-mine-ast_c_0048"].values():
         if "open" in f:
             f.update(accepted_by="a person", accepted_for=["ast-mine-1"])
     assert evidence.ready(dict(MISSION, evidence="asteroid-mine-ast_c_0048"), KNOWN[DEST], book) == (True, "")
+
+
+def test_the_first_target_can_be_reached_and_keeps_enough_to_land_at_the_worst_loss():
+    held = evidence.BOOK["missions"]["asteroid-mine-ast_s_0169"]
+    assert held["ore in the ground at the site"]["model"] <= GOAL["ast_s_0169"]["commodity_reserves_t"]["regolith"]
+    ok, why = evidence.ready(FIRST, KNOWN["ast_s_0169"], UNTAKEN)
+    assert not ok and "rosier" not in why and "longest night, ticks (guessed)" in why           # a person has to take what is still open
+    for tick, there in ((142_300, False), (142_400, True), (142_550, True), (142_700, False)):
+        near = depot.window_near(SimpleNamespace(nodes=KNOWN, tick=tick, cfg={}), FIRST, ())
+        assert bool(near) is there, tick
+        if near:
+            assert routes.burn_left(FIRST, depot.payload(FIRST), near[2]) > 1.2 * routes.BURN_T and routes.arrival(near[1], near[2]) < 143_050
 
 
 def test_a_site_planned_without_nights_stops_building_when_one_is_announced():
@@ -147,8 +171,8 @@ def test_a_site_planned_without_nights_stops_building_when_one_is_announced():
 
 # ---- the charge probe
 def sky(w, tick=START):
-    """The fake world with real orbits and the two bodies our scan found."""
-    w.tick, w.orbits, w.asteroids = tick, ORBITS, json.loads(json.dumps(FOUND))
+    """The fake world with real orbits and the bodies our scan found."""
+    w.tick, w.orbits, w.asteroids = tick, ORBITS, json.loads(json.dumps({**FOUND, **GOAL}))
     plain, snap = w.catalog, w.snapshot
     w.catalog = lambda: (lambda c: dict(c, nodes=[dict(ORBITS.get(n["id"], {}), **n) for n in c["nodes"]]))(plain())
     w.snapshot = lambda max_age=0: dict(snap(max_age), intel={DEST: {"revealed_deposits": {"regolith": 1.27, "rare_earths": 1.33, "metals": 0.52}}})
@@ -211,7 +235,7 @@ def test_the_ranking_puts_the_body_that_can_be_reached_first(tmp_path, capsys):
     snap = {"discovered_asteroids": FOUND, "tick": START, "intel": {DEST: {"revealed_deposits": {"regolith": 1.27, "rare_earths": 1.33}}}}
     rows = R.rank(snap, START, at=START + 1300, also=("nea_apophis",))
     assert rows[0]["body"] == DEST and rows[0]["grades_seen"] and {r["body"] for r in rows} == {DEST, "ast_m_0119", "nea_apophis"}
-    f = rows[0]["flights"][fuel.RESERVE_SHARE]
+    f = rows[0]["flights"][routes.RESERVE]
     v = SimpleNamespace(nodes=KNOWN, tick=START, cfg={})
     assert f["flown"] and f["depart"] <= 140_800 and f["land"] == routes.arrival(f["depart"], f["hours"]) and f["value_usd"] > 1e7
     near = depot.window_near(v, MISSION, ())                    # the service looks 130 ticks ahead, the ranking further: never later than it
@@ -233,10 +257,11 @@ def test_an_ore_that_runs_out_ends_the_growth_of_the_simulated_mine():
 
 
 # ---- the whole mission
-@pytest.mark.parametrize("spec,start,kind,at", [(MISSION, START, None, 0), (LATE, 141_350, None, 0)] + [
+@pytest.mark.parametrize("spec,start,kind,at", [(MISSION, START, None, 0), (LATE, 141_350, None, 0), (dict(FIRST, evidence="test"), 142_300, None, 0)] + [
     (MISSION, START, kind, at) for kind in ("lose_receipts", "cut_after_send", "cut_before_send") for at in (2, 20, 40, 60, 80, 200, 640)])
 def test_a_mission_flies_to_the_asteroid_and_starts_a_mine(w, tmp_path, spec, start, kind, at):
     sky(w, start)
+    home = f"site:{spec['dest']}:0.0:0.0"
     c, led = landing(w, tmp_path)
     del c.expedition.window                                     # the real one, not the stub of the lunar tests
     c.cfg = dict(c.cfg, expeditions=[spec], abandoned=["moon-mine-1"])
@@ -254,17 +279,17 @@ def test_a_mission_flies_to_the_asteroid_and_starts_a_mine(w, tmp_path, spec, st
         if e and e.get("done"):
             break
     assert e and e["done"] and not e.get("lost"), (e, seen[-3:])
-    assert e["site"] == SITE and len([x for x in w.departures if x[1] == SITE]) == 1 and e["tankers"] <= 5
+    assert e["site"] == home and len([x for x in w.departures if x[1] == home]) == 1 and e["tankers"] <= 5
     assert e["down"] - e["sent"] > 100 and e["flight_ticks"] >= e["down"] - e["sent"] - 5
-    assert any(k.startswith(f"descent@{SITE}") for k in led.get("qualified"))
+    assert any(k.startswith(f"descent@{home}") for k in led.get("qualified"))
     flown = [x for x in w.charged if x[2] <= x[3]]
     assert len(flown) == 1 and flown[0][3] <= 240.01
     for x, q in {"structural_parts": 60.0, "avionics": 10.0}.items():       # this world has no smelting: what the first machines would make
-        w.inv[SITE][x] = w.inv[SITE].get(x, 0.0) + q
+        w.inv[home][x] = w.inv[home].get(x, 0.0) + q
     run(c, 90)
-    there = [a for a in w.asm.values() if a["node_id"] == SITE]
+    there = [a for a in w.asm.values() if a["node_id"] == home]
     assert "mn-parts-s-951" in {a["label"] for a in there} and {a["label"].split("-")[1] for a in there} >= {"parts", "ore", "smelt"}
-    assert not any(D.is_rocket(a["label"]) for a in there) and min(w.inv[SITE].values()) > -1e-6
+    assert not any(D.is_rocket(a["label"]) for a in there) and min(w.inv[home].values()) > -1e-6
 
 
 def test_a_ship_in_flight_for_months_is_not_called_lost(w, tmp_path):

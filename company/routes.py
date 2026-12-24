@@ -1,7 +1,9 @@
 """Flights around the Sun: long, slow to compute, and the same however often one looks. So the table is kept.
 
-The delta-v is the published Lambert transfer (astro). No such flight of ours was ever charged, so the fuel is planned with a
-margin on it until the server has quoted one (experiment.ChargeProbe). Nothing here is used by a mission without `tof_hours`.
+The delta-v is the published Lambert transfer (astro). The server quoted one such flight in a refusal at tick 141507
+(experiment.ChargeProbe): 0.998 of that delta-v, and a flat 0.5 t for the landing. The fuel keeps a small margin on the first, and
+a landing reserve of our own that is far larger than the second, because hydrogen boils off for months on the way.
+Nothing here is used by a mission without `tof_hours`.
 """
 from __future__ import annotations
 
@@ -12,8 +14,11 @@ from . import astro, designs as D, fuel
 STEP = 10                   # ticks between the departures looked at; the cheapest one changes by less than 1% in that time
 LOOK_TICKS = 1500
 DV_MOST = 7.5               # km/s; an empty ship on full tanks could pay more, one with a mine aboard cannot
-MARGIN = 1.2
-BURN_T = 2.9                # what a landing on a small body took at most from 100 km up in our own simulator (tools/descent.py)
+MARGIN = 1.03
+RESERVE = 0.3               # tonnes kept for the landing, per tonne that lands
+LOSS = 0.0040               # of the hydrogen, per tick: the worst seen on a ship of ours (0.0022 is published)
+BURN_T = 1.9                # what descent_micro_v2 burns at most from 100 km up in our simulator (tools/descent.py). The server's stand
+                            # starts it at 0.35 km, where it took 0.1 t: this holds even if a real flight starts at the greater height
 
 _TABLE = {}                 # {route: {departure tick: [(dv, hours), ...]}}
 
@@ -26,7 +31,7 @@ def terms(spec):
     """How the fuel of a mission is planned, for fuel.plan: nothing special for the Moon."""
     if not solar(spec):
         return {}
-    return {"share": spec.get("landing_share", fuel.RESERVE_SHARE), "margin": spec.get("route_margin", MARGIN)}
+    return {"share": spec.get("landing_share", RESERVE), "margin": spec.get("route_margin", MARGIN)}
 
 
 def arrival(tick, hours):
@@ -64,7 +69,7 @@ def flights(known, spec, origin, first, last):
     return table(known, origin, spec["dest"], range(start, last, STEP), range(int(lo), int(hi) + 1, int(step)))
 
 
-def burn_left(spec, payload, hours, loss=D.LH2_BOILOFF):
+def burn_left(spec, payload, hours, loss=LOSS):
     """Tonnes the landing reserve still burns after the coast. Its hydrogen boils off for months, and oxygen alone does not burn."""
     return terms(spec)["share"] * (D.STAGE_DRY_T + payload) * math.exp(-loss * arrival(0, hours))
 

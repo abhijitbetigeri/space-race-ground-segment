@@ -32,6 +32,9 @@ def retire(health_permille: Nat, temp_k: Nat, can_pack: Bool) -> String:
 def light(l: Gates.Light, need_ticks: Nat) -> String:
   Gates.decision_text(Gates.light_decision(l, need_ticks))
 
+def charge(c: Gates.Charge, gain: Nat, cap: Nat) -> String:
+  Gates.decision_text(Gates.charge_decision(c, gain, 8n, cap, 100n, 28n, 5n))
+
 def night(battery: Nat, idle: Nat, dark_ticks: Nat) -> String:
   Gates.decision_text(Gates.night_decision(battery, idle, dark_ticks, 5n))
 
@@ -101,6 +104,10 @@ def main() -> IO(Unit):
     IO.print("night_no_spare " ++ night(868n, 31n, 28n))
     IO.print("night_exact " ++ night(1023n, 31n, 28n))
     IO.print("night_one_short " ++ night(1022n, 31n, 28n))
+    IO.print("charge_unread " ++ charge(Gates.NoGauge{}, 100n, 9000n))
+    IO.print("charge_exact " ++ charge(Gates.Stored{2500n}, 100n, 5100n))
+    IO.print("charge_one_short " ++ charge(Gates.Stored{2499n}, 100n, 5100n))
+    IO.print("charge_small_batteries " ++ charge(Gates.Stored{3000n}, 900n, 3299n))
     IO.print("evidence_none " ++ evidence(Nil{}))
     IO.print("evidence_guess_last " ++ evidence(Con{Gates.Measured{0n, 0n, True{}}, Con{Gates.Guess{}, Nil{}}}))
     IO.print("evidence_low_rosier " ++ evidence(Con{Gates.Measured{90n, 0n, True{}}, Nil{}}))

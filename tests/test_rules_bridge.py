@@ -78,6 +78,10 @@ def night(battery_kwh, idle_kwh, dark_ticks):
     return "night", dict(battery_kwh=battery_kwh, idle_kwh=idle_kwh, dark_ticks=dark_ticks)
 
 
+def charge(kwh, gain_kwh, cap_kwh, state="read"):
+    return "charge", dict(state=state, kwh=kwh, gain_kwh=gain_kwh, rest_ticks=8, cap_kwh=cap_kwh, draw_kwh=100, dark_ticks=28)
+
+
 def evidence(*facts):
     return "evidence", dict(facts=list(facts))
 
@@ -154,6 +158,10 @@ SAMPLES = {
     "night_no_spare": (night(868, 31, 28), "deny no_power"),
     "night_exact": (night(1023, 31, 28), "allow ok"),
     "night_one_short": (night(1022, 31, 28), "deny no_power"),
+    "charge_unread": (charge(0, 100, 9000, "unknown"), "deny unknown_charge"),
+    "charge_exact": (charge(2500, 100, 5100), "allow ok"),
+    "charge_one_short": (charge(2499, 100, 5100), "deny uncharged"),
+    "charge_small_batteries": (charge(3000, 900, 3299), "deny uncharged"),
     "evidence_none": (evidence(), "deny no_evidence"),
     "evidence_guess_last": (evidence(("measured", 0, 0, T), ("guess", 0, 0, F)), "deny guessed"),
     "evidence_low_rosier": (evidence(("measured", 90, 0, T)), "deny rosier"),
@@ -166,7 +174,7 @@ SAMPLES = {
 SINGLE = {
     "launch": bridge.launch_decision, "shelter": bridge.shelter_decision, "borrow": bridge.borrow_decision,
     "irreversible": bridge.irreversible_decision, "reserve": bridge.reserve_decision, "retire": bridge.retire_decision,
-    "light": bridge.light_decision, "night": bridge.night_decision, "evidence": bridge.evidence_decision, "spend": bridge.spend_decision,
+    "light": bridge.light_decision, "night": bridge.night_decision, "charge": bridge.charge_decision, "evidence": bridge.evidence_decision, "spend": bridge.spend_decision,
 }
 GO = {"allow", "pack", "deploy", "scrap"}
 
@@ -292,6 +300,8 @@ BAD_VALUES = [
     ("retire", "can_pack", None),
     ("light", "state", "noon"), ("light", "state", None), ("light", "state", "lit 99"), ("light", "ticks_left", -1), ("light", "ticks_left", None),
     ("night", "battery_kwh", 850.5), ("night", "idle_kwh", 0), ("night", "dark_ticks", None), ("night", "night_spare_ticks", -1),
+    ("charge", "state", None), ("charge", "state", "full"), ("charge", "kwh", 10.5), ("charge", "kwh", -1), ("charge", "gain_kwh", -1),
+    ("charge", "rest_ticks", 1001), ("charge", "cap_kwh", None), ("charge", "draw_kwh", 0), ("charge", "dark_ticks", None),
     ("evidence", "facts", None), ("evidence", "facts", [("hearsay", 1, 1, True)]), ("evidence", "facts", [("measured", 1.5, 1, True)]),
     ("evidence", "facts", [("measured", 1, 1, 1)]), ("evidence", "facts", [("measured", 1, 1)]), ("evidence", "facts", ["guess"]),
     ("spend", "cost", 10.5), ("spend", "cost", -5), ("spend", "used", None),
@@ -300,7 +310,7 @@ GOOD = {
     "launch": launch(400000, 1200, 80, F, 0, F)[1], "shelter": shelter(800, 5000, 4900, F, 0)[1],
     "borrow": borrow(100000, 200000, 50, 100, T)[1], "irreversible": irreversible(F, F)[1],
     "reserve": reserve(400000, 100000, 150000)[1], "retire": retire(500, 345, T)[1],
-    "light": light("lit", 20, 10)[1], "night": night(1700, 44, 28)[1], "evidence": evidence(("measured", 0, 0, T))[1],
+    "light": light("lit", 20, 10)[1], "night": night(1700, 44, 28)[1], "charge": charge(2500, 100, 5100)[1], "evidence": evidence(("measured", 0, 0, T))[1],
     "spend": spend(0, 1, 0, 10, 100)[1],
 }
 CLOSED = {"shelter": "hold", "retire": "hold"}
@@ -435,6 +445,16 @@ def oracle(kind, a, lim):
         for _ in range(a["dark_ticks"] + lim["night_spare_ticks"]):
             charge -= a["idle_kwh"]
         return "allow ok" if charge >= 0 else "deny no_power"
+    if kind == "charge":                # filled up and drained tick by tick
+        if a["state"] == "unknown":
+            return "deny unknown_charge"
+        held = a["kwh"]
+        for _ in range(a["rest_ticks"]):
+            held += a["gain_kwh"]
+        held = min(held, a["cap_kwh"])
+        for _ in range(a["dark_ticks"] + lim["night_spare_ticks"]):
+            held -= a["draw_kwh"]
+        return "allow ok" if held >= 0 else "deny uncharged"
     if kind == "evidence":
         for how, model, seen, low in a["facts"]:
             if how == "guess":
@@ -497,6 +517,11 @@ def random_row(kind, rng, lim):
     if kind == "night":
         idle, dark = rng.randint(1, 60), rng.randint(0, 60)
         return dict(battery_kwh=near(rng, idle * (dark + lim["night_spare_ticks"]), idle * dark, 0), idle_kwh=idle, dark_ticks=dark)
+    if kind == "charge":
+        draw, dark, gain, rest = rng.randint(1, 5000), rng.randint(0, 60), rng.randint(0, 3000), rng.randint(0, 10)
+        need = draw * (dark + lim["night_spare_ticks"])
+        return dict(state=rng.choice(["read"] * 9 + ["unknown"]), kwh=near(rng, max(0, need - gain * rest), need), gain_kwh=gain, rest_ticks=rest,
+                    cap_kwh=near(rng, need, need, 2 * need), draw_kwh=draw, dark_ticks=dark)
     if kind == "evidence":
         fact = lambda: (rng.choice(["measured"] * 8 + ["accepted", "guess"]), rng.randint(0, 9), rng.randint(0, 9), flag())  # noqa: E731
         return dict(facts=[fact() for _ in range(rng.choice([0, 1, 1, 2, 3, 6]))])

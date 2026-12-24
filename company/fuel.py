@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from . import designs as D
 
 LANDING_SHARE = 0.51        # what our descent program burns, per tonne landed
-MICRO_SHARE = 0.085         # the same for descent_micro_v1: the worst of 400 simulated landings, from up to 100 km
+MICRO_SHARE = 0.085         # the same for descent_micro_v2, with room: 0.035 was the worst simulated from 100 km, 0.002 on the stand
 RESERVE_SHARE = 0.584       # what the server holds back for it: 33.5 t for the stage and 26.2 t, refusal at tick 135790
 TANK = D.HEAVY_SPEC["stages"][1]["propellant_mass_t"]
 CAP = {c: round(TANK * ratio, 3) for c, ratio in D.HYDROLOX.items()}

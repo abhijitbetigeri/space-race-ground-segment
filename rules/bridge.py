@@ -88,6 +88,8 @@ _FIELDS = {
     ),
     "light": (("word", "state"), ("arg", "ticks_left"), ("arg", "need_ticks")),
     "night": (("arg", "battery_kwh"), ("arg", "idle_kwh"), ("arg", "dark_ticks"), ("arg_or_limit", "night_spare_ticks")),
+    "charge": (("word", "state"), ("arg", "kwh"), ("arg", "gain_kwh"), ("arg", "rest_ticks"), ("arg", "cap_kwh"), ("arg", "draw_kwh"),
+               ("arg", "dark_ticks"), ("arg_or_limit", "night_spare_ticks")),
     "evidence": (("facts", "facts"),),
     "spend": (("arg", "used"), ("arg", "granted"), ("arg", "spent"), ("arg", "cost"), ("arg", "max_usd")),
 }
@@ -103,6 +105,7 @@ _ANSWERS = {
     "retire": ("pack temp_high", "scrap temp_high", "scrap health_low", "hold within_limits"),
     "light": ("allow ok", "deny unknown_light", "deny no_light", "deny dusk"),
     "night": ("allow ok", "deny no_power"),
+    "charge": ("allow ok", "deny unknown_charge", "deny uncharged"),
     "evidence": ("allow ok", "deny no_evidence", "deny guessed", "deny rosier"),
     "spend": ("allow ok", "deny units", "deny budget"),
 }
@@ -335,7 +338,7 @@ def decide_many(kind: str, rows: list[dict]) -> list[dict]:
     """Answer many questions of one kind in a few process starts.
 
     `kind` is "launch", "shelter", "borrow", "irreversible", "reserve",
-    "retire", "light", "night", "evidence" or "spend"; each row is a dict of that rule's keyword arguments. Returns one
+    "retire", "light", "night", "charge", "evidence" or "spend"; each row is a dict of that rule's keyword arguments. Returns one
     answer per row, in order, each the same dict the single-call function gives.
     """
     if kind not in _FIELDS:
@@ -412,6 +415,13 @@ def night_decision(*, battery_kwh, idle_kwh, dark_ticks, night_spare_ticks=None)
     idle draw per tick up. Denial: no_power."""
     return decide_many("night", [dict(battery_kwh=battery_kwh, idle_kwh=idle_kwh, dark_ticks=dark_ticks,
                                       night_spare_ticks=night_spare_ticks)])[0]
+
+
+def charge_decision(*, state, kwh, gain_kwh, rest_ticks, cap_kwh, draw_kwh, dark_ticks, night_spare_ticks=None) -> dict:
+    """Will a site, with the machines to be added, hold enough at dusk for the longest night and the spare ticks?
+    `state` is "read" or "unknown". Round charge, gain and capacity down, and draw up. Denials: unknown_charge, uncharged."""
+    return decide_many("charge", [dict(state=state, kwh=kwh, gain_kwh=gain_kwh, rest_ticks=rest_ticks, cap_kwh=cap_kwh, draw_kwh=draw_kwh,
+                                       dark_ticks=dark_ticks, night_spare_ticks=night_spare_ticks)])[0]
 
 
 def evidence_decision(*, facts) -> dict:

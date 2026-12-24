@@ -665,6 +665,62 @@ def Laws.night_with_enough_battery_is_allowed(battery, idle, dark_ticks, spare_t
   {==}
 
 # ---------------------------------------------------------------------------
+# 8b. Charge before dark
+# ---------------------------------------------------------------------------
+
+def allow_is_not_uncharged(e: {Gates.Allow{} == Gates.Deny{Gates.Uncharged{}} : Gates.Decision}) -> Empty:
+  %e : only_allow(_)
+  Unit{}
+
+def allowed_is_charged(b: Bool, e: {Gates.Allow{} == Gates.charge_pick(b) : Gates.Decision}) -> {True{} == b : Bool}:
+  match b:
+    case True{}:
+      {==}
+    case False{}:
+      Empty.absurd({True{} == False{} : Bool}, allow_is_not_uncharged(e))
+
+# Below a level that is itself too low is too low.
+def below_too_low(kwh: Nat, cap: Nat, need: Nat, a: {False{} == Nat.is_ge(kwh, cap) : Bool}, b: {False{} == Nat.is_ge(cap, need) : Bool}) -> {False{} == Nat.is_ge(kwh, need) : Bool}:
+  match kwh cap need:
+    case 0n 0n 0n:
+      b
+    case 0n 0n 1n+n:
+      {==}
+    case 0n 1n+c 0n:
+      b
+    case 0n 1n+c 1n+n:
+      {==}
+    case 1n+k 0n 0n:
+      b
+    case 1n+k 0n 1n+n:
+      Empty.absurd({False{} == Nat.is_ge(1n+k, 1n+n) : Bool}, false_is_not_true(a))
+    case 1n+k 1n+c 0n:
+      b
+    case 1n+k 1n+c 1n+n:
+      below_too_low(k, c, n, a, b)
+
+def least_too_low(full: Bool, cap: Nat, kwh: Nat, need: Nat, a: {full == Nat.is_ge(kwh, cap) : Bool}, b: {False{} == Nat.is_ge(cap, need) : Bool}) -> {False{} == Nat.is_ge(Gates.least_pick(full, cap, kwh), need) : Bool}:
+  match full:
+    case True{}:
+      b
+    case False{}:
+      below_too_low(kwh, cap, need, a, b)
+
+def Laws.charge_unknown_is_denied(gain, rest_ticks, cap, draw, dark_ticks, spare_ticks):
+  {==}
+
+def Laws.charge_allowed_outlasts_the_night_and_the_spare(kwh, gain, rest_ticks, cap, draw, dark_ticks, spare_ticks, e):
+  enough_outlasts(Nat.add(dark_ticks, spare_ticks), Gates.at_dusk(kwh, gain, rest_ticks, cap), draw, allowed_is_charged(Nat.is_ge(Gates.at_dusk(kwh, gain, rest_ticks, cap), Nat.mul(Nat.add(dark_ticks, spare_ticks), draw)), e))
+
+def Laws.charge_beyond_the_batteries_never_counts(kwh, gain, rest_ticks, cap, draw, dark_ticks, spare_ticks, e):
+  %least_too_low(Nat.is_ge(Nat.add(kwh, Nat.mul(rest_ticks, gain)), cap), cap, Nat.add(kwh, Nat.mul(rest_ticks, gain)), Nat.mul(Nat.add(dark_ticks, spare_ticks), draw), {==}, e) : {Gates.charge_pick(_) == Gates.Deny{Gates.Uncharged{}} : Gates.Decision}
+  {==}
+
+def Laws.charge_enough_is_allowed(kwh, gain, rest_ticks, cap, draw, dark_ticks, spare_ticks, e):
+  %e : {Gates.charge_pick(_) == Gates.Allow{} : Gates.Decision}
+  {==}
+
+# ---------------------------------------------------------------------------
 # 9. Evidence
 # ---------------------------------------------------------------------------
 

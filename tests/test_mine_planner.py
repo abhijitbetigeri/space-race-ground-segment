@@ -57,7 +57,7 @@ class Server:
     def view(self):
         out = []
         for a in self.cx.asms:
-            out.append({"assembly_id": a.aid, "label": a.label, "unit_count": a.units, "health": a.health,
+            out.append({"assembly_id": a.aid, "label": a.label, "unit_count": a.units, "health": a.health, "battery_kwh": a.batt * a.units,
                         "policy": {"enabled": True}, "blueprint": a.bp.name,
                         "last_output_note": "regolith reserves depleted" if a.task == "ore" and not self.cx.site.f("regolith") else "nominal",
                         "site_autonomy_program_id": "edge-" + a.task if a.bound else None, "in_transit": False})
@@ -239,7 +239,7 @@ class Cap(unittest.TestCase):
         def units(acts):
             return sum(a.get("add_units", 1) for a in acts if a["kind"] in ("expand_facility", "build_assembly"))
         view = {"light": {"flux": 1.0}, "tick": 10, "inventory": {"structural_parts": 1e5, "avionics": 1e4}, "programs": {}, "assemblies": [
-            {"assembly_id": "a", "label": "mn-parts-f-1", "unit_count": 2, "health": 1.0, "blueprint": "mn_factory_v3",
+            {"assembly_id": "a", "label": "mn-parts-f-1", "unit_count": 2, "health": 1.0, "battery_kwh": 5100.0, "blueprint": "mn_factory_v3",
              "site_autonomy_program_id": "mine_parts_v3"}]}
         batches, _ = P.plan({"node": "site", "dark_ticks": 28}, view)
         self.assertTrue(0 < sum(units(a) for a, _ in batches) <= 10)
@@ -268,7 +268,7 @@ class Robust(unittest.TestCase):
         self.assertIn("no fabricator", mem["alarms"][0])
 
     def test_wrecks_are_not_expanded_and_their_label_is_not_reused(self):
-        good = {"assembly_id": "b", "label": "mn-parts-f-1", "unit_count": 1, "health": 1.0, "site_autonomy_program_id": "mine_parts_v3"}
+        good = {"assembly_id": "b", "label": "mn-parts-f-1", "unit_count": 1, "health": 1.0, "battery_kwh": 2550.0, "site_autonomy_program_id": "mine_parts_v3"}
         view = {"light": {"flux": 1.0}, "tick": 5, "inventory": {"structural_parts": 60.0, "avionics": 20.0}, "kits": [],
                 "assemblies": [dict(good, assembly_id="w", label="mn-ore-f-1", health=0.03), good]}
         acts = [a for b, _ in P.plan({"node": "site", "dark_ticks": 28}, view)[0] for a in b]
@@ -375,11 +375,23 @@ def test_the_planner_and_the_simulator_agree_on_power():
         assert b["battery_kwh"] <= BPS[n].batt and b["idle_kwh"] >= BPS[n].base_kw * M.H, n
 
 
+def test_no_machine_is_added_that_the_charge_of_the_site_could_not_carry_through_the_night():
+    unit = lambda kwh, n=10: {"a": {"battery_kwh": kwh}, "bp": "mn_factory_v3", "units": n}
+    sun, room = {"flux": 1.0, "change": 30}, P.charge_room
+    assert room([unit(25_500.0)], sun, 28, 5) == 5
+    assert room([unit(0.0)], {"flux": 0.3, "change": 30}, 28, 5) == 0         # new batteries come empty: the rest before dusk must fill them
+    assert room([unit(0.0)], {"flux": 0.1, "change": 30}, 28, 5) == 0
+    assert room([unit(25_500.0), unit(None)], sun, 28, 5) == 0  # one battery nobody read
+    assert room([unit(25_500.0)], sun, None, 5) == 0 and room([unit(25_500.0)], {}, 28, 5) == 0
+    assert room([unit(25_500.0)], sun, 60, 5) == 0              # a night no battery of ours lasts
+
+
 def test_an_unknown_night_holds_all_building():
     srv = Server(M.make_site("ridge"), ships=1, manifest=FLOWN)
     srv.arrive(0)
     srv.apply(P.plan({"node": "site", "grades": srv.cx.site.grades, "dark_ticks": 28}, srv.view(), {})[0][0][0])
-    srv.cx.step(); srv.cx.step(); srv.cx.step()
+    for _ in range(12):                 # it lands with an empty battery, and nothing is added before the charge is there
+        srv.cx.step()
     known, _ = P.plan({"node": "site", "grades": srv.cx.site.grades, "dark_ticks": 28}, srv.view(), {})
     unknown, mem = P.plan({"node": "site", "grades": srv.cx.site.grades}, srv.view(), {})
     built = lambda bs: any(a["kind"] in ("build_assembly", "expand_facility") for acts, _ in bs for a in acts)
@@ -394,9 +406,9 @@ def test_a_lower_unit_limit_is_learned_from_the_first_refusal():
     """The docs allow 10,000 units, but a live refusal once said 500: the mine must keep growing either way."""
     site = M.make_site("ridge", "high")
     many = {"night_units": 10_000}
-    free, srv, mem = play(site, goal=2e9, ticks=600, plan_site=many)
+    free, srv, mem = play(site, goal=1.5e9, ticks=600, plan_site=many)
     with patch.object(Server, "unit_cap", 500):
-        tight, small, learned = play(site, goal=2e9, ticks=600, plan_site=many)
+        tight, small, learned = play(site, goal=1.5e9, ticks=600, plan_site=many)
     assert mem["unit_cap"] == 10_000 and learned["unit_cap"] == 500
     assert free and tight and 0.98 * free <= tight <= 1.5 * free
     assert max(a.units for a in small.cx.asms) <= 500
@@ -464,7 +476,7 @@ def test_when_the_regolith_ends_the_rest_becomes_banks():
 
 
 def rigs(note, **stock):
-    line = lambda t: {"assembly_id": t, "label": f"mn-{t}-f-1", "unit_count": 9, "health": 1.0, "blueprint": P.blueprint_for(t),
+    line = lambda t: {"assembly_id": t, "label": f"mn-{t}-f-1", "unit_count": 9, "health": 1.0, "battery_kwh": 22950.0, "blueprint": P.blueprint_for(t),
                       "site_autonomy_program_id": P.program_for(t), "last_output_note": note if t == "ore" else "nominal"}
     return {"light": {"flux": 1.0}, "tick": 50, "inventory": stock, "programs": {}, "kits": [], "assemblies": [line(t) for t in P.TASKS]}
 
@@ -484,12 +496,12 @@ def test_idle_drills_go_to_the_rare_earths_and_no_drill_is_added():
 def test_a_look_opens_as_many_assemblies_as_the_order_limit_allows_and_leaves_places_for_ships():
     view = rigs("nominal", structural_parts=1e5, avionics=2e4)
     for a in view["assemblies"]:
-        a["unit_count"] = 5000
+        a.update(unit_count=5000, battery_kwh=5000 * 2550.0)
     where = {"node": "site", "dark_ticks": 28, "switch_units": 1}
     batches, _ = P.plan(where, view)
     acts = [a for b, _ in batches for a in b]
     assert sum(a["kind"] == "build_assembly" for a in acts) == P.MAX_OPEN == 48 and len(acts) <= P.MAX_ACTIONS
-    view["assemblies"] += [dict(view["assemblies"][0], assembly_id=f"b{n}", label=f"mn-bank-f-{n}", blueprint="mn_bank_v3", unit_count=50,
+    view["assemblies"] += [dict(view["assemblies"][0], assembly_id=f"b{n}", label=f"mn-bank-f-{n}", blueprint="mn_bank_v3", unit_count=50, battery_kwh=127500.0,
                                 site_autonomy_program_id="mine_bank_v3") for n in range(P.MAX_SITE - 16)]
     acts = [a for b, _ in P.plan(where, view)[0] for a in b]
     assert sum(a["kind"] == "build_assembly" for a in acts) == 10

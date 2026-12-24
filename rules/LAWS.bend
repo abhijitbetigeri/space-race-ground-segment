@@ -765,6 +765,60 @@ law night_with_enough_battery_is_allowed:
   {Gates.night_decision(battery, idle, dark_ticks, spare_ticks) == Gates.Allow{} : Gates.Decision}
 
 # ---------------------------------------------------------------------------
+# 8b. Charge before dark
+# ---------------------------------------------------------------------------
+# From the rule "a site is charged before dark".
+# ASSUMPTION TO CONFIRM: charge the site gathers while it rests before dusk counts,
+# at the rate the caller gives; the caller must give a low one.
+
+# LAW: a site whose batteries nobody read gets no more machines.
+law charge_unknown_is_denied:
+  for gain: Nat
+  for rest_ticks: Nat
+  for cap: Nat
+  for draw: Nat
+  for dark_ticks: Nat
+  for spare_ticks: Nat
+  {Gates.charge_decision(Gates.NoGauge{}, gain, rest_ticks, cap, draw, dark_ticks, spare_ticks) == Gates.Deny{Gates.UnknownCharge{}} : Gates.Decision}
+
+# LAW: when adding machines is allowed, what the site holds at dusk pays the draw of all
+# of them on every tick of a night that is spare_ticks longer than the longest one.
+law charge_allowed_outlasts_the_night_and_the_spare:
+  for +kwh: Nat
+  for +gain: Nat
+  for +rest_ticks: Nat
+  for +cap: Nat
+  for +draw: Nat
+  for +dark_ticks: Nat
+  for +spare_ticks: Nat
+  for +e: {Gates.Allow{} == Gates.charge_decision(Gates.Stored{kwh}, gain, rest_ticks, cap, draw, dark_ticks, spare_ticks) : Gates.Decision}
+  {True{} == Gates.outlasts(Nat.add(dark_ticks, spare_ticks), Gates.at_dusk(kwh, gain, rest_ticks, cap), draw) : Bool}
+
+# LAW: batteries too small for the night are refused, however much sunlight is promised.
+law charge_beyond_the_batteries_never_counts:
+  for +kwh: Nat
+  for +gain: Nat
+  for +rest_ticks: Nat
+  for +cap: Nat
+  for +draw: Nat
+  for +dark_ticks: Nat
+  for +spare_ticks: Nat
+  for +e: {False{} == Nat.is_ge(cap, Nat.mul(Nat.add(dark_ticks, spare_ticks), draw)) : Bool}
+  {Gates.charge_decision(Gates.Stored{kwh}, gain, rest_ticks, cap, draw, dark_ticks, spare_ticks) == Gates.Deny{Gates.Uncharged{}} : Gates.Decision}
+
+# LAW: a site that will hold enough at dusk may grow.
+law charge_enough_is_allowed:
+  for kwh: Nat
+  for gain: Nat
+  for rest_ticks: Nat
+  for cap: Nat
+  for draw: Nat
+  for dark_ticks: Nat
+  for spare_ticks: Nat
+  for e: {True{} == Nat.is_ge(Gates.at_dusk(kwh, gain, rest_ticks, cap), Nat.mul(Nat.add(dark_ticks, spare_ticks), draw)) : Bool}
+  {Gates.charge_decision(Gates.Stored{kwh}, gain, rest_ticks, cap, draw, dark_ticks, spare_ticks) == Gates.Allow{} : Gates.Decision}
+
+# ---------------------------------------------------------------------------
 # 9. Evidence
 # ---------------------------------------------------------------------------
 

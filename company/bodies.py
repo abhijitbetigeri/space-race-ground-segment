@@ -6,11 +6,12 @@ Nothing here acts unless the configuration names such a body. A mission to one l
      "from": "leo_freeflyer", "dest": "ast_c_0048", "land": true, "body": "ast_c_0048", "lat": 0.0, "lon": 0.0,
      "cargo": {"structural_parts": 5.0, "avionics": 7.0, "silicon": 3.0}, "keep": {"avionics": 5.0, "silicon": 1.0},
      "cap_usd": 4000000, "max_tankers": 5, "tof_hours": [1000, 11000, 200], "look_ticks": 1500, "max_dv_km_s": 5.5,
-     "mine": {"grades": null, "dark_ticks": 0}}
+     "mine": {"grades": null, "dark_ticks": 28}}
 
-`tof_hours` (least, most, step) is what makes it a flight around the Sun: see routes.py. Optional: "route_margin" (1.2),
-"landing_share" (the Moon's, until the server has quoted another), "landing_burn_t" (2.9: a flight so long that less of the reserve
-is left to burn is not flown), "not_before_tick".
+`tof_hours` (least, most, step) is what makes it a flight around the Sun: see routes.py. `dark_ticks` is the Moon's night, although
+the catalogue shows none on these bodies: surface sites have nights by the rules. Optional: "route_margin" (1.03), "landing_share"
+(0.3 t kept per tonne landed), "landing_burn_t" (1.9: a flight so long that less of the reserve is left to burn is not flown),
+"not_before_tick".
 """
 from __future__ import annotations
 

@@ -7,7 +7,7 @@ what the answer says.
 | File | What it is |
 | --- | --- |
 | `gates.bend` | The decisions. Pure functions, no IO. |
-| `LAWS.bend` | 67 laws: what the decisions must and must not do, for every input. |
+| `LAWS.bend` | 71 laws: what the decisions must and must not do, for every input. |
 | `PROOF.bend` | One proof per law. `bend PROOF.bend` must print `ALL PROOFS CHECK`. |
 | `cli.bend` | Command-line face of `gates.bend`: one text row in, one answer line out. |
 | `selfcheck.bend` | 66 sample questions asked by calling the functions directly. |
@@ -143,6 +143,23 @@ machine that enters the night fully charged is still powered at dawn of the long
 the spare ticks after it. A machine with an idle draw and no battery is always denied where there is a
 night. A battery that holds the whole night and the spare is allowed.
 
+### 8b. Charge before dark
+
+`charge_decision(state, kwh, gain_kwh, rest_ticks, cap_kwh, draw_kwh, dark_ticks, night_spare_ticks)`
+
+The night rule looks at one machine and takes a full battery for granted. The machines of a site share one
+charge, and work drains it by day, so this rule asks for the reading of the whole site before a machine is
+added. What it holds at dusk is `min(cap_kwh, kwh + rest_ticks * gain_kwh)`. First match wins:
+
+1. deny `unknown_charge` if the batteries were not read
+2. deny `uncharged` if that is less than `(dark_ticks + night_spare_ticks) * draw_kwh`
+3. allow
+
+`draw_kwh` and `cap_kwh` count every machine, those to be added included. Proved: an allowed site pays the
+draw of all of them on every tick of the longest night given and of the spare ticks; batteries too small
+for the night are denied whatever sunlight is promised; an unread site is denied; a site that will hold
+enough is allowed. Not proved, and taken from the host: the gain per tick of rest, and that the site rests.
+
 ### 9. Evidence
 
 `evidence_decision(facts)` for a mission about to leave. Each fact is one number its simulation relies on:
@@ -220,9 +237,9 @@ bridge.decide_many("shelter", rows)   # rows: list of keyword-argument dicts; an
 ```
 
 Functions: `launch_decision`, `shelter_decision`, `borrow_decision`, `irreversible_decision`,
-`reserve_decision`, `retire_decision`, `light_decision`, `night_decision`, `evidence_decision`,
-`spend_decision`, all keyword-only, and `decide_many(kind, rows)` with `kind` one of `launch`, `shelter`,
-`borrow`, `irreversible`, `reserve`, `retire`, `light`, `night`, `evidence`, `spend`. `cash_floor` and `debt_cap` default to
+`reserve_decision`, `retire_decision`, `light_decision`, `night_decision`, `charge_decision`,
+`evidence_decision`, `spend_decision`, all keyword-only, and `decide_many(kind, rows)` with `kind` one of `launch`, `shelter`,
+`borrow`, `irreversible`, `reserve`, `retire`, `light`, `night`, `charge`, `evidence`, `spend`. `cash_floor` and `debt_cap` default to
 `limits.json` when `None`.
 
 Each answer is `{"allow": bool, "action": str, "reason": str}`.
@@ -237,6 +254,7 @@ Each answer is `{"allow": bool, "action": str, "reason": str}`.
 | retire | `pack`, `scrap`, `hold` | `pack`, `scrap` | `temp_high`, `health_low`, `within_limits` |
 | light | `allow`, `deny` | `allow` | `ok`, `unknown_light`, `no_light`, `dusk` |
 | night | `allow`, `deny` | `allow` | `ok`, `no_power` |
+| charge | `allow`, `deny` | `allow` | `ok`, `unknown_charge`, `uncharged` |
 | evidence | `allow`, `deny` | `allow` | `ok`, `no_evidence`, `guessed`, `rosier` |
 | spend | `allow`, `deny` | `allow` | `ok`, `units`, `budget` |
 
@@ -286,13 +304,13 @@ The job installs Bend, unpacks the five `.bend` files, and runs `cloud/check.sh`
 
 ```
 ALL PROOFS CHECK
---- bend PROOF.bend: exit 0; laws: 67; proofs: 67
+--- bend PROOF.bend: exit 0; laws: 71; proofs: 71
 --- bend selfcheck.bend: 66 samples
 ...
 RESULT: PASS
 ```
 
-- `BREAKS=1` applies each of the 33 edits in `cloud/breaks.json` to its own copy of `gates.bend` (a gate
+- `BREAKS=1` applies each of the 38 edits in `cloud/breaks.json` to its own copy of `gates.bend` (a gate
   removed, a threshold moved, a rule that refuses everything) and checks that copy. Each must print
   `SOME PROOFS FAIL`, at a proof the entry names. This shows the laws can fail, on the safety side and on
   the "does something" side.
@@ -329,8 +347,8 @@ file, and a missing or misbehaving binary all come back as refusals.
 - The proofs are about `gates.bend`. `cli.bend` (row parsing and range checks) and `bridge.py` are not
   proved; the tests above are what checks them.
 - Facts the host supplies are outside the proof: whether a trial has passed, whether a receipt is
-  confirmed, whether repair capability is on site, whether a battery is full at dusk, the length of the
-  longest night, the entries of the evidence register, the readings themselves, and the conversion of
+  confirmed, whether repair capability is on site, the charge a site gains while it rests before dusk, the length of
+  the longest night, the entries of the evidence register, the readings themselves, and the conversion of
   readings to integers.
 - The laws say what each decision is. Acting on it (sending the command, and not sending it on a refusal)
   is the caller's job.
