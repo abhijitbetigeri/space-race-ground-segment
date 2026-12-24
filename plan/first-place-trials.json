@@ -1,0 +1,3916 @@
+[
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1117.87,
+        "value": 2255806,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 121,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9773.5,
+        "value": 22093329,
+        "asset": 21854560
+      },
+      "400": {
+        "units": 1412,
+        "assemblies": 37,
+        "lost": 0,
+        "mined": 180357.13,
+        "value": 270462586,
+        "asset": 256690750
+      },
+      "500": {
+        "units": 6776,
+        "assemblies": 147,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1234239632,
+        "asset": 1226410220
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 2252.32,
+        "value": 3808719,
+        "asset": 3603980
+      },
+      "250": {
+        "units": 168,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 15269.57,
+        "value": 30786183,
+        "asset": 30268850
+      },
+      "400": {
+        "units": 1779,
+        "assemblies": 44,
+        "lost": 0,
+        "mined": 234601.11,
+        "value": 339284185,
+        "asset": 321850740
+      },
+      "500": {
+        "units": 7205,
+        "assemblies": 153,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1298245258,
+        "asset": 1291862510
+      }
+    }
+  },
+  {
+    "load": "balanced",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 14,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1218.78,
+        "value": 2420541,
+        "asset": 2328130
+      },
+      "250": {
+        "units": 129,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 10552.55,
+        "value": 23535836,
+        "asset": 23270240
+      },
+      "400": {
+        "units": 1597,
+        "assemblies": 43,
+        "lost": 0,
+        "mined": 208467.42,
+        "value": 304300317,
+        "asset": 289710380
+      },
+      "500": {
+        "units": 6593,
+        "assemblies": 145,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1206122710,
+        "asset": 1196910830
+      }
+    }
+  },
+  {
+    "load": "two ships",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 2,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 1700.94,
+        "value": 3693820,
+        "asset": 3532090
+      },
+      "250": {
+        "units": 168,
+        "assemblies": 13,
+        "lost": 0,
+        "mined": 14855.12,
+        "value": 30732051,
+        "asset": 30200120
+      },
+      "400": {
+        "units": 1755,
+        "assemblies": 46,
+        "lost": 0,
+        "mined": 232172.95,
+        "value": 333898915,
+        "asset": 316790790
+      },
+      "500": {
+        "units": 7201,
+        "assemblies": 153,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1301716601,
+        "asset": 1295416720
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 5,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 12,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1135.06,
+        "value": 2051865,
+        "asset": 1952880
+      },
+      "250": {
+        "units": 110,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 8699.6,
+        "value": 20028902,
+        "asset": 19853490
+      },
+      "400": {
+        "units": 1501,
+        "assemblies": 39,
+        "lost": 0,
+        "mined": 188136.9,
+        "value": 286526764,
+        "asset": 272953690
+      },
+      "500": {
+        "units": 6775,
+        "assemblies": 146,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1233762398,
+        "asset": 1225886450
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 5,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 23,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 2558.74,
+        "value": 4213349,
+        "asset": 3995030
+      },
+      "250": {
+        "units": 184,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 16281.09,
+        "value": 33564680,
+        "asset": 33130230
+      },
+      "400": {
+        "units": 2133,
+        "assemblies": 50,
+        "lost": 0,
+        "mined": 274719.07,
+        "value": 404818211,
+        "asset": 386046930
+      },
+      "500": {
+        "units": 7187,
+        "assemblies": 152,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1297330176,
+        "asset": 1290222470
+      }
+    }
+  },
+  {
+    "load": "balanced",
+    "phase": 5,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 12,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 1126.37,
+        "value": 2120107,
+        "asset": 1999490
+      },
+      "250": {
+        "units": 106,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 8997.04,
+        "value": 19389131,
+        "asset": 19167770
+      },
+      "400": {
+        "units": 1403,
+        "assemblies": 37,
+        "lost": 0,
+        "mined": 180454.31,
+        "value": 268151236,
+        "asset": 254692840
+      },
+      "500": {
+        "units": 7052,
+        "assemblies": 153,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1283501387,
+        "asset": 1277992480
+      }
+    }
+  },
+  {
+    "load": "two ships",
+    "phase": 5,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 2,
+    "milestones": {
+      "150": {
+        "units": 19,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 1631.55,
+        "value": 3338917,
+        "asset": 3166320
+      },
+      "250": {
+        "units": 159,
+        "assemblies": 14,
+        "lost": 0,
+        "mined": 13523.31,
+        "value": 28801081,
+        "asset": 28477920
+      },
+      "400": {
+        "units": 1841,
+        "assemblies": 47,
+        "lost": 0,
+        "mined": 242999.63,
+        "value": 352288570,
+        "asset": 333430560
+      },
+      "500": {
+        "units": 7211,
+        "assemblies": 155,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1301227328,
+        "asset": 1294833700
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 14,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 12,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1100.15,
+        "value": 2054952,
+        "asset": 1958410
+      },
+      "250": {
+        "units": 148,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 12026.78,
+        "value": 26970159,
+        "asset": 26695680
+      },
+      "400": {
+        "units": 1760,
+        "assemblies": 45,
+        "lost": 0,
+        "mined": 182938.89,
+        "value": 328757907,
+        "asset": 318638600
+      },
+      "500": {
+        "units": 6744,
+        "assemblies": 147,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1229179980,
+        "asset": 1221164620
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 14,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 20,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 1963.1,
+        "value": 3633962,
+        "asset": 3476790
+      },
+      "250": {
+        "units": 261,
+        "assemblies": 13,
+        "lost": 0,
+        "mined": 21691.41,
+        "value": 47771478,
+        "asset": 47297300
+      },
+      "400": {
+        "units": 3324,
+        "assemblies": 76,
+        "lost": 0,
+        "mined": 348183.71,
+        "value": 621328616,
+        "asset": 604129590
+      },
+      "500": {
+        "units": 6458,
+        "assemblies": 141,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1181129391,
+        "asset": 1170862950
+      }
+    }
+  },
+  {
+    "load": "balanced",
+    "phase": 14,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 12,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1100.15,
+        "value": 2057326,
+        "asset": 1958410
+      },
+      "250": {
+        "units": 155,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 12107.23,
+        "value": 28323274,
+        "asset": 28048950
+      },
+      "400": {
+        "units": 1776,
+        "assemblies": 44,
+        "lost": 0,
+        "mined": 199584.37,
+        "value": 335522611,
+        "asset": 323609280
+      },
+      "500": {
+        "units": 6869,
+        "assemblies": 148,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1251745538,
+        "asset": 1244651320
+      }
+    }
+  },
+  {
+    "load": "two ships",
+    "phase": 14,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 2,
+    "milestones": {
+      "150": {
+        "units": 18,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 1398.41,
+        "value": 3143833,
+        "asset": 3017010
+      },
+      "250": {
+        "units": 210,
+        "assemblies": 14,
+        "lost": 0,
+        "mined": 16224.39,
+        "value": 38166706,
+        "asset": 37846530
+      },
+      "400": {
+        "units": 2549,
+        "assemblies": 61,
+        "lost": 0,
+        "mined": 248444.41,
+        "value": 473515664,
+        "asset": 460945250
+      },
+      "500": {
+        "units": 6639,
+        "assemblies": 146,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1213551152,
+        "asset": 1204669420
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 0.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 11,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 910.44,
+        "value": 1857558,
+        "asset": 1763280
+      },
+      "250": {
+        "units": 80,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 6832.48,
+        "value": 14387771,
+        "asset": 14164700
+      },
+      "400": {
+        "units": 812,
+        "assemblies": 26,
+        "lost": 0,
+        "mined": 106420.29,
+        "value": 154002240,
+        "asset": 146578970
+      },
+      "500": {
+        "units": 6803,
+        "assemblies": 154,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1228840301,
+        "asset": 1218836490
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 0.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 8,
+        "assemblies": 8,
+        "lost": 0,
+        "mined": 510.92,
+        "value": 1338167,
+        "asset": 1266370
+      },
+      "250": {
+        "units": 59,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 4720.62,
+        "value": 10657936,
+        "asset": 10542550
+      },
+      "400": {
+        "units": 654,
+        "assemblies": 20,
+        "lost": 0,
+        "mined": 84699.99,
+        "value": 124584526,
+        "asset": 118777290
+      },
+      "500": {
+        "units": 5719,
+        "assemblies": 128,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1056299203,
+        "asset": 1036672760
+      }
+    }
+  },
+  {
+    "load": "balanced",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 0.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 8,
+        "assemblies": 8,
+        "lost": 0,
+        "mined": 504.44,
+        "value": 1315774,
+        "asset": 1245040
+      },
+      "250": {
+        "units": 58,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 4792.75,
+        "value": 10509294,
+        "asset": 10350580
+      },
+      "400": {
+        "units": 736,
+        "assemblies": 24,
+        "lost": 0,
+        "mined": 95745.13,
+        "value": 140810226,
+        "asset": 133796770
+      },
+      "500": {
+        "units": 5849,
+        "assemblies": 127,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1076319686,
+        "asset": 1059204350
+      }
+    }
+  },
+  {
+    "load": "two ships",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 0.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 2,
+    "milestones": {
+      "150": {
+        "units": 16,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 1355.74,
+        "value": 2746911,
+        "asset": 2617270
+      },
+      "250": {
+        "units": 149,
+        "assemblies": 13,
+        "lost": 0,
+        "mined": 12424.89,
+        "value": 27191782,
+        "asset": 26839460
+      },
+      "400": {
+        "units": 1776,
+        "assemblies": 46,
+        "lost": 0,
+        "mined": 228438.05,
+        "value": 339207631,
+        "asset": 322526980
+      },
+      "500": {
+        "units": 6775,
+        "assemblies": 149,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1235048990,
+        "asset": 1227163090
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 0.01,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 11,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 882.97,
+        "value": 1866588,
+        "asset": 1784610
+      },
+      "250": {
+        "units": 77,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 7056.78,
+        "value": 13935326,
+        "asset": 13754690
+      },
+      "400": {
+        "units": 779,
+        "assemblies": 24,
+        "lost": 0,
+        "mined": 98791.03,
+        "value": 147529068,
+        "asset": 140542580
+      },
+      "500": {
+        "units": 6602,
+        "assemblies": 148,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1200823694,
+        "asset": 1188281660
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 0.01,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 17,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1715.82,
+        "value": 2984148,
+        "asset": 2862170
+      },
+      "250": {
+        "units": 171,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 14204.96,
+        "value": 31282681,
+        "asset": 30954570
+      },
+      "400": {
+        "units": 2101,
+        "assemblies": 50,
+        "lost": 0,
+        "mined": 262666.64,
+        "value": 402002650,
+        "asset": 381133130
+      },
+      "500": {
+        "units": 6671,
+        "assemblies": 147,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1218427320,
+        "asset": 1209862090
+      }
+    }
+  },
+  {
+    "load": "balanced",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 0.01,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 11,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 880.97,
+        "value": 1857493,
+        "asset": 1784610
+      },
+      "250": {
+        "units": 79,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 6890.07,
+        "value": 14285070,
+        "asset": 14099130
+      },
+      "400": {
+        "units": 798,
+        "assemblies": 25,
+        "lost": 0,
+        "mined": 103604.18,
+        "value": 151240167,
+        "asset": 144080200
+      },
+      "500": {
+        "units": 7205,
+        "assemblies": 154,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1295251040,
+        "asset": 1289027200
+      }
+    }
+  },
+  {
+    "load": "two ships",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 0.01,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 2,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 1071.05,
+        "value": 2161875,
+        "asset": 2073750
+      },
+      "250": {
+        "units": 115,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9228.26,
+        "value": 20935256,
+        "asset": 20716170
+      },
+      "400": {
+        "units": 1341,
+        "assemblies": 36,
+        "lost": 0,
+        "mined": 165388.05,
+        "value": 256745949,
+        "asset": 243774250
+      },
+      "500": {
+        "units": 6968,
+        "assemblies": 153,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1266067735,
+        "asset": 1259736370
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 0.75,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1077.95,
+        "value": 2260312,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 97,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 7982.35,
+        "value": 17661905,
+        "asset": 17472430
+      },
+      "400": {
+        "units": 1170,
+        "assemblies": 33,
+        "lost": 0,
+        "mined": 139971.41,
+        "value": 223213722,
+        "asset": 212724090
+      },
+      "500": {
+        "units": 6998,
+        "assemblies": 153,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1261395458,
+        "asset": 1255301310
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 0.75,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 20,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 2113.39,
+        "value": 3622028,
+        "asset": 3430180
+      },
+      "250": {
+        "units": 145,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 13097.99,
+        "value": 26362632,
+        "asset": 26013910
+      },
+      "400": {
+        "units": 1469,
+        "assemblies": 39,
+        "lost": 0,
+        "mined": 183300.96,
+        "value": 276988668,
+        "asset": 265130320
+      },
+      "500": {
+        "units": 7194,
+        "assemblies": 153,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1298678068,
+        "asset": 1292594840
+      }
+    }
+  },
+  {
+    "load": "balanced",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 0.75,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1093.56,
+        "value": 2264028,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 104,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 8321.02,
+        "value": 18996809,
+        "asset": 18779090
+      },
+      "400": {
+        "units": 1195,
+        "assemblies": 33,
+        "lost": 0,
+        "mined": 141053.68,
+        "value": 227825791,
+        "asset": 217280020
+      },
+      "500": {
+        "units": 7080,
+        "assemblies": 155,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1276884660,
+        "asset": 1271444960
+      }
+    }
+  },
+  {
+    "load": "two ships",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 0.75,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 2,
+    "milestones": {
+      "150": {
+        "units": 19,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 1422.93,
+        "value": 3317494,
+        "asset": 3187650
+      },
+      "250": {
+        "units": 132,
+        "assemblies": 13,
+        "lost": 0,
+        "mined": 11648.25,
+        "value": 23955811,
+        "asset": 23648650
+      },
+      "400": {
+        "units": 1377,
+        "assemblies": 36,
+        "lost": 0,
+        "mined": 175655.91,
+        "value": 260373902,
+        "asset": 248568760
+      },
+      "500": {
+        "units": 7193,
+        "assemblies": 157,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1296615151,
+        "asset": 1290222470
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.02,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 7,
+        "assemblies": 7,
+        "lost": 0,
+        "mined": 460.44,
+        "value": 1045543,
+        "asset": 1027790
+      },
+      "250": {
+        "units": 17,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 951.27,
+        "value": 2807927,
+        "asset": 2809240
+      },
+      "400": {
+        "units": 56,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 4710.08,
+        "value": 10039494,
+        "asset": 9795210
+      },
+      "500": {
+        "units": 196,
+        "assemblies": 13,
+        "lost": 0,
+        "mined": 16791.67,
+        "value": 35170982,
+        "asset": 34793970
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.02,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 9,
+        "assemblies": 7,
+        "lost": 0,
+        "mined": 573.69,
+        "value": 1468143,
+        "asset": 1437800
+      },
+      "250": {
+        "units": 27,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1739.84,
+        "value": 4623873,
+        "asset": 4603330
+      },
+      "400": {
+        "units": 95,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9347.89,
+        "value": 17213406,
+        "asset": 16706920
+      },
+      "500": {
+        "units": 347,
+        "assemblies": 15,
+        "lost": 0,
+        "mined": 26815.88,
+        "value": 62089750,
+        "asset": 61503080
+      }
+    }
+  },
+  {
+    "load": "balanced",
+    "phase": 8,
+    "rare": 0.02,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 7,
+        "assemblies": 7,
+        "lost": 0,
+        "mined": 461.63,
+        "value": 1069504,
+        "asset": 1049120
+      },
+      "250": {
+        "units": 17,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 989.83,
+        "value": 2835366,
+        "asset": 2830570
+      },
+      "400": {
+        "units": 55,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 4899.3,
+        "value": 9919728,
+        "asset": 9645900
+      },
+      "500": {
+        "units": 207,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 17044.38,
+        "value": 37150956,
+        "asset": 36841650
+      }
+    }
+  },
+  {
+    "load": "two ships",
+    "phase": 8,
+    "rare": 0.02,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 2,
+    "milestones": {
+      "150": {
+        "units": 11,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 477.5,
+        "value": 1727989,
+        "asset": 1695340
+      },
+      "250": {
+        "units": 34,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 2067.7,
+        "value": 5741009,
+        "asset": 5729870
+      },
+      "400": {
+        "units": 120,
+        "assemblies": 14,
+        "lost": 0,
+        "mined": 12179.69,
+        "value": 21550755,
+        "asset": 20952380
+      },
+      "500": {
+        "units": 436,
+        "assemblies": 19,
+        "lost": 0,
+        "mined": 37639.3,
+        "value": 77914368,
+        "asset": 77144290
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 2,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 12,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1095.63,
+        "value": 2047622,
+        "asset": 1958410
+      },
+      "250": {
+        "units": 115,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9123.95,
+        "value": 20945776,
+        "asset": 20721700
+      },
+      "400": {
+        "units": 1362,
+        "assemblies": 37,
+        "lost": 0,
+        "mined": 165752.96,
+        "value": 260759678,
+        "asset": 247653150
+      },
+      "500": {
+        "units": 6988,
+        "assemblies": 153,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1269415960,
+        "asset": 1263252660
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 2,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 2288.45,
+        "value": 3812784,
+        "asset": 3603980
+      },
+      "250": {
+        "units": 182,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 16527.56,
+        "value": 33149124,
+        "asset": 32692570
+      },
+      "400": {
+        "units": 1913,
+        "assemblies": 48,
+        "lost": 0,
+        "mined": 251894.5,
+        "value": 362888327,
+        "asset": 345019860
+      },
+      "500": {
+        "units": 7223,
+        "assemblies": 154,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1300392409,
+        "asset": 1295159970
+      }
+    }
+  },
+  {
+    "load": "balanced",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 2,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 14,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1211.37,
+        "value": 2419637,
+        "asset": 2328130
+      },
+      "250": {
+        "units": 124,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 10136.64,
+        "value": 22551898,
+        "asset": 22308020
+      },
+      "400": {
+        "units": 1498,
+        "assemblies": 40,
+        "lost": 0,
+        "mined": 190887.91,
+        "value": 285563859,
+        "asset": 271993840
+      },
+      "500": {
+        "units": 6558,
+        "assemblies": 141,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1199577998,
+        "asset": 1190103400
+      }
+    }
+  },
+  {
+    "load": "two ships",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 2,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 2,
+    "milestones": {
+      "150": {
+        "units": 20,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 1645.56,
+        "value": 3509475,
+        "asset": 3361450
+      },
+      "250": {
+        "units": 156,
+        "assemblies": 13,
+        "lost": 0,
+        "mined": 13700.62,
+        "value": 28231767,
+        "asset": 27850660
+      },
+      "400": {
+        "units": 1490,
+        "assemblies": 40,
+        "lost": 0,
+        "mined": 193766.35,
+        "value": 282445764,
+        "asset": 268888350
+      },
+      "500": {
+        "units": 7212,
+        "assemblies": 154,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1297131601,
+        "asset": 1291148350
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": true,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1117.87,
+        "value": 2255806,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 69,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 8172.96,
+        "value": 12752399,
+        "asset": 12237100
+      },
+      "400": {
+        "units": 164,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 31300.49,
+        "value": 34365629,
+        "asset": 29940210
+      },
+      "500": {
+        "units": 245,
+        "assemblies": 13,
+        "lost": 0,
+        "mined": 50275.07,
+        "value": 52049409,
+        "asset": 44856200
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": true,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 2252.32,
+        "value": 3808719,
+        "asset": 3603980
+      },
+      "250": {
+        "units": 94,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 12296.39,
+        "value": 17886402,
+        "asset": 16964460
+      },
+      "400": {
+        "units": 190,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 39244.8,
+        "value": 40043472,
+        "asset": 34661250
+      },
+      "500": {
+        "units": 268,
+        "assemblies": 14,
+        "lost": 0,
+        "mined": 55621.01,
+        "value": 56581858,
+        "asset": 49261240
+      }
+    }
+  },
+  {
+    "load": "balanced",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": true,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 14,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1218.78,
+        "value": 2420541,
+        "asset": 2328130
+      },
+      "250": {
+        "units": 77,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 9134.11,
+        "value": 14444696,
+        "asset": 13817100
+      },
+      "400": {
+        "units": 171,
+        "assemblies": 13,
+        "lost": 0,
+        "mined": 35987.04,
+        "value": 35919076,
+        "asset": 31237390
+      },
+      "500": {
+        "units": 250,
+        "assemblies": 16,
+        "lost": 0,
+        "mined": 52586.15,
+        "value": 53032920,
+        "asset": 46181820
+      }
+    }
+  },
+  {
+    "load": "two ships",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": true,
+    "switch": 20000,
+    "ships": 2,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 1700.94,
+        "value": 3693820,
+        "asset": 3532090
+      },
+      "250": {
+        "units": 94,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 11473.93,
+        "value": 17608505,
+        "asset": 16715610
+      },
+      "400": {
+        "units": 189,
+        "assemblies": 13,
+        "lost": 0,
+        "mined": 37958.02,
+        "value": 39154232,
+        "asset": 34195150
+      },
+      "500": {
+        "units": 268,
+        "assemblies": 16,
+        "lost": 0,
+        "mined": 57039.74,
+        "value": 56646969,
+        "asset": 48962620
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 50000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1117.87,
+        "value": 2255806,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 121,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9773.5,
+        "value": 22093329,
+        "asset": 21854560
+      },
+      "400": {
+        "units": 663,
+        "assemblies": 20,
+        "lost": 0,
+        "mined": 50000.0,
+        "value": 121451969,
+        "asset": 120546890
+      },
+      "500": {
+        "units": 663,
+        "assemblies": 20,
+        "lost": 0,
+        "mined": 50000.0,
+        "value": 121451969,
+        "asset": 120546890
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 50000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 2252.32,
+        "value": 3808719,
+        "asset": 3603980
+      },
+      "250": {
+        "units": 168,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 15269.57,
+        "value": 30786183,
+        "asset": 30268850
+      },
+      "400": {
+        "units": 726,
+        "assemblies": 23,
+        "lost": 0,
+        "mined": 50000.0,
+        "value": 130446845,
+        "asset": 129895750
+      },
+      "500": {
+        "units": 726,
+        "assemblies": 23,
+        "lost": 0,
+        "mined": 50000.0,
+        "value": 130446845,
+        "asset": 129895750
+      }
+    }
+  },
+  {
+    "load": "balanced",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 50000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 14,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1218.78,
+        "value": 2420541,
+        "asset": 2328130
+      },
+      "250": {
+        "units": 129,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 10552.55,
+        "value": 23535836,
+        "asset": 23270240
+      },
+      "400": {
+        "units": 713,
+        "assemblies": 23,
+        "lost": 0,
+        "mined": 50000.0,
+        "value": 129576517,
+        "asset": 129056770
+      },
+      "500": {
+        "units": 713,
+        "assemblies": 23,
+        "lost": 0,
+        "mined": 50000.0,
+        "value": 129576517,
+        "asset": 129056770
+      }
+    }
+  },
+  {
+    "load": "two ships",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 50000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 2,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 1700.94,
+        "value": 3693820,
+        "asset": 3532090
+      },
+      "250": {
+        "units": 168,
+        "assemblies": 13,
+        "lost": 0,
+        "mined": 14855.12,
+        "value": 30732051,
+        "asset": 30200120
+      },
+      "400": {
+        "units": 720,
+        "assemblies": 23,
+        "lost": 0,
+        "mined": 50000.0,
+        "value": 129839155,
+        "asset": 129356180
+      },
+      "500": {
+        "units": 720,
+        "assemblies": 23,
+        "lost": 0,
+        "mined": 50000.0,
+        "value": 129839155,
+        "asset": 129356180
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1117.87,
+        "value": 2255806,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 121,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9773.5,
+        "value": 22093329,
+        "asset": 21854560
+      },
+      "400": {
+        "units": 1412,
+        "assemblies": 37,
+        "lost": 0,
+        "mined": 180357.13,
+        "value": 270462586,
+        "asset": 256690750
+      },
+      "500": {
+        "units": 11508,
+        "assemblies": 244,
+        "lost": 0,
+        "mined": 1213831.59,
+        "value": 2156545427,
+        "asset": 2087334050
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 2252.32,
+        "value": 3808719,
+        "asset": 3603980
+      },
+      "250": {
+        "units": 168,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 15269.57,
+        "value": 30786183,
+        "asset": 30268850
+      },
+      "400": {
+        "units": 1779,
+        "assemblies": 44,
+        "lost": 0,
+        "mined": 234601.11,
+        "value": 339284185,
+        "asset": 321850740
+      },
+      "500": {
+        "units": 13995,
+        "assemblies": 304,
+        "lost": 0,
+        "mined": 1506489.03,
+        "value": 2615085370,
+        "asset": 2539188770
+      }
+    }
+  },
+  {
+    "load": "balanced",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 14,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1218.78,
+        "value": 2420541,
+        "asset": 2328130
+      },
+      "250": {
+        "units": 129,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 10552.55,
+        "value": 23535836,
+        "asset": 23270240
+      },
+      "400": {
+        "units": 1597,
+        "assemblies": 43,
+        "lost": 0,
+        "mined": 208467.42,
+        "value": 304300317,
+        "asset": 289710380
+      },
+      "500": {
+        "units": 13067,
+        "assemblies": 278,
+        "lost": 0,
+        "mined": 1357215.05,
+        "value": 2440135047,
+        "asset": 2370910870
+      }
+    }
+  },
+  {
+    "load": "two ships",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 2,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 1700.94,
+        "value": 3693820,
+        "asset": 3532090
+      },
+      "250": {
+        "units": 168,
+        "assemblies": 13,
+        "lost": 0,
+        "mined": 14855.12,
+        "value": 30732051,
+        "asset": 30200120
+      },
+      "400": {
+        "units": 1755,
+        "assemblies": 46,
+        "lost": 0,
+        "mined": 232172.95,
+        "value": 333898915,
+        "asset": 316790790
+      },
+      "500": {
+        "units": 14113,
+        "assemblies": 310,
+        "lost": 0,
+        "mined": 1529592.11,
+        "value": 2628222663,
+        "asset": 2552779930
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 1000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1117.87,
+        "value": 2255806,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 121,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9773.5,
+        "value": 22093329,
+        "asset": 21854560
+      },
+      "400": {
+        "units": 1528,
+        "assemblies": 42,
+        "lost": 0,
+        "mined": 160829.41,
+        "value": 273607854,
+        "asset": 263444460
+      },
+      "500": {
+        "units": 6027,
+        "assemblies": 131,
+        "lost": 0,
+        "mined": 353092.88,
+        "value": 962513587,
+        "asset": 956515410
+      },
+      "550": {
+        "units": 7277,
+        "assemblies": 156,
+        "lost": 0,
+        "mined": 461470.06,
+        "value": 1163775429,
+        "asset": 1149077910
+      },
+      "600": {
+        "units": 9877,
+        "assemblies": 208,
+        "lost": 0,
+        "mined": 557728.92,
+        "value": 1559150669,
+        "asset": 1549607910
+      },
+      "650": {
+        "units": 10233,
+        "assemblies": 221,
+        "lost": 0,
+        "mined": 613380.2,
+        "value": 1621202097,
+        "asset": 1604449710
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 1000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 2252.32,
+        "value": 3808719,
+        "asset": 3603980
+      },
+      "250": {
+        "units": 168,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 15269.57,
+        "value": 30786183,
+        "asset": 30268850
+      },
+      "400": {
+        "units": 1855,
+        "assemblies": 46,
+        "lost": 0,
+        "mined": 179232.18,
+        "value": 324569254,
+        "asset": 312967190
+      },
+      "500": {
+        "units": 5905,
+        "assemblies": 127,
+        "lost": 0,
+        "mined": 359420.01,
+        "value": 946358588,
+        "asset": 936869690
+      },
+      "550": {
+        "units": 7055,
+        "assemblies": 150,
+        "lost": 0,
+        "mined": 461884.08,
+        "value": 1132433409,
+        "asset": 1114027190
+      },
+      "600": {
+        "units": 9405,
+        "assemblies": 197,
+        "lost": 0,
+        "mined": 553868.75,
+        "value": 1491188669,
+        "asset": 1476044690
+      },
+      "650": {
+        "units": 9711,
+        "assemblies": 209,
+        "lost": 0,
+        "mined": 604724.37,
+        "value": 1544939964,
+        "asset": 1523183990
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 5000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1117.87,
+        "value": 2255806,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 121,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9773.5,
+        "value": 22093329,
+        "asset": 21854560
+      },
+      "400": {
+        "units": 1412,
+        "assemblies": 37,
+        "lost": 0,
+        "mined": 180357.13,
+        "value": 270462586,
+        "asset": 256690750
+      },
+      "500": {
+        "units": 9655,
+        "assemblies": 215,
+        "lost": 0,
+        "mined": 1003628.82,
+        "value": 1698177412,
+        "asset": 1629939850
+      },
+      "550": {
+        "units": 14055,
+        "assemblies": 303,
+        "lost": 0,
+        "mined": 1561153.09,
+        "value": 2431265441,
+        "asset": 2307759850
+      },
+      "600": {
+        "units": 20855,
+        "assemblies": 439,
+        "lost": 0,
+        "mined": 2042028.83,
+        "value": 3507428361,
+        "asset": 3355299850
+      },
+      "650": {
+        "units": 22055,
+        "assemblies": 463,
+        "lost": 0,
+        "mined": 2331540.84,
+        "value": 3726933278,
+        "asset": 3540159850
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 5000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 2252.32,
+        "value": 3808719,
+        "asset": 3603980
+      },
+      "250": {
+        "units": 168,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 15269.57,
+        "value": 30786183,
+        "asset": 30268850
+      },
+      "400": {
+        "units": 1779,
+        "assemblies": 44,
+        "lost": 0,
+        "mined": 234601.11,
+        "value": 339284185,
+        "asset": 321850740
+      },
+      "500": {
+        "units": 10718,
+        "assemblies": 237,
+        "lost": 0,
+        "mined": 1046684.89,
+        "value": 1854946026,
+        "asset": 1787991990
+      },
+      "550": {
+        "units": 15118,
+        "assemblies": 325,
+        "lost": 0,
+        "mined": 1540191.81,
+        "value": 2582721447,
+        "asset": 2465811990
+      },
+      "600": {
+        "units": 21918,
+        "assemblies": 461,
+        "lost": 0,
+        "mined": 1974889.28,
+        "value": 3647266818,
+        "asset": 3513351990
+      },
+      "650": {
+        "units": 23118,
+        "assemblies": 485,
+        "lost": 0,
+        "mined": 2227989.03,
+        "value": 3866790959,
+        "asset": 3698211990
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1117.87,
+        "value": 2255806,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 121,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9773.5,
+        "value": 22093329,
+        "asset": 21854560
+      },
+      "400": {
+        "units": 1412,
+        "assemblies": 37,
+        "lost": 0,
+        "mined": 180357.13,
+        "value": 270462586,
+        "asset": 256690750
+      },
+      "500": {
+        "units": 11508,
+        "assemblies": 244,
+        "lost": 0,
+        "mined": 1213831.59,
+        "value": 2156545427,
+        "asset": 2087334050
+      },
+      "550": {
+        "units": 20882,
+        "assemblies": 454,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 4058545913,
+        "asset": 3792357080
+      },
+      "600": {
+        "units": 27682,
+        "assemblies": 590,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 5063229744,
+        "asset": 4839897080
+      },
+      "650": {
+        "units": 28882,
+        "assemblies": 614,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 5238510864,
+        "asset": 5024757080
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 2252.32,
+        "value": 3808719,
+        "asset": 3603980
+      },
+      "250": {
+        "units": 168,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 15269.57,
+        "value": 30786183,
+        "asset": 30268850
+      },
+      "400": {
+        "units": 1779,
+        "assemblies": 44,
+        "lost": 0,
+        "mined": 234601.11,
+        "value": 339284185,
+        "asset": 321850740
+      },
+      "500": {
+        "units": 13995,
+        "assemblies": 304,
+        "lost": 0,
+        "mined": 1506489.03,
+        "value": 2615085370,
+        "asset": 2539188770
+      },
+      "550": {
+        "units": 21763,
+        "assemblies": 468,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 4185404332,
+        "asset": 3908076280
+      },
+      "600": {
+        "units": 28563,
+        "assemblies": 604,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 5185821538,
+        "asset": 4955616280
+      },
+      "650": {
+        "units": 29763,
+        "assemblies": 628,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 5361102658,
+        "asset": 5140476280
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1117.87,
+        "value": 2255806,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 121,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9773.5,
+        "value": 22093329,
+        "asset": 21854560
+      },
+      "400": {
+        "units": 1412,
+        "assemblies": 37,
+        "lost": 0,
+        "mined": 180357.13,
+        "value": 270462586,
+        "asset": 256690750
+      },
+      "500": {
+        "units": 11508,
+        "assemblies": 244,
+        "lost": 0,
+        "mined": 1213831.59,
+        "value": 2156545427,
+        "asset": 2087334050
+      },
+      "550": {
+        "units": 22079,
+        "assemblies": 470,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 4272226423,
+        "asset": 4010873450
+      },
+      "600": {
+        "units": 35961,
+        "assemblies": 742,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 6593444306,
+        "asset": 6492041460
+      },
+      "650": {
+        "units": 37161,
+        "assemblies": 766,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 6788307026,
+        "asset": 6700601460
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 2252.32,
+        "value": 3808719,
+        "asset": 3603980
+      },
+      "250": {
+        "units": 168,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 15269.57,
+        "value": 30786183,
+        "asset": 30268850
+      },
+      "400": {
+        "units": 1779,
+        "assemblies": 44,
+        "lost": 0,
+        "mined": 234601.11,
+        "value": 339284185,
+        "asset": 321850740
+      },
+      "500": {
+        "units": 13995,
+        "assemblies": 304,
+        "lost": 0,
+        "mined": 1506489.03,
+        "value": 2615085370,
+        "asset": 2539188770
+      },
+      "550": {
+        "units": 25270,
+        "assemblies": 530,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 4818859921,
+        "asset": 4584821880
+      },
+      "600": {
+        "units": 32070,
+        "assemblies": 666,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 5923082001,
+        "asset": 5766661880
+      },
+      "650": {
+        "units": 33270,
+        "assemblies": 690,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 6117944721,
+        "asset": 5975221880
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.02,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 9,
+        "assemblies": 7,
+        "lost": 0,
+        "mined": 573.69,
+        "value": 1468143,
+        "asset": 1437800
+      },
+      "250": {
+        "units": 27,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1739.84,
+        "value": 4623873,
+        "asset": 4603330
+      },
+      "400": {
+        "units": 95,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9347.89,
+        "value": 17213406,
+        "asset": 16706920
+      },
+      "500": {
+        "units": 347,
+        "assemblies": 15,
+        "lost": 0,
+        "mined": 26815.88,
+        "value": 62089750,
+        "asset": 61503080
+      },
+      "550": {
+        "units": 527,
+        "assemblies": 19,
+        "lost": 0,
+        "mined": 50119.57,
+        "value": 95901262,
+        "asset": 93404070
+      },
+      "600": {
+        "units": 1133,
+        "assemblies": 31,
+        "lost": 0,
+        "mined": 87077.29,
+        "value": 202589990,
+        "asset": 200933340
+      },
+      "650": {
+        "units": 1296,
+        "assemblies": 34,
+        "lost": 0,
+        "mined": 119374.23,
+        "value": 235770306,
+        "asset": 230441420
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 2,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 2288.45,
+        "value": 3812784,
+        "asset": 3603980
+      },
+      "250": {
+        "units": 182,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 16527.56,
+        "value": 33149124,
+        "asset": 32692570
+      },
+      "400": {
+        "units": 1913,
+        "assemblies": 48,
+        "lost": 0,
+        "mined": 251894.5,
+        "value": 362888327,
+        "asset": 345019860
+      },
+      "500": {
+        "units": 14306,
+        "assemblies": 314,
+        "lost": 0,
+        "mined": 1548559.04,
+        "value": 2673822760,
+        "asset": 2592528780
+      },
+      "550": {
+        "units": 22102,
+        "assemblies": 478,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 4235991152,
+        "asset": 3966835690
+      },
+      "600": {
+        "units": 28902,
+        "assemblies": 614,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 5235188899,
+        "asset": 5014375690
+      },
+      "650": {
+        "units": 30102,
+        "assemblies": 638,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 5410470019,
+        "asset": 5199235690
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": true,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 21,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 2252.32,
+        "value": 3808719,
+        "asset": 3603980
+      },
+      "250": {
+        "units": 94,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 12296.39,
+        "value": 17886402,
+        "asset": 16964460
+      },
+      "400": {
+        "units": 190,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 39244.8,
+        "value": 40043472,
+        "asset": 34661250
+      },
+      "500": {
+        "units": 268,
+        "assemblies": 14,
+        "lost": 0,
+        "mined": 55621.01,
+        "value": 56581858,
+        "asset": 49261240
+      },
+      "550": {
+        "units": 297,
+        "assemblies": 16,
+        "lost": 0,
+        "mined": 62807.81,
+        "value": 63313147,
+        "asset": 54428630
+      },
+      "600": {
+        "units": 348,
+        "assemblies": 16,
+        "lost": 0,
+        "mined": 73094.55,
+        "value": 73866817,
+        "asset": 63963140
+      },
+      "650": {
+        "units": 357,
+        "assemblies": 16,
+        "lost": 0,
+        "mined": 74695.73,
+        "value": 75583366,
+        "asset": 65517860
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 0.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 8,
+        "assemblies": 8,
+        "lost": 0,
+        "mined": 510.92,
+        "value": 1338167,
+        "asset": 1266370
+      },
+      "250": {
+        "units": 59,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 4720.62,
+        "value": 10657936,
+        "asset": 10542550
+      },
+      "400": {
+        "units": 654,
+        "assemblies": 20,
+        "lost": 0,
+        "mined": 84699.99,
+        "value": 124584526,
+        "asset": 118777290
+      },
+      "500": {
+        "units": 5865,
+        "assemblies": 132,
+        "lost": 0,
+        "mined": 588974.89,
+        "value": 1092160873,
+        "asset": 1064049420
+      },
+      "550": {
+        "units": 12746,
+        "assemblies": 280,
+        "lost": 0,
+        "mined": 1688239.09,
+        "value": 2449942119,
+        "asset": 2317664870
+      },
+      "600": {
+        "units": 23824,
+        "assemblies": 509,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 4484225231,
+        "asset": 4230173500
+      },
+      "650": {
+        "units": 25024,
+        "assemblies": 533,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 4661790729,
+        "asset": 4415033500
+      }
+    }
+  },
+  {
+    "load": "avionics",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 0.75,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 20000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 20,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 2113.39,
+        "value": 3622028,
+        "asset": 3430180
+      },
+      "250": {
+        "units": 145,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 13097.99,
+        "value": 26362632,
+        "asset": 26013910
+      },
+      "400": {
+        "units": 1469,
+        "assemblies": 39,
+        "lost": 0,
+        "mined": 183300.96,
+        "value": 276988668,
+        "asset": 265130320
+      },
+      "500": {
+        "units": 11802,
+        "assemblies": 252,
+        "lost": 0,
+        "mined": 1132822.72,
+        "value": 2165718751,
+        "asset": 2130272130
+      },
+      "550": {
+        "units": 20064,
+        "assemblies": 426,
+        "lost": 0,
+        "mined": 2933417.13,
+        "value": 3871076636,
+        "asset": 3635359590
+      },
+      "600": {
+        "units": 26864,
+        "assemblies": 562,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 4928335647,
+        "asset": 4682899590
+      },
+      "650": {
+        "units": 28064,
+        "assemblies": 586,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 5103616767,
+        "asset": 4867759590
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.02,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 7,
+        "assemblies": 7,
+        "lost": 0,
+        "mined": 460.44,
+        "value": 1045543,
+        "asset": 1027790
+      },
+      "250": {
+        "units": 17,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 951.27,
+        "value": 2807927,
+        "asset": 2809240
+      },
+      "400": {
+        "units": 56,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 4710.08,
+        "value": 10039494,
+        "asset": 9795210
+      },
+      "500": {
+        "units": 196,
+        "assemblies": 13,
+        "lost": 0,
+        "mined": 16791.67,
+        "value": 35170982,
+        "asset": 34793970
+      },
+      "550": {
+        "units": 296,
+        "assemblies": 15,
+        "lost": 0,
+        "mined": 32293.78,
+        "value": 54131441,
+        "asset": 52493130
+      },
+      "600": {
+        "units": 682,
+        "assemblies": 24,
+        "lost": 0,
+        "mined": 58200.9,
+        "value": 122050881,
+        "asset": 121049330
+      },
+      "650": {
+        "units": 789,
+        "assemblies": 27,
+        "lost": 0,
+        "mined": 80647.49,
+        "value": 143826160,
+        "asset": 140592350
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.08,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 10,
+        "assemblies": 10,
+        "lost": 0,
+        "mined": 689.62,
+        "value": 1656460,
+        "asset": 1613970
+      },
+      "250": {
+        "units": 58,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 4943.4,
+        "value": 10349625,
+        "asset": 10241560
+      },
+      "400": {
+        "units": 484,
+        "assemblies": 19,
+        "lost": 0,
+        "mined": 59541.62,
+        "value": 90558923,
+        "asset": 86850230
+      },
+      "500": {
+        "units": 3864,
+        "assemblies": 86,
+        "lost": 0,
+        "mined": 347174.57,
+        "value": 703081489,
+        "asset": 694241730
+      },
+      "550": {
+        "units": 7329,
+        "assemblies": 159,
+        "lost": 0,
+        "mined": 923556.83,
+        "value": 1375873400,
+        "asset": 1315921170
+      },
+      "600": {
+        "units": 22085,
+        "assemblies": 476,
+        "lost": 0,
+        "mined": 2066717.88,
+        "value": 4037298719,
+        "asset": 3970713010
+      },
+      "650": {
+        "units": 25138,
+        "assemblies": 540,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 4744974696,
+        "asset": 4530407470
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.16,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1086.87,
+        "value": 2240286,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 100,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 7814.95,
+        "value": 18177964,
+        "asset": 17996990
+      },
+      "400": {
+        "units": 1097,
+        "assemblies": 32,
+        "lost": 0,
+        "mined": 132674.9,
+        "value": 209044361,
+        "asset": 198883290
+      },
+      "500": {
+        "units": 8736,
+        "assemblies": 191,
+        "lost": 0,
+        "mined": 878065.91,
+        "value": 1631161860,
+        "asset": 1584375810
+      },
+      "550": {
+        "units": 18026,
+        "assemblies": 386,
+        "lost": 0,
+        "mined": 2393900.27,
+        "value": 3463188281,
+        "asset": 3264756370
+      },
+      "600": {
+        "units": 36451,
+        "assemblies": 759,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 6691728601,
+        "asset": 6595083530
+      },
+      "650": {
+        "units": 37651,
+        "assemblies": 783,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 6886591321,
+        "asset": 6803643530
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 2,
+    "fixed": false,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 12,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1095.63,
+        "value": 2047622,
+        "asset": 1958410
+      },
+      "250": {
+        "units": 115,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9123.95,
+        "value": 20945776,
+        "asset": 20721700
+      },
+      "400": {
+        "units": 1362,
+        "assemblies": 37,
+        "lost": 0,
+        "mined": 165752.96,
+        "value": 260759678,
+        "asset": 247653150
+      },
+      "500": {
+        "units": 11668,
+        "assemblies": 251,
+        "lost": 0,
+        "mined": 1173942.44,
+        "value": 2181222302,
+        "asset": 2116970110
+      },
+      "550": {
+        "units": 22746,
+        "assemblies": 484,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 4390319039,
+        "asset": 4132466300
+      },
+      "600": {
+        "units": 32331,
+        "assemblies": 672,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 5969589125,
+        "asset": 5822605730
+      },
+      "650": {
+        "units": 33531,
+        "assemblies": 696,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 6164451845,
+        "asset": 6031165730
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": true,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1117.87,
+        "value": 2255806,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 69,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 8172.96,
+        "value": 12752399,
+        "asset": 12237100
+      },
+      "400": {
+        "units": 164,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 31300.49,
+        "value": 34365629,
+        "asset": 29940210
+      },
+      "500": {
+        "units": 245,
+        "assemblies": 13,
+        "lost": 0,
+        "mined": 50275.07,
+        "value": 52049409,
+        "asset": 44856200
+      },
+      "550": {
+        "units": 277,
+        "assemblies": 14,
+        "lost": 0,
+        "mined": 58499.14,
+        "value": 58853085,
+        "asset": 50790680
+      },
+      "600": {
+        "units": 325,
+        "assemblies": 16,
+        "lost": 0,
+        "mined": 67620.13,
+        "value": 69368248,
+        "asset": 59657640
+      },
+      "650": {
+        "units": 334,
+        "assemblies": 16,
+        "lost": 0,
+        "mined": 70099.51,
+        "value": 71234225,
+        "asset": 61221840
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 5,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 12,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1135.06,
+        "value": 2051865,
+        "asset": 1952880
+      },
+      "250": {
+        "units": 110,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 8699.6,
+        "value": 20028902,
+        "asset": 19853490
+      },
+      "400": {
+        "units": 1501,
+        "assemblies": 39,
+        "lost": 0,
+        "mined": 188136.9,
+        "value": 286526764,
+        "asset": 272953690
+      },
+      "500": {
+        "units": 11350,
+        "assemblies": 249,
+        "lost": 0,
+        "mined": 1141521.72,
+        "value": 2123129650,
+        "asset": 2064104100
+      },
+      "550": {
+        "units": 22629,
+        "assemblies": 481,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 4374259905,
+        "asset": 4116957810
+      },
+      "600": {
+        "units": 32215,
+        "assemblies": 674,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 5953761246,
+        "asset": 5807339770
+      },
+      "650": {
+        "units": 33415,
+        "assemblies": 698,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 6148623966,
+        "asset": 6015899770
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 14,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 12,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1100.15,
+        "value": 2054952,
+        "asset": 1958410
+      },
+      "250": {
+        "units": 148,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 12026.78,
+        "value": 26970159,
+        "asset": 26695680
+      },
+      "400": {
+        "units": 1760,
+        "assemblies": 45,
+        "lost": 0,
+        "mined": 182938.89,
+        "value": 328757907,
+        "asset": 318638600
+      },
+      "500": {
+        "units": 13723,
+        "assemblies": 297,
+        "lost": 0,
+        "mined": 1405479.71,
+        "value": 2564892252,
+        "asset": 2490759400
+      },
+      "550": {
+        "units": 22229,
+        "assemblies": 473,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 4296906838,
+        "asset": 4036618760
+      },
+      "600": {
+        "units": 33000,
+        "assemblies": 690,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 6087870708,
+        "asset": 5951383630
+      },
+      "650": {
+        "units": 34600,
+        "assemblies": 722,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 6347687668,
+        "asset": 6229463630
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 1.0,
+    "stock": 0.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 11,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 910.44,
+        "value": 1857558,
+        "asset": 1763280
+      },
+      "250": {
+        "units": 80,
+        "assemblies": 12,
+        "lost": 0,
+        "mined": 6832.48,
+        "value": 14387771,
+        "asset": 14164700
+      },
+      "400": {
+        "units": 812,
+        "assemblies": 26,
+        "lost": 0,
+        "mined": 106420.29,
+        "value": 154002240,
+        "asset": 146578970
+      },
+      "500": {
+        "units": 7395,
+        "assemblies": 170,
+        "lost": 0,
+        "mined": 702773.05,
+        "value": 1359536627,
+        "asset": 1336122260
+      },
+      "550": {
+        "units": 14000,
+        "assemblies": 304,
+        "lost": 0,
+        "mined": 1949814.24,
+        "value": 2682055564,
+        "asset": 2530512990
+      },
+      "600": {
+        "units": 30481,
+        "assemblies": 640,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 5692049280,
+        "asset": 5521622050
+      },
+      "650": {
+        "units": 31681,
+        "assemblies": 664,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 5886912000,
+        "asset": 5730182050
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 3000000,
+    "flux": 0.75,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1077.95,
+        "value": 2260312,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 97,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 7982.35,
+        "value": 17661905,
+        "asset": 17472430
+      },
+      "400": {
+        "units": 1170,
+        "assemblies": 33,
+        "lost": 0,
+        "mined": 139971.41,
+        "value": 223213722,
+        "asset": 212724090
+      },
+      "500": {
+        "units": 9864,
+        "assemblies": 220,
+        "lost": 0,
+        "mined": 954699.39,
+        "value": 1833880246,
+        "asset": 1791660750
+      },
+      "550": {
+        "units": 19117,
+        "assemblies": 407,
+        "lost": 0,
+        "mined": 2603356.84,
+        "value": 3681693821,
+        "asset": 3471464610
+      },
+      "600": {
+        "units": 35671,
+        "assemblies": 736,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 6559325162,
+        "asset": 6455842080
+      },
+      "650": {
+        "units": 36871,
+        "assemblies": 760,
+        "lost": 0,
+        "mined": 3000000.0,
+        "value": 6754187882,
+        "asset": 6664402080
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 50000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1117.87,
+        "value": 2255806,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 121,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9773.5,
+        "value": 22093329,
+        "asset": 21854560
+      },
+      "400": {
+        "units": 663,
+        "assemblies": 20,
+        "lost": 0,
+        "mined": 50000.0,
+        "value": 121451969,
+        "asset": 120546890
+      },
+      "500": {
+        "units": 663,
+        "assemblies": 20,
+        "lost": 0,
+        "mined": 50000.0,
+        "value": 121451969,
+        "asset": 120546890
+      },
+      "550": {
+        "units": 663,
+        "assemblies": 20,
+        "lost": 0,
+        "mined": 50000.0,
+        "value": 121451969,
+        "asset": 120546890
+      },
+      "600": {
+        "units": 663,
+        "assemblies": 20,
+        "lost": 0,
+        "mined": 50000.0,
+        "value": 121451969,
+        "asset": 120546890
+      },
+      "650": {
+        "units": 663,
+        "assemblies": 20,
+        "lost": 0,
+        "mined": 50000.0,
+        "value": 121451969,
+        "asset": 120546890
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 500000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1117.87,
+        "value": 2255806,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 121,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9773.5,
+        "value": 22093329,
+        "asset": 21854560
+      },
+      "400": {
+        "units": 1412,
+        "assemblies": 37,
+        "lost": 0,
+        "mined": 180357.13,
+        "value": 270462586,
+        "asset": 256690750
+      },
+      "500": {
+        "units": 6776,
+        "assemblies": 147,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1234239632,
+        "asset": 1226410220
+      },
+      "550": {
+        "units": 6776,
+        "assemblies": 147,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1234239632,
+        "asset": 1226410220
+      },
+      "600": {
+        "units": 6776,
+        "assemblies": 147,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1234239632,
+        "asset": 1226410220
+      },
+      "650": {
+        "units": 6776,
+        "assemblies": 147,
+        "lost": 0,
+        "mined": 500000.0,
+        "value": 1234239632,
+        "asset": 1226410220
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 1000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1117.87,
+        "value": 2255806,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 121,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9773.5,
+        "value": 22093329,
+        "asset": 21854560
+      },
+      "400": {
+        "units": 1412,
+        "assemblies": 37,
+        "lost": 0,
+        "mined": 180357.13,
+        "value": 270462586,
+        "asset": 256690750
+      },
+      "500": {
+        "units": 11006,
+        "assemblies": 239,
+        "lost": 0,
+        "mined": 1000000.0,
+        "value": 2041209138,
+        "asset": 1996126180
+      },
+      "550": {
+        "units": 13485,
+        "assemblies": 281,
+        "lost": 0,
+        "mined": 1000000.0,
+        "value": 2455723789,
+        "asset": 2439788600
+      },
+      "600": {
+        "units": 13485,
+        "assemblies": 281,
+        "lost": 0,
+        "mined": 1000000.0,
+        "value": 2455723789,
+        "asset": 2439788600
+      },
+      "650": {
+        "units": 13485,
+        "assemblies": 281,
+        "lost": 0,
+        "mined": 1000000.0,
+        "value": 2455723789,
+        "asset": 2439788600
+      }
+    }
+  },
+  {
+    "load": "standard",
+    "phase": 8,
+    "rare": 0.23,
+    "reserves": 2000000,
+    "flux": 1.0,
+    "stock": 1.0,
+    "hull": 1.0,
+    "cycle": 1,
+    "fixed": false,
+    "switch": 100000,
+    "ships": 1,
+    "milestones": {
+      "150": {
+        "units": 13,
+        "assemblies": 9,
+        "lost": 0,
+        "mined": 1117.87,
+        "value": 2255806,
+        "asset": 2178820
+      },
+      "250": {
+        "units": 121,
+        "assemblies": 11,
+        "lost": 0,
+        "mined": 9773.5,
+        "value": 22093329,
+        "asset": 21854560
+      },
+      "400": {
+        "units": 1412,
+        "assemblies": 37,
+        "lost": 0,
+        "mined": 180357.13,
+        "value": 270462586,
+        "asset": 256690750
+      },
+      "500": {
+        "units": 11508,
+        "assemblies": 244,
+        "lost": 0,
+        "mined": 1213831.59,
+        "value": 2156545427,
+        "asset": 2087334050
+      },
+      "550": {
+        "units": 21534,
+        "assemblies": 464,
+        "lost": 0,
+        "mined": 2000000.0,
+        "value": 4002020842,
+        "asset": 3907983060
+      },
+      "600": {
+        "units": 26890,
+        "assemblies": 560,
+        "lost": 0,
+        "mined": 2000000.0,
+        "value": 4874043420,
+        "asset": 4841296170
+      },
+      "650": {
+        "units": 26890,
+        "assemblies": 560,
+        "lost": 0,
+        "mined": 2000000.0,
+        "value": 4874043420,
+        "asset": 4841296170
+      }
+    }
+  }
+]

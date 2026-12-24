@@ -1,0 +1,1602 @@
+[
+  {
+    "task": "ore",
+    "units": 50,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 232.83,
+    "maximum_k": 303.83,
+    "minimum_charge": 0.3748,
+    "passes": false
+  },
+  {
+    "task": "ore",
+    "units": 50,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 238.43,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 50,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 232.63,
+    "maximum_k": 303.83,
+    "minimum_charge": 0.4812,
+    "passes": false
+  },
+  {
+    "task": "ore",
+    "units": 50,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 259.3,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 50,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 237.13,
+    "maximum_k": 303.83,
+    "minimum_charge": 0.6254,
+    "passes": false
+  },
+  {
+    "task": "ore",
+    "units": 50,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 265.81,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 50,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 247.83,
+    "maximum_k": 303.83,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 50,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 267.16,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 50,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 268.74,
+    "maximum_k": 303.83,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 50,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 268.36,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 100,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 212.14,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.7756,
+    "passes": false
+  },
+  {
+    "task": "ore",
+    "units": 100,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 238.47,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 100,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 223.34,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.53,
+    "passes": false
+  },
+  {
+    "task": "ore",
+    "units": 100,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 259.55,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 100,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 236.61,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.6284,
+    "passes": false
+  },
+  {
+    "task": "ore",
+    "units": 100,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 265.8,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 100,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 248.42,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 100,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 267.16,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 100,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 268.75,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 100,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 268.37,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 150,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 208.63,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.844,
+    "passes": false
+  },
+  {
+    "task": "ore",
+    "units": 150,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 240.59,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 150,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 214.29,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.6636,
+    "passes": false
+  },
+  {
+    "task": "ore",
+    "units": 150,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 259.63,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 150,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 232.55,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.5932,
+    "passes": false
+  },
+  {
+    "task": "ore",
+    "units": 150,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 265.8,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 150,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 248.62,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 150,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 267.16,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 150,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 268.75,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 150,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 268.37,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 200,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 206.93,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.8668,
+    "passes": false
+  },
+  {
+    "task": "ore",
+    "units": 200,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 238.49,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 200,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 212.65,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.7217,
+    "passes": false
+  },
+  {
+    "task": "ore",
+    "units": 200,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 259.67,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 200,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 233.02,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.6371,
+    "passes": false
+  },
+  {
+    "task": "ore",
+    "units": 200,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 265.8,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 200,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 248.72,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 200,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 267.16,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 200,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 268.75,
+    "maximum_k": 303.84,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "ore",
+    "units": 200,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 268.37,
+    "maximum_k": 302.38,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 50,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 233.85,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.3898,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 50,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 235.06,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 50,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 236.02,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.4706,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 50,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 240.81,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 50,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 238.87,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.564,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 50,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 244.08,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 50,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 245.89,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 50,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 255.02,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 50,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 266.58,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 50,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 265.19,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 100,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 213.67,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.772,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 100,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 234.4,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 100,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 229.92,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.5082,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 100,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 239.79,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 100,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 237.62,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.5654,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 100,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 243.73,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 100,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 246.5,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 100,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 255.08,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 100,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 266.55,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 100,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 265.15,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 150,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 210.0,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.8575,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 150,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 231.69,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 150,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 215.56,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6537,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 150,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 239.06,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 150,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 235.34,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.5739,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 150,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 243.6,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 150,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 246.71,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 150,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 255.09,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 150,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 266.53,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 150,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 265.14,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 200,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 207.82,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.8799,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 200,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 228.05,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 200,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 213.98,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.7461,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 200,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 237.71,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 200,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 234.79,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.5868,
+    "passes": false
+  },
+  {
+    "task": "smelt",
+    "units": 200,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 243.54,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 200,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 246.81,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 200,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 255.1,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 200,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 266.53,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "smelt",
+    "units": 200,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 265.13,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 50,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 231.62,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.3627,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 50,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 236.52,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 50,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 238.55,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.4296,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 50,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 240.2,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 50,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 236.96,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.5115,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 50,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 242.93,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 50,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 239.2,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6208,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 50,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 253.39,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 50,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 260.95,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 50,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 263.78,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 100,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 212.05,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.8072,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 100,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 234.63,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 100,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 216.87,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.5089,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 100,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 237.01,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 100,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 234.55,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.5259,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 100,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 242.52,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 100,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 239.39,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6218,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 100,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 253.44,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 100,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 261.53,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 100,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 263.84,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 150,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 209.85,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.8733,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 150,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 231.22,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 150,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 214.24,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.7475,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 150,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 238.42,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 150,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 228.45,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.5603,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 150,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 242.37,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 150,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 240.93,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.618,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 150,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 253.46,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 150,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 261.72,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 150,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 263.86,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 200,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 208.64,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.8949,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 200,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 227.38,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 200,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 213.03,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.806,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 200,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 237.03,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 200,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 221.75,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.5835,
+    "passes": false
+  },
+  {
+    "task": "parts",
+    "units": 200,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 242.29,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 200,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 239.43,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6222,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 200,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 253.47,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 200,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 261.81,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "parts",
+    "units": 200,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 263.87,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 50,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 227.53,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.5245,
+    "passes": false
+  },
+  {
+    "task": "bank",
+    "units": 50,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 275.66,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 50,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 235.96,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.587,
+    "passes": false
+  },
+  {
+    "task": "bank",
+    "units": 50,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 275.66,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 50,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 242.48,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6513,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 50,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 275.66,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 50,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 271.5,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 50,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 275.66,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 50,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 254.78,
+    "maximum_k": 301.26,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 50,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 275.66,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 100,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 216.42,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.5834,
+    "passes": false
+  },
+  {
+    "task": "bank",
+    "units": 100,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 275.66,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 100,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 234.11,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.5885,
+    "passes": false
+  },
+  {
+    "task": "bank",
+    "units": 100,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 275.66,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 100,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 242.75,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6521,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 100,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 275.66,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 100,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 271.51,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 100,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 275.66,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 100,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 255.34,
+    "maximum_k": 301.9,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 100,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 275.66,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 150,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 211.56,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.774,
+    "passes": false
+  },
+  {
+    "task": "bank",
+    "units": 150,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 275.67,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 150,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 232.0,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.5985,
+    "passes": false
+  },
+  {
+    "task": "bank",
+    "units": 150,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 275.67,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 150,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 242.41,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6529,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 150,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 275.67,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 150,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 271.51,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 150,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 275.67,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 150,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 253.83,
+    "maximum_k": 300.08,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 150,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 275.67,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 200,
+    "idle_heat": 0.0,
+    "place": "ridge",
+    "minimum_k": 208.98,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.7961,
+    "passes": false
+  },
+  {
+    "task": "bank",
+    "units": 200,
+    "idle_heat": 0.0,
+    "place": "kamo",
+    "minimum_k": 275.67,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 200,
+    "idle_heat": 0.25,
+    "place": "ridge",
+    "minimum_k": 225.37,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6099,
+    "passes": false
+  },
+  {
+    "task": "bank",
+    "units": 200,
+    "idle_heat": 0.25,
+    "place": "kamo",
+    "minimum_k": 275.67,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 200,
+    "idle_heat": 0.5,
+    "place": "ridge",
+    "minimum_k": 242.38,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6532,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 200,
+    "idle_heat": 0.5,
+    "place": "kamo",
+    "minimum_k": 275.67,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 200,
+    "idle_heat": 0.75,
+    "place": "ridge",
+    "minimum_k": 271.51,
+    "maximum_k": 290.0,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 200,
+    "idle_heat": 0.75,
+    "place": "kamo",
+    "minimum_k": 275.67,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 200,
+    "idle_heat": 1.0,
+    "place": "ridge",
+    "minimum_k": 253.92,
+    "maximum_k": 300.18,
+    "minimum_charge": 0.6538,
+    "passes": true
+  },
+  {
+    "task": "bank",
+    "units": 200,
+    "idle_heat": 1.0,
+    "place": "kamo",
+    "minimum_k": 275.67,
+    "maximum_k": 290.0,
+    "minimum_charge": 1.0,
+    "passes": true
+  }
+]

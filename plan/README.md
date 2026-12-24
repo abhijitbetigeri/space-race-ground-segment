@@ -1,3 +1,5 @@
+[First-place research · 70 growth scenarios and 160 thermal trials](first-place-research.md)
+
 # Industry handoff for agents
 
 [Start here · automatic swarm, decisions and next checks](swarm-review.md)
