@@ -29,7 +29,7 @@ def duration(row):
     return possible[0]
 
 
-def portfolio(data, speed, strategy, stress=False, shared=False):
+def portfolio(data, speed, strategy, stress=False, shared=False, credit=industry.CREDIT):
     rows = data["best"]["independent_x8"]["sites"]
     if strategy not in ("original","sized","buffer","compact","adaptive") or not rows or len({r["site"] for r in rows})!=len(rows):
         raise ValueError("invalid search or duplicate deposit")
@@ -39,7 +39,7 @@ def portfolio(data, speed, strategy, stress=False, shared=False):
     reserves = 50000 if stress else 500000
     start, end = data["assumptions"]["tick"], data["assumptions"]["end"]
     sites = []
-    cost = materials = zero = 0
+    cost = materials = zero = listed = 0
     for index, row in enumerate(rows):
         arrays = min(row["arrays"],4) if strategy=="compact" else row["arrays"]
         limit = mine.MAX_UNITS if strategy in ("original","adaptive") else target(
@@ -48,7 +48,7 @@ def portfolio(data, speed, strategy, stress=False, shared=False):
             depart=row["depart"], hours=duration(row), arrays=arrays, reserved=cost,
             builds_per_tick=speed, fit_reserves=strategy=="adaptive", max_units=limit, reserves_t=reserves,
             production_exponent=.8 if stress else 1, rare_grade=.004 if stress else .02,
-            stride=len(rows) if shared else 1, slot=index if shared else 0)
+            stride=len(rows) if shared else 1, slot=index if shared else 0, credit=credit)
         r = industry.simulate(case)
         if r["blocked"] or r["transfer"]["arrive_tick"]!=row["arrival"]:
             raise ValueError("flight not feasible")
@@ -60,23 +60,35 @@ def portfolio(data, speed, strategy, stress=False, shared=False):
         cost += r["commitment_usd"]
         materials += gain
         zero += r["nev_delta_usd"]["zero"]
+        listed += r["nev_delta_usd"]["import_cost"]
         stop = r["stop"]
         if stop=="unit cap" and limit<mine.MAX_UNITS:
             stop="planned batch limit"
         sites.append(dict(site=row["site"], arrays=arrays, limit=limit, units=r["units"],
                           stop=stop, tick=r["tick"], spare_payload_t=round(r["spare_t"],3),
                           mined_t=round(mined,3), materials=round(gain)))
-    return dict(speed=speed, strategy=strategy, stress=stress, shared=shared,
-                cost=cost, materials=round(materials), zero=round(zero), sites=sites)
+    return dict(speed=speed, strategy=strategy, stress=stress, shared=shared, credit=credit,
+                cost=cost, materials=round(materials), listed=round(listed), zero=round(zero), sites=sites)
+
+
+def no_candidate(data):
+    """The search ran and no portfolio gains anything. Not an error: there is nothing to replay."""
+    best = data.get("best_direct")
+    row = {k:best[k] for k in ("site","depart","arrival","cost","units")} | dict(materials=round(best["delta"]["materials"])) if best else None
+    return dict(tick=data["assumptions"]["tick"], end=data["assumptions"]["end"], first=None, approved_usd=0,
+                decision="hold", result="no candidate", least_bad=row, trials=[])
 
 
 def review(data):
+    if not data["best"]:
+        return no_candidate(data)
     trials = [portfolio(data,8,key) for key in ("original","sized","buffer","compact")]
     if trials[0]["materials"]!=data["best"]["independent_x8"]["delta"]["materials"]:
         raise ValueError("baseline could not be reproduced")
     for speed, stress, shared in ((1,False,False),(4,False,False),(8,True,False),(1,False,True)):
         trials.extend(portfolio(data,speed,k,stress,shared) for k in ("original","sized"))
     trials.append(portfolio(data,8,"adaptive"))
+    trials.extend(portfolio(data,8,k,credit=mine.INFRA) for k in ("original","sized"))
     return dict(tick=data["assumptions"]["tick"], end=data["assumptions"]["end"],
                 first=min(row["depart"] for row in data["best"]["independent_x8"]["sites"]),
                 approved_usd=0, decision="hold", trials=trials)

@@ -87,6 +87,8 @@ def review(directory, ledger):
         site["required"] = demand[-1]["required"] if demand else None
         site["deficit"] = (max(0,site["required"]-site["battery"])
                            if demand and site["battery"] is not None else None)
+        # An empty battery in full sun means the wreck does not charge itself.
+        site["sunlight"] = next((n.get("solar_flux") for n in catalog.get("nodes",[]) if n["id"]==SITE),None)
     warnings = [name for name,stamp in (("site",sample["tick"]),("market",feed["tick"]),
                 ("catalog",catalog["tick"]),("ledger",evidence["order_cutoff"]))
                 if stamp is None or tick-stamp>32]

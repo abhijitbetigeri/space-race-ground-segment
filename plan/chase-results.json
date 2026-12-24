@@ -5,9 +5,9 @@
     "arrival": 136734,
     "cost": 4892278,
     "delta": {
-      "import_cost": 458720509.30526334,
-      "materials": 261043912.7052633,
-      "zero": -435390.69473670144
+      "import_cost": 404725542.9052634,
+      "materials": 232803058.10526335,
+      "zero": 5390342.905263391
     }
   },
   "tick": 136003,
@@ -22,49 +22,49 @@
       "count": 1,
       "expired": false,
       "cost": 4892278,
-      "delta": -247338
+      "delta": -3289475
     },
     "shared": {
       "first": 136150,
       "count": 2,
       "expired": false,
       "cost": 9784556,
-      "delta": 271316137
+      "delta": 248598452
     },
     "independent": {
       "first": 136050,
       "count": 7,
       "expired": false,
-      "cost": 33925946,
-      "delta": 1486376542
+      "cost": 33605946,
+      "delta": 1305014290
     },
     "independent_x2": {
       "first": 136050,
       "count": 7,
       "expired": false,
-      "cost": 33925946,
-      "delta": 2792874856
+      "cost": 33605946,
+      "delta": 2384384861
     },
     "independent_x4": {
       "first": 136050,
       "count": 7,
       "expired": false,
-      "cost": 33925946,
-      "delta": 4120893842
-    },
-    "independent_x16": {
-      "first": 136050,
-      "count": 7,
-      "expired": false,
-      "cost": 33925946,
-      "delta": 4387812493
+      "cost": 33605946,
+      "delta": 4043236169
     },
     "independent_x8": {
       "first": 136050,
       "count": 7,
       "expired": false,
-      "cost": 33925946,
-      "delta": 4387812493
+      "cost": 33605946,
+      "delta": 5183039548
+    },
+    "independent_x16": {
+      "first": 136050,
+      "count": 7,
+      "expired": false,
+      "cost": 33605946,
+      "delta": 5429190052
     }
   },
   "rates": {
@@ -79,32 +79,32 @@
       "belt": 1359.4565655324225,
       "after": {
         "stress": {
-          "shortfall": 9751533335,
-          "extra": 1905713
+          "shortfall": 9754575472,
+          "extra": 1906308
         },
         "shared": {
-          "shortfall": 9479969860,
-          "extra": 1852643
+          "shortfall": 9502687545,
+          "extra": 1857082
         },
         "independent": {
-          "shortfall": 8264909455,
-          "extra": 1615187
+          "shortfall": 8446271707,
+          "extra": 1650630
         },
         "independent_x2": {
-          "shortfall": 6958411141,
-          "extra": 1359862
+          "shortfall": 7366901136,
+          "extra": 1439692
         },
         "independent_x4": {
-          "shortfall": 5630392155,
-          "extra": 1100331
-        },
-        "independent_x16": {
-          "shortfall": 5363473504,
-          "extra": 1048168
+          "shortfall": 5708049828,
+          "extra": 1115508
         },
         "independent_x8": {
-          "shortfall": 5363473504,
-          "extra": 1048168
+          "shortfall": 4568246449,
+          "extra": 892759
+        },
+        "independent_x16": {
+          "shortfall": 4322095945,
+          "extra": 844655
         }
       }
     },
@@ -119,32 +119,32 @@
       "belt": 588.4908291802994,
       "after": {
         "stress": {
-          "shortfall": 5812842281,
-          "extra": 1135987
+          "shortfall": 5815884418,
+          "extra": 1136581
         },
         "shared": {
-          "shortfall": 5541278806,
-          "extra": 1082916
+          "shortfall": 5563996491,
+          "extra": 1087356
         },
         "independent": {
-          "shortfall": 4326218401,
-          "extra": 845460
+          "shortfall": 4507580653,
+          "extra": 880904
         },
         "independent_x2": {
-          "shortfall": 3019720087,
-          "extra": 590135
+          "shortfall": 3428210082,
+          "extra": 669965
         },
         "independent_x4": {
-          "shortfall": 1691701101,
-          "extra": 330605
-        },
-        "independent_x16": {
-          "shortfall": 1424782450,
-          "extra": 278441
+          "shortfall": 1769358774,
+          "extra": 345781
         },
         "independent_x8": {
-          "shortfall": 1424782450,
-          "extra": 278441
+          "shortfall": 629555395,
+          "extra": 123033
+        },
+        "independent_x16": {
+          "shortfall": 383404891,
+          "extra": 74928
         }
       }
     }

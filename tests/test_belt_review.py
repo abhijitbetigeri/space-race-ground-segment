@@ -27,6 +27,13 @@ def test_stale():
         b.shifted_start(race, 10000)
 
 
+def test_low_credit_case():
+    r = read("results")
+    assert r["low_credit"]["share"]==.79
+    for mode, low in r["low_credit"]["delta"].items():
+        assert low["materials"]<r["best"][mode]["delta"]["materials"]
+
+
 def test_hurdles():
     assert b.hurdles(dict(tick=100,end=200,gap=200,closing={"fast":4,"slow":-2}))==dict(fast=0,slow=400)
 

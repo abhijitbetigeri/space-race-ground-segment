@@ -5,7 +5,7 @@ from functools import lru_cache
 import json
 from pathlib import Path
 
-from tools import build_audit, capacity_review, recovery_audit
+from tools import build_audit, capacity_review, industry, recovery_audit
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -59,19 +59,27 @@ def summarize(reports, state):
         when = reports[key].get("tick")
         if when is None or abs(tick-when)>32:
             issues.append(key+" time mismatch")
+    empty = campaign.get("result")=="no candidate"
+    if empty:
+        row = campaign["least_bad"]
+        issues.append(f"No candidate: no asteroid flight gains by tick {campaign['end']}"
+                      +(f" (least bad {row['site']}, {row['materials']:,} USD)" if row else ""))
     if not chase or chase["tick"]!=tick:
         issues.append("No matched second-place comparison")
     else:
-        if campaign.get("end")!=tick+chase["remaining"] or not campaign.get("tick",tick)<=tick<campaign.get("first",0):
+        current = campaign.get("tick",tick)<=tick and (empty or tick<campaign.get("first",0))
+        if campaign.get("end")!=tick+chase["remaining"] or not current:
             issues.append("Refresh trajectory search")
     result = dict(tick=tick,decision="hold",approved_usd=0,issues=issues,
                   site=recovery.get("site"), beam=recovery.get("beam_scenario"),
                   asteroid=builds.get("asteroid"), ledger_tick=builds.get("tick"),
                   workers=[k for k,v in reports.items() if "error" not in v])
-    if not chase or chase["tick"]!=tick or "Refresh trajectory search" in issues:
+    if empty:
+        result["result"] = campaign["result"]
+    if not chase or chase["tick"]!=tick or "Refresh trajectory search" in issues or empty:
         return result
     trials = {t["strategy"]:t for t in campaign["trials"]
-              if t["speed"]==8 and not t["stress"] and not t["shared"]}
+              if t["speed"]==8 and not t["stress"] and not t["shared"] and t["credit"]==industry.CREDIT}
     base = trials["original"]
     fit = trials["adaptive"]
     if (base["cost"]!=fit["cost"] or [s["site"] for s in base["sites"]]!=[s["site"] for s in fit["sites"]]

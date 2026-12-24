@@ -10,6 +10,9 @@ from tools import mine
 
 ROOT = Path(__file__).resolve().parents[1]
 KINDS = (D.BANK, D.YARD, D.HUB_POWER, D.HUB_COMPUTE)
+# Share of list price a new unit scores in orbit. Salvage factor 0.8 for a bank, seen on 1, 5 and 10 units (ticks 121408, 121426, 120853).
+# Times 1.10 for a working station, seen on a static factory (tick 137001); the other three station kinds are taken to follow it.
+CREDIT = {D.BANK:.80, D.YARD:.88, D.HUB_POWER:.88, D.HUB_COMPUTE:.88}
 TRIAL = 40
 LIMIT = 500
 
@@ -79,11 +82,17 @@ def appraise(cat):
         bom={k:v for k,v in bom.items() if v}
         basis=sum(p["import_cost"] for p in parts)
         consumed=material_value(bom,prices)
-        designs[kind]=dict(bom=bom,basis=basis,stock_credit_lost=round(consumed,2),
-                           break_even_basis_fraction=round(consumed/(1.10*basis),5),
-                           net_full=round(1.10*basis-consumed,2),net_zero=-round(consumed,2),
-                           net_per_input_t=round((1.10*basis-consumed)/sum(bom.values()),2))
+        worth=CREDIT[kind]*basis
+        designs[kind]=dict(bom=bom,basis=basis,credit=CREDIT[kind],stock_credit_lost=round(consumed,2),
+                           break_even_basis_fraction=round(consumed/worth,5),
+                           net_full=round(worth-consumed,2),net_zero=-round(consumed,2),
+                           net_per_input_t=round((worth-consumed)/sum(bom.values()),2))
     return designs,prices
+
+
+def share(design):
+    """An input saved before the credit was measured carries none and replays at the 1.10 it was made with."""
+    return design.get("credit",1.10)
 
 
 def expand(hub, designs, factor=1., throughput=3, upkeep=0):
@@ -92,7 +101,7 @@ def expand(hub, designs, factor=1., throughput=3, upkeep=0):
         raise ValueError("invalid sensitivity")
     stock=hub["available"]
     assets=hub["assets"]
-    gain={k:1.1*factor*v["basis"]-v["stock_credit_lost"]-TRIAL*upkeep for k,v in designs.items()}
+    gain={k:share(v)*factor*v["basis"]-v["stock_credit_lost"]-TRIAL*upkeep for k,v in designs.items()}
     def maximum(kind, have):
         req=designs[kind]["bom"]
         return min(assets.get(kind,{}).get("room",0),
@@ -147,11 +156,11 @@ def sensitivity(plan, designs, upkeep):
     added = {D.YARD:plan["yards"], D.BANK:plan["banks"]}
     cost = sum(n*designs[k]["stock_credit_lost"] for k,n in added.items())
     trial_cost = sum(added.values())*upkeep*TRIAL
-    basis = sum(n*designs[k]["basis"] for k,n in added.items())
+    worth = sum(n*share(designs[k])*designs[k]["basis"] for k,n in added.items())
     return dict(trial_upkeep=trial_cost,
-                after_upkeep={str(percent):round(1.1*basis*percent/100-cost-trial_cost,2)
+                after_upkeep={str(percent):round(worth*percent/100-cost-trial_cost,2)
                               for percent in (0,50,100)},
-                break_even_fraction=round((cost+trial_cost)/(1.1*basis),5) if basis else None)
+                break_even_fraction=round((cost+trial_cost)/worth,5) if worth else None)
 
 
 def matched_appraisal(record):

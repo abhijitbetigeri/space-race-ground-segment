@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import sqlite3
+from statistics import median
 
 from tools.orbital_p0 import matched_appraisal
 
@@ -36,6 +37,49 @@ def accepted(action, summary):
     return None
 
 
+def readings(db):
+    """Score lines saved around a build by the experiments, by tick."""
+    out = {}
+    if db.execute("select 1 from sqlite_master where name='kv'").fetchone():
+        for (raw,) in db.execute("select v from kv where k like 'experiment:%' or k like 'probe:%:score'"):
+            saved = json.loads(raw)
+            rows = saved.get("values") or saved.get("before",[])+saved.get("after",[])
+            out.update((r[0],r[-1]) for r in rows if "infrastructure_value" in r[-1])
+    return out
+
+
+def step(line, tick):
+    """Jump of one line at the build, beyond its own drift. None unless most readings on each side agree."""
+    ticks = sorted(line)
+    slopes = [line[b]-line[a] for a,b in zip(ticks,ticks[1:]) if b==a+1 and b!=tick]
+    if not slopes:
+        return None
+    drift = median(slopes)
+    levels = []
+    for side in ([t for t in ticks if t<tick],[t for t in ticks if t>=tick]):
+        level = [line[t]-drift*(t-tick) for t in side]
+        mid = median(level) if level else 0
+        if len(level)<3 or 2*sum(abs(x-mid)<=1000 for x in level)<=len(level):
+            return None
+        levels.append(mid)
+    return levels[1]-levels[0]
+
+
+def unit_score(seen, tick, units, basis, window=15):
+    """What the new units score before materials, as a share of list price. Ships that come and go are outvoted."""
+    near = {t:r for t,r in seen.items() if abs(t-tick)<=window}
+    infra = step({t:r["infrastructure_value"] for t,r in near.items()},tick)
+    fleet = step({t:r["physical_off_earth_assets_value"]-r["infrastructure_value"]-r["inventory_value"]
+                  for t,r in near.items()},tick)
+    if infra is None or fleet is None:
+        return None
+    stock = step({t:r["inventory_value"] for t,r in near.items()},tick) if {tick-1,tick}<=near.keys() else None
+    gross = infra+fleet
+    return dict(line="infrastructure" if infra>fleet else "fleet", per_unit=round(gross/units), of_list=round(gross/basis,4),
+                stock_per_unit=None if stock is None else round(stock/units),
+                net_per_unit=None if stock is None else round((gross+stock)/units))
+
+
 def audit(path, controls=()):
     totals = defaultdict(Counter)
     rows = defaultdict(list)
@@ -43,6 +87,7 @@ def audit(path, controls=()):
     unmatched = 0
     with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro&immutable=1",uri=True)) as db:
         cutoff = db.execute("select max(tick) from orders").fetchone()[0]
+        seen = readings(db)
         query = """select state,actions,receipts from orders
                    where actions like '%use_local_fabrication%' order by tick,rowid"""
         for state, actions, receipts in db.execute(query):
@@ -76,7 +121,8 @@ def audit(path, controls=()):
                 pair = db.execute("select tick,nev from history where tick in (?,?) and nev>0 order by tick",
                                   (tick-1,tick)).fetchall()
                 entry = dict(tick=tick, units=units, reported_basis_usd=basis,
-                             adjacent_scores=len(pair)==2, measured_net_per_unit=None)
+                             adjacent_scores=len(pair)==2 or {tick-1,tick}<=seen.keys(), measured_net_per_unit=None,
+                             score=unit_score(seen,tick,units,basis))
                 if len(pair)==2:
                     candidates = [c for c in controls if c.get("site")==site and c.get("tick")==tick]
                     if len(candidates)==1:
@@ -94,7 +140,7 @@ def audit(path, controls=()):
         peak = max((v for t,v in counts.items() if type(t) is int),default=None)
         for r in rows[site]:
             if matches[r["tick"]]!=1:
-                r["measured_net_per_unit"]=None
+                r["measured_net_per_unit"]=r["score"]=None
         is_asteroid = site.startswith(("belt_","nea_"))
         sites[site]=dict(asteroid=is_asteroid, peak_units_per_tick=peak, rejections=counts["rejections"],
                          observed_caps=sorted(limits[site]), accepted=rows[site])

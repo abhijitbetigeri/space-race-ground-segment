@@ -22,10 +22,18 @@ def test_offline_replay(data):
     a,b=r["hubs"]
     assert a["full"]["banks"]==29 and b["full"]["yards"]==21
     assert b["half"]["yards"]==0
-    assert sum(h["full_plan_stress"]["after_upkeep"]["50"] for h in (a,b))==-115619
+    assert sum(h["full_plan_stress"]["after_upkeep"]["50"] for h in (a,b))==-1131329
     assert a["market"]["metal_cost_with_fee"]==287028
     assert all(h["zero"]["net"]==0 for h in (a,b))
     assert all(x["best"] is None and x["local_batches"]==0 for h in (a,b) for x in h["market"]["recipes"])
+
+
+def test_credit_follows_the_receipts(data):
+    designs,_=p.appraise(data["cat"])
+    assert p.CREDIT[p.D.BANK]*148000==pytest.approx(118400) and p.CREDIT[p.D.YARD]==.88
+    for d in designs.values():
+        assert d["net_full"]==pytest.approx(d["credit"]*d["basis"]-d["stock_credit_lost"])
+    assert designs[p.D.BANK]["net_full"]==54701
 
 
 def test_conservation_and_tick_capacity(data):

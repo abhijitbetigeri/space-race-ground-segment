@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-from tools import industry, seed_search
+from tools import industry, mine, seed_search
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -35,7 +35,7 @@ def hurdles(race):
             if v is not None and math.isfinite(v)}
 
 
-def accelerated(search, sites, speed):
+def accelerated(search, sites, speed, credit=industry.CREDIT):
     cost = 0
     rows = []
     total = dict(materials=0, zero=0, import_cost=0)
@@ -46,7 +46,7 @@ def accelerated(search, sites, speed):
         spec = industry.Scenario(start=search["start"], horizon=search["end"]-search["start"],
                                  dest=chosen["site"], depart=chosen["depart"], hours=chosen["hours"],
                                  arrays=chosen["arrays"], reserves_t=500000, reserved=cost,
-                                 builds_per_tick=speed)
+                                 builds_per_tick=speed, credit=credit)
         run = industry.simulate(spec)
         if run["blocked"] or abs(run["mass_error_t"])>1e-5 or abs(run["energy_error_kwh"])>.01:
             raise ValueError("blocked or invalid simulation")
@@ -67,10 +67,12 @@ def compare(search, race, speeds=(2,4,8,16)):
     targets = hurdles(race)
     plans = list(search["portfolio"])
     summary = []
+    low = {}
     if plans:
         fleet = max((p for p in plans if p["mode"]=="independent"), key=lambda p:len(p["sites"]))
         for speed in speeds:
             plans.append(accelerated(search, fleet["sites"], speed))
+            low[plans[-1]["mode"]] = accelerated(search, fleet["sites"], speed, mine.INFRA)["delta"]
     for plan in plans:
         launches = sorted(s["depart"] for s in plan["sites"])
         if (not launches or launches[0]<search["start"] or launches[-1]>=search["end"]
@@ -85,6 +87,7 @@ def compare(search, race, speeds=(2,4,8,16)):
     return dict(earliest_departure=first,launch_lead_ticks=first-race["tick"] if first else None,
                 approved_usd=0, decision="hold", assumptions=race, additional_nev_needed=targets,
                 best_direct=max(direct,key=lambda r:r["delta"]["materials"],default=None),
+                low_credit=dict(share=mine.INFRA, delta=low),
                 best={name:best(name) for name in sorted({r["mode"] for r in summary})},
                 cheapest_cover={k:min((r["cost"] for r in summary if r["residual"][k]<=0),default=None)
                                 for k in targets})

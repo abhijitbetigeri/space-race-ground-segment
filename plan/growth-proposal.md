@@ -8,28 +8,33 @@ Nothing is approved now. A was approved, flown and lost. C is the current propos
 
 **Result of step 1, tick 137,008.** The limit was 12 with four shipyard units and 13 with the seed factory added. A limit fixed at 3 per site is excluded in orbit. Two laws still fit: one build per fabricator (two per shipyard core), and 1.5 per fabricator and core, rounded down. The simulation uses the lower one. The factory scored $110,884, which is 0.88 of its list price; the simulation uses 0.79. Its controller runs, and it was at 285 K with full power. No surface figure was measured.
 
-**Step 2. The mission.** `moon-mine-4` in `company/config.json`: the 15.35 t seed factory with 3 t of parts, 5 t of avionics and 3 t of silicon to `malapert_ridge`.
+**Step 2. The mission.** `moon-mine-4` in `company/config.json`: the 15.35 t seed factory with 3 t of parts, 7 t of avionics and 3 t of silicon to `malapert_ridge`.
 
 * Cost: one ship and four tankers, about $3.6M at the prices of the last mission. Ceiling $4.6M with a fifth tanker.
 * Departure: 120 h flights at 4.57 km/s. The departure tick is chosen so that the ship lands 5 to 14 ticks after sunrise, with at least 40 ticks of light ahead. Such departures repeat every 82 ticks.
-* Upside, simulated only: $9M to $10M at 200 ticks after landing, $45M to $53M at 300, $267M to $276M at 400, $1.9B to $2.2B at 500, $4B at about 570. With half the hull and half the stock on site: $4B at 579.
+* Upside, simulated only, with the ore grades of the nearest survey cell (regolith 0.83, rare earths 0.16) and unlimited ore: $15M at 200 ticks after landing, $69M at 300, $300M at 400, $2.0B at about 495. With 5 t of avionics the site waits about 70 ticks at three machines: $42M at 300, $199M at 400. Earlier figures used a survey cell 11 degrees away.
 * If the site never builds more than 3 units a tick: $125M at 1,000 ticks, $554M at 4,000.
 * Downside: the whole amount.
 * The mine starts from either of two sources of parts: the stock beside the lost factory (33 t metals, 25 t parts, 4.8 t avionics, 3 t silicon, still there at tick 136,675) or the hull of the new ship. It stalls at two machines if both are mostly unusable, for example 60% of the hull and none of the stock. Without silicon aboard it needs the stock.
 * Stop: no departure within 250 ticks of docking, or five tankers used, or the approved amount reached.
 
-**Approved 2026-12-24**, up to $4.6M, with the six open assumptions below accepted for this mission only.
+**Approved 2026-12-24**, up to $4.6M, with the seven open assumptions below accepted for this mission only.
 
 **What nobody has measured.** Each of these holds the mission until a person accepts it by name in `company/evidence.json`:
 
 | Assumption | What the simulation takes | If it is wrong |
 |---|---|---|
+| Ore in the ground | unlimited | growth ends when it is gone: 50,000 t caps the site near $121M, 500,000 t near $1.2B, 2M t near $4.9B |
 | Yield follows the ore grade | grade x catalogue rate x 0.71 | slower or faster growth; the planner corrects itself from the stock |
 | Build rate on the surface | 1 per fabricator per tick | see the 3 per tick case; in orbit a fabricator adds at least 1 (step 1) |
 | Solar power on the surface | 120 kW per array at full sun | slower growth, longer charging; 25% less was simulated |
 | Score of a surface unit | 0.79 of list; 0.79 to 0.88 seen in orbit | the mine may grow and count for less |
 | Heat loss of many units | assemblies stop at 50 units | larger assemblies would freeze |
 | Departure tick does not matter | true on another route | the order is refused and the ship stays in orbit |
+
+## Result of C
+
+**Tick 140,309.** The ship landed at tick 140,128 after two tankers, booked at $2.26M in all. The factory grew to 43 machines and lost none through its first two nights. Up to 6 units were built in one tick, so the limit of 3 does not hold on the surface. The value of our hardware and stock away from Earth rose from $31.7M to $41.1M. By then the regolith was gone: the rigs report 0.0 t remaining after roughly 2,000 t (estimate from the simulator and the machines built). Rare earths still came up. Growth therefore ends near this size, and every figure above that assumes a large deposit is void for this site.
 
 ## Result of A
 

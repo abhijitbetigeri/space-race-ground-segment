@@ -95,7 +95,7 @@
       "body": "moon",
       "cargo": {
         "structural_parts": 3.0,
-        "avionics": 5.0,
+        "avionics": 7.0,
         "silicon": 3.0
       },
       "keep": {
@@ -144,7 +144,10 @@
     "moon-mine-4": {
       "ships": 1,
       "tankers": 5,
-      "max_usd": 4600000
+      "max_usd": 4600000,
+      "kits": [
+        "mn_seed_v3"
+      ]
     }
   },
   "abandoned": [

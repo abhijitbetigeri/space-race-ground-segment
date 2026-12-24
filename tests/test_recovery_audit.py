@@ -52,3 +52,11 @@ def test_unknown_charge(tmp_path):
     (tmp_path/"mission-observation.json").write_text(json.dumps(dict(tick=200004,node="malapert_ridge")))
     result = audit.review(tmp_path,ledger)
     assert result["site"]["battery"] is None and result["beam_scenario"] is None
+
+
+def test_the_sunlight_at_the_site_is_reported(tmp_path):
+    ledger = fixture(tmp_path)
+    assert audit.review(tmp_path,ledger)["site"]["sunlight"] is None
+    cat = json.loads((tmp_path/"catalog.json").read_text())
+    (tmp_path/"catalog.json").write_text(json.dumps(dict(cat,nodes=[dict(id=audit.SITE,solar_flux=.97)])))
+    assert audit.review(tmp_path,ledger)["site"]["sunlight"]==.97

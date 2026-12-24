@@ -36,6 +36,18 @@ def test_nothing_else_is_covered(tmp_path):
     assert approvals.mission(led, {"cost": 1.0, "kits": ["x"], "cargo": {}}, CFG) is None
 
 
+def test_a_ship_may_carry_the_machines_named_in_its_grant_and_no_others(tmp_path):
+    led, grant = book(tmp_path), {"ships": 1, "tankers": 5, "max_usd": 1_500_000, "kits": ["seed"]}
+    cfg, ship = {"approved_missions": {"m": grant}}, {"expedition": "m", "cost": 700_000.0, "kits": ["seed"], "cargo": {}}
+    assert approvals.mission(led, ship, cfg) == approvals.mission(led, dict(ship, kits=[{"bp": "seed"}]), cfg) == "m"
+    for other in (["seed", "seed"], ["seed", "x"], ["x"]):
+        assert approvals.mission(led, dict(ship, kits=other), cfg) is None
+    assert approvals.mission(led, dict(tanker(), kits=["seed"]), cfg) is None           # only the ship carries it
+    assert approvals.mission(led, dict(ship, cost=1_600_000.0), cfg) is None
+    approvals.spend(led, "m", ship)
+    assert approvals.mission(led, ship, cfg) is None
+
+
 def test_one_ship_shares_the_amount_with_its_tankers(tmp_path):
     led, cfg = book(tmp_path), {"approved_missions": {"m": {"ships": 1, "tankers": 5, "max_usd": 1_500_000}}}
     ship = {"expedition": "m", "cost": 700_000.0, "kits": [], "cargo": {}}

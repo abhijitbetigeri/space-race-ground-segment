@@ -1,0 +1,754 @@
+{
+  "tick": 140054,
+  "time": "2026-12-24 02:03",
+  "gap": 5843795654,
+  "pace": {
+    "100": {
+      "ours": {
+        "span": 76,
+        "nev": 92338.8947368421,
+        "physical": -29.81578947368421,
+        "infra": 113341.96052631579,
+        "belt": 0.0
+      },
+      "rival": {
+        "span": 76,
+        "nev": -953.2894736842105,
+        "physical": -241434.25,
+        "infra": 240499.2105263158,
+        "belt": 0.0
+      }
+    },
+    "500": {
+      "ours": {
+        "span": 479,
+        "nev": 103814.32776617954,
+        "physical": 375.8768267223382,
+        "infra": 114957.37369519833,
+        "belt": 0.0
+      },
+      "rival": {
+        "span": 479,
+        "nev": 1868.367432150313,
+        "physical": -237977.10229645093,
+        "infra": 239863.18162839249,
+        "belt": 0.04592901878914405
+      }
+    },
+    "1000": {
+      "ours": {
+        "span": 983,
+        "nev": 105372.82400813836,
+        "physical": 1004.4292980671414,
+        "infra": 115674.43234994913,
+        "belt": 0.0
+      },
+      "rival": {
+        "span": 983,
+        "nev": 60552.75890132248,
+        "physical": -180023.37131230926,
+        "infra": 241032.7884028484,
+        "belt": 62.33468972533062
+      }
+    },
+    "3000": {
+      "ours": {
+        "span": 2983,
+        "nev": 104549.1203486423,
+        "physical": 783.1226952732148,
+        "infra": 114053.6181696279,
+        "belt": 0.0
+      },
+      "rival": {
+        "span": 2983,
+        "nev": 511261.2993630573,
+        "physical": 271218.98022125376,
+        "infra": 240415.22360040227,
+        "belt": 681.4901106268857
+      }
+    },
+    "5000": {
+      "ours": {
+        "span": 4982,
+        "nev": 99560.74668807708,
+        "physical": 426.26676033721395,
+        "infra": 109999.43416298676,
+        "belt": 0.0
+      },
+      "rival": {
+        "span": 4982,
+        "nev": 847002.3093135287,
+        "physical": 608926.5369329586,
+        "infra": 238334.39000401445,
+        "belt": 1353.7011240465677
+      }
+    }
+  },
+  "waves": [
+    {
+      "start": 134972,
+      "end": 136715,
+      "nev": 2838832920,
+      "physical": 2427356008,
+      "belt": 3647634,
+      "peak": 2492932941
+    },
+    {
+      "start": 137375,
+      "end": 139147,
+      "nev": 1739574415,
+      "physical": 1315467443,
+      "belt": 1999863,
+      "peak": 3358865187
+    }
+  ],
+  "doubling": 188.9107908341583,
+  "crossing": {
+    "unlimited ore": {
+      "140126": {
+        "last 100 ticks": {
+          "tick": 140781,
+          "after_landing": 655,
+          "hours": 1.0,
+          "time": "2026-12-24 03:03"
+        },
+        "last 1000 ticks": {
+          "tick": 140782,
+          "after_landing": 656,
+          "hours": 1.0,
+          "time": "2026-12-24 03:03"
+        },
+        "last 3000 ticks": {
+          "tick": 140792,
+          "after_landing": 666,
+          "hours": 1.0,
+          "time": "2026-12-24 03:04"
+        },
+        "last 5000 ticks": {
+          "tick": 140799,
+          "after_landing": 673,
+          "hours": 1.0,
+          "time": "2026-12-24 03:05"
+        },
+        "repeats its best wave": {
+          "tick": 140861,
+          "after_landing": 735,
+          "hours": 1.1,
+          "time": "2026-12-24 03:10"
+        }
+      },
+      "140208": {
+        "last 100 ticks": {
+          "tick": 140862,
+          "after_landing": 654,
+          "hours": 1.1,
+          "time": "2026-12-24 03:10"
+        },
+        "last 1000 ticks": {
+          "tick": 140864,
+          "after_landing": 656,
+          "hours": 1.1,
+          "time": "2026-12-24 03:10"
+        },
+        "last 3000 ticks": {
+          "tick": 140875,
+          "after_landing": 667,
+          "hours": 1.1,
+          "time": "2026-12-24 03:11"
+        },
+        "last 5000 ticks": {
+          "tick": 140883,
+          "after_landing": 675,
+          "hours": 1.2,
+          "time": "2026-12-24 03:12"
+        },
+        "repeats its best wave": {
+          "tick": 140948,
+          "after_landing": 740,
+          "hours": 1.2,
+          "time": "2026-12-24 03:17"
+        }
+      }
+    },
+    "500 kt of ore": {
+      "140126": {
+        "last 100 ticks": {
+          "tick": 182823,
+          "after_landing": 42697,
+          "hours": 59.4,
+          "time": "2026-12-26 13:27"
+        },
+        "last 1000 ticks": null,
+        "last 3000 ticks": null,
+        "last 5000 ticks": null,
+        "repeats its best wave": null
+      },
+      "140208": {
+        "last 100 ticks": {
+          "tick": 182823,
+          "after_landing": 42615,
+          "hours": 59.4,
+          "time": "2026-12-26 13:27"
+        },
+        "last 1000 ticks": null,
+        "last 3000 ticks": null,
+        "last 5000 ticks": null,
+        "repeats its best wave": null
+      }
+    },
+    "three builds a tick": {
+      "140126": {
+        "last 100 ticks": {
+          "tick": 163807,
+          "after_landing": 23681,
+          "hours": 33.0,
+          "time": "2026-12-25 11:02"
+        },
+        "last 1000 ticks": {
+          "tick": 171686,
+          "after_landing": 31560,
+          "hours": 43.9,
+          "time": "2026-12-25 21:59"
+        },
+        "last 3000 ticks": null,
+        "last 5000 ticks": null,
+        "repeats its best wave": {
+          "tick": 175311,
+          "after_landing": 35185,
+          "hours": 49.0,
+          "time": "2026-12-26 03:01"
+        }
+      },
+      "140208": {
+        "last 100 ticks": {
+          "tick": 163854,
+          "after_landing": 23646,
+          "hours": 33.1,
+          "time": "2026-12-25 11:06"
+        },
+        "last 1000 ticks": {
+          "tick": 171749,
+          "after_landing": 31541,
+          "hours": 44.0,
+          "time": "2026-12-25 22:04"
+        },
+        "last 3000 ticks": null,
+        "last 5000 ticks": null,
+        "repeats its best wave": {
+          "tick": 175357,
+          "after_landing": 35149,
+          "hours": 49.0,
+          "time": "2026-12-26 03:05"
+        }
+      }
+    },
+    "2 Mt of ore": {
+      "140126": {
+        "last 100 ticks": {
+          "tick": 143646,
+          "after_landing": 3520,
+          "hours": 5.0,
+          "time": "2026-12-24 07:02"
+        },
+        "last 1000 ticks": {
+          "tick": 148573,
+          "after_landing": 8447,
+          "hours": 11.8,
+          "time": "2026-12-24 13:53"
+        },
+        "last 3000 ticks": null,
+        "last 5000 ticks": null,
+        "repeats its best wave": {
+          "tick": 170360,
+          "after_landing": 30234,
+          "hours": 42.1,
+          "time": "2026-12-25 20:09"
+        }
+      },
+      "140208": {
+        "last 100 ticks": {
+          "tick": 143646,
+          "after_landing": 3438,
+          "hours": 5.0,
+          "time": "2026-12-24 07:02"
+        },
+        "last 1000 ticks": {
+          "tick": 148573,
+          "after_landing": 8365,
+          "hours": 11.8,
+          "time": "2026-12-24 13:53"
+        },
+        "last 3000 ticks": null,
+        "last 5000 ticks": null,
+        "repeats its best wave": {
+          "tick": 170360,
+          "after_landing": 30152,
+          "hours": 42.1,
+          "time": "2026-12-25 20:09"
+        }
+      }
+    },
+    "3 Mt of ore": {
+      "140126": {
+        "last 100 ticks": {
+          "tick": 140794,
+          "after_landing": 668,
+          "hours": 1.0,
+          "time": "2026-12-24 03:04"
+        },
+        "last 1000 ticks": {
+          "tick": 140796,
+          "after_landing": 670,
+          "hours": 1.0,
+          "time": "2026-12-24 03:05"
+        },
+        "last 3000 ticks": {
+          "tick": 140816,
+          "after_landing": 690,
+          "hours": 1.1,
+          "time": "2026-12-24 03:06"
+        },
+        "last 5000 ticks": {
+          "tick": 140858,
+          "after_landing": 732,
+          "hours": 1.1,
+          "time": "2026-12-24 03:10"
+        },
+        "repeats its best wave": {
+          "tick": 140888,
+          "after_landing": 762,
+          "hours": 1.2,
+          "time": "2026-12-24 03:12"
+        }
+      },
+      "140208": {
+        "last 100 ticks": {
+          "tick": 140876,
+          "after_landing": 668,
+          "hours": 1.1,
+          "time": "2026-12-24 03:11"
+        },
+        "last 1000 ticks": {
+          "tick": 140878,
+          "after_landing": 670,
+          "hours": 1.1,
+          "time": "2026-12-24 03:11"
+        },
+        "last 3000 ticks": {
+          "tick": 140901,
+          "after_landing": 693,
+          "hours": 1.2,
+          "time": "2026-12-24 03:13"
+        },
+        "last 5000 ticks": {
+          "tick": 140943,
+          "after_landing": 735,
+          "hours": 1.2,
+          "time": "2026-12-24 03:17"
+        },
+        "repeats its best wave": {
+          "tick": 140977,
+          "after_landing": 769,
+          "hours": 1.3,
+          "time": "2026-12-24 03:20"
+        }
+      }
+    },
+    "2 Mt of ore, banks from 5,000 units": {
+      "140126": {
+        "last 100 ticks": {
+          "tick": 140897,
+          "after_landing": 771,
+          "hours": 1.2,
+          "time": "2026-12-24 03:13"
+        },
+        "last 1000 ticks": {
+          "tick": 140900,
+          "after_landing": 774,
+          "hours": 1.2,
+          "time": "2026-12-24 03:13"
+        },
+        "last 3000 ticks": {
+          "tick": 140949,
+          "after_landing": 823,
+          "hours": 1.2,
+          "time": "2026-12-24 03:17"
+        },
+        "last 5000 ticks": {
+          "tick": 141362,
+          "after_landing": 1236,
+          "hours": 1.8,
+          "time": "2026-12-24 03:52"
+        },
+        "repeats its best wave": {
+          "tick": 142103,
+          "after_landing": 1977,
+          "hours": 2.8,
+          "time": "2026-12-24 04:54"
+        }
+      },
+      "140208": {
+        "last 100 ticks": {
+          "tick": 140979,
+          "after_landing": 771,
+          "hours": 1.3,
+          "time": "2026-12-24 03:20"
+        },
+        "last 1000 ticks": {
+          "tick": 140982,
+          "after_landing": 774,
+          "hours": 1.3,
+          "time": "2026-12-24 03:20"
+        },
+        "last 3000 ticks": {
+          "tick": 141033,
+          "after_landing": 825,
+          "hours": 1.4,
+          "time": "2026-12-24 03:24"
+        },
+        "last 5000 ticks": {
+          "tick": 141485,
+          "after_landing": 1277,
+          "hours": 2.0,
+          "time": "2026-12-24 04:02"
+        },
+        "repeats its best wave": {
+          "tick": 142181,
+          "after_landing": 1973,
+          "hours": 3.0,
+          "time": "2026-12-24 05:00"
+        }
+      }
+    },
+    "40 assemblies opened per look": {
+      "140126": {
+        "last 100 ticks": {
+          "tick": 140691,
+          "after_landing": 565,
+          "hours": 0.9,
+          "time": "2026-12-24 02:56"
+        },
+        "last 1000 ticks": {
+          "tick": 140692,
+          "after_landing": 566,
+          "hours": 0.9,
+          "time": "2026-12-24 02:56"
+        },
+        "last 3000 ticks": {
+          "tick": 140697,
+          "after_landing": 571,
+          "hours": 0.9,
+          "time": "2026-12-24 02:56"
+        },
+        "last 5000 ticks": {
+          "tick": 140700,
+          "after_landing": 574,
+          "hours": 0.9,
+          "time": "2026-12-24 02:57"
+        },
+        "repeats its best wave": {
+          "tick": 140704,
+          "after_landing": 578,
+          "hours": 0.9,
+          "time": "2026-12-24 02:57"
+        }
+      },
+      "140208": {
+        "last 100 ticks": {
+          "tick": 140773,
+          "after_landing": 565,
+          "hours": 1.0,
+          "time": "2026-12-24 03:03"
+        },
+        "last 1000 ticks": {
+          "tick": 140774,
+          "after_landing": 566,
+          "hours": 1.0,
+          "time": "2026-12-24 03:03"
+        },
+        "last 3000 ticks": {
+          "tick": 140779,
+          "after_landing": 571,
+          "hours": 1.0,
+          "time": "2026-12-24 03:03"
+        },
+        "last 5000 ticks": {
+          "tick": 140783,
+          "after_landing": 575,
+          "hours": 1.0,
+          "time": "2026-12-24 03:04"
+        },
+        "repeats its best wave": {
+          "tick": 140787,
+          "after_landing": 579,
+          "hours": 1.0,
+          "time": "2026-12-24 03:04"
+        }
+      }
+    },
+    "second ship 82 ticks later": {
+      "140126": {
+        "last 100 ticks": {
+          "tick": 140734,
+          "after_landing": 608,
+          "hours": 0.9,
+          "time": "2026-12-24 02:59"
+        },
+        "last 1000 ticks": {
+          "tick": 140741,
+          "after_landing": 615,
+          "hours": 1.0,
+          "time": "2026-12-24 03:00"
+        },
+        "last 3000 ticks": {
+          "tick": 140782,
+          "after_landing": 656,
+          "hours": 1.0,
+          "time": "2026-12-24 03:03"
+        },
+        "last 5000 ticks": {
+          "tick": 140789,
+          "after_landing": 663,
+          "hours": 1.0,
+          "time": "2026-12-24 03:04"
+        },
+        "repeats its best wave": {
+          "tick": 140816,
+          "after_landing": 690,
+          "hours": 1.1,
+          "time": "2026-12-24 03:06"
+        }
+      },
+      "140208": {
+        "last 100 ticks": {
+          "tick": 140815,
+          "after_landing": 607,
+          "hours": 1.1,
+          "time": "2026-12-24 03:06"
+        },
+        "last 1000 ticks": {
+          "tick": 140822,
+          "after_landing": 614,
+          "hours": 1.1,
+          "time": "2026-12-24 03:07"
+        },
+        "last 3000 ticks": {
+          "tick": 140865,
+          "after_landing": 657,
+          "hours": 1.1,
+          "time": "2026-12-24 03:10"
+        },
+        "last 5000 ticks": {
+          "tick": 140873,
+          "after_landing": 665,
+          "hours": 1.1,
+          "time": "2026-12-24 03:11"
+        },
+        "repeats its best wave": {
+          "tick": 140935,
+          "after_landing": 727,
+          "hours": 1.2,
+          "time": "2026-12-24 03:16"
+        }
+      }
+    },
+    "two ships together": {
+      "140126": {
+        "last 100 ticks": {
+          "tick": 140724,
+          "after_landing": 598,
+          "hours": 0.9,
+          "time": "2026-12-24 02:59"
+        },
+        "last 1000 ticks": {
+          "tick": 140725,
+          "after_landing": 599,
+          "hours": 0.9,
+          "time": "2026-12-24 02:59"
+        },
+        "last 3000 ticks": {
+          "tick": 140778,
+          "after_landing": 652,
+          "hours": 1.0,
+          "time": "2026-12-24 03:03"
+        },
+        "last 5000 ticks": {
+          "tick": 140785,
+          "after_landing": 659,
+          "hours": 1.0,
+          "time": "2026-12-24 03:04"
+        },
+        "repeats its best wave": {
+          "tick": 140805,
+          "after_landing": 679,
+          "hours": 1.0,
+          "time": "2026-12-24 03:05"
+        }
+      },
+      "140208": {
+        "last 100 ticks": {
+          "tick": 140805,
+          "after_landing": 597,
+          "hours": 1.0,
+          "time": "2026-12-24 03:05"
+        },
+        "last 1000 ticks": {
+          "tick": 140807,
+          "after_landing": 599,
+          "hours": 1.0,
+          "time": "2026-12-24 03:06"
+        },
+        "last 3000 ticks": {
+          "tick": 140861,
+          "after_landing": 653,
+          "hours": 1.1,
+          "time": "2026-12-24 03:10"
+        },
+        "last 5000 ticks": {
+          "tick": 140869,
+          "after_landing": 661,
+          "hours": 1.1,
+          "time": "2026-12-24 03:11"
+        },
+        "repeats its best wave": {
+          "tick": 140897,
+          "after_landing": 689,
+          "hours": 1.2,
+          "time": "2026-12-24 03:13"
+        }
+      }
+    },
+    "doubles as fast as second place at its best": {
+      "140126": {
+        "last 100 ticks": {
+          "tick": 141630,
+          "after_landing": 1504,
+          "hours": 2.2,
+          "time": "2026-12-24 04:14"
+        },
+        "last 1000 ticks": {
+          "tick": 141634,
+          "after_landing": 1508,
+          "hours": 2.2,
+          "time": "2026-12-24 04:14"
+        },
+        "last 3000 ticks": {
+          "tick": 141666,
+          "after_landing": 1540,
+          "hours": 2.2,
+          "time": "2026-12-24 04:17"
+        },
+        "last 5000 ticks": {
+          "tick": 141690,
+          "after_landing": 1564,
+          "hours": 2.3,
+          "time": "2026-12-24 04:19"
+        },
+        "repeats its best wave": {
+          "tick": 141737,
+          "after_landing": 1611,
+          "hours": 2.3,
+          "time": "2026-12-24 04:23"
+        }
+      },
+      "140208": {
+        "last 100 ticks": {
+          "tick": 141712,
+          "after_landing": 1504,
+          "hours": 2.3,
+          "time": "2026-12-24 04:21"
+        },
+        "last 1000 ticks": {
+          "tick": 141716,
+          "after_landing": 1508,
+          "hours": 2.3,
+          "time": "2026-12-24 04:21"
+        },
+        "last 3000 ticks": {
+          "tick": 141749,
+          "after_landing": 1541,
+          "hours": 2.4,
+          "time": "2026-12-24 04:24"
+        },
+        "last 5000 ticks": {
+          "tick": 141774,
+          "after_landing": 1566,
+          "hours": 2.4,
+          "time": "2026-12-24 04:26"
+        },
+        "repeats its best wave": {
+          "tick": 141822,
+          "after_landing": 1614,
+          "hours": 2.5,
+          "time": "2026-12-24 04:30"
+        }
+      }
+    }
+  },
+  "sites_within_10000_ticks": {
+    "500 kt of ore": {
+      "last 100 ticks": {
+        "sites": 4,
+        "tick": 150002,
+        "hours": 13.8,
+        "cost": 14400000
+      },
+      "last 1000 ticks": {
+        "sites": 5,
+        "tick": 141456,
+        "hours": 1.9,
+        "cost": 18000000
+      },
+      "last 3000 ticks": {
+        "sites": 6,
+        "tick": 141589,
+        "hours": 2.1,
+        "cost": 21600000
+      },
+      "last 5000 ticks": {
+        "sites": 6,
+        "tick": 141626,
+        "hours": 2.2,
+        "cost": 21600000
+      },
+      "repeats its best wave": {
+        "sites": 7,
+        "tick": 143897,
+        "hours": 5.3,
+        "cost": 25200000
+      }
+    },
+    "three builds a tick": {
+      "last 100 ticks": {
+        "sites": 4,
+        "tick": 149271,
+        "hours": 12.8,
+        "cost": 14400000
+      },
+      "last 1000 ticks": {
+        "sites": 5,
+        "tick": 148490,
+        "hours": 11.7,
+        "cost": 18000000
+      },
+      "last 3000 ticks": {
+        "sites": 8,
+        "tick": 149628,
+        "hours": 13.3,
+        "cost": 28800000
+      },
+      "last 5000 ticks": {
+        "sites": 11,
+        "tick": 149576,
+        "hours": 13.2,
+        "cost": 39600000
+      },
+      "repeats its best wave": {
+        "sites": 6,
+        "tick": 149864,
+        "hours": 13.6,
+        "cost": 21600000
+      }
+    }
+  }
+}

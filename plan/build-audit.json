@@ -1,5 +1,5 @@
 {
-  "tick": 136063,
+  "tick": 139844,
   "decision": "hold",
   "approved_usd": 0,
   "unmatched": 0,
@@ -13,11 +13,12 @@
     "leo_freeflyer": {
       "asteroid": false,
       "peak_units_per_tick": 10,
-      "rejections": 6,
+      "rejections": 7,
       "observed_caps": [
         3,
         6,
-        12
+        12,
+        13
       ],
       "accepted": [
         {
@@ -25,49 +26,82 @@
           "units": 1,
           "reported_basis_usd": 148000,
           "adjacent_scores": false,
-          "measured_net_per_unit": null
+          "measured_net_per_unit": null,
+          "score": null
         },
         {
           "tick": 120448,
           "units": 3,
           "reported_basis_usd": 444000,
           "adjacent_scores": false,
-          "measured_net_per_unit": null
+          "measured_net_per_unit": null,
+          "score": null
         },
         {
           "tick": 120649,
           "units": 1,
           "reported_basis_usd": 161000,
           "adjacent_scores": false,
-          "measured_net_per_unit": null
+          "measured_net_per_unit": null,
+          "score": null
         },
         {
           "tick": 120681,
           "units": 2,
           "reported_basis_usd": 322000,
           "adjacent_scores": false,
-          "measured_net_per_unit": null
+          "measured_net_per_unit": null,
+          "score": null
         },
         {
           "tick": 120853,
           "units": 10,
           "reported_basis_usd": 1480000,
           "adjacent_scores": false,
-          "measured_net_per_unit": null
+          "measured_net_per_unit": null,
+          "score": null
         },
         {
           "tick": 121408,
           "units": 1,
           "reported_basis_usd": 148000,
           "adjacent_scores": false,
-          "measured_net_per_unit": null
+          "measured_net_per_unit": null,
+          "score": {
+            "line": "fleet",
+            "per_unit": 118606,
+            "of_list": 0.8014,
+            "stock_per_unit": null,
+            "net_per_unit": null
+          }
         },
         {
           "tick": 121426,
           "units": 5,
           "reported_basis_usd": 740000,
           "adjacent_scores": false,
-          "measured_net_per_unit": null
+          "measured_net_per_unit": null,
+          "score": {
+            "line": "fleet",
+            "per_unit": 118459,
+            "of_list": 0.8004,
+            "stock_per_unit": null,
+            "net_per_unit": null
+          }
+        },
+        {
+          "tick": 137001,
+          "units": 1,
+          "reported_basis_usd": 126000,
+          "adjacent_scores": true,
+          "measured_net_per_unit": null,
+          "score": {
+            "line": "infrastructure",
+            "per_unit": 110881,
+            "of_list": 0.88,
+            "stock_per_unit": -19077,
+            "net_per_unit": 91804
+          }
         }
       ]
     }

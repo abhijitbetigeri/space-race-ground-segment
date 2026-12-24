@@ -31,18 +31,34 @@ def test_guard_duplicate_and_stale_grid():
         c.portfolio(data,8,"sized")
 
 
+def test_empty_search_reports_no_candidate():
+    data = forecast()
+    data["best"] = {}
+    data["best_direct"]["delta"]["materials"] = -4210072.8
+    study = c.review(data)
+    assert study["result"]=="no candidate" and study["trials"]==[] and study["first"] is None
+    assert study["least_bad"]["materials"]==-4210073 and study["approved_usd"]==0
+    data["best_direct"] = None
+    assert c.review(data)["least_bad"] is None
+    data["best"] = {"shared":{}}
+    with pytest.raises(KeyError):
+        c.review(data)
+
+
 def test_replay():
     study = c.review(forecast())
     assert study==json.loads((c.ROOT/"plan/capacity-results.json").read_text())
     original, sized, buffer, compact = study["trials"][:4]
     assert sized["cost"]==original["cost"] and compact["cost"]<sized["cost"]
     assert sized["materials"]>buffer["materials"]>original["materials"]
-    assert sized["zero"]<0 and study["approved_usd"]==0
+    assert abs(sized["zero"])<.01*sized["materials"] and study["approved_usd"]==0
     for row in study["trials"]:
         for site in row["sites"]:
             assert site["units"]<=site["limit"]<=10000
             assert site["mined_t"]<=(50000 if row["stress"] else 500000)
-    adaptive = study["trials"][-1]
+    adaptive, low, low_sized = study["trials"][-3:]
+    assert low["credit"]==low_sized["credit"]==.79 and sized["credit"]==.88
+    assert 0<low_sized["materials"]-low["materials"]<sized["materials"]-original["materials"]
     assert adaptive["strategy"]=="adaptive"
     assert adaptive["materials"]==sized["materials"]
     assert adaptive["sites"][0]["stop"]=="insufficient reserves for one copy"

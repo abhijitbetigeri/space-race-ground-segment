@@ -9,11 +9,12 @@
         "avionics": 1.67
       },
       "basis": 148000.0,
+      "credit": 0.8,
       "stock_credit_lost": 63699.0,
-      "break_even_basis_fraction": 0.39127,
-      "net_full": 99101.0,
+      "break_even_basis_fraction": 0.538,
+      "net_full": 54701.0,
       "net_zero": -63699.0,
-      "net_per_input_t": 9939.92
+      "net_per_input_t": 5486.56
     },
     "station_yard_v1": {
       "bom": {
@@ -21,11 +22,12 @@
         "avionics": 2.67
       },
       "basis": 161000.0,
+      "credit": 0.88,
       "stock_credit_lost": 93738.0,
-      "break_even_basis_fraction": 0.52929,
-      "net_full": 83362.0,
+      "break_even_basis_fraction": 0.66162,
+      "net_full": 47942.0,
       "net_zero": -93738.0,
-      "net_per_input_t": 6098.17
+      "net_per_input_t": 3507.1
     },
     "station_power_v1": {
       "bom": {
@@ -35,11 +37,12 @@
         "zero_g_semiconductors": 0.45
       },
       "basis": 111000.0,
+      "credit": 0.88,
       "stock_credit_lost": 55768.5,
-      "break_even_basis_fraction": 0.45674,
-      "net_full": 66331.5,
+      "break_even_basis_fraction": 0.57093,
+      "net_full": 41911.5,
       "net_zero": -55768.5,
-      "net_per_input_t": 7776.26
+      "net_per_input_t": 4913.42
     },
     "station_compute_v1": {
       "bom": {
@@ -49,11 +52,12 @@
         "zero_g_semiconductors": 1.5
       },
       "basis": 256000.0,
+      "credit": 0.88,
       "stock_credit_lost": 107834.4,
-      "break_even_basis_fraction": 0.38293,
-      "net_full": 173765.6,
+      "break_even_basis_fraction": 0.47867,
+      "net_full": 117445.6,
       "net_zero": -107834.4,
-      "net_per_input_t": 11515.28
+      "net_per_input_t": 7783.01
     }
   },
   "ranked_per_tonne": [
@@ -66,7 +70,7 @@
     {
       "node": "leo_freeflyer",
       "full": {
-        "net": 2873929.0,
+        "net": 1586329.0,
         "banks": 29,
         "yards": 0,
         "elapsed": 3,
@@ -107,41 +111,19 @@
         "trial_upkeep": 301600,
         "after_upkeep": {
           "0": -2148871.0,
-          "50": 211729.0,
-          "100": 2572329.0
+          "50": -432071.0,
+          "100": 1284729.0
         },
-        "break_even_fraction": 0.45515
+        "break_even_fraction": 0.62584
       },
       "half": {
-        "net": 211729.0,
-        "banks": 29,
+        "net": 0,
+        "banks": 0,
         "yards": 0,
-        "elapsed": 3,
-        "schedule": [
-          {
-            "tick": 1,
-            "yards": 0,
-            "banks": 12,
-            "capacity": 12
-          },
-          {
-            "tick": 2,
-            "yards": 0,
-            "banks": 12,
-            "capacity": 12
-          },
-          {
-            "tick": 3,
-            "yards": 0,
-            "banks": 5,
-            "capacity": 12
-          }
-        ],
-        "consumed": {
-          "structural_parts": 240.7,
-          "avionics": 48.43
-        },
-        "extra_reserve": 243.6,
+        "elapsed": 0,
+        "schedule": [],
+        "consumed": {},
+        "extra_reserve": 0,
         "material_caps": {
           "solar_bank_v1": 29,
           "station_yard_v1": 18,
@@ -167,7 +149,7 @@
         "blocked": false
       },
       "slow": {
-        "net": 2873929.0,
+        "net": 1586329.0,
         "banks": 29,
         "yards": 0,
         "elapsed": 8,
@@ -296,7 +278,7 @@
     {
       "node": "leo_return",
       "full": {
-        "net": 1750602.0,
+        "net": 1006782.0,
         "banks": 0,
         "yards": 21,
         "elapsed": 3,
@@ -337,10 +319,10 @@
         "trial_upkeep": 218400,
         "after_upkeep": {
           "0": -2186898.0,
-          "50": -327348.0,
-          "100": 1532202.0
+          "50": -699258.0,
+          "100": 788382.0
         },
-        "break_even_fraction": 0.58802
+        "break_even_fraction": 0.73502
       },
       "half": {
         "net": 0,
@@ -375,7 +357,7 @@
         "blocked": false
       },
       "slow": {
-        "net": 1750602.0,
+        "net": 1006782.0,
         "banks": 0,
         "yards": 21,
         "elapsed": 5,

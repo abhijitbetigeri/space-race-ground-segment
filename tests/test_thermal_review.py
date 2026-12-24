@@ -40,12 +40,31 @@ def test_audit(tmp_path):
 
 @pytest.mark.parametrize("capacity",[.1,.2,.3])
 def test_cold_start(capacity):
-    day = tr.transient(3,0,capacity)
+    day = tr.transient(4,0,capacity)
     assert day["passed"] and day["min_k"]>=238
-    assert day["min_second_cycle_kwh"]>=204
-    assert tr.transient(3,54,capacity)["freeze_tick"] is not None
+    assert day["min_second_cycle_kwh"]>=272
+    three = tr.transient(3,0,capacity)                      # stays warm, but short of the reserve
+    assert not three["passed"] and three["min_k"]>=238 and 0<three["min_second_cycle_kwh"]<204
+    assert tr.transient(4,54,capacity)["freeze_tick"] is not None
     assert not tr.transient(1,0,capacity)["passed"]
-    assert not tr.transient(3,0,capacity,max_heater=0)["passed"]
+    assert not tr.transient(4,0,capacity,max_heater=0)["passed"]
+    assert not tr.transient(4,0,capacity,stowed=False)["passed"]
+
+
+def test_the_dark_site_is_as_cold_as_measured():
+    """Unpacked at tick 135837, fourteen ticks before sunrise, the lost factory took its first damage about eight ticks later."""
+    book = json.loads((tr.ROOT/"company/evidence.json").read_text())["missions"]["lunar-mine"]
+    assert tr.DARK_K==book["surroundings of a machine at night, kelvin"]["seen"]
+    heat = (tr.mine.SOAK+tr.mine.SOAK_T*15.7)/15.7          # as fitted to its last readings
+    lost = tr.transient(1,68,heat,initial=290.)
+    assert 7<=lost["freeze_tick"]<=9 and lost["min_k"]<195
+    assert tr.heat_floor(banks=3)==3.7
+
+
+def test_the_seed_factory_outlasts_the_night():
+    row = tr.screen(lambda b: tr.heat_floor(banks=b,**tr.SEED),**tr.SEED)[2]
+    assert row["base"]["reserve_pass"] and row["base"]["minimum_kwh"]>900
+    assert row["stress"]["first_shortfall"] is None and not row["stress"]["reserve_pass"]
 
 
 def test_payload_trade():

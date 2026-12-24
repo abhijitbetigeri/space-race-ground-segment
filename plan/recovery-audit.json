@@ -1,11 +1,11 @@
 {
-  "tick": 136090,
+  "tick": 139979,
   "decision": "hold",
   "approved_usd": 0,
   "stale": [],
   "receipts": {
-    "order_cutoff": 136063,
-    "parsed_successes": 61469,
+    "order_cutoff": 139965,
+    "parsed_successes": 62532,
     "lowest_inferred_percent": 42,
     "unparsed": 0,
     "unmatched_batches": 0,
@@ -24,14 +24,15 @@
     "zero_health_eligible": null
   },
   "site": {
-    "tick": 136090,
+    "tick": 139979,
     "battery": 0.0,
     "required": 15.0,
     "deficit": 15.0,
     "kits": 0,
     "listings": 0,
     "wrecks": 1,
-    "active": 0
+    "active": 0,
+    "sunlight": 0.9719508014394916
   },
   "beam_scenario": {
     "source_kwh": 18.2927,

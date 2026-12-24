@@ -24,6 +24,23 @@ class Industry(unittest.TestCase):
         self.assertGreater(r["energy_kwh"]["used"], 0)
         self.assertLess(r["mass_error_t"], 1e-7)
 
+    def test_drill_digs_the_measured_share(self):
+        r = self.case(max_units=2, rare_grade=.02)
+        for ore, grade in (("regolith", .91), ("rare_earths", .02)):
+            ticks = r["seed"]["ore_t"][ore] / (2.4 * .71 * grade)
+            self.assertGreaterEqual(r["work_ticks"]["extract"], ticks)
+        self.assertLess(r["first_copy_tick"], self.slower(.5))
+
+    def slower(self, share):
+        with patch.object(sim.mine, "DUG", share):
+            return self.case(max_units=2)["first_copy_tick"]
+
+    def test_a_static_unit_scores_what_the_orbital_trial_scored(self):
+        self.assertAlmostEqual(sim.CREDIT * 126000, 110884, delta=5)
+        r, low = self.case(max_units=2), self.case(max_units=2, credit=.79)
+        self.assertAlmostEqual(r["seed"]["local_appraisal_usd"]["import_cost"], .88 * 230000)
+        self.assertAlmostEqual(r["nev_delta_usd"]["import_cost"] - low["nev_delta_usd"]["import_cost"], .09 * 2 * 230000)
+
     def test_refining_offsets_smelt_and_inventory_offsets_production(self):
         bp = sim.blueprint("solar")
         self.assertEqual(sim.requirements(bp.bom, bp.bom), ({}, {}))
@@ -59,10 +76,10 @@ class Industry(unittest.TestCase):
             r = self.case(**kwargs)
             self.assertEqual(r["stop"], reason)
             self.assertEqual(r["units"], 1)
-            self.assertLessEqual(sum(r["ledger_t"]["mined"].values()), 10)
+            self.assertLessEqual(sum(r["ledger_t"]["mined"].values()), 10 + 1e-9)
 
     def test_material_and_energy_balance_at_scale(self):
-        r = self.case(builds_per_tick=10000)
+        r = self.case(builds_per_tick=10000, horizon=7500)
         self.assertEqual(r["units"], 10000)
         self.assertLess(r["mass_error_t"], 1e-6)
         self.assertLess(abs(r["energy_error_kwh"]), 1e-9 * r["energy_kwh"]["gen"])

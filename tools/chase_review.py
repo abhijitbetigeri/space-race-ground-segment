@@ -31,9 +31,7 @@ def compare(rivalry, search):
     if remaining<=0 or rivalry["tick"]+remaining!=search["assumptions"]["end"]:
         raise ValueError("epoch mismatch")
     portfolios = search["best"].values()
-    if not portfolios:
-        raise ValueError("no benchmark")
-    n = max(len(p["sites"]) for p in portfolios)
+    n = max((len(p["sites"]) for p in portfolios), default=0)
     scenarios = {}
     for p in sorted(portfolios, key=lambda p: p["delta"]["materials"]):
         key = p["mode"]
@@ -58,7 +56,7 @@ def compare(rivalry, search):
                                    for k,p in scenarios.items()})
     direct = search.get("best_direct")
     candidate = None
-    if direct and direct["depart"]>rivalry["tick"]:
+    if direct and direct["depart"]>rivalry["tick"] and direct["delta"]["materials"]>0:
         candidate = {k:direct[k] for k in ("site","depart","arrival","cost","delta")}
     return dict(candidate=candidate, tick=rivalry["tick"], remaining=remaining, target=rivalry["target"],
                 gap=rivalry["gap"], rank=rivalry["rank"], sites=n, scenarios=scenarios,

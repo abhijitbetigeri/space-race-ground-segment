@@ -18,7 +18,7 @@ def test_replay():
     best = result["scenarios"]["independent_x8"]
     assert case["after"]["independent_x8"]["shortfall"]==case["gap"]-best["delta"]
     assert case["after"]["independent_x8"]["shortfall"]>0
-    # At 0.79 of list price for a unit built in orbit, no build rate beats even the slower pace.
+    # At material value and the measured drill share, no build rate beats even the slower pace.
     late = result["rates"]["baseline"]["after"]
     assert late["independent_x4"]["shortfall"]>late["independent_x16"]["shortfall"]>0
 
@@ -33,6 +33,15 @@ def test_expired():
     rival["remaining"]-=1
     with pytest.raises(ValueError):
         cr.compare(rival,search)
+
+
+def test_empty_search_is_an_answer():
+    rival = competitor_review.review(read("competitor-input.json"))
+    search = dict(read("belt-results.json"), best={})
+    search["best_direct"] = dict(search["best_direct"], delta=dict(materials=-4210072))
+    result = cr.compare(rival,search)
+    assert result["candidate"] is None and result["scenarios"]=={} and result["sites"]==0
+    assert result["rates"]["recent"]["gap"]>0 and result["rates"]["recent"]["after"]=={}
 
 
 def test_energy():

@@ -50,22 +50,27 @@
     "source": "tests/test_departure.py: quoted charges at ticks 120835, 135790 and 135823 within 0.1%, one derived from a refusal at 119928 within 0.3%"
    },
    "regolith grade, permille": {
-    "model": 870,
-    "seen": 870,
+    "model": 830,
+    "seen": 830,
     "cautious": "low",
-    "source": "survey cell nearest malapert_ridge, tick 120896"
+    "source": "survey cell moon:-85:0, one degree from malapert_ridge, tick 120898"
    },
    "rare earth grade, permille": {
-    "model": 230,
-    "seen": 230,
+    "model": 160,
+    "seen": 160,
     "cautious": "low",
-    "source": "survey cell nearest malapert_ridge, tick 120896"
+    "source": "survey cell moon:-85:0, one degree from malapert_ridge, tick 120898"
    },
    "share of a clean drill that comes up on average, permille": {
     "model": 710,
     "seen": 711,
     "cautious": "low",
     "source": "autonomy stand, silica_glaze and high_heat runs: 750 and 712 of a clean drill, which gave 850 of the catalogue rate"
+   },
+   "ore in the ground at the site": {
+    "open": "malapert_ridge ran out of regolith by tick 140305, about 2,000 t dug (estimate); the simulator still digs without limit, so no payoff from it holds for another lunar site",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": ["moon-mine-4"]
    },
    "how the yield of a drill follows the ore grade": {
     "open": "the stand gives every ore the same yield and publishes no grade; the simulator takes yield = grade x catalogue rate",

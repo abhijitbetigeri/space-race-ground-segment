@@ -153,13 +153,13 @@
       ],
       "arrival": 137344,
       "cost": 8850556,
-      "units": 358,
-      "first": 137633,
+      "units": 128,
+      "first": 137697,
       "stop": "horizon",
       "delta": {
-        "import_cost": 27613701.01052632,
-        "materials": 17810338.210526317,
-        "zero": -7640048.989473683
+        "import_cost": 5462266.640889803,
+        "materials": 1577489.0408898033,
+        "zero": -8507733.359110197
       }
     },
     {
@@ -285,13 +285,13 @@
       "support": null,
       "arrival": 138050,
       "cost": 4668278,
-      "units": 256,
-      "first": 138180,
+      "units": 128,
+      "first": 138211,
       "stop": "horizon",
       "delta": {
-        "import_cost": 21346804.15299893,
-        "materials": 14344402.152998932,
-        "zero": -3834445.8470010674
+        "import_cost": 9485251.948063664,
+        "materials": 5600474.348063664,
+        "zero": -4484748.051936338
       }
     },
     {
@@ -308,13 +308,13 @@
       ],
       "arrival": 138045,
       "cost": 8850556,
-      "units": 256,
-      "first": 138175,
+      "units": 128,
+      "first": 138206,
       "stop": "horizon",
       "delta": {
-        "import_cost": 17262607.66637914,
-        "materials": 10260205.666379137,
-        "zero": -7918642.333620862
+        "import_cost": 5309700.938590806,
+        "materials": 1424923.3385908064,
+        "zero": -8660299.061409194
       }
     },
     {
@@ -328,13 +328,13 @@
       "support": null,
       "arrival": 138100,
       "cost": 4700278,
-      "units": 1024,
-      "first": 138225,
+      "units": 512,
+      "first": 138262,
       "stop": "horizon",
       "delta": {
-        "import_cost": 109154456.61634322,
-        "materials": 73643466.81634322,
-        "zero": -3989343.383656783
+        "import_cost": 58776860.54918542,
+        "materials": 39017921.349185415,
+        "zero": -4178339.450814585
       }
     },
     {
@@ -351,13 +351,13 @@
       ],
       "arrival": 138045,
       "cost": 8882556,
-      "units": 1024,
-      "first": 138170,
+      "units": 512,
+      "first": 138207,
       "stop": "horizon",
       "delta": {
-        "import_cost": 105824332.06338437,
-        "materials": 70313342.26338437,
-        "zero": -7319467.93661563
+        "import_cost": 54941278.413282305,
+        "materials": 35182339.2132823,
+        "zero": -8013921.586717693
       }
     },
     {
@@ -371,13 +371,13 @@
       "support": null,
       "arrival": 138106,
       "cost": 4764278,
-      "units": 1263,
-      "first": 138245,
+      "units": 967,
+      "first": 138286,
       "stop": "horizon",
       "delta": {
-        "import_cost": 171525406.1052632,
-        "materials": 109413552.10526322,
-        "zero": 2038806.10526321
+        "import_cost": 140355570.1052631,
+        "materials": 87395586.10526314,
+        "zero": -4158029.894736858
       }
     },
     {
@@ -394,13 +394,13 @@
       ],
       "arrival": 138050,
       "cost": 8946556,
-      "units": 1338,
-      "first": 138189,
+      "units": 1020,
+      "first": 138230,
       "stop": "horizon",
       "delta": {
-        "import_cost": 176769428.21052638,
-        "materials": 110966299.21052638,
-        "zero": -2789671.789473626
+        "import_cost": 143886105.74912056,
+        "materials": 88020449.74912055,
+        "zero": -8556294.250879453
       }
     },
     {
@@ -414,13 +414,13 @@
       "support": null,
       "arrival": 138162,
       "cost": 4892278,
-      "units": 1192,
-      "first": 138329,
+      "units": 852,
+      "first": 138380,
       "stop": "horizon",
       "delta": {
-        "import_cost": 216084571.70526305,
-        "materials": 122917643.90526307,
-        "zero": -320128.2947369376
+        "import_cost": 167887830.90526313,
+        "materials": 93733733.30526316,
+        "zero": -4354569.094736847
       }
     },
     {
@@ -437,13 +437,13 @@
       ],
       "arrival": 138106,
       "cost": 9074556,
-      "units": 1254,
-      "first": 138273,
+      "units": 884,
+      "first": 138324,
       "stop": "horizon",
       "delta": {
-        "import_cost": 222518033.0105262,
-        "materials": 124501105.61052622,
-        "zero": -5152066.989473793
+        "import_cost": 170120353.8143663,
+        "materials": 93177853.01436633,
+        "zero": -8598846.185633678
       }
     },
     {
@@ -457,13 +457,13 @@
       "support": null,
       "arrival": 137545,
       "cost": 4668278,
-      "units": 2160,
-      "first": 137664,
+      "units": 1915,
+      "first": 137697,
       "stop": "horizon",
       "delta": {
-        "import_cost": 222608093.30526307,
-        "materials": 163321089.70526308,
-        "zero": 9406843.30526309
+        "import_cost": 206941875.70526317,
+        "materials": 148394912.50526318,
+        "zero": -3598124.2947368193
       }
     },
     {
@@ -480,13 +480,13 @@
       ],
       "arrival": 137500,
       "cost": 8850556,
-      "units": 2205,
-      "first": 137619,
+      "units": 1960,
+      "first": 137652,
       "stop": "horizon",
       "delta": {
-        "import_cost": 222544701.41052622,
-        "materials": 162021979.81052622,
-        "zero": 4899701.41052622
+        "import_cost": 207384733.81052634,
+        "materials": 147461274.61052635,
+        "zero": -8105266.189473663
       }
     },
     {
@@ -500,13 +500,13 @@
       "support": null,
       "arrival": 137550,
       "cost": 4700278,
-      "units": 2083,
-      "first": 137675,
+      "units": 1800,
+      "first": 137712,
       "stop": "horizon",
       "delta": {
-        "import_cost": 241149024.50526312,
-        "materials": 168877391.30526313,
-        "zero": 10879824.505263135
+        "import_cost": 218965552.50526318,
+        "materials": 149403259.70526317,
+        "zero": -2671247.49473681
       }
     },
     {
@@ -523,13 +523,13 @@
       ],
       "arrival": 137545,
       "cost": 8882556,
-      "units": 2088,
-      "first": 137670,
+      "units": 1805,
+      "first": 137707,
       "stop": "horizon",
       "delta": {
-        "import_cost": 237481322.6105263,
-        "materials": 165036126.4105263,
-        "zero": 6659122.610526292
+        "import_cost": 215360850.61052635,
+        "materials": 145605221.81052634,
+        "zero": -6891949.3894736525
       }
     },
     {
@@ -543,13 +543,13 @@
       "support": null,
       "arrival": 137595,
       "cost": 4764278,
-      "units": 2008,
-      "first": 137734,
+      "units": 1557,
+      "first": 137775,
       "stop": "horizon",
       "delta": {
-        "import_cost": 265159986.10526314,
-        "materials": 166381467.10526317,
-        "zero": -4380113.894736816
+        "import_cost": 232298602.10526317,
+        "materials": 146992458.10526317,
+        "zero": -478997.89473680686
       }
     },
     {
@@ -566,13 +566,13 @@
       ],
       "arrival": 137545,
       "cost": 8946556,
-      "units": 2037,
-      "first": 137684,
+      "units": 1607,
+      "first": 137725,
       "stop": "horizon",
       "delta": {
-        "import_cost": 265312451.6665264,
-        "materials": 165106639.66652638,
-        "zero": -8122348.333473613
+        "import_cost": 235165524.21052635,
+        "materials": 147118180.21052635,
+        "zero": -5092075.789473649
       }
     },
     {
@@ -586,13 +586,13 @@
       "support": null,
       "arrival": 137600,
       "cost": 4892278,
-      "units": 1662,
-      "first": 137767,
+      "units": 1288,
+      "first": 137818,
       "stop": "horizon",
       "delta": {
-        "import_cost": 310442603.7052632,
-        "materials": 180509549.90526322,
-        "zero": 8638903.705263197
+        "import_cost": 259183445.30526304,
+        "materials": 147037354.10526305,
+        "zero": -1305354.6947369543
       }
     },
     {
@@ -609,13 +609,13 @@
       ],
       "arrival": 137595,
       "cost": 9074556,
-      "units": 1667,
-      "first": 137762,
+      "units": 1293,
+      "first": 137813,
       "stop": "horizon",
       "delta": {
-        "import_cost": 307116433.8105263,
-        "materials": 176792251.0105264,
-        "zero": 4404233.810526358
+        "import_cost": 255960775.41052622,
+        "materials": 143378996.21052623,
+        "zero": -5540024.589473797
       }
     },
     {
@@ -629,13 +629,13 @@
       "support": null,
       "arrival": 136678,
       "cost": 4668278,
-      "units": 3006,
-      "first": 136797,
+      "units": 2610,
+      "first": 136830,
       "stop": "horizon",
       "delta": {
-        "import_cost": 300043150.10526264,
-        "materials": 217524648.1052626,
-        "zero": 3299400.105262609
+        "import_cost": 293159453.30526286,
+        "materials": 213353274.10526282,
+        "zero": 6169453.305262824
       }
     },
     {
@@ -652,13 +652,13 @@
       ],
       "arrival": 136667,
       "cost": 8850556,
-      "units": 3018,
-      "first": 136786,
+      "units": 2621,
+      "first": 136819,
       "stop": "horizon",
       "delta": {
-        "import_cost": 296959241.8105257,
-        "materials": 214111215.0105258,
-        "zero": -969508.1894742344
+        "import_cost": 290107764.21052593,
+        "materials": 209965108.210526,
+        "zero": 1907764.2105259746
       }
     },
     {
@@ -672,13 +672,13 @@
       "support": null,
       "arrival": 136678,
       "cost": 4700278,
-      "units": 2955,
-      "first": 136803,
+      "units": 2511,
+      "first": 136840,
       "stop": "horizon",
       "delta": {
-        "import_cost": 330891078.90526277,
-        "materials": 228350058.50526273,
-        "zero": 4178678.905262732
+        "import_cost": 316835330.1052629,
+        "materials": 219780658.10526285,
+        "zero": 7603330.105262867
       }
     },
     {
@@ -695,13 +695,13 @@
       ],
       "arrival": 136673,
       "cost": 8882556,
-      "units": 2960,
-      "first": 136798,
+      "units": 2516,
+      "first": 136835,
       "stop": "horizon",
       "delta": {
-        "import_cost": 327223377.0105259,
-        "materials": 224508793.6105259,
-        "zero": -42022.989474110305
+        "import_cost": 313230628.210526,
+        "materials": 215982620.21052602,
+        "zero": 3382628.2105260193
       }
     },
     {
@@ -715,13 +715,13 @@
       "support": null,
       "arrival": 136684,
       "cost": 4764278,
-      "units": 2781,
-      "first": 136823,
+      "units": 2289,
+      "first": 136864,
       "stop": "horizon",
       "delta": {
-        "import_cost": 379804198.1052636,
-        "materials": 242980938.10526353,
-        "zero": 6450198.105263549
+        "import_cost": 352989370.1052633,
+        "materials": 227552058.10526326,
+        "zero": 10704570.105263293
       }
     },
     {
@@ -738,13 +738,13 @@
       ],
       "arrival": 136678,
       "cost": 8946556,
-      "units": 2787,
-      "first": 136817,
+      "units": 2295,
+      "first": 136858,
       "stop": "horizon",
       "delta": {
-        "import_cost": 376376024.2105267,
-        "materials": 239257462.2105267,
-        "zero": 2216224.2105267085
+        "import_cost": 349652996.2105264,
+        "materials": 223886740.21052647,
+        "zero": 6470596.2105264515
       }
     },
     {
@@ -758,13 +758,13 @@
       "support": null,
       "arrival": 136734,
       "cost": 4892278,
-      "units": 2528,
-      "first": 136901,
+      "units": 1974,
+      "first": 136952,
       "stop": "horizon",
       "delta": {
-        "import_cost": 458720509.30526334,
-        "materials": 261043912.7052633,
-        "zero": -435390.69473670144
+        "import_cost": 404725542.9052634,
+        "materials": 232803058.10526335,
+        "zero": 5390342.905263391
       }
     },
     {
@@ -781,13 +781,13 @@
       ],
       "arrival": 136689,
       "cost": 9074556,
-      "units": 2573,
-      "first": 136856,
+      "units": 2019,
+      "first": 136907,
       "stop": "horizon",
       "delta": {
-        "import_cost": 462243203.4105264,
-        "materials": 261046445.81052646,
-        "zero": -5089196.589473553
+        "import_cost": 409179737.01052654,
+        "materials": 233336060.21052656,
+        "zero": 736537.0105265547
       }
     },
     {
@@ -801,13 +801,13 @@
       "support": null,
       "arrival": 137828,
       "cost": 4668278,
-      "units": 1745,
-      "first": 137983,
+      "units": 1340,
+      "first": 138014,
       "stop": "horizon",
       "delta": {
-        "import_cost": 169837889.70526317,
-        "materials": 121946952.10526319,
-        "zero": -2382110.2947368245
+        "import_cost": 147842915.7052631,
+        "materials": 106884512.50526312,
+        "zero": 552915.7052631155
       }
     },
     {
@@ -824,13 +824,13 @@
       ],
       "arrival": 137812,
       "cost": 8850556,
-      "units": 1759,
-      "first": 137970,
+      "units": 1351,
+      "first": 138001,
       "stop": "horizon",
       "delta": {
-        "import_cost": 166937043.01052633,
-        "materials": 118661659.81052636,
-        "zero": -6665456.989473665
+        "import_cost": 144791226.61052626,
+        "materials": 103496346.61052628,
+        "zero": -3708773.389473725
       }
     },
     {
@@ -844,13 +844,13 @@
       "support": null,
       "arrival": 137873,
       "cost": 4700278,
-      "units": 1843,
-      "first": 138004,
+      "units": 1427,
+      "first": 138040,
       "stop": "horizon",
       "delta": {
-        "import_cost": 200710906.10526317,
-        "materials": 136770296.9052632,
-        "zero": -3014293.8947368124
+        "import_cost": 175878382.90526313,
+        "materials": 120738955.70526315,
+        "zero": 195182.90526315104
       }
     },
     {
@@ -867,13 +867,13 @@
       ],
       "arrival": 137817,
       "cost": 8882556,
-      "units": 1899,
-      "first": 137949,
+      "units": 1481,
+      "first": 137985,
       "stop": "horizon",
       "delta": {
-        "import_cost": 202291879.41052634,
-        "materials": 136407364.61052635,
-        "zero": -7626920.589473658
+        "import_cost": 177933925.8105263,
+        "materials": 120706469.81052631,
+        "zero": -4402074.189473692
       }
     },
     {
@@ -887,13 +887,13 @@
       "support": null,
       "arrival": 137873,
       "cost": 4764278,
-      "units": 1730,
-      "first": 138012,
+      "units": 1279,
+      "first": 138053,
       "stop": "horizon",
       "delta": {
-        "import_cost": 230219834.10526317,
-        "materials": 145123641.10526317,
-        "zero": -1984865.8947368073
+        "import_cost": 193105050.1052632,
+        "materials": 123039978.10526322,
+        "zero": 1916250.10526321
       }
     },
     {
@@ -910,13 +910,13 @@
       ],
       "arrival": 137817,
       "cost": 8946556,
-      "units": 1786,
-      "first": 137956,
+      "units": 1335,
+      "first": 137997,
       "stop": "horizon",
       "delta": {
-        "import_cost": 233075860.21052635,
-        "materials": 145223515.21052635,
-        "zero": -6649639.789473649
+        "import_cost": 196817876.21052638,
+        "materials": 123682660.21052638,
+        "zero": -2748523.789473626
       }
     },
     {
@@ -930,13 +930,13 @@
       "support": null,
       "arrival": 137934,
       "cost": 4892278,
-      "units": 1467,
-      "first": 138101,
+      "units": 954,
+      "first": 138152,
       "stop": "horizon",
       "delta": {
-        "import_cost": 263170511.70526302,
-        "materials": 148491488.90526304,
-        "zero": -3201688.2947369544
+        "import_cost": 195081630.90526313,
+        "materials": 112039498.10526314,
+        "zero": 2194430.905263136
       }
     },
     {
@@ -953,13 +953,13 @@
       ],
       "arrival": 137873,
       "cost": 9074556,
-      "units": 1528,
-      "first": 138040,
+      "units": 1015,
+      "first": 138091,
       "stop": "horizon",
       "delta": {
-        "import_cost": 269432751.41052616,
-        "materials": 149981954.81052622,
-        "zero": -8023148.589473793
+        "import_cost": 202606570.61052626,
+        "materials": 114249044.21052627,
+        "zero": -2627029.389473725
       }
     },
     {
@@ -973,13 +973,13 @@
       "support": null,
       "arrival": 136967,
       "cost": 4668278,
-      "units": 2629,
-      "first": 137089,
+      "units": 2221,
+      "first": 137121,
       "stop": "horizon",
       "delta": {
-        "import_cost": 265536038.50526282,
-        "materials": 193370107.3052628,
-        "zero": 6021038.505262812
+        "import_cost": 253177722.10526305,
+        "materials": 185270586.10526305,
+        "zero": 8977722.105263054
       }
     },
     {
@@ -996,13 +996,13 @@
       ],
       "arrival": 136967,
       "cost": 8850556,
-      "units": 2629,
-      "first": 137089,
+      "units": 2221,
+      "first": 137121,
       "stop": "horizon",
       "delta": {
-        "import_cost": 261353760.610526,
-        "materials": 189187829.41052598,
-        "zero": 1838760.6105259694
+        "import_cost": 248995444.21052623,
+        "materials": 181088308.21052623,
+        "zero": 4795444.210526213
       }
     },
     {
@@ -1016,13 +1016,13 @@
       "support": null,
       "arrival": 136967,
       "cost": 4700278,
-      "units": 2658,
-      "first": 137092,
+      "units": 2209,
+      "first": 137129,
       "stop": "horizon",
       "delta": {
-        "import_cost": 300325264.5052628,
-        "materials": 208093886.30526277,
-        "zero": 6461064.505262774
+        "import_cost": 281949739.7052631,
+        "materials": 196572562.10526305,
+        "zero": 9924139.70526306
       }
     },
     {
@@ -1039,13 +1039,13 @@
       ],
       "arrival": 136967,
       "cost": 8882556,
-      "units": 2658,
-      "first": 137092,
+      "units": 2209,
+      "first": 137129,
       "stop": "horizon",
       "delta": {
-        "import_cost": 296142986.6105259,
-        "materials": 203911608.41052595,
-        "zero": 2278786.610525932
+        "import_cost": 277767461.8105262,
+        "materials": 192390284.21052623,
+        "zero": 5741861.810526216
       }
     },
     {
@@ -1059,13 +1059,13 @@
       "support": null,
       "arrival": 137023,
       "cost": 4764278,
-      "units": 2442,
-      "first": 137162,
+      "units": 2037,
+      "first": 137203,
       "stop": "horizon",
       "delta": {
-        "import_cost": 337197322.1052634,
-        "materials": 217058625.10526335,
-        "zero": 9371022.105263371
+        "import_cost": 302116862.82078326,
+        "materials": 190495198.82078323,
+        "zero": -2468737.179216767
       }
     },
     {
@@ -1082,13 +1082,13 @@
       ],
       "arrival": 136967,
       "cost": 8946556,
-      "units": 2498,
-      "first": 137106,
+      "units": 2037,
+      "first": 137147,
       "stop": "horizon",
       "delta": {
-        "import_cost": 340053348.2105265,
-        "materials": 217158499.21052656,
-        "zero": 4706248.2105265595
+        "import_cost": 301147696.3417431,
+        "materials": 189526032.34174317,
+        "zero": -3437903.6582568362
       }
     },
     {
@@ -1102,13 +1102,13 @@
       "support": null,
       "arrival": 137073,
       "cost": 4892278,
-      "units": 2189,
-      "first": 137240,
+      "units": 1635,
+      "first": 137291,
       "stop": "horizon",
       "delta": {
-        "import_cost": 400676386.9052634,
-        "materials": 229518336.50526342,
-        "zero": 3116786.9052634044
+        "import_cost": 339664120.5052632,
+        "materials": 197281282.10526314,
+        "zero": 8942520.505263176
       }
     },
     {
@@ -1125,13 +1125,13 @@
       ],
       "arrival": 137023,
       "cost": 9074556,
-      "units": 2239,
-      "first": 137190,
+      "units": 1685,
+      "first": 137241,
       "stop": "horizon",
       "delta": {
-        "import_cost": 405055189.01052654,
-        "materials": 229985848.61052656,
-        "zero": -1589410.9894734528
+        "import_cost": 345077922.6105263,
+        "materials": 198338204.21052638,
+        "zero": 4236322.61052637
       }
     },
     {
@@ -1145,13 +1145,13 @@
       "support": null,
       "arrival": 137334,
       "cost": 4668278,
-      "units": 2275,
-      "first": 137472,
+      "units": 2035,
+      "first": 137505,
       "stop": "horizon",
       "delta": {
-        "import_cost": 233134135.305263,
-        "materials": 170689185.70526302,
-        "zero": 8576635.305263024
+        "import_cost": 219275571.70526317,
+        "materials": 157057952.50526318,
+        "zero": -4464428.294736822
       }
     },
     {
@@ -1168,13 +1168,13 @@
       ],
       "arrival": 137284,
       "cost": 8850556,
-      "units": 2317,
-      "first": 137423,
+      "units": 2048,
+      "first": 137456,
       "stop": "horizon",
       "delta": {
-        "import_cost": 232796151.01052615,
-        "materials": 169197864.61052614,
-        "zero": 4091151.010526156
+        "import_cost": 217250243.28892636,
+        "materials": 154634969.68892637,
+        "zero": -7919756.711073624
       }
     },
     {
@@ -1188,13 +1188,13 @@
       "support": null,
       "arrival": 137339,
       "cost": 4700278,
-      "units": 2289,
-      "first": 137466,
+      "units": 2006,
+      "first": 137503,
       "stop": "horizon",
       "delta": {
-        "import_cost": 262349555.705263,
-        "materials": 182927126.905263,
-        "zero": 9296755.705263004
+        "import_cost": 242761683.70526317,
+        "materials": 165233947.70526317,
+        "zero": -4254316.294736817
       }
     },
     {
@@ -1211,13 +1211,13 @@
       ],
       "arrival": 137284,
       "cost": 8882556,
-      "units": 2343,
-      "first": 137411,
+      "units": 2048,
+      "first": 137448,
       "stop": "horizon",
       "delta": {
-        "import_cost": 263724698.6105261,
-        "materials": 182427789.41052616,
-        "zero": 4699498.61052613
+        "import_cost": 243735912.4396464,
+        "materials": 164584154.0396464,
+        "zero": -8454487.560353609
       }
     },
     {
@@ -1231,13 +1231,13 @@
       "support": null,
       "arrival": 137389,
       "cost": 4764278,
-      "units": 2076,
-      "first": 137528,
+      "units": 1763,
+      "first": 137569,
       "stop": "horizon",
       "delta": {
-        "import_cost": 291196978.1052632,
-        "materials": 189071703.10526317,
-        "zero": 12524478.105263181
+        "import_cost": 261341306.10526317,
+        "materials": 164741418.10526317,
+        "zero": -2253893.8947368073
       }
     },
     {
@@ -1254,13 +1254,13 @@
       ],
       "arrival": 137334,
       "cost": 8946556,
-      "units": 2131,
-      "first": 137473,
+      "units": 1818,
+      "first": 137514,
       "stop": "horizon",
       "delta": {
-        "import_cost": 293927320.21052635,
-        "materials": 189095110.21052638,
-        "zero": 7868320.210526368
+        "import_cost": 264913148.21052638,
+        "materials": 165297940.21052635,
+        "zero": -6910051.789473652
       }
     },
     {
@@ -1274,13 +1274,13 @@
       "support": null,
       "arrival": 137445,
       "cost": 4892278,
-      "units": 1817,
-      "first": 137612,
+      "units": 1443,
+      "first": 137663,
       "stop": "horizon",
       "delta": {
-        "import_cost": 336981951.7052633,
-        "materials": 194923898.9052633,
-        "zero": 7014751.70526331
+        "import_cost": 288931293.30526304,
+        "materials": 163278874.10526305,
+        "zero": -2929506.694736956
       }
     },
     {
@@ -1297,13 +1297,13 @@
       ],
       "arrival": 137389,
       "cost": 9074556,
-      "units": 1873,
-      "first": 137556,
+      "units": 1499,
+      "first": 137607,
       "stop": "horizon",
       "delta": {
-        "import_cost": 342388083.41052645,
-        "materials": 195949385.81052652,
-        "zero": 2245683.4105265085
+        "import_cost": 295496625.0105262,
+        "materials": 164964500.2105262,
+        "zero": -7698574.989473795
       }
     },
     {
@@ -1317,13 +1317,13 @@
       "support": null,
       "arrival": 136912,
       "cost": 4668278,
-      "units": 2793,
-      "first": 137031,
+      "units": 2397,
+      "first": 137064,
       "stop": "horizon",
       "delta": {
-        "import_cost": 280547089.7052627,
-        "materials": 203877652.9052627,
-        "zero": 4837089.705262716
+        "import_cost": 271267142.90526295,
+        "materials": 197976378.10526294,
+        "zero": 7707142.90526295
       }
     },
     {
@@ -1340,13 +1340,13 @@
       ],
       "arrival": 136912,
       "cost": 8850556,
-      "units": 2793,
-      "first": 137031,
+      "units": 2397,
+      "first": 137064,
       "stop": "horizon",
       "delta": {
-        "import_cost": 276364811.81052583,
-        "materials": 199695375.01052588,
-        "zero": 654811.8105258737
+        "import_cost": 267084865.0105261,
+        "materials": 193794100.2105261,
+        "zero": 3524865.0105261076
       }
     },
     {
@@ -1360,13 +1360,13 @@
       "support": null,
       "arrival": 136912,
       "cost": 4700278,
-      "units": 2721,
-      "first": 137037,
+      "units": 2277,
+      "first": 137074,
       "stop": "horizon",
       "delta": {
-        "import_cost": 306808922.10526276,
-        "materials": 212390650.10526273,
-        "zero": 5976922.105262737
+        "import_cost": 289804773.30526304,
+        "materials": 201798226.10526302,
+        "zero": 9401573.305263016
       }
     },
     {
@@ -1383,13 +1383,13 @@
       ],
       "arrival": 136912,
       "cost": 8882556,
-      "units": 2721,
-      "first": 137037,
+      "units": 2277,
+      "first": 137074,
       "stop": "horizon",
       "delta": {
-        "import_cost": 302626644.2105259,
-        "materials": 208208372.2105259,
-        "zero": 1794644.2105258945
+        "import_cost": 285622495.41052616,
+        "materials": 197615948.2105262,
+        "zero": 5219295.410526173
       }
     },
     {
@@ -1403,13 +1403,13 @@
       "support": null,
       "arrival": 136912,
       "cost": 4764278,
-      "units": 2553,
-      "first": 137051,
+      "units": 2061,
+      "first": 137092,
       "stop": "horizon",
       "delta": {
-        "import_cost": 351148246.1052635,
-        "materials": 225546462.1052634,
-        "zero": 8414646.10526343
+        "import_cost": 320845018.1052632,
+        "materials": 207907578.10526314,
+        "zero": 12669018.105263174
       }
     },
     {
@@ -1426,13 +1426,13 @@
       ],
       "arrival": 136912,
       "cost": 8946556,
-      "units": 2553,
-      "first": 137051,
+      "units": 2061,
+      "first": 137092,
       "stop": "horizon",
       "delta": {
-        "import_cost": 346965968.2105266,
-        "materials": 221364184.2105266,
-        "zero": 4232368.210526587
+        "import_cost": 316662740.2105263,
+        "materials": 203725300.21052632,
+        "zero": 8486740.21052633
       }
     },
     {
@@ -1446,13 +1446,13 @@
       "support": null,
       "arrival": 137156,
       "cost": 4892278,
-      "units": 2106,
-      "first": 137323,
+      "units": 1611,
+      "first": 137374,
       "stop": "horizon",
       "delta": {
-        "import_cost": 386464994.1052634,
-        "materials": 221799685.10526338,
-        "zero": 3986494.1052634073
+        "import_cost": 323427574.6500903,
+        "materials": 183136038.65009022,
+        "zero": -2436425.349909765
       }
     },
     {
@@ -1469,13 +1469,13 @@
       ],
       "arrival": 136912,
       "cost": 9074556,
-      "units": 2350,
-      "first": 137079,
+      "units": 1796,
+      "first": 137130,
       "stop": "horizon",
       "delta": {
-        "import_cost": 424060786.6105265,
-        "materials": 240308382.4105265,
-        "zero": -2752513.3894734876
+        "import_cost": 366381220.2105264,
+        "materials": 209969228.21052647,
+        "zero": 3073220.2105264533
       }
     },
     {
@@ -1489,13 +1489,13 @@
       "support": null,
       "arrival": 136712,
       "cost": 4668278,
-      "units": 2960,
-      "first": 136833,
+      "units": 2566,
+      "first": 136865,
       "stop": "horizon",
       "delta": {
-        "import_cost": 295832733.3052626,
-        "materials": 214577409.7052626,
-        "zero": 3631483.305262617
+        "import_cost": 288637098.1052629,
+        "materials": 210176826.10526285,
+        "zero": 6487098.10526285
       }
     },
     {
@@ -1512,13 +1512,13 @@
       ],
       "arrival": 136667,
       "cost": 8850556,
-      "units": 3005,
-      "first": 136788,
+      "units": 2609,
+      "first": 136821,
       "stop": "horizon",
       "delta": {
-        "import_cost": 295769341.41052574,
-        "materials": 213278299.81052577,
-        "zero": -875658.5894742319
+        "import_cost": 288874394.61052597,
+        "materials": 209098804.210526,
+        "zero": 1994394.6105259825
       }
     },
     {
@@ -1532,13 +1532,13 @@
       "support": null,
       "arrival": 136712,
       "cost": 4700278,
-      "units": 2921,
-      "first": 136837,
+      "units": 2477,
+      "first": 136874,
       "stop": "horizon",
       "delta": {
-        "import_cost": 327391962.10526276,
-        "materials": 226031170.10526273,
-        "zero": 4439962.105262733
+        "import_cost": 312907813.3052629,
+        "materials": 217167826.10526288,
+        "zero": 7864613.305262887
       }
     },
     {
@@ -1555,13 +1555,13 @@
       ],
       "arrival": 136712,
       "cost": 8882556,
-      "units": 2921,
-      "first": 136837,
+      "units": 2477,
+      "first": 136874,
       "stop": "horizon",
       "delta": {
-        "import_cost": 323209684.2105259,
-        "materials": 221848892.2105259,
-        "zero": 257684.2105258908
+        "import_cost": 308725535.41052604,
+        "materials": 212985548.21052605,
+        "zero": 3682335.4105260447
       }
     },
     {
@@ -1575,13 +1575,13 @@
       "support": null,
       "arrival": 136717,
       "cost": 4764278,
-      "units": 2748,
-      "first": 136856,
+      "units": 2256,
+      "first": 136897,
       "stop": "horizon",
       "delta": {
-        "import_cost": 375656626.10526353,
-        "materials": 240457527.10526353,
-        "zero": 6734526.105263532
+        "import_cost": 348336898.1052633,
+        "materials": 224708778.10526326,
+        "zero": 10988898.105263274
       }
     },
     {
@@ -1598,13 +1598,13 @@
       ],
       "arrival": 136712,
       "cost": 8946556,
-      "units": 2753,
-      "first": 136851,
+      "units": 2261,
+      "first": 136892,
       "stop": "horizon",
       "delta": {
-        "import_cost": 372102768.21052665,
-        "materials": 236657584.2105267,
-        "zero": 2509168.2105266917
+        "import_cost": 344859540.2105264,
+        "materials": 220957300.21052644,
+        "zero": 6763540.210526435
       }
     },
     {
@@ -1618,13 +1618,13 @@
       "support": null,
       "arrival": 136767,
       "cost": 4892278,
-      "units": 2495,
-      "first": 136934,
+      "units": 1941,
+      "first": 136985,
       "stop": "horizon",
       "delta": {
-        "import_cost": 453070196.5052633,
-        "materials": 257975051.3052633,
-        "zero": -89603.494736691
+        "import_cost": 398392130.1052634,
+        "materials": 229345186.10526338,
+        "zero": 5736130.105263389
       }
     },
     {
@@ -1641,13 +1641,13 @@
       ],
       "arrival": 136717,
       "cost": 9074556,
-      "units": 2545,
-      "first": 136884,
+      "units": 1991,
+      "first": 136935,
       "stop": "horizon",
       "delta": {
-        "import_cost": 457448998.61052644,
-        "materials": 258442563.41052645,
-        "zero": -4795801.389473549
+        "import_cost": 403805932.2105265,
+        "materials": 230402108.21052656,
+        "zero": 1029932.210526552
       }
     }
   ],
@@ -1658,15 +1658,15 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 2528,
+          "units": 1974,
           "stop": "horizon"
         }
       ],
       "cost": 4892278,
       "delta": {
-        "materials": 261043913,
-        "zero": -435391,
-        "import_cost": 458720509
+        "materials": 232803058,
+        "zero": 5390343,
+        "import_cost": 404725543
       }
     },
     {
@@ -1675,15 +1675,15 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 2528,
+          "units": 1974,
           "stop": "horizon"
         }
       ],
       "cost": 4892278,
       "delta": {
-        "materials": 261043913,
-        "zero": -435391,
-        "import_cost": 458720509
+        "materials": 232803058,
+        "zero": 5390343,
+        "import_cost": 404725543
       }
     },
     {
@@ -1692,15 +1692,15 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 44,
+          "units": 13,
           "stop": "horizon"
         }
       ],
       "cost": 4892278,
       "delta": {
-        "materials": -247338,
-        "zero": -4696728,
-        "import_cost": 3116372
+        "materials": -3289475,
+        "zero": -4672624,
+        "import_cost": -2243824
       }
     },
     {
@@ -1709,21 +1709,21 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 2528,
+          "units": 1974,
           "stop": "horizon"
         },
         {
           "site": "nea_ryugu",
           "depart": 136350,
-          "units": 2495,
+          "units": 1941,
           "stop": "horizon"
         }
       ],
       "cost": 9784556,
       "delta": {
-        "materials": 519018964,
-        "zero": -524994,
-        "import_cost": 911790706
+        "materials": 462148244,
+        "zero": 11126473,
+        "import_cost": 803117673
       }
     },
     {
@@ -1732,21 +1732,21 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 1337,
+          "units": 1079,
           "stop": "horizon"
         },
         {
           "site": "nea_ryugu",
           "depart": 136350,
-          "units": 1321,
+          "units": 1063,
           "stop": "horizon"
         }
       ],
       "cost": 9784556,
       "delta": {
-        "materials": 271316137,
-        "zero": -3511338,
-        "import_cost": 479083862
+        "materials": 248598452,
+        "zero": 1936916,
+        "import_cost": 435072916
       }
     },
     {
@@ -1755,21 +1755,21 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 44,
+          "units": 13,
           "stop": "horizon"
         },
         {
           "site": "nea_ryugu",
           "depart": 136350,
-          "units": 44,
+          "units": 13,
           "stop": "horizon"
         }
       ],
       "cost": 9784556,
       "delta": {
-        "materials": -502333,
-        "zero": -9401114,
-        "import_cost": 6225086
+        "materials": -6579859,
+        "zero": -9346156,
+        "import_cost": -4488556
       }
     },
     {
@@ -1778,27 +1778,27 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 2528,
+          "units": 1974,
           "stop": "horizon"
         },
         {
           "site": "nea_ryugu",
           "depart": 136350,
-          "units": 2495,
+          "units": 1941,
           "stop": "horizon"
         },
         {
-          "site": "nea_eros",
-          "depart": 136100,
-          "units": 2189,
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 2061,
           "stop": "horizon"
         }
       ],
-      "cost": 14676834,
+      "cost": 14548834,
       "delta": {
-        "materials": 748537301,
-        "zero": 2591793,
-        "import_cost": 1312467093
+        "materials": 670055822,
+        "zero": 23795491,
+        "import_cost": 1123962691
       }
     },
     {
@@ -1807,27 +1807,27 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 892,
+          "units": 781,
           "stop": "horizon"
         },
         {
           "site": "nea_ryugu",
           "depart": 136350,
-          "units": 884,
+          "units": 771,
           "stop": "horizon"
         },
         {
-          "site": "nea_eros",
-          "depart": 136100,
-          "units": 826,
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 813,
           "stop": "horizon"
         }
       ],
-      "cost": 14676834,
+      "cost": 14548834,
       "delta": {
-        "materials": 269671332,
-        "zero": 741886,
-        "import_cost": 472980186
+        "materials": 245667245,
+        "zero": -9947587,
+        "import_cost": 425247613
       }
     },
     {
@@ -1836,27 +1836,27 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 44,
+          "units": 13,
           "stop": "horizon"
         },
         {
           "site": "nea_ryugu",
           "depart": 136350,
-          "units": 44,
+          "units": 13,
           "stop": "horizon"
         },
         {
-          "site": "nea_eros",
-          "depart": 136100,
-          "units": 24,
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 16,
           "stop": "horizon"
         }
       ],
-      "cost": 14676834,
+      "cost": 14548834,
       "delta": {
-        "materials": -2808099,
-        "zero": -14086787,
-        "import_cost": 5718513
+        "materials": -9749353,
+        "zero": -13937291,
+        "import_cost": -6835691
       }
     },
     {
@@ -1865,33 +1865,33 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 2528,
+          "units": 1974,
           "stop": "horizon"
         },
         {
           "site": "nea_ryugu",
           "depart": 136350,
-          "units": 2495,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_eros",
-          "depart": 136100,
-          "units": 2189,
+          "units": 1941,
           "stop": "horizon"
         },
         {
           "site": "nea_kamooalewa",
           "depart": 136050,
-          "units": 2553,
+          "units": 2061,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 1635,
           "stop": "horizon"
         }
       ],
       "cost": 19441112,
       "delta": {
-        "materials": 974083763,
-        "zero": 11006439,
-        "import_cost": 1663615339
+        "materials": 867337104,
+        "zero": 32738012,
+        "import_cost": 1463626812
       }
     },
     {
@@ -1900,33 +1900,33 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 707,
+          "units": 586,
           "stop": "horizon"
         },
         {
           "site": "nea_ryugu",
           "depart": 136350,
-          "units": 699,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_eros",
-          "depart": 136100,
-          "units": 622,
+          "units": 578,
           "stop": "horizon"
         },
         {
           "site": "nea_kamooalewa",
           "depart": 136050,
-          "units": 713,
+          "units": 612,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 502,
           "stop": "horizon"
         }
       ],
       "cost": 19441112,
       "delta": {
-        "materials": 260536273,
-        "zero": -9578078,
-        "import_cost": 453986022
+        "materials": 244752226,
+        "zero": -4837281,
+        "import_cost": 423159519
       }
     },
     {
@@ -1935,33 +1935,33 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 44,
+          "units": 13,
           "stop": "horizon"
         },
         {
           "site": "nea_ryugu",
           "depart": 136350,
-          "units": 44,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_eros",
-          "depart": 136100,
-          "units": 24,
+          "units": 13,
           "stop": "horizon"
         },
         {
           "site": "nea_kamooalewa",
           "depart": 136050,
-          "units": 55,
+          "units": 16,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 13,
           "stop": "horizon"
         }
       ],
       "cost": 19441112,
       "delta": {
-        "materials": -2772705,
-        "zero": -18645874,
-        "import_cost": 8411626
+        "materials": -13047433,
+        "zero": -18618520,
+        "import_cost": -9088120
       }
     },
     {
@@ -1970,168 +1970,39 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 2528,
+          "units": 1974,
           "stop": "horizon"
         },
         {
           "site": "nea_ryugu",
           "depart": 136350,
-          "units": 2495,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_eros",
-          "depart": 136100,
-          "units": 2189,
+          "units": 1941,
           "stop": "horizon"
         },
         {
           "site": "nea_kamooalewa",
           "depart": 136050,
-          "units": 2553,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_itokawa",
-          "depart": 136250,
-          "units": 1817,
-          "stop": "horizon"
-        }
-      ],
-      "cost": 24333390,
-      "delta": {
-        "materials": 1169007662,
-        "zero": 18021191,
-        "import_cost": 2000597291
-      }
-    },
-    {
-      "mode": "shared",
-      "sites": [
-        {
-          "site": "nea_bennu",
-          "depart": 136150,
-          "units": 568,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_ryugu",
-          "depart": 136350,
-          "units": 561,
+          "units": 2061,
           "stop": "horizon"
         },
         {
           "site": "nea_eros",
           "depart": 136100,
-          "units": 500,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_kamooalewa",
-          "depart": 136050,
-          "units": 572,
+          "units": 1635,
           "stop": "horizon"
         },
         {
           "site": "nea_itokawa",
-          "depart": 136250,
-          "units": 453,
+          "depart": 136200,
+          "units": 2006,
           "stop": "horizon"
         }
       ],
-      "cost": 24333390,
+      "cost": 24141390,
       "delta": {
-        "materials": 255044171,
-        "zero": -8557609,
-        "import_cost": 445700291
-      }
-    },
-    {
-      "mode": "stress",
-      "sites": [
-        {
-          "site": "nea_bennu",
-          "depart": 136150,
-          "units": 44,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_ryugu",
-          "depart": 136350,
-          "units": 44,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_eros",
-          "depart": 136100,
-          "units": 24,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_kamooalewa",
-          "depart": 136050,
-          "units": 45,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_itokawa",
-          "depart": 136250,
-          "units": 24,
-          "stop": "horizon"
-        }
-      ],
-      "cost": 24333390,
-      "delta": {
-        "materials": -5860463,
-        "zero": -23262710,
-        "import_cost": 6630890
-      }
-    },
-    {
-      "mode": "independent",
-      "sites": [
-        {
-          "site": "nea_bennu",
-          "depart": 136150,
-          "units": 2528,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_ryugu",
-          "depart": 136350,
-          "units": 2495,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_eros",
-          "depart": 136100,
-          "units": 2189,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_kamooalewa",
-          "depart": 136050,
-          "units": 2553,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_itokawa",
-          "depart": 136250,
-          "units": 1817,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_apophis",
-          "depart": 136300,
-          "units": 2083,
-          "stop": "horizon"
-        }
-      ],
-      "cost": 29033668,
-      "delta": {
-        "materials": 1337885053,
-        "zero": 28901015,
-        "import_cost": 2241746315
+        "materials": 1032571052,
+        "zero": 28483695,
+        "import_cost": 1706388495
       }
     },
     {
@@ -2147,6 +2018,12 @@
           "site": "nea_ryugu",
           "depart": 136350,
           "units": 485,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 511,
           "stop": "horizon"
         },
         {
@@ -2156,29 +2033,17 @@
           "stop": "horizon"
         },
         {
-          "site": "nea_kamooalewa",
-          "depart": 136050,
-          "units": 495,
-          "stop": "horizon"
-        },
-        {
           "site": "nea_itokawa",
-          "depart": 136250,
-          "units": 376,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_apophis",
-          "depart": 136300,
-          "units": 416,
+          "depart": 136200,
+          "units": 469,
           "stop": "horizon"
         }
       ],
-      "cost": 29033668,
+      "cost": 24141390,
       "delta": {
-        "materials": 232837130,
-        "zero": -24871219,
-        "import_cost": 410797981
+        "materials": 228865140,
+        "zero": -20975643,
+        "import_cost": 397349957
       }
     },
     {
@@ -2187,45 +2052,39 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 44,
+          "units": 13,
           "stop": "horizon"
         },
         {
           "site": "nea_ryugu",
           "depart": 136350,
-          "units": 40,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_eros",
-          "depart": 136100,
-          "units": 24,
+          "units": 13,
           "stop": "horizon"
         },
         {
           "site": "nea_kamooalewa",
           "depart": 136050,
-          "units": 39,
+          "units": 16,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 13,
           "stop": "horizon"
         },
         {
           "site": "nea_itokawa",
-          "depart": 136250,
-          "units": 24,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_apophis",
-          "depart": 136300,
-          "units": 32,
+          "depart": 136200,
+          "units": 16,
           "stop": "horizon"
         }
       ],
-      "cost": 29033668,
+      "cost": 24141390,
       "delta": {
-        "materials": -8900903,
-        "zero": -27731264,
-        "import_cost": 4058336
+        "materials": -16336005,
+        "zero": -23175084,
+        "import_cost": -11796684
       }
     },
     {
@@ -2234,51 +2093,45 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 2528,
+          "units": 1974,
           "stop": "horizon"
         },
         {
           "site": "nea_ryugu",
           "depart": 136350,
-          "units": 2495,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_eros",
-          "depart": 136100,
-          "units": 2189,
+          "units": 1941,
           "stop": "horizon"
         },
         {
           "site": "nea_kamooalewa",
           "depart": 136050,
-          "units": 2553,
+          "units": 2061,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 1635,
           "stop": "horizon"
         },
         {
           "site": "nea_itokawa",
-          "depart": 136250,
-          "units": 1817,
+          "depart": 136200,
+          "units": 2006,
           "stop": "horizon"
         },
         {
           "site": "nea_apophis",
           "depart": 136300,
-          "units": 2083,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_didymos",
-          "depart": 136850,
-          "units": 1467,
+          "units": 1800,
           "stop": "horizon"
         }
       ],
-      "cost": 33925946,
+      "cost": 28841668,
       "delta": {
-        "materials": 1486376542,
-        "zero": 25699327,
-        "import_cost": 2504916827
+        "materials": 1181974312,
+        "zero": 25812448,
+        "import_cost": 1925354048
       }
     },
     {
@@ -2287,51 +2140,45 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 426,
+          "units": 422,
           "stop": "horizon"
         },
         {
           "site": "nea_ryugu",
           "depart": 136350,
-          "units": 422,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_eros",
-          "depart": 136100,
-          "units": 378,
+          "units": 417,
           "stop": "horizon"
         },
         {
           "site": "nea_kamooalewa",
           "depart": 136050,
-          "units": 430,
+          "units": 440,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 366,
           "stop": "horizon"
         },
         {
           "site": "nea_itokawa",
-          "depart": 136250,
-          "units": 325,
+          "depart": 136200,
+          "units": 394,
           "stop": "horizon"
         },
         {
           "site": "nea_apophis",
           "depart": 136300,
-          "units": 358,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_didymos",
-          "depart": 136850,
-          "units": 266,
+          "units": 362,
           "stop": "horizon"
         }
       ],
-      "cost": 33925946,
+      "cost": 28841668,
       "delta": {
-        "materials": 224542840,
-        "zero": -26544819,
-        "import_cost": 399794481
+        "materials": 221342195,
+        "zero": -22547605,
+        "import_cost": 379304395
       }
     },
     {
@@ -2340,51 +2187,204 @@
         {
           "site": "nea_bennu",
           "depart": 136150,
-          "units": 38,
+          "units": 13,
           "stop": "horizon"
         },
         {
           "site": "nea_ryugu",
           "depart": 136350,
-          "units": 33,
-          "stop": "horizon"
-        },
-        {
-          "site": "nea_eros",
-          "depart": 136100,
-          "units": 24,
+          "units": 13,
           "stop": "horizon"
         },
         {
           "site": "nea_kamooalewa",
           "depart": 136050,
-          "units": 33,
+          "units": 16,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 13,
           "stop": "horizon"
         },
         {
           "site": "nea_itokawa",
-          "depart": 136250,
-          "units": 24,
+          "depart": 136200,
+          "units": 16,
           "stop": "horizon"
         },
         {
           "site": "nea_apophis",
           "depart": 136300,
-          "units": 32,
+          "units": 16,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 28841668,
+      "delta": {
+        "materials": -19634333,
+        "zero": -27741403,
+        "import_cost": -14515003
+      }
+    },
+    {
+      "mode": "independent",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 1974,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 1941,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 2061,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 1635,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_itokawa",
+          "depart": 136200,
+          "units": 2006,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_apophis",
+          "depart": 136300,
+          "units": 1800,
           "stop": "horizon"
         },
         {
           "site": "nea_didymos",
-          "depart": 136850,
-          "units": 13,
+          "depart": 136900,
+          "units": 1279,
           "stop": "horizon"
         }
       ],
-      "cost": 33925946,
+      "cost": 33605946,
       "delta": {
-        "materials": -14025824,
-        "zero": -32242213,
-        "import_cost": -1440113
+        "materials": 1305014290,
+        "zero": 27728698,
+        "import_cost": 2118459098
+      }
+    },
+    {
+      "mode": "shared",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 364,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 360,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 376,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 316,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_itokawa",
+          "depart": 136200,
+          "units": 334,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_apophis",
+          "depart": 136300,
+          "units": 304,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_didymos",
+          "depart": 136900,
+          "units": 256,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 33605946,
+      "delta": {
+        "materials": 209208413,
+        "zero": -23790437,
+        "import_cost": 358701563
+      }
+    },
+    {
+      "mode": "stress",
+      "sites": [
+        {
+          "site": "nea_bennu",
+          "depart": 136150,
+          "units": 13,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_ryugu",
+          "depart": 136350,
+          "units": 13,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_kamooalewa",
+          "depart": 136050,
+          "units": 16,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_eros",
+          "depart": 136100,
+          "units": 13,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_itokawa",
+          "depart": 136200,
+          "units": 16,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_apophis",
+          "depart": 136300,
+          "units": 16,
+          "stop": "horizon"
+        },
+        {
+          "site": "nea_didymos",
+          "depart": 136900,
+          "units": 16,
+          "stop": "horizon"
+        }
+      ],
+      "cost": 33605946,
+      "delta": {
+        "materials": -22829291,
+        "zero": -32358001,
+        "import_cost": -16887601
       }
     }
   ]

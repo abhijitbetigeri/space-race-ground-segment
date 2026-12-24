@@ -1,101 +1,92 @@
-# How the leaders grow, and what cash can do about it
+# How second place grows, and when a mine of ours would pass it
 
-As of tick 136359 (2026-12-23 20:55 UTC), 4,761 ticks before 141120 (2026-12-24 03:32 UTC). Extends the [growth attribution](competitor-review.md) and the [chase review](chase-review.md). Nothing here is approved.
+As of tick 140054 (2026-12-24 02:03 UTC). One tick is 5 s. Standings are measured. Every mine figure is simulated. Nothing here is approved.
 
-**Answer.** The score counts hardware built off Earth, not tonnes. Both leaders grow by turning local regolith into more machines and spend no cash doing it. The smallest thing with the same effect is one self-copying site: dig, smelt, make parts and avionics, expand in place. Cash alone cannot replace it. The best cash-only idea found models at about $2.3M, 0.07% of the gap.
+**Answer.** Second place grows in waves and has been level for 900 ticks. Mission 4 passes it about 655 to 770 ticks (55 to 65 min) after landing, before the epoch ends at tick 141120, if builds grow with the fabricators and the site holds 3 Mt of ore or more. If either is not so, one site is not enough, and the next step is a second site on another deposit.
 
-## 1. What the score counts
+## 1. How fast second place grows (measured)
 
-`physics.md` section 6 is the whole published rule:
+Gap: $5.844B ($8.453B against our $2.609B).
 
-> NEV = Liquid Cash + Escrowed Cash + Appraised Active Off-Earth Infrastructure (1.10x active; <= 5% health wrecks 0.05x) + Active Fleets, Stowed Kits, Recovered Boosters & Secondary Earth Pads + Conservative Hub Stockpiles - Credit Debt
+| Last ticks (covered) | Second place, $ per tick | Off-Earth hardware | Infrastructure revenue | Belt t per tick | Ours, $ per tick |
+|---|---:|---:|---:|---:|---:|
+| 100 (76) | -1k | -241k | +240k | 0 | +92k |
+| 500 (479) | +2k | -238k | +240k | 0 | +104k |
+| 1,000 (983) | +61k | -180k | +241k | 62 | +105k |
+| 3,000 (2,983) | +511k | +271k | +240k | 681 | +105k |
+| 5,000 (4,982) | +847k | +609k | +238k | 1,354 | +100k |
 
-`actions.md` adds "debt subtracted from NEV" (`draw_credit`). The catalog gives the factors: `salvage_value_factor` 0.8, `inventory_liquidation_factor` 0.85, `surface_inventory_liquidation_factor` 0.08, `orbital_earth_return_discount` 0.18, `earth_import_markup` 1.25. 1.10 x 0.8 = 0.88, which matches the 0.88 of list price measured on our own local builds. Caps: 10,000 units per stationary assembly, 2,048 assemblies per company. An orbital bank was refused above 500 units.
+| Phase | Ticks | Score | Hardware | Belt tonnes |
+|---|---|---:|---:|---:|
+| First wave | 134972-136715 | +$2.84B, $1.63M per tick | +$2.43B | 3.65M |
+| Decline | 136715-137375 | -$295M | -$450M | 1.08M |
+| Second wave | 137375-139147 | +$1.74B, $0.98M per tick | +$1.32B | 2.00M |
+| Level | 139147-140054 | -$39M | -$257M | 0.01M |
 
-Accounting that closes on public data:
+* It is neither a line nor an exponential. Earlier notes disagreed because each took its window from a different part of a wave.
+* Hardware value carries all the change. Revenue stays near $240k per tick whatever the hardware does.
+* Right now the wear of the hardware cancels the revenue. We close about $0.1M per tick.
+* A third wave can start at any time. The fields give no warning before the belt tonnage rises.
 
-* For the second-placed company, score change = change in off-Earth assets + infrastructure revenue, within $10 per tick over the last 1,000 ticks. It spends nothing.
-* `capital_efficiency` is score / (4,000,000 + debt), so it shows debt. Leader: $9.85M at tick 136298, growing $1,481 per tick, which is the catalog's 0.015% interest. Second place: $70k, and its interest is the missing $10 per tick.
-* Score - assets + debt leaves the leader at most $2.9M of cash and everything else outside its off-Earth assets. It passed $47B without a cash engine.
+## 2. What the score counts
 
-### Value against belt tonnes
+`physics.md` section 6 counts cash, active off-Earth infrastructure, fleets and stock, minus debt. Active hardware scores 1.10 x the catalog's 0.8 = 0.88 of list; in orbit we measured 0.79 to 0.88. Stock on the ground scores 0.08.
 
-| Company, ticks | Intervals | Rate doubles every | Assets per tonne mined | Shape |
-|---|---:|---:|---:|---|
-| Leader, 127309-128279 | 39 | 80 ticks | $2,606 | exponential to 128254, then a sudden stop |
-| Leader, 128402-129226 | 34 | 171 (93 after 128776) | $1,694 | exponential |
-| Leader, 134148-134398 | 10 | level after 100 ticks | $3,943 | +$15.5B, then stopped within one sample |
-| Second, 129126-131273 | 86 | 224 | $1,081 | rising, then stopped |
-| Second, 135248-136003 | 32 | 175 | $774 | exponential |
-| Second, 136003-136359 | 15 | falling | $677 | level, $0.8M-1.8M per tick; belt rate swings between 600 and 2,700 t per tick, peak 2,876 |
+* Both waves of second place added about $660 of hardware per tonne mined. By the recipes a tonne can become $1,660 to $5,200 of hardware, and at most $119 of stock. So the value is built units, not tonnes.
+* The leader mined 868,000 t in intervals where its hardware value fell, and gained $2.5B in intervals without belt tonnage.
+* Fastest doubling of hardware value over 200 ticks: 189 ticks for second place, 274 for the leader, 109 for fourth place while it was still under $0.1B. **The simulated mine doubles in about 45 ticks from tick 200 to 400, faster than anything on record.** Second place needed 6,100 ticks from $50M to $2B; the simulation needs about 220.
 
-The leader has mined nothing since tick 134423 and is flat, with one $304M loss near 135771. **Second place has not accelerated since about tick 136003.**
+## 3. When mission 4 passes second place (simulated mine, measured standings)
 
-Built hardware or stock?
+Landings are possible 5 to 14 ticks after a sunrise: about ticks 140126, 140208 and every 82 after that. The last mission needed 159 ticks from its first refuelling to landing. The table takes 140208 and $3.6M of cost; one sunrise earlier or later moves every crossing by about 82 ticks (7 min). Hours count from tick 140054.
 
-* **Built units fit.** By the catalog recipes a mined tonne becomes $1,660 (landing pad) to $5,200 (solar array) of credited hardware. The leader's bursts sit inside that range.
-* **Surface stock does not fit.** A smelted tonne is worth at most $119 at the 0.08 surface factor. The observed value is 14 to 33 times higher.
-* **Tonnes are not scored.** The leader mined 868,000 t, second place 319,000 t, in intervals where their asset value fell. The fourth-placed company has mined 928,000 t and holds about $330M.
-* **Repricing does not fit the bursts.** Value moves with mining and stops with it.
+| Mine | Second place as in the last 1,000 ticks | As in the last 3,000 | Repeats its best wave |
+|---|---|---|---|
+| Unlimited ore: $69M at 300, $2.2B at 500, $5.3B at 600 | tick 140864, 1.1 h | 140875, 1.1 h | 140948, 1.2 h |
+| 3 Mt of ore | 140878, 1.1 h | 140901, 1.2 h | 140977, 1.3 h |
+| 2 Mt of ore, stops at $5.5B | 148573, 11.8 h | never | 170360, 42 h |
+| 2 Mt, solar banks from 5,000 units on | 140982, 1.3 h | 141033, 1.4 h | 142181, 3.0 h |
+| 500 kt of ore, stops at $1.3B | never | never | never |
+| Three builds a tick: $127M at 1,000, $555M at 4,000 | 171749, 44 h | never | 175357, 49 h |
+| Doubles as fast as second place at its best | 141716, 2.3 h | 141749, 2.4 h | 141822, 2.5 h |
 
-The data cannot separate: which blueprint is built; in-place expansion from the built-in replication mode; low yield from stock piling up at second place ($677 per tonne, below any module); repair from disabled machines during flat spells. One jump, +$2.45B over ticks 126612-126711 with zero belt tonnes, could be digging on a moon or planet, or stock turned into units. It equals 10,000 units of a $279k design, which is suggestive only.
+"Never" means not within 60,000 ticks (83 h). The size of the deposit is unknown and decides as much as the build rate. Without a mine we do not pass at any of these paces either.
 
-Belt tonnage is not required for the score. A site on the Moon or Mars counts as off-Earth infrastructure too.
+## 4. The next step (proposals)
 
-## 2. The rate we need
+**If mission 4 works: a second site on another deposit.** It is the only option that helps when one site is too small.
 
-Gap $3.201B. Our last-hour rate is $86.8k per tick.
+| Option | Cost | Gain, simulated | Measure first |
+|---|---|---|---|
+| **Second site, other deposit** | $3.6M, ceiling $4.6M | +$1.17B if each deposit holds 500 kt; +$144k per tick if builds stop at 3. Little if site one has 3 Mt or more | Site one: a machine built there scores, runs through one night, and the build limit named in the first refusal. Site two: grade, light, and that its ore is separate |
+| Open 40 assemblies per look instead of 8 | $0 | Passes 90 to 160 ticks sooner. Nothing below about 500 ticks | Actions stay under 256 per tick; ore over 3 Mt |
+| Second seed at the same site, 82 ticks later | $3.6M | Passes 10 to 47 ticks sooner; nothing under either limit | Not worth it |
+| Two seeds together, or a seed twice as large | $3.6M more | Passes 14 to 57 ticks sooner; nothing under either limit | Too late for this flight |
 
-| Second place from now | Its rate | Our total rate needed | Multiple | Latest start of an extra $5M per tick (UTC) | Extra $20M per tick |
-|---|---:|---:|---:|---|---|
-| Last hour (710 ticks) | $1.323M | $1.995M | 23x | 139302, Dec 24 01:00 | 140665, 02:54 |
-| Last day (only 14,524 ticks, 20 h, are recorded) | $265k | $937k | 10.8x | 140310, 02:24 | 140917, 03:15 |
-| Stops at 2,728,000 t, about tick 136904, Dec 23 21:40, keeps hardware | $233k after | $1.030M | 11.9x | 140221, 02:17 | 140895, 03:13 |
-| Same stop, loses 82% of hardware as after its own halt at 131398 | negative | $763k | 8.8x | 140476, 02:38 | 140959, 03:18 |
+One extra site is not always enough. Sites needed to pass within 10,000 ticks, one landing every 164 ticks:
 
-The crossing itself is at 141120 in every row; at our present rate there is no crossing. The leader's halt at 2,728,000 t is not in the recorded history. Recorded halts are at 5.02M, 22.03M and 25.98M t, so the stop is a scenario. The world is persistent, so ticks go on after 141120.
+| Limit at each site | Last 1,000 ticks | Last 3,000 | Cost |
+|---|---:|---:|---:|
+| 500 kt of ore | 5 | 6 | $18M-22M |
+| Three builds a tick | 5 | 8 | $18M-29M |
 
-An extra $5M per tick means about 38 solar banks per tick and at least 1,200 t mined per tick. Second place first passed $1M per tick 2,000 ticks after its first belt tonne, lost it 150 ticks later, and regained it after 6,700. The leader passed it about 600 ticks after resuming, with $9.7B of assets already in place.
+**If it fails:** do not send the same load again. The cause picks the step:
 
-## 3. Can cash alone score more than it costs?
+* Refused or never leaves: the ship stays in orbit. Replan; at most one more tanker, about $0.6M.
+* Freezes or gets no power: use its readings to correct the model, then propose a site with constant light. Asteroid flights take 360 to 580 ticks and were modeled at $4.7M; no landing or deposit there is verified.
+* Builds but does not score: stop mining plans. Nothing else we know closes the gap.
 
-Port prices are the lowest port's (0.84 x list) with the 1.07 ask. A heavy flight costs $521k and lifts 54.3 t, $9.6k per tonne (receipts, ticks 136204-136207).
+## 5. What cash alone can do
 
-| Use | Numbers | Verdict |
-|---|---|---|
-| Stations built on Earth | Cost 0.84 of list, credit 0.88. The densest module is $30.5k per tonne, so a full flight gains $66k and costs $521k | Loses $455k per flight. Own stations regress to 0.75 +/- 0.06 of list over 100+ ticks |
-| Rockets left in orbit | Spent stages score 0.38-0.55 of the price paid (regressions on 151 flights) | Loses. Keeping a stage instead of scrapping it only defers parts we need |
-| Stock at orbital hubs | Hydrogen: worth $5.0k, costs $0.6k + $9.6k lift per tonne. Xenon: $14.5k against $8.3k + $9.6k. Avionics: $24.0k against $31.1k + $9.6k | Loses. Price impact cuts large lots further |
-| Solar banks from Earth parts, avionics and the scrapped stage | Credit $1.347M, cost $1.123M per flight | **+$224k per flight on day one, modeled.** Avionics price impact stops it at 5 flights, +$0.62M in all. Wear of 0.0275% per tick erases it in about 600 ticks |
-| Same, with metals bought in orbit | A public ask offers 952 t at $300 per tonne at leo_freeflyer until tick 136938 | **+$748k first flight, +$2.3M over 5, modeled.** Fades in about 1,270 ticks |
-| Megastructure equity | Equity is booked at base prices: 1,002 t metals + 201 t parts + 0.1 t avionics = $2,600,100 in `contributor_value_usd` | The NEV line does not mention equity. Lifted from Earth it loses at least a third even at full credit. With $300 metals, $1,750 per tonne of credit would gain up to $1.4M, if it counts |
-| Skyhook for cheap lift | Up to 5,000 t per tick without propellant would make 0.84 against 0.88 profitable | Needs 18,000 t of optical fiber and 4,500 t of avionics. One turn of all our cash would gain at most $104M |
-| Exports | Demand is untouched: rare metals $105k per tonne, zero-gravity goods $175k | Earth does not sell the feedstock (refusal, tick 119655). Needs a mine or a seller. One 5 t return and sale is on record |
-| Tariffs, contracts | No public utilities or listings at tick 136299. Payments between companies only move money | No buyer |
-| Sealed tenders | 25 t of parts to nea_apophis paid up to $2.8M and drew no bids; closed at 136240. Next release 136800 | At most a few million each, minus a deep-space ship |
-| Escrow | "Escrowed Cash" counts at face value | A resting buy order costs no score until it fills |
-
-Why solar banks can return more than they cost: the credit has two supports, the published factors and a receipt (tick 121426, five banks, +$740,000 basis; score rose about $262k more than trend, net of the materials used up). The catch is depth. All 50 ports share one price pool, impact is 0.52% per tonne and recovers 0.55% per tick, so avionics allow only a few flights. The net gain per flight has never been measured, and the new banks earn nothing, wear, and share the debris risk (25% at tick 136298).
-
-## 4. Ranking
-
-Probabilities are judgement, not measurement. Three companies have mined over 100,000 t; one passed $1B of hardware.
-
-| # | Idea | Gain x probability | Cheapest experiment | Maximum loss |
-|---|---|---|---|---|
-| 1 | One self-copying site; then several independent seeds, where cash does help | $3B x 2% = $60M by 141120. More after it | One seed at a site with steady light, judged only on: first tonne dug, first unit built, score change per unit | One mission, $3.7M-4.6M |
-| 2 | Buy refined rare material and ice in orbit, make biopharma, return it | $20M x 3% = $0.6M | Resting buy orders at leo_freeflyer for 10 t refined rare and 32 t ice | 0.5% fee until filled; then the order value, under $0.5M at $40k per tonne |
-| 3 | Banks from $300 orbital metals | $2.3M x 25% = $0.6M | One flight's worth: 89 t of metals, 16 banks | $1.39M; likely loss is wear |
-| 4 | Megastructure credit | $1.4M x 15% = $0.2M | Start a catcher ring at leo_freeflyer, install 1 t of metals, compare the score with an idle interval | About $2k of stock. Any start fee is unpublished: check first |
-| 5 | Tenders | $2M x 10% = $0.2M | Read the release at tick 136800 | None to read; 10% bond to bid |
-
-Ideas 2 to 5 together are worth less than 20 ticks of current income. Only the first changes rank.
+Nothing that changes rank. Stations built on Earth lose $455k per flight. Solar banks made in orbit gain $224k on the first flight and $0.62M over five, modeled, and wear removes that in about 600 ticks.
 
 ## Reproduce
 
 ```sh
-python -m tools.rival_growth
+python -m tools.rival_growth             # saved history; --live reads the local standings
+python -m tools.rival_growth --capital   # sections 2 and 5
+python -m tests.test_rival_growth        # new mine curves, about two minutes
 python -m pytest -q tests/test_rival_growth.py
 ```
 
-Reads the local standings history and catalog. Later standings give later figures. [Code](../tools/rival_growth.py) · [Tests](../tests/test_rival_growth.py)
+[History](rival-history.json) · [Mine curves](mission-curves.json) · [Results](rival-results.json) · [Code](../tools/rival_growth.py) · [Tests](../tests/test_rival_growth.py)

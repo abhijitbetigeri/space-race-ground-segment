@@ -914,7 +914,7 @@ FOURTH = next(e for e in CFG["expeditions"] if e["name"] == "moon-mine-4")
 def test_the_fourth_mission_has_its_approval_and_the_next_one_does_not(w, tmp_path):
     from company import evidence
     assert evidence.ready(FOURTH, {"solar_flux": 0.5}) == (True, "")
-    assert CFG["approved_missions"]["moon-mine-4"] == {"ships": 1, "tankers": 5, "max_usd": 4_600_000}
+    assert CFG["approved_missions"]["moon-mine-4"] == {"ships": 1, "tankers": 5, "max_usd": 4_600_000, "kits": FOURTH["kits"]}
     ok, why = evidence.ready(dict(FOURTH, name="moon-mine-5"), {"solar_flux": 0.5})
     assert not ok and "guessed" in why and "rosier" not in why
     assert "moon-mine-5" not in CFG["approved_missions"]
@@ -925,6 +925,7 @@ def test_the_fourth_mission_as_configured_lands_by_day_and_starts_a_mine(w, tmp_
     """The mission from config.json with a real day at the site, whatever the hour when it begins, on top of the old wreck."""
     c, led = second(w, tmp_path, monkeypatch, wear)
     w.sunrise = w.tick + first
+    c.review_growth = True          # as live: only the named approval lets the ship and its tankers fly
     c.cfg = dict(c.cfg, expeditions=[dict(FOURTH, evidence="test")], abandoned=[])
     w.inv["malapert_ridge"] = {"metals": 33.3, "structural_parts": 25.2, "avionics": 4.8, "silicon": 3.0}
     if kind:
@@ -937,6 +938,7 @@ def test_the_fourth_mission_as_configured_lands_by_day_and_starts_a_mine(w, tmp_
             break
         run(c, 60)
     assert e["done"] and not e.get("lost") and len(w.departures) == 1 and e["tankers"] <= 5
+    assert led.get("mission_spend")["moon-mine-4"]["ships"] == 1 and led.get("mission_spend")["moon-mine-4"]["usd"] <= 4_600_000
     assert 0 <= (e["down"] - w.sunrise) % 82 <= 14          # daylight, with at least 40 ticks of it ahead
     run(c, 60)
     site = {a["label"] for a in w.asm.values() if a["node_id"] == "malapert_ridge"}

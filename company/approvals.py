@@ -2,6 +2,7 @@
 
     "approved_missions": {"moon-mine-3": {"ships": 1, "tankers": 5, "max_usd": 4600000}}
 
+A ship that carries machines from Earth needs them named, each at most once: "kits": ["mn_seed_v3"].
 Optional: "unbooked_usd" is what earlier flights really cost beyond the estimates in the ledger. With "share_supply" a
 mission's last tonnes may ride on a supply flight for the stations; it counts as one tanker and pays for its part by weight.
 
@@ -29,9 +30,12 @@ def mission(ledger, plan, cfg):
     """The mission whose approval covers this flight, or None."""
     bill = _bill(ledger, plan)
     grant = (cfg.get("approved_missions") or {}).get(bill[0]) if bill else None
-    if not grant or (plan.get("rider") and not grant.get("share_supply")) or plan.get("kits") or not set(plan["cargo"]) <= CARGO:
+    if not grant or (plan.get("rider") and not grant.get("share_supply")) or not set(plan["cargo"]) <= CARGO:
         return None
     name, kind, usd = bill
+    kits = [k["bp"] if isinstance(k, dict) else k for k in plan.get("kits") or ()]
+    if kits and (kind != "ships" or len(kits) != len(set(kits)) or not set(kits) <= set(grant.get("kits") or ())):
+        return None
     used = dict(NONE, **(ledger.get("mission_spend") or {}).get(name, {}))
     gate = bridge.spend_decision(used=used[kind], granted=grant.get(kind, 0), spent=math.ceil(used["usd"] + grant.get("unbooked_usd", 0.0)),
                                  cost=math.ceil(usd), max_usd=int(grant["max_usd"]))

@@ -9,6 +9,8 @@ from company import astro
 from rules import bridge
 from tools import mine
 
+CREDIT = 0.88       # share of list price a working static unit scores: 1.10 x salvage factor 0.8; $110,884 of $126,000 seen in orbit at tick 137001
+
 
 @dataclass(frozen=True)
 class Scenario:
@@ -40,6 +42,7 @@ class Scenario:
     production_exponent: float = 1.0  # total active equivalents = units ** exponent
     wear_mult: float = 5.0
     fit_reserves: bool = False
+    credit: float = CREDIT  # never measured on a surface
 
     def check(self):
         for key, value in asdict(self).items():
@@ -136,7 +139,7 @@ def produce(cx, bp, target, flux, limits, exponent):
     recipe = None
     if ore:
         task, remaining = next(iter(ore.items()))
-        rate = mine.MOD["extractor"]["extraction_rate_t"] * cx.site.f(task)
+        rate = mine.MOD["extractor"]["extraction_rate_t"] * mine.DUG * cx.site.f(task)
         if not rate or cx.reserves <= 1e-9:
             return "missing " + task if not rate else "deposit exhausted"
         remaining = min(remaining, cx.reserves, cx.cap() - cx.used())
@@ -248,12 +251,12 @@ def simulate(s, *, support_delivery=None):
     # Stage all raw inputs before processing. Leave 8% of storage for repair stock.
     raw_per_copy = sum(ore.values())
     out["rules"]["limits"] = limits
-    out["seed"]["local_appraisal_usd"] = {k: mine.INFRA * v for k, v in prices.items()}
+    out["seed"]["local_appraisal_usd"] = {k: s.credit * v for k, v in prices.items()}
     while True:
         elapsed = cx.tick - route.arrive_tick
         paid = upfront + elapsed * s.overhead_usd_tick
         stock = mine.GROUND * worth(cx.inv)
-        delta = {k: mine.INFRA * (bp.cost + (a.units - 1) * price) + stock - paid
+        delta = {k: s.credit * (bp.cost + (a.units - 1) * price) + stock - paid
                  for k, price in prices.items()}
         for k, gain in delta.items():
             if gain < 0:
