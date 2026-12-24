@@ -911,12 +911,13 @@ def test_a_ship_that_lands_in_the_dark_keeps_its_machines_packed_until_sunrise(w
 FOURTH = next(e for e in CFG["expeditions"] if e["name"] == "moon-mine-4")
 
 
-def test_the_fourth_mission_waits_for_a_person(w, tmp_path):
-    """Four assumptions nobody could measure, and no money approved: either alone keeps the ship on the ground."""
+def test_the_fourth_mission_has_its_approval_and_the_next_one_does_not(w, tmp_path):
     from company import evidence
-    ok, why = evidence.ready(FOURTH, {"solar_flux": 0.5})
+    assert evidence.ready(FOURTH, {"solar_flux": 0.5}) == (True, "")
+    assert CFG["approved_missions"]["moon-mine-4"] == {"ships": 1, "tankers": 5, "max_usd": 4_600_000}
+    ok, why = evidence.ready(dict(FOURTH, name="moon-mine-5"), {"solar_flux": 0.5})
     assert not ok and "guessed" in why and "rosier" not in why
-    assert "moon-mine-4" not in CFG["approved_missions"]
+    assert "moon-mine-5" not in CFG["approved_missions"]
 
 
 @pytest.mark.parametrize("first,wear,kind", [(0, 0.0005, None), (27, 0.0005, "lose_receipts"), (55, 0.0022, None), (70, 0.0005, "cut_after_send")])

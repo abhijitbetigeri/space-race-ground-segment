@@ -140,6 +140,11 @@
       "ships": 1,
       "tankers": 5,
       "max_usd": 4600000
+    },
+    "moon-mine-4": {
+      "ships": 1,
+      "tankers": 5,
+      "max_usd": 4600000
     }
   },
   "abandoned": [

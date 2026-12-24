@@ -19,6 +19,8 @@ USED = {
     "share of a clean drill that comes up on average, permille": lambda: 1000 * M.DUG,
     "charge a battery gives back, permille of what went in and out, one way": lambda: int(1000 * M.ONE_WAY),
     "score of a unit built in orbit, permille of list": lambda: 1000 * M.INFRA,
+    "score of a factory kit built in orbit, permille of list": lambda: 1000 * M.INFRA,
+    "units one fabricator may build per tick in orbit, thousandths": lambda: builds_per_fabricator(),
     "longest night, ticks": lambda: sum(RIDGE.light(t) <= 0 for t in range(RIDGE.cycle)),
     "power for one repair, kWh": lambda: M.REPAIR_KWH,
     "parts from the hull, kg": lambda: 1000 * M.SCRAP["structural_parts"],
@@ -34,13 +36,18 @@ def unpacked():
     return cx.asms[0]
 
 
+def builds_per_fabricator():
+    cx = M.Complex(RIDGE, {}, [(M.small(RIDGE)["parts"], "parts", 1)])
+    return 1000 * cx.build_cap() / cx.fabs()
+
+
 def sound():
     book = copy.deepcopy(evidence.BOOK)
     for f in book["missions"]["lunar-mine"].values():
         if "seen" in f:
             f["model"] = f["seen"]
         else:
-            f["accepted_by"] = "a person"
+            f.update(accepted_by="a person", accepted_for=["m"])
     return book
 
 
@@ -65,6 +72,15 @@ def test_the_mission_as_it_stands_is_held_and_says_why():
 
 def test_with_everything_measured_or_accepted_it_may_leave():
     assert evidence.ready(LANDER, NODE, sound()) == (True, "")
+
+
+def test_a_risk_is_accepted_for_the_named_mission_only():
+    assert evidence.ready(dict(LANDER, name="moon-mine-4"), NODE) == (True, "")
+    for other in ("moon-mine-5", None):
+        assert "guessed" in evidence.ready(dict(LANDER, name=other), NODE)[1]
+    book = sound()
+    book["missions"]["lunar-mine"]["score of a unit built on the surface"].pop("accepted_by")       # a mission named, but by nobody
+    assert not evidence.ready(LANDER, NODE, book)[0]
 
 
 def test_the_third_mission_would_not_have_left():

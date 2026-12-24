@@ -68,10 +68,20 @@
     "source": "autonomy stand, silica_glaze and high_heat runs: 750 and 712 of a clean drill, which gave 850 of the catalogue rate"
    },
    "how the yield of a drill follows the ore grade": {
-    "open": "the stand gives every ore the same yield and publishes no grade; the simulator takes yield = grade x catalogue rate"
+    "open": "the stand gives every ore the same yield and publishes no grade; the simulator takes yield = grade x catalogue rate",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": ["moon-mine-4"]
    },
    "units one fabricator may build per tick on the surface": {
-    "open": "only measured for shipyards in orbit, 3 each; the simulator takes 1 per fabricator"
+    "open": "measured in orbit only (next entry); the simulator takes the same rate on the surface",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": ["moon-mine-4"]
+   },
+   "units one fabricator may build per tick in orbit, thousandths": {
+    "model": 1000,
+    "seen": 1000,
+    "cautious": "low",
+    "source": "probe-fabricator-rate-0, tick 137008: the site's cap was 12 with four shipyard units and 13 with one mn_seed_v3 more; 1.5 per fabricator, rounded down, fits too"
    },
    "charge a battery gives back, permille of what went in and out, one way": {
     "model": 959,
@@ -80,7 +90,9 @@
     "source": "autonomy stand, charge and night runs"
    },
    "charging of a surface battery at a given sunlight": {
-    "open": "no machine there ever ran; the simulator takes the catalogue's 120 kW per array at full sun"
+    "open": "no machine there ever ran; the simulator takes the catalogue's 120 kW per array at full sun",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": ["moon-mine-4"]
    },
    "score of a unit built in orbit, permille of list": {
     "model": 790,
@@ -88,14 +100,26 @@
     "cautious": "low",
     "source": "probe-score-clean, ticks 121408 and 121426"
    },
+   "score of a factory kit built in orbit, permille of list": {
+    "model": 790,
+    "seen": 880,
+    "cautious": "low",
+    "source": "experiment seed-in-orbit, tick 137001: +$104,755 net of $6,129 normal decay on a $126,000 unit"
+   },
    "score of a unit built on the surface": {
-    "open": "only measured in orbit"
+    "open": "only measured in orbit",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": ["moon-mine-4"]
    },
    "heat loss of an assembly of many units": {
-    "open": "never seen; assemblies stop at 50 units, which stay warm even if the loss grows with every unit"
+    "open": "never seen; assemblies stop at 50 units, which stay warm even if the loss grows with every unit",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": ["moon-mine-4"]
    },
    "the departure tick does not change the cost to the Moon": {
-    "open": "measured on another route only; a ship short of propellant is refused and stays in orbit"
+    "open": "measured on another route only; a ship short of propellant is refused and stays in orbit",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": ["moon-mine-4"]
    }
   }
  },

@@ -4,7 +4,8 @@ evidence.json holds one named set of facts per kind of mission. Each fact is
 
     "model"  the number the simulator uses (tests/test_evidence.py compares it with the simulator itself)
     "seen"   what was read from the game, with "source"; or
-    "accepted_by"  a person who took this risk by name, because it cannot be measured before going
+    "accepted_by"  a person who took this risk by name, because it cannot be measured before going, and
+    "accepted_for" the missions they took it for: the next mission asks again
     "cautious"     "low" or "high": which side of the measurement is the safe one
 
 A fact with neither is a guess, and one guess holds the mission. So does a published field of the landing site that
@@ -19,17 +20,17 @@ from .mine import BLUEPRINTS, night_ok
 BOOK = json.loads((Path(__file__).parent / "evidence.json").read_text())
 
 
-def _row(f):
+def _row(f, mission):
     if "seen" in f:
         low = {"low": True, "high": False}[f["cautious"]]
         return ("measured", f["model"], f["seen"], low)
-    return ("accepted" if f.get("accepted_by") else "guess", 0, 0, False)
+    return ("accepted" if f.get("accepted_by") and mission in f.get("accepted_for", ()) else "guess", 0, 0, False)
 
 
 def facts(spec, node, book=None):
     """{name: row} of everything this landing rests on."""
     book = book or BOOK
-    out = {name: _row(f) for name, f in (book["missions"].get(spec.get("evidence")) or {}).items()}
+    out = {name: _row(f, spec.get("name")) for name, f in (book["missions"].get(spec.get("evidence")) or {}).items()}
     if not node:
         out["the landing site"] = ("guess", 0, 0, False)      # never read: nothing is known about it
     for field in node or {}:

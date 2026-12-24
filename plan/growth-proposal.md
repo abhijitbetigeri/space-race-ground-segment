@@ -6,6 +6,8 @@ Nothing is approved now. A was approved, flown and lost. C is the current propos
 
 **Step 1. Orbital trial.** Build one seed factory at `leo_freeflyer` from parts already there: 11 t of parts and 1.7 t of avionics out of 1,678 t and 72 t, no cash. Then ask for 20 more solar units, more than any fitted law allows. The refusal states the build limit, which separates the laws that still fit: 12 a fabricator adds nothing beside a shipyard, 13 it adds one, 15 it adds three. The standings show what a static-frame unit scores. If the request were accepted in full it would use 166 t of parts and 34 t of avionics.
 
+**Result of step 1, tick 137,008.** The limit was 12 with four shipyard units and 13 with the seed factory added. A limit fixed at 3 per site is excluded in orbit. Two laws still fit: one build per fabricator (two per shipyard core), and 1.5 per fabricator and core, rounded down. The simulation uses the lower one. The factory scored $110,884, which is 0.88 of its list price; the simulation uses 0.79. Its controller runs, and it was at 285 K with full power. No surface figure was measured.
+
 **Step 2. The mission.** `moon-mine-4` in `company/config.json`: the 15.35 t seed factory with 3 t of parts, 5 t of avionics and 3 t of silicon to `malapert_ridge`.
 
 * Cost: one ship and four tankers, about $3.6M at the prices of the last mission. Ceiling $4.6M with a fifth tanker.
@@ -16,14 +18,16 @@ Nothing is approved now. A was approved, flown and lost. C is the current propos
 * The mine starts from either of two sources of parts: the stock beside the lost factory (33 t metals, 25 t parts, 4.8 t avionics, 3 t silicon, still there at tick 136,675) or the hull of the new ship. It stalls at two machines if both are mostly unusable, for example 60% of the hull and none of the stock. Without silicon aboard it needs the stock.
 * Stop: no departure within 250 ticks of docking, or five tankers used, or the approved amount reached.
 
+**Approved 2026-12-24**, up to $4.6M, with the six open assumptions below accepted for this mission only.
+
 **What nobody has measured.** Each of these holds the mission until a person accepts it by name in `company/evidence.json`:
 
 | Assumption | What the simulation takes | If it is wrong |
 |---|---|---|
 | Yield follows the ore grade | grade x catalogue rate x 0.71 | slower or faster growth; the planner corrects itself from the stock |
-| Build rate on the surface | 1 per fabricator per tick | see the 3 per tick case; step 1 measures it in orbit |
+| Build rate on the surface | 1 per fabricator per tick | see the 3 per tick case; in orbit a fabricator adds at least 1 (step 1) |
 | Solar power on the surface | 120 kW per array at full sun | slower growth, longer charging; 25% less was simulated |
-| Score of a surface unit | 0.79 of list, as in orbit | the mine may grow and count for less |
+| Score of a surface unit | 0.79 of list; 0.79 to 0.88 seen in orbit | the mine may grow and count for less |
 | Heat loss of many units | assemblies stop at 50 units | larger assemblies would freeze |
 | Departure tick does not matter | true on another route | the order is refused and the ship stays in orbit |
 
