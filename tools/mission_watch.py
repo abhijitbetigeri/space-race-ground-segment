@@ -3,6 +3,10 @@ import json
 from company import expedition, fuel
 
 
+MACHINE = ("node_id","label","blueprint_id","unit_count","health","battery_kwh","last_power_ratio",
+           "last_output_note","policy","active_fault")
+
+
 def calls_for_bids(feed, now):
     if not 0 <= now-feed["tick"] <= 32:
         return dict(status="stale", offers=[])
@@ -35,6 +39,10 @@ def sample(client, company, mission, spec):
                 and (a.get("label") or "").startswith(("mn-parts-","mn-avionics-"))]
         if len(failed)==1:
             row["factory_battery_kwh"]=failed[0].get("battery_kwh")
+        # Each machine by itself, from the same free page, for world_state. The totals below stay as they were.
+        row["machines"]={k:{f:a.get(f) for f in MACHINE} for k,a in page["assemblies"].items()
+                         if a.get("node_id")==site and not a.get("in_transit")}
+        row["inventory"]=dict(inv)
         if page.get("payload_kits") is not None:
             row["packed_kits"]=len(page["payload_kits"])
         faults=[]

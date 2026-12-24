@@ -1,5 +1,9 @@
 # Industry handoff for agents
 
+[Colonization results · second lunar site lost, ranked options, closing repair round](industrial-colonization-results.md)
+
+[Industrial architecture P0 results · hold the threshold](industrial-architecture-results.md)
+
 [Start here · automatic swarm, decisions and next checks](swarm-review.md)
 
 [Second-place decision, power recovery and rolling asteroid search](chase-review.md)

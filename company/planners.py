@@ -379,6 +379,30 @@ def rocket_cost(v, bp, port):
 IDLE_RECIPE = "zero_g_biopharma"    # needs refined_rare, which no depot holds
 
 
+PARTS_PER_UNIT = {D.HUB_COMPUTE: 9.9, D.HUB_POWER: 6.2, D.YARD: 11.0, D.BANK: 8.3}      # tonnes of structural parts in one unit
+
+
+def closing_round(v, node, worn, parts, room):
+    """The optional repair round before a scoring date. The score follows health, and stations otherwise stand anywhere above
+    `repair_below`. Off unless the config holds `closing_repair`: {"from_tick", "until_tick", "below", "keep_parts_t"}.
+
+    worn: healthy stations the ordinary repairs leave alone. parts: what those repairs leave in stock. room: how many more
+    repairs fit in this tick. A repaired station stands above `below`, so it is not picked again."""
+    c = v.cfg.get("closing_repair")
+    if not c or not c["from_tick"] <= v.tick < c["until_tick"] or node not in {h["node"] for h in v.cfg["hubs"]}:
+        return []
+    out = []
+    for a in sorted(worn, key=lambda a: a["health"]):
+        if len(out) >= room or a["health"] >= c["below"]:
+            break
+        # a repair takes half of the unit's own parts per unit of health; 10% on top for rounding
+        need = 0.55 * PARTS_PER_UNIT[D.kind_of(a["label"])] * int(a.get("unit_count") or 1) * (1 - a["health"])
+        if parts - need >= c["keep_parts_t"]:
+            out.append(a)
+            parts -= need
+    return out
+
+
 class MaintenancePlanner:
     name = "maintenance"
 
@@ -402,7 +426,7 @@ class MaintenancePlanner:
             debris, _ = v.debris(node)
             prev, clear = self._history(node, debris, v.tick)
             sheltered = self.l.get(f"sheltered:{node}", False)
-            retire, pack, bind, repair = [], [], [], []
+            retire, pack, bind, repair, worn = [], [], [], [], []
             parts, avionics = v.stock(node, "structural_parts"), v.stock(node, "avionics")
             yard = [a for a in here if D.kind_of(a.get("label")) == D.YARD and (a.get("health") or 0) > 0.05]
             for a in here:
@@ -446,6 +470,9 @@ class MaintenancePlanner:
                     elif avionics >= 0.32:
                         repair.append(a)
                         parts, avionics = parts - 1.1, avionics - 0.32
+                elif health >= v.cfg["repair_below"] and yard and D.kind_of(label) in PARTS_PER_UNIT:
+                    worn.append(a)
+            closing = closing_round(v, node, worn, parts, 40 - len(repair[:40]))
             if retire:
                 out.append((node, [{"kind": "scrap_assembly", "assembly_id": aid(a)} for a in retire],
                             f"Scrap {len(retire)} worn or spent craft before they become debris"))
@@ -456,6 +483,9 @@ class MaintenancePlanner:
             if repair:
                 out.append((node, [{"kind": "repair_assembly", "assembly_id": aid(a)} for a in repair[:40]],
                             f"Repair {len(repair[:40])} stations worn below {v.cfg['repair_below']:.0%}"))
+            if closing:
+                out.append((node, [{"kind": "repair_assembly", "assembly_id": aid(a)} for a in closing],
+                            f"Closing repair round: {len(closing)} stations below {v.cfg['closing_repair']['below']:.0%}"))
             if bind:
                 out.append((node, [{"kind": "bind_site_autonomy", "assembly_id": aid(a), "program_id": KEEPER} for a in bind],
                             f"Load the current controller on {len(bind)} stations"))

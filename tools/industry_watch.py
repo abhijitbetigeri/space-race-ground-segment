@@ -357,9 +357,21 @@ def snapshot(directory, failed=(), backup=None):
                 flight=flight, units=units, actual=actual, **portfolio)
 
 
+def architecture(directory, state, backup=None):
+    """Optional panel. Whatever goes wrong here, the rest of the page is published as before."""
+    try:
+        from tools import architecture_view
+        state["research"]["architecture"]=architecture_view.panel(directory,backup)
+    except Exception as error:
+        print("Replication analysis unavailable",type(error).__name__,flush=True)
+        state["research"]["architecture_error"]=type(error).__name__
+
+
 def publish(directory, state):
     encoded = json.dumps(state, allow_nan=False).replace("<",r"\u003c")
     panels = Path(__file__).with_name("industry_panels.js").read_text()
+    if any(k.startswith("architecture") for k in state["research"]):
+        panels += Path(__file__).with_name("architecture_panel.js").read_text()
     html = Path(__file__).with_name("industry.html").read_text().replace("__PANELS__",panels).replace("__STATE__",encoded)
     with sqlite3.connect(directory/"decisions.db") as db:
         db.execute("create table if not exists decisions(tick integer primary key, checked real, decision text)")
@@ -373,6 +385,7 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--swarm", action="store_true",help="Run three offline audits on the current snapshots")
+    parser.add_argument("--architecture", action="store_true",help="Show the replication decision left by tools.architecture")
     parser.add_argument("--rescan", action="store_true",help="Refresh offline asteroid trajectories before expiry")
     parser.add_argument("--stream",action="store_true",help="Read free event stream for health and income")
     parser.add_argument("--watch", type=int, metavar="SECONDS")
@@ -407,6 +420,8 @@ if __name__=="__main__":
                 except Exception as error:
                     print("Offline audits unavailable",type(error).__name__,flush=True)
                     state["research"]["swarm_error"]=type(error).__name__
+            if args.architecture:
+                architecture(DATA,state,args.backup)
             publish(DATA,state)
             print(state["ticks"],state["pick"],state["holds"],flush=True)
         except Exception as error:
