@@ -12,7 +12,7 @@ from pathlib import Path
 
 from rules import bridge
 
-from . import approvals, bodies, depot, designs as D, evidence, fuel, routes
+from . import approvals, bodies, depot, designs as D, evidence, fuel, mandate, routes
 
 ROOT = Path(__file__).resolve().parent.parent
 ASCENT, KEEPER = "ascent_v1", "site_fdir_v4"
@@ -881,7 +881,7 @@ class GrowthPlanner:
             share = plan["cost"] * tonnes / sum(cargo.values())
             plan["rider"] = {"id": rider["id"], "usd": share}
             plan["reason"] += f", of which {tonnes:.1f} t and ${share:,.0f} for {rider['name']}"
-            if not approvals.mission(self.l, plan, cfg):        # beyond what was approved: the ship waits, the stations get their own flight in time
+            if not approvals.mission(self.l, plan, cfg, v.tick):        # beyond what was approved: the ship waits, the stations get their own flight in time
                 self.l.note(v.tick, self.name, "stuck", f"{rider['name']}: its share of a supply flight, ${share:,.0f}, is more than the approval has left")
                 return self._supply(v, share=False)
         return plan
@@ -889,7 +889,7 @@ class GrowthPlanner:
     def _rider(self, v, hub):
         """What a docked ship still needs for its window, small enough to share a supply flight."""
         for e, spec in depot.waiting(v, self.l, hub["node"]):
-            grant = (v.cfg.get("approved_missions") or {}).get(e["name"]) or {}
+            grant = (v.cfg.get("approved_missions") or {}).get(e["name"]) or mandate.grant(self.l, v.cfg, e["name"], v.tick, "tankers")[0] or {}
             if not grant.get("share_supply") or not e.get("window") or e.get("fuel_tick") != v.tick:
                 continue
             wait = e["window"][1] - v.tick

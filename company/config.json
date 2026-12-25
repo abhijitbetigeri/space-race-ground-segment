@@ -147,6 +147,7 @@
     },
     {
       "name": "ast-mine-1",
+      "least_lh2_t": 0.0,
       "evidence": "asteroid-mine-ast_c_0167",
       "kits": [
         "mn_seed_v3"
@@ -180,11 +181,38 @@
       "landing_share": 0.11,
       "mine": {
         "grades": null,
-        "dark_ticks": 28
+        "dark_ticks": 28,
+        "direct": [
+          "metals"
+        ],
+        "switch_units": 2200,
+        "join": [
+          {
+            "task": "bank",
+            "units": 200
+          },
+          {
+            "task": "smelt",
+            "units": 200
+          },
+          {
+            "task": "bank",
+            "units": 500
+          },
+          {
+            "task": "refine",
+            "units": 100
+          },
+          {
+            "task": "rare",
+            "units": 200
+          }
+        ]
       }
     },
     {
       "name": "ast-mine-2",
+      "least_lh2_t": 0.0,
       "evidence": "asteroid-mine-ast_s_0026",
       "kits": [
         "mn_seed_v3"
@@ -218,8 +246,264 @@
       "landing_share": 0.11,
       "mine": {
         "grades": null,
-        "dark_ticks": 28
+        "dark_ticks": 28,
+        "direct": [
+          "metals",
+          "silicon",
+          "pgms"
+        ],
+        "night_units": 200,
+        "switch_units": 8000,
+        "refit": {
+          "groups": {
+            "parts": 200,
+            "bank": 200,
+            "ore": 50,
+            "rare": 50,
+            "metal": 50,
+            "pgm": 50,
+            "sili": 50
+          },
+          "recycle": {
+            "cool": 1.0,
+            "share": 0.12
+          }
+        },
+        "spare": 1.0,
+        "shelter": {
+          "hot": 1.15,
+          "cool": 1.0,
+          "hold": 40
+        }
       }
+    },
+    {
+      "name": "ast-mine-3",
+      "least_lh2_t": 0.0,
+      "evidence": "asteroid-mine-ast_s_0169",
+      "kits": [
+        "mn_seed_v3"
+      ],
+      "labels": {
+        "mn_seed_v3": "mn-parts-s-953"
+      },
+      "from": "leo_freeflyer",
+      "dest": "ast_s_0169",
+      "land": true,
+      "body": "ast_s_0169",
+      "lat": 0.0,
+      "lon": 0.0,
+      "cargo": {
+        "structural_parts": 6.0,
+        "avionics": 4.7,
+        "silicon": 3.3
+      },
+      "keep": {
+        "avionics": 5.0,
+        "silicon": 0.5
+      },
+      "cap_usd": 4000000,
+      "max_tankers": 6,
+      "tof_hours": [
+        1000,
+        5200,
+        100
+      ],
+      "look_ticks": 1500,
+      "max_dv_km_s": 5.9,
+      "landing_share": 0.2,
+      "mine": {
+        "grades": null,
+        "dark_ticks": 28,
+        "direct": [
+          "metals",
+          "silicon",
+          "pgms"
+        ],
+        "night_units": 200,
+        "switch_units": 8000,
+        "refit": {
+          "groups": {}
+        },
+        "spare": 0.04,
+        "least_ore_t": {
+          "metals": 200000,
+          "pgms": 100000
+        }
+      }
+    },
+    {
+      "name": "ast-mine-4",
+      "least_lh2_t": 0.0,
+      "evidence": "asteroid-mine-ast_m_0119",
+      "kits": [
+        "mn_seed_v3"
+      ],
+      "labels": {
+        "mn_seed_v3": "mn-parts-s-954"
+      },
+      "from": "leo_freeflyer",
+      "dest": "ast_m_0119",
+      "land": true,
+      "body": "ast_m_0119",
+      "lat": 0.0,
+      "lon": 0.0,
+      "cargo": {
+        "structural_parts": 6.0,
+        "avionics": 4.7,
+        "silicon": 3.3
+      },
+      "keep": {
+        "avionics": 5.0,
+        "silicon": 0.5
+      },
+      "cap_usd": 4000000,
+      "max_tankers": 6,
+      "tof_hours": [
+        1000,
+        5200,
+        100
+      ],
+      "look_ticks": 1500,
+      "max_dv_km_s": 5.9,
+      "landing_share": 0.3,
+      "mine": {
+        "grades": null,
+        "late": [
+          "thorium_isotopes"
+        ],
+        "dark_ticks": 28,
+        "direct": [
+          "metals",
+          "pgms"
+        ],
+        "night_units": 200,
+        "switch_units": 8000,
+        "refit": {
+          "groups": {}
+        },
+        "spare": 0.04,
+        "least_ore_t": {
+          "metals": 400000,
+          "pgms": 300000
+        }
+      }
+    },
+    {
+      "name": "ast-mine-5",
+      "evidence": "asteroid-mine-ast_s_0034",
+      "kits": [
+        "mn_seed_v3"
+      ],
+      "labels": {
+        "mn_seed_v3": "mn-parts-s-955"
+      },
+      "from": "leo_freeflyer",
+      "dest": "ast_s_0034",
+      "land": true,
+      "body": "ast_s_0034",
+      "lat": 0.0,
+      "lon": 0.0,
+      "cargo": {
+        "structural_parts": 10.0,
+        "avionics": 12.5,
+        "silicon": 3.3
+      },
+      "keep": {
+        "avionics": 5.0,
+        "silicon": 0.5
+      },
+      "cap_usd": 4000000,
+      "max_tankers": 6,
+      "tof_hours": [
+        800,
+        3000,
+        100
+      ],
+      "look_ticks": 1500,
+      "max_dv_km_s": 5.9,
+      "landing_share": 0.3,
+      "not_before_tick": 155990,
+      "mine": {
+        "preserve": {
+          "below": 0.94
+        },
+        "grades": null,
+        "dark_ticks": 28,
+        "direct": [
+          "metals",
+          "silicon",
+          "pgms"
+        ],
+        "night_units": 200,
+        "switch_units": 8000,
+        "refit": {
+          "groups": {}
+        },
+        "spare": 0.04,
+        "least_ore_t": {
+          "metals": 300000,
+          "pgms": 300000
+        }
+      },
+      "least_lh2_t": 1.0
+    },
+    {
+      "name": "ast-mine-6",
+      "evidence": "asteroid-mine-ast_m_0155",
+      "kits": [
+        "mn_seed_v3"
+      ],
+      "labels": {
+        "mn_seed_v3": "mn-parts-s-956"
+      },
+      "from": "leo_freeflyer",
+      "dest": "ast_m_0155",
+      "land": true,
+      "body": "ast_m_0155",
+      "lat": 0.0,
+      "lon": 0.0,
+      "cargo": {
+        "structural_parts": 6.0,
+        "avionics": 4.7,
+        "silicon": 3.3
+      },
+      "keep": {
+        "avionics": 5.0,
+        "silicon": 0.5
+      },
+      "cap_usd": 4000000,
+      "max_tankers": 6,
+      "tof_hours": [
+        800,
+        3000,
+        100
+      ],
+      "look_ticks": 1500,
+      "max_dv_km_s": 5.4,
+      "landing_share": 0.3,
+      "not_before_tick": 157380,
+      "mine": {
+        "grades": null,
+        "dark_ticks": 28,
+        "direct": [
+          "metals",
+          "pgms"
+        ],
+        "night_units": 200,
+        "switch_units": 8000,
+        "refit": {
+          "groups": {}
+        },
+        "spare": 0.04,
+        "least_ore_t": {
+          "metals": 35000,
+          "pgms": 200000,
+          "rare_earths": 100000,
+          "regolith": 50000
+        }
+      },
+      "least_lh2_t": 1.0
     }
   ],
   "charge_probe": {
@@ -229,13 +513,38 @@
     "lat": 0.0,
     "lon": 0.0
   },
+  "guard": {
+    "bus": "sealed",
+    "most": 60
+  },
+  "trials": {
+    "body": "ast_m_0119",
+    "nuclear": true,
+    "nuclear_build": {
+      "node": "leo_freeflyer",
+      "keep_parts_t": 1500.0,
+      "keep_avionics_t": 60.0
+    },
+    "driver": {
+      "to": "leo_freeflyer",
+      "cargo": {
+        "pgms": 0.1
+      },
+      "keeper": "site_fdir_v4",
+      "keep_parts_t": 2000.0
+    },
+    "replicate": {
+      "ticks": 50,
+      "most_parts_t": 1000.0
+    }
+  },
   "belt_scan": {
     "name": "nea-low",
     "node": "leo_freeflyer",
     "label": "sc-belt-1",
     "sector_band": "nea",
     "inclination_band": "low",
-    "scans": 40,
+    "scans": 80,
     "gap_ticks": 8,
     "keep_avionics_t": 20.0,
     "keep_parts_t": 200.0
@@ -301,9 +610,65 @@
       "kits": [
         "mn_seed_v3"
       ]
+    },
+    "ast-mine-3": {
+      "ships": 1,
+      "tankers": 6,
+      "max_usd": 5500000,
+      "share_supply": true,
+      "kits": [
+        "mn_seed_v3"
+      ]
+    },
+    "ast-mine-4": {
+      "ships": 1,
+      "tankers": 6,
+      "max_usd": 5500000,
+      "share_supply": true,
+      "kits": [
+        "mn_seed_v3"
+      ]
+    },
+    "ast-mine-5": {
+      "ships": 1,
+      "tankers": 6,
+      "max_usd": 5500000,
+      "share_supply": true,
+      "kits": [
+        "mn_seed_v3"
+      ]
+    },
+    "ast-mine-6": {
+      "ships": 1,
+      "tankers": 6,
+      "max_usd": 5500000,
+      "share_supply": true,
+      "kits": [
+        "mn_seed_v3"
+      ]
     }
   },
   "abandoned": [
     "moon-mine-1"
-  ]
+  ],
+  "mandate": {
+    "words": "standing approval of the operator, 2026-12-24: up to 8 ships, $5.5M each, $44M in total, 2 per body, only when all tests pass and 1 t of hydrogen is forecast at the landing; stop after a lost ship",
+    "since_tick": 155500,
+    "until_tick": 171360,
+    "ships": 8,
+    "per_body": 2,
+    "tankers": 6,
+    "max_usd_each": 5500000,
+    "max_usd": 44000000,
+    "kits": [
+      "mn_seed_v3"
+    ],
+    "counts": [
+      "ast-mine-5",
+      "ast-mine-6"
+    ],
+    "cleared": [
+      "ast-mine-3"
+    ]
+  }
 }

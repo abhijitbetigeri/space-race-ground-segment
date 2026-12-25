@@ -607,7 +607,7 @@ def test_the_belt_scan_builds_one_scout_from_stock_and_stops_after_its_scans(w, 
 def test_the_scout_leaves_the_repair_stock_alone_and_can_be_switched_off(w, tmp_path):
     c, led = belt(w, tmp_path, stock=(300.0, 21.0))
     run(c, 40)
-    assert w._find("sc-belt-1") is None and CFG["belt_scan"] == dict(BELT, scans=40)
+    assert w._find("sc-belt-1") is None and CFG["belt_scan"] == dict(BELT, scans=80)
     c.cfg = dict(c.cfg, belt_scan=None)
     w.inv["leo_freeflyer"]["avionics"] = 45.0
     run(c, 40)

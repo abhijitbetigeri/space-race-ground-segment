@@ -8,7 +8,7 @@ import json
 import time
 from pathlib import Path
 
-from . import designs as D
+from . import designs as D, pipeline
 
 STEPS = ("build", "supply", "ready", "launch", "deploy", "scrap")
 KIND = {D.HUB_COMPUTE: "compute", D.HUB_POWER: "power", D.YARD: "yard"}
@@ -92,7 +92,12 @@ def build(v, ledger, api, status, held=False) -> dict:
              for r in db.execute("SELECT * FROM notes WHERE verdict != 'approved' ORDER BY id DESC LIMIT 20")]
     counts = {r[0]: r[1] for r in db.execute("SELECT state, COUNT(*) FROM orders GROUP BY state")}
     last = db.execute("SELECT verdict, reason FROM notes WHERE planner='growth' ORDER BY id DESC LIMIT 1").fetchone()
-    return dict(status, at=now, held=bool(held), nev=us.get("nev"), rank=us.get("rank"), standings=stand, prices=prices,
+    sites = [r[0] for r in db.execute("SELECT k FROM kv WHERE k LIKE 'mine:%:report' ORDER BY k")]
+    mines = [m for m in (ledger.get(k) for k in sites) if m and v.tick - m["tick"] < 2000]
+    queue, missions = pipeline.candidates(), v.cfg.get("expeditions") or []
+    worth = [list(r) for r in db.execute("SELECT tick, nev FROM history WHERE nev IS NOT NULL ORDER BY tick")]
+    tracks = {k.split(":", 1)[1].rsplit(":", 1)[0]: ledger.get(k) or [] for (k,) in db.execute("SELECT k FROM kv WHERE k LIKE 'mine:%:track'")}
+    return dict(status, steady=pipeline.steady(tracks, queue, v.tick, missions), pace=pipeline.pace(worth, v.tick), mines=mines, expansion=pipeline.ahead(queue, v.tick, missions), at=now, held=bool(held), nev=us.get("nev"), rank=us.get("rank"), standings=stand, prices=prices,
                 history=history, hubs=hubs, flight=_flight(ledger, ledger.get("flight")),
                 growth=dict(last) if last else None, feed=sorted(feed, key=lambda x: -x["at"])[:60],
                 orders={"confirmed": counts.get("done", 0), "failed": counts.get("failed", 0),

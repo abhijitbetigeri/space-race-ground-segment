@@ -1,0 +1,51 @@
+{
+ "ast_s_0034": {
+  "ambient_temp_k": 259.3472333895519,
+  "capturable": true,
+  "captured_at_orbit_node": null,
+  "commodity_reserves_t": {
+   "metals": 374951.1729810755,
+   "pgms": 486544.15793658217,
+   "rare_earths": 511006.69818623597,
+   "regolith": 0.0,
+   "silicon": 832648.7213997309
+  },
+  "gravity_ms2": 0.0002596254963273403,
+  "id": "ast_s_0034",
+  "in_redirect_transit": false,
+  "initial_reserves_t": 3418000.0,
+  "name": "2033 BI35 (S-type NEA)",
+  "orbital_elements": {
+   "a": 1.149,
+   "arg_periapsis_deg": 357.91,
+   "e": 0.187,
+   "inc_deg": 0.13,
+   "lat_deg": null,
+   "lon_asc_node_deg": 26.63,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 47.34,
+   "parent": "sun",
+   "period_hours": 10796.699043394283
+  },
+  "remaining_reserves_t": 3418845.9000000004,
+  "spectral_class": "S",
+  "state_vector": {
+   "earth_dist_km": 267664988.82063472,
+   "helio_r_au": 1.0501046203366655,
+   "irradiance_wm2": 1234.2211562465998,
+   "light_time_s": 892.8342981217851,
+   "pos_km": [
+    -19531049.83699517,
+    336013.7545233854,
+    -155874200.2090384
+   ],
+   "true_anomaly_deg": 72.60199093968893,
+   "vel_kms": [
+    -30.26275434224115,
+    0.033403438723351074,
+    -1.2948685855107946
+   ]
+  },
+  "surveyed": true
+ }
+}

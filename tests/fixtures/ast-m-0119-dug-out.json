@@ -1,0 +1,394 @@
+{
+"tick": 155728,
+"assemblies": [
+{
+"id": "asm-723948",
+"assembly_id": "asm-723948",
+"label": "mn-ore-s-5",
+"unit_count": 1,
+"health": 0.943115164890582,
+"policy": {
+"enabled": true,
+"extract_target": "rare_earths"
+},
+"last_output_note": "rare_earths reserves depleted (0.0t remaining)",
+"site_autonomy_program_id": "edge-698450",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_miner_s_v3"
+},
+{
+"id": "asm-724006",
+"assembly_id": "asm-724006",
+"label": "mn-rare-s-4",
+"unit_count": 1,
+"health": 0.9483601166634243,
+"policy": {
+"enabled": true,
+"extract_target": "rare_earths"
+},
+"last_output_note": "rare_earths reserves depleted (0.0t remaining)",
+"site_autonomy_program_id": "edge-698450",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_miner_s_v3"
+},
+{
+"id": "asm-724021",
+"assembly_id": "asm-724021",
+"label": "mn-metal-s-3",
+"unit_count": 1,
+"health": 0.9502199778434889,
+"policy": {
+"enabled": true,
+"extract_target": "metals"
+},
+"last_output_note": "metals reserves depleted (0.0t remaining)",
+"site_autonomy_program_id": "edge-701667",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_miner_s_v3"
+},
+{
+"id": "asm-724024",
+"assembly_id": "asm-724024",
+"label": "mn-pgm-s-2",
+"unit_count": 1,
+"health": 0.948611815854432,
+"policy": {
+"enabled": true,
+"extract_target": "pgms"
+},
+"last_output_note": "pgms reserves depleted (0.0t remaining)",
+"site_autonomy_program_id": "edge-720686",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_miner_s_v3"
+},
+{
+"id": "asm-724025",
+"assembly_id": "asm-724025",
+"label": "mn-ore-f-3",
+"unit_count": 200,
+"health": 0.9587334772381533,
+"policy": {
+"enabled": true,
+"extract_target": "rare_earths"
+},
+"last_output_note": "rare_earths reserves depleted (0.0t remaining)",
+"site_autonomy_program_id": "edge-698450",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_miner_v3"
+},
+{
+"id": "asm-724043",
+"assembly_id": "asm-724043",
+"label": "mn-metal-f-1",
+"unit_count": 200,
+"health": 0.9483326538084772,
+"policy": {
+"enabled": true,
+"extract_target": "metals"
+},
+"last_output_note": "metals reserves depleted (0.0t remaining)",
+"site_autonomy_program_id": "edge-701667",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_miner_v3"
+},
+{
+"id": "asm-724054",
+"assembly_id": "asm-724054",
+"label": "mn-rare-f-3",
+"unit_count": 200,
+"health": 0.9519509870984645,
+"policy": {
+"enabled": true,
+"extract_target": "rare_earths"
+},
+"last_output_note": "rare_earths reserves depleted (0.0t remaining)",
+"site_autonomy_program_id": "edge-698450",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_miner_v3"
+},
+{
+"id": "asm-724103",
+"assembly_id": "asm-724103",
+"label": "mn-pgm-f-1",
+"unit_count": 65,
+"health": 0.9598522587286669,
+"policy": {
+"enabled": true,
+"extract_target": "pgms"
+},
+"last_output_note": "pgms reserves depleted (0.0t remaining)",
+"site_autonomy_program_id": "edge-720686",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_miner_v3"
+},
+{
+"id": "asm-724163",
+"assembly_id": "asm-724163",
+"label": "mn-rare-f-4",
+"unit_count": 200,
+"health": 0.9593957765270703,
+"policy": {
+"enabled": true,
+"extract_target": "rare_earths"
+},
+"last_output_note": "rare_earths reserves depleted (0.0t remaining)",
+"site_autonomy_program_id": "edge-698450",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_miner_v3"
+},
+{
+"id": "asm-724168",
+"assembly_id": "asm-724168",
+"label": "mn-metal-f-2",
+"unit_count": 200,
+"health": 0.9592665679195062,
+"policy": {
+"enabled": true,
+"extract_target": "metals"
+},
+"last_output_note": "metals reserves depleted (0.0t remaining)",
+"site_autonomy_program_id": "edge-701667",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_miner_v3"
+},
+{
+"id": "asm-724179",
+"assembly_id": "asm-724179",
+"label": "mn-rare-f-5",
+"unit_count": 200,
+"health": 0.960847341748702,
+"policy": {
+"enabled": true,
+"extract_target": "rare_earths"
+},
+"last_output_note": "rare_earths reserves depleted (0.0t remaining)",
+"site_autonomy_program_id": "edge-698450",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_miner_v3"
+},
+{
+"id": "asm-724195",
+"assembly_id": "asm-724195",
+"label": "mn-metal-f-3",
+"unit_count": 135,
+"health": 0.9610982892031917,
+"policy": {
+"enabled": true,
+"extract_target": "metals"
+},
+"last_output_note": "metals reserves depleted (0.0t remaining)",
+"site_autonomy_program_id": "edge-701667",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_miner_v3"
+},
+{
+"id": "asm-724199",
+"assembly_id": "asm-724199",
+"label": "mn-ore-f-9",
+"unit_count": 44,
+"health": 0.96139533202912,
+"policy": {
+"enabled": true,
+"extract_target": "rare_earths"
+},
+"last_output_note": "rare_earths reserves depleted (0.0t remaining)",
+"site_autonomy_program_id": "edge-698450",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_miner_v3"
+},
+{
+"id": "asm-724202",
+"assembly_id": "asm-724202",
+"label": "mn-rare-f-6",
+"unit_count": 186,
+"health": 0.9593597951257262,
+"policy": {
+"enabled": true,
+"extract_target": "rare_earths"
+},
+"last_output_note": "rare_earths reserves depleted (0.0t remaining)",
+"site_autonomy_program_id": "edge-698450",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_miner_v3"
+},
+{
+"id": "asm-723936",
+"assembly_id": "asm-723936",
+"label": "mn-parts-s-954",
+"unit_count": 1,
+"health": 0.9643548823124676,
+"policy": {
+"enabled": true,
+"extract_target": "regolith"
+},
+"last_output_note": "hibernating (bus 301K)",
+"site_autonomy_program_id": "edge-702827",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_seed_v3"
+},
+{
+"id": "asm-723952",
+"assembly_id": "asm-723952",
+"label": "mn-smelt-s-5",
+"unit_count": 1,
+"health": 0.9974936499999889,
+"policy": {
+"enabled": true,
+"extract_target": "water_ice"
+},
+"last_output_note": "hibernating (bus 298K)",
+"site_autonomy_program_id": "edge-698451",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_refinery_s_v3"
+},
+{
+"id": "asm-724001",
+"assembly_id": "asm-724001",
+"label": "mn-avionics-s-5",
+"unit_count": 1,
+"health": 0.9727232412553953,
+"policy": {
+"enabled": true,
+"extract_target": "regolith"
+},
+"last_output_note": "hibernating (bus 297K)",
+"site_autonomy_program_id": "edge-698454",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_factory_s_v3"
+},
+{
+"id": "asm-724005",
+"assembly_id": "asm-724005",
+"label": "mn-refine-f-3",
+"unit_count": 200,
+"health": 0.7879951462975321,
+"policy": {
+"enabled": true,
+"extract_target": "water_ice"
+},
+"last_output_note": "hibernating (bus 291K)",
+"site_autonomy_program_id": "edge-698452",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_refinery_v3"
+},
+{
+"id": "asm-724026",
+"assembly_id": "asm-724026",
+"label": "mn-alloy-s-2",
+"unit_count": 1,
+"health": 0.9748175011568924,
+"policy": {
+"enabled": true,
+"extract_target": "regolith"
+},
+"last_output_note": "hibernating (bus 290K)",
+"site_autonomy_program_id": "edge-702827",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_factory_s_v3"
+},
+{
+"id": "asm-724218",
+"assembly_id": "asm-724218",
+"label": "mn-bank-f-171",
+"unit_count": 200,
+"health": 0.9898189288124829,
+"policy": {
+"enabled": true,
+"extract_target": "regolith"
+},
+"last_output_note": "nominal",
+"site_autonomy_program_id": "edge-698455",
+"node_id": "site:ast_m_0119:0.0:0.0",
+"in_transit": false,
+"blueprint": "mn_bank_v3"
+}
+],
+"inventory": {
+"avionics": 27126.815626205003,
+"pgms": 712530.6431161577,
+"refined_rare": 32591.47792084209,
+"silicon": 4166.152237810831,
+"structural_parts": 24792.862695617983
+},
+"programs": {
+"site_carrier_v1": "edge-187587",
+"mine_ore_v1": "edge-213775",
+"mine_rare_v1": "edge-213776",
+"mine_smelt_v1": "edge-213777",
+"mine_refine_v1": "edge-213778",
+"mine_parts_v1": "edge-213779",
+"site_carrier_v3": "edge-352246",
+"mine_ore_v2": "edge-579189",
+"mine_rare_v2": "edge-579190",
+"mine_smelt_v2": "edge-579191",
+"mine_refine_v2": "edge-579192",
+"mine_parts_v2": "edge-579193",
+"mine_avionics_v2": "edge-579194",
+"mine_ore_v3": "edge-649747",
+"mine_rare_v3": "edge-649748",
+"mine_smelt_v3": "edge-649749",
+"mine_refine_v3": "edge-649750",
+"mine_parts_v3": "edge-649751",
+"mine_ore_v4": "edge-698449",
+"mine_rare_v4": "edge-698450",
+"mine_smelt_v4": "edge-698451",
+"mine_refine_v4": "edge-698452",
+"mine_parts_v4": "edge-698453",
+"mine_avionics_v4": "edge-698454",
+"mine_bank_v4": "edge-698455",
+"mine_metal_v5": "edge-701667",
+"mine_sili_v5": "edge-701668",
+"mine_pgm_v6": "edge-702826",
+"mine_alloy_v6": "edge-702827",
+"site_fdir_v3": "edge-70886",
+"site_fdir_v4": "edge-71094",
+"mine_pgm_v7": "edge-720686"
+},
+"reserves": {
+"metals": 0.0,
+"pgms": 0.0,
+"rare_earths": 0.0,
+"regolith": 0.0,
+"thorium_isotopes": 330538.36150845257
+},
+"spectral_class": "M",
+"intel": {
+"site:ast_m_0119:0.0:0.0": {
+"revealed_deposits": {
+"metals": 2.11,
+"pgms": 2.25,
+"rare_earths": 1.74,
+"regolith": 0.7,
+"thorium_isotopes": 0.89
+}
+},
+"ast_m_0119": {
+"revealed_deposits": {
+"metals": 2.11,
+"pgms": 2.25,
+"rare_earths": 1.74,
+"regolith": 0.7,
+"thorium_isotopes": 0.89
+}
+}
+}
+}

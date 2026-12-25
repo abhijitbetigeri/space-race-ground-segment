@@ -13,6 +13,8 @@ from .fuel import LANDING_SHARE
 from .planners import CARRIER, KEEPER, MAX_TANKERS, TOFS, aid, expedition_kits, fuel_t, kit_id
 
 LOOK_TICKS = 150
+TOP_UPS = 80                # refuelling orders per window. Hydrogen boils off while a ship waits, so topping up goes on until it leaves: with 12
+                            # the first ship to ast_s_0169 sat 37 ticks without any and ran dry on the way
 REPAIR_SHIP, MAX_REPAIRS = 0.42, 1      # one repair adds 25% and takes 8.3 t of parts, about $67k
 FRESH, FRESH_REPAIRS = 0.97, 5          # a hull taken apart yields its health times 60.6 t: 36.3 fresh, 10.8 at 0.30, 9.6 at 0.26. A mine far away starts on it
 WRECK = 0.3                 # a waiting ship this worn is taken apart: its debris would hit a hundred stations
@@ -42,7 +44,7 @@ class ExpeditionPlanner:
 
     def _send(self, v, e, step, actions, reason, verified=None):
         t = e["tries"].get(step, 0)
-        if t >= 12:
+        if t >= (TOP_UPS if step.startswith("fuel-") else 12):
             if self.l.note(v.tick, self.name, "stuck", f"{e['name']} {step} failed {t} times"):
                 self.log("expedition_stuck", expedition=e["name"], step=step)
             return None
@@ -142,7 +144,7 @@ class ExpeditionPlanner:
         def rank(dv, tick, tof):
             if not 0 < dv < 100 or not depot.lands_in_light(v, spec, tick, tof):
                 return None
-            if routes.solar(spec) and not (routes.lands(spec, payload, tof) and routes.fits(spec, payload, dv)):
+            if routes.solar(spec) and not (routes.lands(spec, payload, tof) and routes.fits(spec, payload, dv) and routes.keeps(spec, payload, dv, tof)):
                 return None
             f = forecast(dv, tick)
             if f.state == "infeasible":
@@ -189,6 +191,13 @@ class ExpeditionPlanner:
         if not self._fuelled(v, e, ship, f, w):
             return
         if w[1] - v.tick > 3:
+            return
+        dry = routes.refused(spec, payload, w[0], w[2], ship)
+        if dry:
+            self.l.note(v.tick, self.name, "hold", f"{e['name']}: {dry}")
+            self.log("window_dropped", expedition=e["name"], why=dry, depart_tick=w[1])
+            e.update(window=None, look_from=w[1] + 1)
+            self._save(e)
             return
         cargo = {c: q for c, q in (spec.get("cargo") or {}).items()}
         if any(v.stock(ship["node_id"], c) < q for c, q in cargo.items()):

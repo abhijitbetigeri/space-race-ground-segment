@@ -12,6 +12,8 @@ import math
 
 from rules import bridge
 
+from . import mandate
+
 CARGO = {"lox", "lh2", "silicon", "avionics", "structural_parts"}
 NONE = {"ships": 0, "tankers": 0, "usd": 0.0}
 
@@ -26,10 +28,12 @@ def _bill(ledger, plan):
     return (e["name"], "tankers", usd) if e else None
 
 
-def mission(ledger, plan, cfg):
-    """The mission whose approval covers this flight, or None."""
+def mission(ledger, plan, cfg, tick=None):
+    """The mission whose approval covers this flight, or None. A mission without its own may fall under the standing one, see mandate.py."""
     bill = _bill(ledger, plan)
     grant = (cfg.get("approved_missions") or {}).get(bill[0]) if bill else None
+    if bill and grant is None:
+        grant, _ = mandate.grant(ledger, cfg, bill[0], tick, bill[1], bill[2])
     if not grant or (plan.get("rider") and not grant.get("share_supply")) or not set(plan["cargo"]) <= CARGO:
         return None
     name, kind, usd = bill

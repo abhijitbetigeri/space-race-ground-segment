@@ -1,0 +1,51 @@
+{
+ "ast_m_0155": {
+  "ambient_temp_k": 260.0,
+  "capturable": true,
+  "captured_at_orbit_node": null,
+  "commodity_reserves_t": {
+   "metals": 73043.13479731588,
+   "pgms": 644749.1451889682,
+   "rare_earths": 357806.5503494206,
+   "regolith": 158193.38582327127,
+   "thorium_isotopes": 267828.23529411765
+  },
+  "gravity_ms2": 0.0002282652089851694,
+  "id": "ast_m_0155",
+  "in_redirect_transit": false,
+  "initial_reserves_t": 2323000.0,
+  "name": "2028 FZ59 (M-type NEA)",
+  "orbital_elements": {
+   "a": 1.0535,
+   "arg_periapsis_deg": 50.66,
+   "e": 0.1331,
+   "inc_deg": 2.3,
+   "lat_deg": null,
+   "lon_asc_node_deg": 185.59,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 123.22,
+   "parent": "sun",
+   "period_hours": 9479.244736424653
+  },
+  "remaining_reserves_t": 2323000.0,
+  "spectral_class": "M",
+  "state_vector": {
+   "earth_dist_km": 98391600.68330784,
+   "helio_r_au": 1.1427684009739643,
+   "irradiance_wm2": 1042.1774671006199,
+   "light_time_s": 328.1990525702546,
+   "pos_km": [
+    167553410.7644691,
+    -700746.1866251063,
+    -33929655.49426042
+   ],
+   "true_anomaly_deg": 135.20231562441845,
+   "vel_kms": [
+    -2.5710614494266526,
+    -1.0697340006185552,
+    -26.50967516120143
+   ]
+  },
+  "surveyed": true
+ }
+}

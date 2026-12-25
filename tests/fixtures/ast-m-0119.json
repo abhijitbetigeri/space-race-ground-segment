@@ -1,0 +1,51 @@
+{
+ "ast_m_0119": {
+  "ambient_temp_k": 260.0,
+  "capturable": true,
+  "captured_at_orbit_node": null,
+  "commodity_reserves_t": {
+   "metals": 783635.8907672302,
+   "pgms": 835630.6892067621,
+   "rare_earths": 646221.066319896,
+   "regolith": 259973.99219765927,
+   "thorium_isotopes": 330538.36150845257
+  },
+  "gravity_ms2": 0.000244535953495187,
+  "id": "ast_m_0119",
+  "in_redirect_transit": false,
+  "initial_reserves_t": 2856000.0,
+  "name": "2028 EP23 (M-type NEA)",
+  "orbital_elements": {
+   "a": 1.1001,
+   "arg_periapsis_deg": 160.81,
+   "e": 0.0939,
+   "inc_deg": 0.2,
+   "lat_deg": null,
+   "lon_asc_node_deg": 198.08,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 212.88,
+   "parent": "sun",
+   "period_hours": 10113.937379808662
+  },
+  "remaining_reserves_t": 2856000.0,
+  "spectral_class": "M",
+  "state_vector": {
+   "earth_dist_km": 319246578.28553146,
+   "helio_r_au": 1.1733214739683793,
+   "irradiance_wm2": 988.6079234863655,
+   "light_time_s": 1064.8919603091933,
+   "pos_km": [
+    -134321225.46539882,
+    229432.77802780995,
+    112992348.38769676
+   ],
+   "true_anomaly_deg": 221.181001055756,
+   "vel_kms": [
+    18.41334205923913,
+    0.0834912488326923,
+    19.14942170917396
+   ]
+  },
+  "surveyed": true
+ }
+}

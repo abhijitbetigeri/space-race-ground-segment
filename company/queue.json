@@ -1,0 +1,103 @@
+{
+ "made_at_tick": 150820,
+ "until_tick": 161280,
+ "basis": "tools/prospect.py, simulated on true orbits; launch cost and landing failure not included. No ship is approved here.",
+ "bodies": [
+  {
+   "body": "ast_s_0034",
+   "decide": 155810,
+   "last": 156080,
+   "departs": 156010,
+   "lands": 156184,
+   "tank": 0.47,
+   "kelvin": [
+    267,
+    323
+   ],
+   "value_b": [
+    10.7,
+    12.2
+   ]
+  },
+  {
+   "body": "ast_m_0155",
+   "decide": 157230,
+   "last": 157350,
+   "departs": 157430,
+   "lands": 157569,
+   "tank": 0.38,
+   "kelvin": [
+    286,
+    327
+   ],
+   "value_b": [
+    0.82,
+    9.8
+   ]
+  },
+  {
+   "body": "ast_s_0180",
+   "decide": 156460,
+   "last": 156500,
+   "departs": 156660,
+   "lands": 156996,
+   "tank": 0.88,
+   "kelvin": [
+    251,
+    316
+   ],
+   "value_b": [
+    1.4,
+    1.6
+   ]
+  },
+  {
+   "body": "ast_c_0106",
+   "decide": 154730,
+   "last": 155140,
+   "departs": 154930,
+   "lands": 155081,
+   "tank": 0.41,
+   "kelvin": [
+    267,
+    322
+   ],
+   "value_b": [
+    1.6,
+    1.9
+   ]
+  },
+  {
+   "body": "ast_c_0084",
+   "decide": 155580,
+   "last": 155720,
+   "departs": 155780,
+   "lands": 156000,
+   "tank": 0.59,
+   "kelvin": [
+    278,
+    298
+   ],
+   "value_b": [
+    1.0,
+    1.2
+   ]
+  },
+  {
+   "body": "ast_c_0048",
+   "decide": 158500,
+   "last": 158630,
+   "departs": 158700,
+   "lands": 158920,
+   "tank": 0.61,
+   "kelvin": [
+    273,
+    321
+   ],
+   "value_b": [
+    1.1,
+    1.2
+   ]
+  }
+ ]
+}

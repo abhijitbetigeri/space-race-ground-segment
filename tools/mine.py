@@ -87,8 +87,8 @@ BOM_KEYS = {"structural_parts": "fab_parts_t", "avionics": "fab_avionics_t", "re
             "thorium_isotopes": "fab_thorium_t", "pgms": "fab_pgms_t", "zero_g_semiconductors": "fab_semiconductors_t"}
 DISCOUNTED = ("pgms", "refined_rare", "zero_g_semiconductors", "zblan_fiber", "zero_g_biopharma")
 RECIPE = {"smelt": "smelt_regolith", "refine": "refine_rare_earths", "thorium": "enrich_thorium_fuel",
-          "parts": "fabricate_parts", "avionics": "fabricate_avionics"}
-ORE = {"ore": "regolith", "rare": "rare_earths"}
+          "alloy": "alloy_niobium_nozzles", "parts": "fabricate_parts", "avionics": "fabricate_avionics"}
+ORE = {"ore": "regolith", "rare": "rare_earths", "metal": "metals", "sili": "silicon", "pgm": "pgms"}      # the last three are dug as they are, where a body has them
 
 
 def hub_price(c, mult=1.0):
@@ -464,7 +464,7 @@ def search_mixed(site, import_av=False):
 VM_BUILTINS = {"abs": abs, "min": min, "max": max, "sum": sum, "len": len, "int": int, "float": float, "bool": bool,
                "round": round, "range": range, "clamp": lambda x, lo, hi: max(lo, min(hi, x)), "math": math,
                "sqrt": math.sqrt, "floor": math.floor, "ceil": math.ceil, "exp": math.exp, "log": math.log}
-PROGRAM = ROOT / "flight_sw" / "miner_v4.py"
+PROGRAM = ROOT / "flight_sw" / "miner_v6.py"
 MOST_OPS = 1045                           # `load` counted this for the longest tick the stand has run, and about 1,450 for one it refused (its own limit is 2,400)
 
 

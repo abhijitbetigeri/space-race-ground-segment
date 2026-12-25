@@ -20,13 +20,24 @@ MICRO_G = 0.05              # m/s2: below it a landing needs the grapple (physic
 RADIUS_KM = 0.3             # a scan does not tell the radius. Only the slight pull of the body on a route depends on it
 
 
+def hottest_k(node):
+    """The warmest the ground of a body gets on its whole way round the Sun, or None for one that goes round something else.
+
+    312.3 K at 1 AU and the fourth root of the sunlight fit idle machines at two sites within 2 K (ticks 144675 to 145919)."""
+    o = node.get("orbital_elements") or {}
+    if node.get("kind") != "asteroid" or not o.get("a") or o.get("e") is None:
+        return None
+    return 312.3 / (o["a"] * (1.0 - o["e"])) ** 0.5
+
+
 def node(body):
     """A discovered body in the catalogue's own words. It has no nights as a body; a site on it may (see `site`)."""
     state = body.get("state_vector") or {}
     watts = state.get("irradiance_wm2")
     return {"id": body["id"], "body_id": body["id"], "name": body.get("name"), "kind": "asteroid", "radius_km": body.get("radius_km") or RADIUS_KM,
             "gravity_ms2": body.get("gravity_ms2"), "ambient_temp_k": body.get("ambient_temp_k"), "orbital_elements": body["orbital_elements"],
-            "state_vector": state, "solar_flux": None if watts is None else watts / SUN_WM2, "ticks_to_lighting_change": None}
+            "state_vector": state, "solar_flux": None if watts is None else watts / SUN_WM2, "ticks_to_lighting_change": None,
+            "ore_left_t": dict(body.get("commodity_reserves_t") or {})}
 
 
 def wanted(cfg):

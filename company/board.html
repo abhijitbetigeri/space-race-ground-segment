@@ -60,6 +60,7 @@ footer{color:var(--ink2);font-size:12px;margin-top:18px}a{color:inherit}
   <section class="card"><h2>Income per tick, before upkeep and launches</h2><div class="plot" id="income"></div></section>
 </div>
 <div class="row two" id="hubs"></div>
+<div class="row" id="mines"></div>
 <div class="row wide">
   <section class="card"><h2>What it has been doing</h2><div class="tabs" id="tabs"></div><ul class="feed" id="feed"></ul></section>
   <div>
@@ -111,7 +112,7 @@ function line(id,rows,col,label){
   const x0=pts[0][1],x1=pts.at(-1)[1],step=nice(Math.max(...pts.map(r=>r[col]))),top=Math.max(step,Math.ceil(Math.max(...pts.map(r=>r[col]))/step)*step);
   const X=t=>L+(t-x0)/(x1-x0||1)*(W-L-R),Y=v=>T+(1-Math.max(0,v)/top)*(H-T-B);
   const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`${label}: ${usd(pts[0][col])} to ${usd(pts.at(-1)[col])}`});
-  for(let v=0;v<=top+1e-6;v+=step){s.append(sv('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'var(--grid)'}));const t=sv('text',{x:L-6,y:Y(v)+4,'text-anchor':'end'});t.textContent=v?usd(v).replace('.0',''):'$0';s.append(t)}
+  for(let v=0;v<=top+1e-6;v+=step){s.append(sv('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'var(--grid)'}));const t=sv('text',{x:L-6,y:Y(v)+4,'text-anchor':'end'});t.textContent=v?usd(v).replace(/\.0+(?=\D|$)/,''):'$0';s.append(t)}
   for(let i=0;i<5;i++){const t0=x0+(x1-x0)*i/4,t=sv('text',{x:X(t0),y:H-5,'text-anchor':i===0?'start':i===4?'end':'middle'});t.textContent=time(t0);s.append(t)}
   s.append(sv('path',{d:pts.map((r,i)=>(i?'L':'M')+X(r[1]).toFixed(1)+' '+Y(r[col]).toFixed(1)).join(''),fill:'none',stroke:'var(--series)','stroke-width':2,'stroke-linejoin':'round'}));
   const cross=sv('line',{y1:T,y2:H-B,stroke:'var(--ink2)',visibility:'hidden'}),dot=sv('circle',{r:4.5,fill:'var(--series)',stroke:'var(--surface)','stroke-width':2,visibility:'hidden'});
@@ -141,6 +142,23 @@ function hubs(d){
         .map(([k,v])=>el('div',{},el('dt',{},k),el('dd',{},v)))),
       h.stowed?el('div',{class:'sub'},`${h.stowed} packed away for shelter`):null)}));
 }
+const short=n=>n.startsWith('site:')?n.split(':')[1]:n;
+function mines(d){
+  const kids=[],pc=x=>x==null?'–':Math.round(x*100)+'%',g=d.steady,p=d.pace;
+  const SAY={steady:'Steady: a mine is growing and the next one is on its way.','no next mine':'⚠ A mine is growing, but no mine follows it.',waiting:'⚠ Nothing is growing until the next mine lands.',gap:'⚠ Nothing is growing and no mine is on its way.'};
+  if(g)kids.push(el('section',{class:'card'},el('h2',{},'Is growth sustained?'),el('div',{},SAY[g.state]+(g.next?` First to land if approved now: ${g.next}.`:'')),
+    p?el('div',{class:'sub'},`Net worth ${p.per_1000==null?'has too short a record':(p.per_1000<0?'fell ':'rose ')+usd(Math.abs(p.per_1000))+' per 1,000 ticks'}, after wear and repairs. ${pc(p.below_peak)} below its peak of ${usd(p.peak)}.`):null));
+  if((d.mines||[]).length)kids.push(el('section',{class:'card'},el('h2',{},'Mines: what the machines are worth'),el('table',{},
+    el('tr',{},...['Site','Machines','Health','Worth now','Lost to wear','Repair parts, held / needed'].map((h,i)=>el('th',{class:i?'n sub':'sub',style:i?'text-align:right':'text-align:left'},h))),
+    ...d.mines.map(m=>el('tr',{},el('td',{},short(m.node),m.fell?el('div',{class:'why'},`⚠ lost ${pc(m.fell)} in 100 ticks`):null),
+      ...[m.machines.toLocaleString()+(m.wrecks?` + ${m.wrecks.toLocaleString()} wrecked`:''),pc(m.health),usd(m.value_usd),usd(.88*m.lost_usd),
+        `${Math.round(m.parts_t).toLocaleString()} / ${m.loss_ahead==null?'?':Math.round(m.parts_needed_t).toLocaleString()} t`].map(x=>el('td',{class:'n num'},x)))))));
+  if((d.expansion||[]).length)kids.push(el('section',{class:'card'},el('h2',{},'Next mines: decisions ahead'),
+    el('div',{class:'sub'},'Each ship needs a person’s approval. Values are simulated, before launch cost and the risk of a failed landing.'),el('table',{},
+    ...d.expansion.map(q=>el('tr',{},el('td',{},q.body,q.state!=='open'?el('div',{class:'why'},q.state==='late'?'⚠ too late to start safely':'⚠ due now'):null),el('td',{class:'n num'},`start by tick ${q.safe.toLocaleString()}`),
+      el('td',{class:'n num'},q.ticks_left<0?'–':`${q.ticks_left.toLocaleString()} ticks (${Math.round(q.ticks_left*5/60)} min) left`),el('td',{class:'n num'},`$${q.value_b[0]}B to $${q.value_b[1]}B`))))));
+  $('mines').replaceChildren(...kids);
+}
 const TABS={all:'All',flight:'Flights',maintenance:'Upkeep',growth:'Growth decisions'};
 const STATE={done:'✓ Confirmed',failed:'✕ Failed',sending:'Sending',sent:'Waiting for answer',unresolved:'Waiting for answer',wait:'Waiting',saving:'Saving up',hold:'On hold',stuck:'✕ Stuck',blocked:'✕ Blocked',blind:'No telemetry'};
 function feed(d){
@@ -166,7 +184,7 @@ function fresh(){
 }
 async function load(){
   try{const r=await fetch(SRC+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);const d=await r.json();if(!d.history)throw new Error('old format');data=d;
-    tiles(d);now(d);line('cash',d.history,2,'Cash');line('income',d.history,3,'Income per tick');hubs(d);feed(d);standings(d);orders(d);fresh();
+    tiles(d);now(d);line('cash',d.history,2,'Cash');line('income',d.history,3,'Income per tick');hubs(d);mines(d);feed(d);standings(d);orders(d);fresh();
   }catch(e){if(data)fresh();else $('fresh').textContent='Could not load the company status. Trying again…'}
 }
 load();setInterval(load,20000);setInterval(fresh,1000);

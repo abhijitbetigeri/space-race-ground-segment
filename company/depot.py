@@ -99,11 +99,13 @@ DRAIN = {"lox": 0.9, "lh2": 0.9}       # surely still in the tanks when the orde
 
 def leftover(v, ledger, node, rocket):
     """The order that moves a spent stage's last propellant into a ship waiting at the same depot, or nothing."""
-    for e, _ in waiting(v, ledger, node):
+    for e, spec in waiting(v, ledger, node):
         ship = v.asm(e["rocket"])
         if ship is rocket:
             continue
         q = {c: fuel.floor_kg(min(float(rocket.get(f"fuel_{c}_t") or 0.0) * DRAIN[c], fuel.CAP[c] - 0.01 - float(ship.get(f"fuel_{c}_t") or 0.0))) for c in fuel.CAP}
+        if spec.get("tof_hours"):                               # surplus oxygen is hauled to the asteroid, and that costs the hydrogen the landing needs
+            q["lox"] = min(q["lox"], fuel.floor_kg((e.get("reserve") or {}).get("lox", 0.0)))
         q = {c: x for c, x in q.items() if x > 0.05}
         if q:
             return {"kind": "transfer_propellant", "from_assembly_id": rocket.get("assembly_id") or rocket.get("id"), "to_assembly_id": e["rocket"],

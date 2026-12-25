@@ -15,7 +15,10 @@ import json
 from pathlib import Path
 
 from rules import bridge
+from . import bodies
 from .mine import BLUEPRINTS, night_ok
+
+HOT_K = 345                 # ast_s_0026 reached 391 K five times in 4,500 ticks and lost three quarters of its health; ast_c_0167, 311 K, lost a tenth
 
 BOOK = json.loads((Path(__file__).parent / "evidence.json").read_text())
 for _name, _base in BOOK["based_on"].items():          # a second site of the same kind states only what differs there
@@ -50,6 +53,13 @@ def ready(spec, node, book=None):
         each = bridge.decide_many("evidence", [{"facts": [r]} for r in rows.values()])
         bad = [f"{n} ({a['reason']})" for n, a in zip(rows, each) if not a["allow"]]
         return False, "not ready to leave: " + (", ".join(bad) or "no evidence")
+    warm = bodies.hottest_k(node or {})
+    if warm is not None and warm > HOT_K:
+        return False, f"its ground reaches {warm:.0f} K at the closest to the Sun, machines wear out above {HOT_K}"
+    for ore, least in ((spec.get("mine") or {}).get("least_ore_t") or {}).items():
+        left = ((node or {}).get("ore_left_t") or {}).get(ore, 0.0)
+        if left < least:                # others dig there too
+            return False, f"only {left:,.0f} t of {ore} are left there, {least:,.0f} are planned for"
     dark = (spec.get("mine") or {}).get("dark_ticks")
     weak = [k for k in spec.get("kits") or () if k in BLUEPRINTS and not night_ok(k, dark)]
     if weak and dark is None:

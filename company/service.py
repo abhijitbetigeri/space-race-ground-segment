@@ -22,6 +22,8 @@ from .dispatcher import Dispatcher
 from .expedition import LANDING_SHARE, ExpeditionPlanner
 from .fuel import MICRO_SHARE
 from .experiment import BeltScan, ChargeProbe, Experiment, Probe
+from .guard import Guard
+from .trials import Trials
 from .ledger import Ledger
 from .mining import MiningPlanner
 from .planners import (ASCENT_SRC, DESCENT_SRC, MICRO_SRC, REENTRY_SRC, FlightPlanner, GrowthPlanner, HomePlanner, MaintenancePlanner, View, qualification_key, setup_batch)
@@ -62,6 +64,8 @@ class Company:
         self.experiment = Experiment(ledger, self.d, log, api)
         self.probe, self.mining = Probe(ledger, self.d, log, api), MiningPlanner(ledger, self.d, log)
         self.belt_scan, self.charge_probe = BeltScan(ledger, self.d, log), ChargeProbe(ledger, self.d, log)
+        self.trials = Trials(ledger, self.d, log, api)
+        self.guard = Guard(ledger, self.d, log)
         self.expedition = ExpeditionPlanner(ledger, self.d, log, api, getattr(self.d, "sleep", time.sleep), self._descent_qualified)
         self.nodes, self.macro, self.ports, self.world_tick = {}, {}, {}, -999
         self.last_maint = -999
@@ -100,12 +104,14 @@ class Company:
         if v.tick - self.last_maint >= 6:
             self.last_maint = v.tick
             self.maint.step(v, flying)
+        self.guard.step(v)
         self.home.step(v)
         self.expedition.step(v)
         self.experiment.step(v)
         self.probe.step(v)
         self.belt_scan.step(v)
         self.charge_probe.step(v)
+        self.trials.step(v)
         self.mining.step(v)
         if flying:
             self.flight.step(v)
@@ -137,7 +143,7 @@ class Company:
             if self.ledger.note(v.tick, "growth", "saving", f"next: {plan['reason'].split(':')[0]}"):
                 self.log("saving", need=round(plan["cost"]), cash=round(v.cash), why=why, next=plan["reason"])
             return
-        mission = approvals.mission(self.ledger, plan, self.cfg)
+        mission = approvals.mission(self.ledger, plan, self.cfg, v.tick)
         if self.review_growth and not mission and not growth_review.allowed(
                 self.ledger, plan, v.tick, self.cfg.get("growth_approval")):
             return

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import math
 
-from . import bodies, mine
+from . import astro, bodies, longevity, mine
 
 SURVEY_REACH_DEG = 15.0
 
@@ -27,6 +27,24 @@ def surveyed(cells, node, reach=SURVEY_REACH_DEG):
     return best and best[1]
 
 
+def loss_ahead(nodes, node, tick, until=None, seen={}):
+    """Health a machine at rest will lose at this site by `until` (the end of the epoch), from the orbit of its body. None when no orbit is known,
+    and for the Moon and the planets, whose sites have days and nights instead."""
+    at, until = (nodes or {}).get(node) or {}, int(until or longevity.epoch_end(tick))
+    if at.get("kind") != "asteroid" or not at.get("orbital_elements"):
+        return None
+    key = (node, tick // 20, until, str(at["orbital_elements"]))
+    if key not in seen:
+        cat = {"nodes": [at]}
+        try:
+            seen[key] = longevity.loss_ahead(lambda t: (astro.AU_KM / astro._norm(astro.node_state(cat, node, t * 8.64)[0])) ** 2, tick, until, 20)
+        except (KeyError, TypeError, ValueError, ZeroDivisionError):
+            return None                     # an orbit that cannot be read is an unknown one
+        while len(seen) > 64:
+            seen.pop(next(iter(seen)))
+    return seen[key]
+
+
 class MiningPlanner:
     name = "mine"
 
@@ -39,6 +57,7 @@ class MiningPlanner:
             return
         acts = mine.setup_actions(set(v.blueprints), set(v.site_sw))
         if acts:
+            acts = mine.retire_actions(v.site_sw, v.assemblies) + acts
             n = self.l.get("mine_setup_n", 0)
             r = self.d.send(key=f"mine-setup-{n}-{v.tick}", planner=self.name, actions=acts, reason="Register the mine's designs and controllers", tick=v.tick)
             self.l.set("mine_setup_n", n + 1)
@@ -69,8 +88,11 @@ class MiningPlanner:
                 "assemblies": [dict(a, blueprint=names.get(a.get("blueprint_id"))) for a in here],
                 "kits": [{"kit_id": k.get("kit_id") or k.get("id"), "label": k.get("label")} for k in v.kits if k.get("node_id") == node],
                 "programs": {n: p["id"] for n, p in v.site_sw.items()}, "refusals": self.l.get(f"{key}:refusals") or []}
+        view["until"] = (site.get("preserve") or {}).get("until") or longevity.epoch_end(v.tick)
+        view["loss_ahead"] = loss_ahead(v.nodes, node, v.tick, view["until"])
         batches, memory = mine.plan(site, view, self.l.get(f"{key}:memory"))
         self.l.set(f"{key}:memory", memory)
+        self._watch(v, node, key, view)
         refused = []
         for i, (actions, reason) in enumerate(batches):
             r = self.d.send(key=f"mine-{node}-{v.tick}-{i}", planner=self.name, actions=actions, reason=f"{node}: {reason}", tick=v.tick)
@@ -84,3 +106,20 @@ class MiningPlanner:
             self.l.set(f"{key}:logged", v.tick)
             self.log("mine", site=node, units={a["label"]: a.get("unit_count") for a in here if str(a.get("label")).startswith("mn-")},
                      stock={c: round(q, 1) for c, q in view["inventory"].items() if q > 0.05}, cap=memory.get("cap_seen"), refusals=refused[:2])
+
+    def _watch(self, v, node, key, view):
+        """The state of the machines for the log and the page, and an alarm when a site loses value fast. Never stops the planner."""
+        rows = mine.rows_of(view)
+        if not rows or any(r["health"] is None for r in rows):            # out of contact is not a loss
+            return
+        report = longevity.report(rows, view["inventory"], view["loss_ahead"])
+        value = sum(r["units"] * r["price"] * r["health"] for r in rows if r["health"] > longevity.WRECK)
+        track = [x for x in self.l.get(f"{key}:track") or [] if v.tick - 400 <= x[0] < v.tick]
+        gone = longevity.fell(track, value, v.tick)
+        if not track or v.tick - track[-1][0] >= 10:
+            self.l.set(f"{key}:track", [*track, [v.tick, round(value)]])
+        self.l.set(f"{key}:report", dict(report, node=node, tick=v.tick, value_usd=round(0.88 * value), fell=gone))
+        if gone and v.tick - (self.l.get(f"{key}:warned") or -999) >= 100:
+            self.l.set(f"{key}:warned", v.tick)
+            self.l.note(v.tick, self.name, "alarm", f"{node}: the machines lost {gone:.0%} of their value in 100 ticks; parts cover {report['covered']} of the repairs ahead")
+            self.log("mine_value_fell", site=node, share=gone, parts_t=report["parts_t"], parts_needed_t=report["parts_needed_t"], health=report["health"])

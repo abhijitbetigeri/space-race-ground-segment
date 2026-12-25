@@ -183,7 +183,11 @@
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
      "ast-mine-1",
-     "ast-mine-2"
+     "ast-mine-2",
+     "ast-mine-3",
+     "ast-mine-4",
+     "ast-mine-5",
+     "ast-mine-6"
     ]
    },
    "surroundings of a machine at night, kelvin": null,
@@ -217,7 +221,9 @@
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
      "ast-mine-1",
-     "ast-mine-2"
+     "ast-mine-2",
+     "ast-mine-3",
+     "ast-mine-4"
     ]
    },
    "wear and cooling of the ship in months of flight": {
@@ -225,7 +231,11 @@
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
      "ast-mine-1",
-     "ast-mine-2"
+     "ast-mine-2",
+     "ast-mine-3",
+     "ast-mine-4",
+     "ast-mine-5",
+     "ast-mine-6"
     ]
    },
    "machines on a body without gravity": {
@@ -233,7 +243,11 @@
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
      "ast-mine-1",
-     "ast-mine-2"
+     "ast-mine-2",
+     "ast-mine-3",
+     "ast-mine-4",
+     "ast-mine-5",
+     "ast-mine-6"
     ]
    },
    "orders across the solar system": {
@@ -241,7 +255,11 @@
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
      "ast-mine-1",
-     "ast-mine-2"
+     "ast-mine-2",
+     "ast-mine-3",
+     "ast-mine-4",
+     "ast-mine-5",
+     "ast-mine-6"
     ]
    },
    "how the yield of a drill follows the ore grade": {
@@ -249,7 +267,11 @@
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
      "ast-mine-1",
-     "ast-mine-2"
+     "ast-mine-2",
+     "ast-mine-3",
+     "ast-mine-4",
+     "ast-mine-5",
+     "ast-mine-6"
     ]
    },
    "units one fabricator may build per tick on the surface": {
@@ -257,7 +279,11 @@
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
      "ast-mine-1",
-     "ast-mine-2"
+     "ast-mine-2",
+     "ast-mine-3",
+     "ast-mine-4",
+     "ast-mine-5",
+     "ast-mine-6"
     ]
    },
    "charging of a surface battery at a given sunlight": {
@@ -265,7 +291,11 @@
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
      "ast-mine-1",
-     "ast-mine-2"
+     "ast-mine-2",
+     "ast-mine-3",
+     "ast-mine-4",
+     "ast-mine-5",
+     "ast-mine-6"
     ]
    },
    "score of a unit built on the surface": {
@@ -273,7 +303,11 @@
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
      "ast-mine-1",
-     "ast-mine-2"
+     "ast-mine-2",
+     "ast-mine-3",
+     "ast-mine-4",
+     "ast-mine-5",
+     "ast-mine-6"
     ]
    },
    "heat loss of an assembly of many units": {
@@ -281,7 +315,11 @@
     "accepted_by": "the operator, 2026-12-24",
     "accepted_for": [
      "ast-mine-1",
-     "ast-mine-2"
+     "ast-mine-2",
+     "ast-mine-3",
+     "ast-mine-4",
+     "ast-mine-5",
+     "ast-mine-6"
     ]
    }
   },
@@ -310,19 +348,19 @@
     "model": 406564,
     "seen": 406564,
     "cautious": "low",
-    "source": "belt scan, ticks 141000 to 141583: 406,564 t of regolith and 330,859 t of rare earths in ast_s_0169, untouched; its pads share one reserve"
+    "source": "belt scan, tick 151058: 406,564 t of regolith, 331,329 t of rare earths and 316,839 t of metals in ast_s_0169, untouched; its pads share one reserve"
    },
    "regolith grade, permille": {
     "model": 1450,
     "seen": 1450,
     "cautious": "low",
-    "source": "belt scan, ticks 141000 to 141583: revealed_deposits of ast_s_0169"
+    "source": "belt scan, tick 151058: revealed_deposits of ast_s_0169"
    },
    "rare earth grade, permille": {
     "model": 1180,
     "seen": 1180,
     "cautious": "low",
-    "source": "belt scan, ticks 141000 to 141583: revealed_deposits of ast_s_0169"
+    "source": "belt scan, tick 151058: revealed_deposits of ast_s_0169"
    }
   },
   "asteroid-mine-ast_c_0048": {
@@ -364,6 +402,136 @@
     "cautious": "low",
     "source": "belt scan, tick 143726: revealed_deposits of ast_s_0026"
    }
+  },
+  "asteroid-mine-ast_m_0119": {
+   "ore in the ground at the site": {
+    "model": 259973,
+    "seen": 259973,
+    "cautious": "low",
+    "source": "belt scan, tick 151058: 259,973 t of regolith, 646,221 t of rare earths and 783,635 t of metals in ast_m_0119, untouched; its pads share one reserve"
+   },
+   "regolith grade, permille": {
+    "model": 700,
+    "seen": 700,
+    "cautious": "low",
+    "source": "belt scan, tick 151058: revealed_deposits of ast_m_0119"
+   },
+   "rare earth grade, permille": {
+    "model": 1740,
+    "seen": 1740,
+    "cautious": "low",
+    "source": "belt scan, tick 151058: revealed_deposits of ast_m_0119"
+   }
+  },
+  "asteroid-mine-ast_s_0034": {
+   "ore in the ground at the site": {
+    "model": 374951,
+    "seen": 374951,
+    "cautious": "low",
+    "source": "snapshot, tick 155754: 374,951 t of metals, 486,544 t of platinum metals, 511,007 t of rare earths, 832,649 t of silicon and no regolith left in ast_s_0034; its pads share one reserve"
+   },
+   "regolith grade, permille": {
+    "model": 1740,
+    "seen": 1740,
+    "cautious": "low",
+    "source": "belt scan, tick 143726: revealed_deposits of ast_s_0034"
+   },
+   "rare earth grade, permille": {
+    "model": 1420,
+    "seen": 1420,
+    "cautious": "low",
+    "source": "belt scan, tick 143726: revealed_deposits of ast_s_0034"
+   },
+   "ore that is still there": {
+    "open": "a guess: others dug here between ticks 145,349 and 155754 (metals 625,636 to 374,951 t, all the regolith). They may go on; the ship is not sent below 300,000 t of metals and 300,000 t of platinum metals",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": [
+     "ast-mine-5"
+    ]
+   },
+   "hydrogen that boils off per tick on the way": {
+    "open": "0.57% was read on ast-mine-2, the planner counts 0.40%. It also counts 31.2 t for a stage that weighs 27.35 t, and keeps 0.2 t per tonne for the landing: tests/test_mission_0034.py lands this mission with more than 1 t left to burn when it loses 0.57% on the way and up to 0.70% while it waits in orbit. That a real descent starts at 0.35 km like the stand's, where 0.1 t is enough, is a guess",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": [
+     "ast-mine-5"
+    ]
+   },
+   "hull left at the landing": {
+    "open": "a guess: 0.05% of its health per tick of flight, from two flights of 275 and 297 ticks that were alike. No flight over 3,000 hours is looked at",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": [
+     "ast-mine-5"
+    ]
+   },
+   "wear of machines at the warmest": {
+    "open": "a guess: the ground reaches 323 K, where a machine at rest should lose about 1e-5 of its health per tick, the loss read at 319.5 K; 0.90 to 0.96 would be left at tick 161,280",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": [
+     "ast-mine-5"
+    ]
+   },
+   "the world after tick 151,200": {
+    "open": "a guess: bodies, reserves, windows and rules carry on over the change of epoch",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": [
+     "ast-mine-5"
+    ]
+   }
+  },
+  "asteroid-mine-ast_m_0155": {
+   "ore in the ground at the site": {
+    "model": 158193,
+    "seen": 158193,
+    "cautious": "low",
+    "source": "snapshot, tick 155989: 158,193 t of regolith, 73,043 t of metals, 644,749 t of platinum metals and 357,807 t of rare earths in ast_m_0155, no silicon; its pads share one reserve"
+   },
+   "regolith grade, permille": {
+    "model": 780,
+    "seen": 780,
+    "cautious": "low",
+    "source": "belt scan, tick 143726: revealed_deposits of ast_m_0155"
+   },
+   "rare earth grade, permille": {
+    "model": 1920,
+    "seen": 1920,
+    "cautious": "low",
+    "source": "belt scan, tick 143726: revealed_deposits of ast_m_0155"
+   },
+   "ore that is still there": {
+    "open": "a guess: others have dug here since tick 145,349 (metals 637 to 73 kt) and may go on; the ship is not sent below 35,000 t of metals, 200,000 t of platinum metals, 100,000 t of rare earths and 50,000 t of regolith, with which alone the simulated mine still starts",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": [
+     "ast-mine-6"
+    ]
+   },
+   "hydrogen that boils off per tick on the way": {
+    "open": "0.57% was read on ast-mine-2, 0.44 to 0.51% on ast-mine-4. The ship leaves only if 1 t of hydrogen would be left at the landing at 0.57%, charged for everything aboard. That a real descent needs no more than the stand's, which starts at 0.35 km and took 0.1 t, is a guess",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": [
+     "ast-mine-6"
+    ]
+   },
+   "hull left at the landing": {
+    "open": "a guess: 0.05% of its health per tick of flight, from two flights of 275 and 297 ticks that were alike. No flight over 3,000 hours is looked at",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": [
+     "ast-mine-6"
+    ]
+   },
+   "wear of machines at the warmest": {
+    "open": "a guess: the ground reaches 327 K; a machine at rest should lose about 2e-5 of its health per tick, between the losses read at 319.5 and 349 K; 0.93 to 0.97 would be left at tick 161,280",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": [
+     "ast-mine-6"
+    ]
+   },
+   "the world after tick 151,200": {
+    "open": "a guess: bodies, reserves, windows and rules carry on over the change of epoch",
+    "accepted_by": "the operator, 2026-12-24",
+    "accepted_for": [
+     "ast-mine-6"
+    ]
+   }
   }
  },
  "based_on": {
@@ -372,7 +540,10 @@
   "asteroid-mine-ast_c_0048": "asteroid-mine",
   "asteroid-mine-ast_s_0169": "asteroid-mine",
   "asteroid-mine-ast_c_0167": "asteroid-mine",
-  "asteroid-mine-ast_s_0026": "asteroid-mine"
+  "asteroid-mine-ast_s_0026": "asteroid-mine",
+  "asteroid-mine-ast_m_0119": "asteroid-mine",
+  "asteroid-mine-ast_s_0034": "asteroid-mine",
+  "asteroid-mine-ast_m_0155": "asteroid-mine"
  },
  "site_fields": {
   "solar_flux": "used: light gate",
@@ -391,6 +562,7 @@
   "atmosphere_aerobrake_max": "zero on the Moon",
   "collision_risk_pct": "zero on the surface",
   "orbital_debris_t": "zero on the surface",
-  "is_market_hub": "nothing is sold there"
+  "is_market_hub": "nothing is sold there",
+  "ore_left_t": "used: least ore a mission leaves for"
  }
 }

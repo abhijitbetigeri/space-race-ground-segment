@@ -20,6 +20,7 @@ ROOM = 0.9                  # of the tanks a plan may fill: hydrogen boils off w
 LOSS = 0.0040               # of the hydrogen, per tick: the worst seen on a ship of ours (0.0022 is published)
 BURN_T = 1.9                # what descent_micro_v2 burns at most from 100 km up in our simulator (tools/descent.py). The server's stand
                             # starts it at 0.35 km, where it took 0.1 t: this holds even if a real flight starts at the greater height
+WEIGHED_T, CHARGED, LOSS_SEEN = 27.35, 1.013, 0.0057      # the stage and the delta-v as charged (5,875 m/s for 5,80 planned), the worst loss of hydrogen per tick in flight
 
 _TABLE = {}                 # {route: {departure tick: [(dv, hours), ...]}}
 
@@ -75,6 +76,39 @@ def burn_left(spec, payload, hours, loss=LOSS):
     return terms(spec)["share"] * (D.STAGE_DRY_T + payload) * math.exp(-loss * arrival(0, hours))
 
 
+def hydrogen_at_landing(spec, payload, dv, hours, lox, lh2):
+    """Tonnes of hydrogen left when a ship with this in its tanks arrives; None for a mission this says nothing about. As the server
+    charged for its departures: the whole mass that leaves pays, surplus oxygen included, for a stage of 27.35 t. The plan above counts
+    neither, which is how a ship that was "ready" arrived dry."""
+    if not (solar(spec) and spec.get("land")):
+        return None
+    cruise = (WEIGHED_T + payload + lox + lh2) * -math.expm1(-dv * CHARGED / D.STAGE_VE)
+    return (lh2 - 0.143 * cruise) * math.exp(-LOSS_SEEN * arrival(0, hours))
+
+
+def least_lh2(spec):
+    """Tonnes of hydrogen a mission must land with. On unless a mission says otherwise in the open: only the four that flew before the rule do."""
+    return spec.get("least_lh2_t", 1.0) if solar(spec) and spec.get("land") else 0.0
+
+
+def refused(spec, payload, dv, hours, ship):
+    """Why a ship with these tanks must not leave, or "". A tank that was not read refuses: counted as empty, oxygen would look like less to haul."""
+    need = least_lh2(spec)
+    if not need:
+        return ""
+    lox, lh2 = (ship.get(f"fuel_{c}_t") for c in ("lox", "lh2"))
+    if any(type(x) not in (int, float) or not math.isfinite(x) or x < 0 for x in (lox, lh2)):
+        return "its tanks could not be read"
+    left = hydrogen_at_landing(spec, payload, dv, hours, lox, lh2)
+    return "" if left >= need else f"only {left:.2f} t of hydrogen would be left at the landing, {need} are needed"
+
+
+def keeps(spec, payload, dv, hours):
+    """Would the fuel this flight is planned with satisfy `refused`? Otherwise the ship waits for one window after another that is then dropped."""
+    q = fuel.departure_fuel(payload, spec.get("land"), dv, **terms(spec))
+    return not refused(spec, payload, dv, hours, {f"fuel_{c}_t": q * D.HYDROLOX[c] for c in ("lox", "lh2")})
+
+
 def lands(spec, payload, hours):
     """Is there enough left to stop? `landing_burn_t` 0 switches this off, once a tank has been seen to stay cold on the way."""
     return not spec.get("land") or burn_left(spec, payload, hours) >= spec.get("landing_burn_t", BURN_T)
@@ -126,7 +160,7 @@ def impossible(known, origin, dest, tick):
 def near(v, spec, payload, ahead):
     """The flight that arrives first among those leaving at the right distance, or None: then the ship is not bought yet."""
     first = max(v.tick + ahead[0], spec.get("not_before_tick", 0))
-    ok = [(arrival(t, h), dv, t, h) for dv, t, h in flights(v.nodes, spec, spec["from"], first, v.tick + ahead[1]) if lands(spec, payload, h) and fits(spec, payload, dv)]
+    ok = [(arrival(t, h), dv, t, h) for dv, t, h in flights(v.nodes, spec, spec["from"], first, v.tick + ahead[1]) if lands(spec, payload, h) and fits(spec, payload, dv) and keeps(spec, payload, dv, h)]
     if not ok:
         return None
     _, dv, t, h = min(ok)

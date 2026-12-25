@@ -306,7 +306,7 @@ class Data(unittest.TestCase):
             self.assertLessEqual(BPS[n].slots, 12)
 
     def test_programs_lint_and_carry_their_role(self):
-        self.assertEqual(len(set(P.PROGRAMS.values())), 7)
+        self.assertEqual(len(set(P.PROGRAMS.values())), 12)
         for n, src in P.PROGRAMS.items():
             self.assertEqual(lint_vm.lint_source(src, "step_site"), ([], []))
             self.assertIn(f'return "{n.split("_")[1]}"', src)
@@ -318,7 +318,7 @@ class Data(unittest.TestCase):
 
     def test_setup_is_idempotent(self):
         acts = P.setup_actions((), ())
-        self.assertEqual(len(acts), len(P.BLUEPRINTS) + 7)
+        self.assertEqual(len(acts), len(P.BLUEPRINTS) + 12)
         self.assertEqual(P.setup_actions(P.BLUEPRINTS, P.PROGRAMS), [])
 
 
