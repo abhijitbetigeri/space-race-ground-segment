@@ -1,0 +1,45 @@
+{
+ "ast_s_0092": {
+  "id": "ast_s_0092",
+  "name": "2028 DO93 (S-type NEA)",
+  "gravity_ms2": 0.000237363740861228,
+  "ambient_temp_k": 260.0,
+  "orbital_elements": {
+   "a": 0.8988,
+   "arg_periapsis_deg": 136.77,
+   "e": 0.0889,
+   "inc_deg": 0.57,
+   "lat_deg": null,
+   "lon_asc_node_deg": 248.45,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 308.68,
+   "parent": "sun",
+   "period_hours": 7469.718595389702
+  },
+  "state_vector": {
+   "earth_dist_km": 112039562.36547133,
+   "helio_r_au": 0.8226405010869823,
+   "irradiance_wm2": 2011.1198405897442,
+   "light_time_s": 373.7237524683538,
+   "pos_km": [
+    122386261.96620056,
+    1085463.3609679164,
+    -12864084.512566276
+   ],
+   "true_anomaly_deg": 340.7791938640036,
+   "vel_kms": [
+    -4.490588055819396,
+    -0.16545266543335446,
+    -33.9053830487409
+   ]
+  },
+  "commodity_reserves_t": {
+   "metals": 331727.2446391986,
+   "pgms": 369638.53295302525,
+   "rare_earths": 400661.60599936615,
+   "regolith": 0.0,
+   "silicon": 637452.3809523808
+  },
+  "spectral_class": "S"
+ }
+}

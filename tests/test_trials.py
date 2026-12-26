@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT))
 from company import trials as T  # noqa: E402
 
 ALL = json.loads((ROOT / "company/config.json").read_text())["trials"]
-SPEC = {k: x for k, x in ALL.items() if k != "nuclear_build"}
+SPEC = {k: x for k, x in ALL.items() if k not in ("nuclear_build", "materials", "replicate_belt", "replicate_foundry", "own_yard", "own_kit", "replicate_ice", "replicate_ice_2", "replicate_ice_3", "fuel_test", "designs", "cooler_stand_2", "take_off", "designs_2", "cold_pair", "take_off_2", "launch_site", "colony", "hull", "spare_parts", "replicate_grow")}
 SITE = "site:ast_m_0119:0:0"
 
 

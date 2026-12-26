@@ -1,0 +1,44 @@
+{
+ "ast_c_0059": {
+  "id": "ast_c_0059",
+  "name": "2031 CH60 (C-type NEA)",
+  "gravity_ms2": 0.0003132763841975338,
+  "ambient_temp_k": 220.62518333773124,
+  "orbital_elements": {
+   "a": 1.5877,
+   "arg_periapsis_deg": 238.39,
+   "e": 0.2428,
+   "inc_deg": 1.58,
+   "lat_deg": null,
+   "lon_asc_node_deg": 250.14,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 343.97,
+   "parent": "sun",
+   "period_hours": 17537.61788046762
+  },
+  "state_vector": {
+   "earth_dist_km": 76949816.640298,
+   "helio_r_au": 1.458672353812599,
+   "irradiance_wm2": 639.6503199967619,
+   "light_time_s": 256.67695963284706,
+   "pos_km": [
+    156216584.98966804,
+    2625171.432899353,
+    -152338301.98094028
+   ],
+   "true_anomaly_deg": 275.741324020728,
+   "vel_kms": [
+    -21.628872243684363,
+    -0.690043758117728,
+    -13.759184300751468
+   ]
+  },
+  "commodity_reserves_t": {
+   "metals": 527595.8466453674,
+   "rare_earths": 1343588.3460063895,
+   "regolith": 1285415.335463259,
+   "water_ice": 2849017.571884984
+  },
+  "spectral_class": "C"
+ }
+}

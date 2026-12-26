@@ -43,6 +43,8 @@ def node(body):
 def wanted(cfg):
     """Bodies named by a mission that flies around the Sun, or by the charge probe."""
     out = {s.get("body") or s["dest"] for s in cfg.get("expeditions") or [] if s.get("tof_hours")}
+    q = (cfg.get("trials") or {}).get("colony") or {}
+    out |= {b for b in q.get("mines") or ()}                 # our own ships land there, see trials.colony_mines
     return out | ({cfg["charge_probe"]["body"]} if cfg.get("charge_probe") else set())
 
 

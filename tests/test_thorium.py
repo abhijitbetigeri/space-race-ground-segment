@@ -69,7 +69,7 @@ class Plan(unittest.TestCase):
         first = next(a["label"] for a in DRILLS if (a["assembly_id"] or a["id"]) in bound(look({"gone": GONE, "alloy": True})[0]))
         acts, mem = look({"gone": GONE, "alloy": True}, **{first.replace("-", "_"): "+1.31t thorium_isotopes"})
         self.assertEqual(mem["dug"]["thorium_isotopes"], 1.31)
-        self.assertEqual(bound(acts), {a["assembly_id"] or a["id"] for a in DRILLS})
+        self.assertEqual(bound(acts), {a["assembly_id"] or a["id"] for a in DRILLS} - {mem["vent"]})       # one of them keeps the store from filling up
 
     def test_nothing_but_drills_is_touched(self):
         named = {a.get("assembly_id") for a in look(PROVED)[0]}
@@ -99,7 +99,7 @@ class Controller(unittest.TestCase):
         progs = {n: {"id": i} for n, i in REAL["programs"].items()}
         asm = [{"site_autonomy_program_id": a["site_autonomy_program_id"]} for a in REAL["assemblies"]]
         gone = {a["program_id"] for a in M.retire_actions(progs, asm)}
-        self.assertEqual(len(gone), len(progs) + 1 - M.SLOTS)
+        self.assertEqual(len(gone), len(progs) + sum(n not in progs for n in M.PROGRAMS) - M.SLOTS)
         self.assertFalse(gone & {a["site_autonomy_program_id"] for a in asm})
 
     def step(self, program, **telem):

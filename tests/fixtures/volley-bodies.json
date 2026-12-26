@@ -1,0 +1,373 @@
+{
+ "ast_c_0081": {
+  "commodity_reserves_t": {
+   "metals": 165270.82607383505,
+   "rare_earths": 109973.87585624235,
+   "regolith": 0.0,
+   "water_ice": 1785011.4925441658
+  },
+  "gravity_ms2": 0.0002679159162965901,
+  "id": "ast_c_0081",
+  "initial_reserves_t": 3756000.0,
+  "orbital_elements": {
+   "a": 1.348,
+   "arg_periapsis_deg": 134.07,
+   "e": 0.212,
+   "inc_deg": 4.19,
+   "lat_deg": null,
+   "lon_asc_node_deg": 289.99,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 53.2,
+   "parent": "sun",
+   "period_hours": 13719.9307584313
+  },
+  "remaining_reserves_t": 2060256.1944742433
+ },
+ "ast_c_0894": {
+  "commodity_reserves_t": {
+   "metals": 102705.8823529412,
+   "rare_earths": 260714.93212669683,
+   "regolith": 247547.5113122172,
+   "water_ice": 553031.6742081449
+  },
+  "gravity_ms2": 0.00018130410909276775,
+  "id": "ast_c_0894",
+  "initial_reserves_t": 1164000.0,
+  "orbital_elements": {
+   "a": 3.1036,
+   "arg_periapsis_deg": 304.27,
+   "e": 0.1745,
+   "inc_deg": 2.45,
+   "lat_deg": null,
+   "lon_asc_node_deg": 52.43,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 14.74,
+   "parent": "sun",
+   "period_hours": 47929.864218861905
+  },
+  "remaining_reserves_t": 1164000.0
+ },
+ "ast_c_0958": {
+  "commodity_reserves_t": {
+   "metals": 301946.6666666667,
+   "rare_earths": 781964.4444444445,
+   "regolith": 743253.3333333333,
+   "water_ice": 1656835.5555555555
+  },
+  "gravity_ms2": 0.00026128593707536646,
+  "id": "ast_c_0958",
+  "initial_reserves_t": 3484000.0,
+  "orbital_elements": {
+   "a": 3.8462,
+   "arg_periapsis_deg": 54.03,
+   "e": 0.0615,
+   "inc_deg": 0.62,
+   "lat_deg": null,
+   "lon_asc_node_deg": 133.49,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 65.54,
+   "parent": "sun",
+   "period_hours": 66123.48973785147
+  },
+  "remaining_reserves_t": 3484000.0
+ },
+ "ast_c_1058": {
+  "commodity_reserves_t": {
+   "metals": 708276.3915547025,
+   "rare_earths": 1786088.291746641,
+   "regolith": 1709101.727447217,
+   "water_ice": 3818533.58925144
+  },
+  "gravity_ms2": 0.00034502524494957836,
+  "id": "ast_c_1058",
+  "initial_reserves_t": 8022000.0,
+  "orbital_elements": {
+   "a": 3.6111,
+   "arg_periapsis_deg": 163.8,
+   "e": 0.0858,
+   "inc_deg": 0.48,
+   "lat_deg": null,
+   "lon_asc_node_deg": 193.71,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 172.45,
+   "parent": "sun",
+   "period_hours": 60154.32307436762
+  },
+  "remaining_reserves_t": 8022000.0
+ },
+ "ast_m_0443": {
+  "commodity_reserves_t": {
+   "metals": 195953.74149659867,
+   "pgms": 208564.62585034012,
+   "rare_earths": 161031.2925170068,
+   "regolith": 64994.55782312926,
+   "thorium_isotopes": 82455.78231292518
+  },
+  "gravity_ms2": 0.00015397604619842096,
+  "id": "ast_m_0443",
+  "initial_reserves_t": 713000.0,
+  "orbital_elements": {
+   "a": 1.8303,
+   "arg_periapsis_deg": 297.44,
+   "e": 0.1719,
+   "inc_deg": 16.65,
+   "lat_deg": null,
+   "lon_asc_node_deg": 42.25,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 37.35,
+   "parent": "sun",
+   "period_hours": 21706.332971902815
+  },
+  "remaining_reserves_t": 713000.0
+ },
+ "ast_m_0494": {
+  "commodity_reserves_t": {
+   "metals": 98306.6361556064,
+   "pgms": 104860.4118993135,
+   "rare_earths": 80693.36384439359,
+   "regolith": 32768.87871853547,
+   "thorium_isotopes": 41370.70938215103
+  },
+  "gravity_ms2": 0.00012238203276218764,
+  "id": "ast_m_0494",
+  "initial_reserves_t": 358000.0,
+  "orbital_elements": {
+   "a": 2.4588,
+   "arg_periapsis_deg": 115.5,
+   "e": 0.0614,
+   "inc_deg": 0.27,
+   "lat_deg": null,
+   "lon_asc_node_deg": 58.5,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 154.27,
+   "parent": "sun",
+   "period_hours": 33798.32091128122
+  },
+  "remaining_reserves_t": 358000.0
+ },
+ "ast_s_0255": {
+  "commodity_reserves_t": {
+   "metals": 72163.46153846155,
+   "pgms": 58490.384615384624,
+   "rare_earths": 75909.92307692308,
+   "regolith": 92673.07692307694,
+   "silicon": 96471.15384615386
+  },
+  "gravity_ms2": 0.00012646073031043293,
+  "id": "ast_s_0255",
+  "initial_reserves_t": 395000.0,
+  "orbital_elements": {
+   "a": 2.1828,
+   "arg_periapsis_deg": 256.59,
+   "e": 0.0958,
+   "inc_deg": 2.98,
+   "lat_deg": null,
+   "lon_asc_node_deg": 167.48,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 343.15,
+   "parent": "sun",
+   "period_hours": 28269.7882424852
+  },
+  "remaining_reserves_t": 395708.0
+ },
+ "ast_s_0298": {
+  "commodity_reserves_t": {
+   "metals": 64542.89732770747,
+   "pgms": 53023.70168776372,
+   "rare_earths": 67521.80028129397,
+   "regolith": 82912.79887482419,
+   "silicon": 85891.70182841069
+  },
+  "gravity_ms2": 0.00012180961077021664,
+  "id": "ast_s_0298",
+  "initial_reserves_t": 353000.0,
+  "orbital_elements": {
+   "a": 2.2484,
+   "arg_periapsis_deg": 349.55,
+   "e": 0.2121,
+   "inc_deg": 10.42,
+   "lat_deg": null,
+   "lon_asc_node_deg": 253.73,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 236.92,
+   "parent": "sun",
+   "period_hours": 29552.77058831162
+  },
+  "remaining_reserves_t": 353892.89999999997
+ },
+ "ast_s_0378": {
+  "commodity_reserves_t": {
+   "metals": 65216.26297577855,
+   "pgms": 52794.11764705882,
+   "rare_earths": 68942.90657439447,
+   "regolith": 84470.58823529411,
+   "silicon": 87576.12456747403
+  },
+  "gravity_ms2": 0.000122495876579239,
+  "id": "ast_s_0378",
+  "initial_reserves_t": 359000.0,
+  "orbital_elements": {
+   "a": 2.2094,
+   "arg_periapsis_deg": 302.86,
+   "e": 0.1518,
+   "inc_deg": 0.57,
+   "lat_deg": null,
+   "lon_asc_node_deg": 54.64,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 39.74,
+   "parent": "sun",
+   "period_hours": 28788.079923787147
+  },
+  "remaining_reserves_t": 359000.0
+ },
+ "ast_s_0553": {
+  "commodity_reserves_t": {
+   "metals": 317487.91540785495,
+   "pgms": 257138.97280966764,
+   "rare_earths": 333231.11782477336,
+   "regolith": 406699.3957703927,
+   "silicon": 422442.59818731115
+  },
+  "gravity_ms2": 0.00020718418109928245,
+  "id": "ast_s_0553",
+  "initial_reserves_t": 1737000.0,
+  "orbital_elements": {
+   "a": 2.7714,
+   "arg_periapsis_deg": 53.1,
+   "e": 0.1182,
+   "inc_deg": 9.82,
+   "lat_deg": null,
+   "lon_asc_node_deg": 252.34,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 188.16,
+   "parent": "sun",
+   "period_hours": 40442.706560463186
+  },
+  "remaining_reserves_t": 1737000.0
+ },
+ "ast_s_0058": {
+  "commodity_reserves_t": {
+   "metals": 71765.21739130435,
+   "pgms": 58391.752173913046,
+   "rare_earths": 75182.60869565218,
+   "regolith": 92269.56521739133,
+   "silicon": 95686.95652173912
+  },
+  "gravity_ms2": 0.00012624693323269717,
+  "id": "ast_s_0058",
+  "initial_reserves_t": 393000.0,
+  "orbital_elements": {
+   "a": 1.4193,
+   "arg_periapsis_deg": 230.79,
+   "e": 0.1939,
+   "inc_deg": 14.57,
+   "lat_deg": null,
+   "lon_asc_node_deg": 157.85,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 131.44,
+   "parent": "sun",
+   "period_hours": 14821.75947126887
+  },
+  "remaining_reserves_t": 393296.1
+ },
+ "ast_s_0349": {
+  "commodity_reserves_t": {
+   "metals": 64100.48622366288,
+   "pgms": 51620.74554294976,
+   "rare_earths": 66936.79092382496,
+   "regolith": 82252.83630470016,
+   "silicon": 85089.14100486223
+  },
+  "gravity_ms2": 0.00012146355887502652,
+  "id": "ast_s_0349",
+  "initial_reserves_t": 350000.0,
+  "orbital_elements": {
+   "a": 2.1185,
+   "arg_periapsis_deg": 270.03,
+   "e": 0.1749,
+   "inc_deg": 11.46,
+   "lat_deg": null,
+   "lon_asc_node_deg": 288.2,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 328.59,
+   "parent": "sun",
+   "period_hours": 27029.188963017816
+  },
+  "remaining_reserves_t": 350000.0
+ },
+ "ast_s_0307": {
+  "commodity_reserves_t": {
+   "metals": 129004.8154093098,
+   "pgms": 104317.84927768864,
+   "rare_earths": 134662.92134831462,
+   "regolith": 165216.69341894065,
+   "silicon": 172006.42054574643
+  },
+  "gravity_ms2": 0.00015339799834996305,
+  "id": "ast_s_0307",
+  "initial_reserves_t": 705000.0,
+  "orbital_elements": {
+   "a": 2.1305,
+   "arg_periapsis_deg": 349.81,
+   "e": 0.1233,
+   "inc_deg": 15.74,
+   "lat_deg": null,
+   "lon_asc_node_deg": 78.13,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 29.34,
+   "parent": "sun",
+   "period_hours": 27259.465050698054
+  },
+  "remaining_reserves_t": 705208.7
+ },
+ "ast_v_0362": {
+  "commodity_reserves_t": {
+   "metals": 65887.85046728971,
+   "pgms": 47196.26168224299,
+   "rare_earths": 71028.03738317757,
+   "regolith": 73831.77570093458,
+   "silicon": 92056.07476635512
+  },
+  "gravity_ms2": 0.00012146355887502652,
+  "id": "ast_v_0362",
+  "initial_reserves_t": 350000.0,
+  "orbital_elements": {
+   "a": 2.376,
+   "arg_periapsis_deg": 321.58,
+   "e": 0.1867,
+   "inc_deg": 1.37,
+   "lat_deg": null,
+   "lon_asc_node_deg": 145.96,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 158.51,
+   "parent": "sun",
+   "period_hours": 32104.564374447575
+  },
+  "remaining_reserves_t": 350000.0
+ },
+ "ast_s_0454": {
+  "commodity_reserves_t": {
+   "metals": 64084.50704225352,
+   "pgms": 52514.56338028169,
+   "rare_earths": 67165.4929577465,
+   "regolith": 81954.22535211268,
+   "silicon": 85035.21126760563
+  },
+  "gravity_ms2": 0.00012146355887502652,
+  "id": "ast_s_0454",
+  "initial_reserves_t": 350000.0,
+  "orbital_elements": {
+   "a": 2.4559,
+   "arg_periapsis_deg": 194.78,
+   "e": 0.0402,
+   "inc_deg": 8.86,
+   "lat_deg": null,
+   "lon_asc_node_deg": 100.55,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 26.32,
+   "parent": "sun",
+   "period_hours": 33737.52934062088
+  },
+  "remaining_reserves_t": 350754.0
+ }
+}

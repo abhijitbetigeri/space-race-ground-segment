@@ -121,7 +121,7 @@ def test_shared_depot_cannot_fuel_two_ships_with_one_load(tmp_path):
                                for k, dep in [("second", 115), ("first", 112)]])
     cfg = {"expeditions": [dict(harness.LANDING, name=k) for k in ships]}
     v = SimpleNamespace(tick=100, cfg=cfg, asm=ships.get, kit=lambda k: {"node_id":"leo_freeflyer"},
-                        stock=lambda node,c: STOCK.get(c, 0.0), in_contact=lambda node: True, site_sw={})
+                        stock=lambda node,c: STOCK.get(c, 0.0), in_contact=lambda node: True, at=lambda node, *a: [], site_sw={})
     dispatcher, api = Mock(), Mock()
     api.packets.return_value = []
     dispatcher.send.return_value = SimpleNamespace(state="done", reason="", summaries=lambda: [])

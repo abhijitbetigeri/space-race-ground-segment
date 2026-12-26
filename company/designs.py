@@ -46,7 +46,41 @@ def _return_spec(name, shield_m):
 
 
 # Registered so they can be flown on the test stand. Nothing here is used in operations until a planner names it.
-PROTOTYPES = [_return_spec(RETURN, 9.0), _return_spec("lifter_return_7m_v1", 7.0)]
+
+
+def _orbit_spec(name, propellant, tonnes, cargo=40.0):
+    """A single stage our yard could build in orbit from parts Earth sells. Registered only: the receipt gives the empty mass and the parts list."""
+    return {"kind": "design_parametric_vehicle", "name": name, "frame": "frame_launcher", "vacuum_only": True,
+            "stages": [{"name": "M1" if propellant == "methalox" else "K1", "propellant": propellant, "propellant_mass_t": tonnes, "engine_count": 3,
+                        "thrust_per_engine_kn": 100.0, "nozzle_expansion_ratio": 120.0, "reusable": False}],
+            "solar_area_m2": 14.0, "radiator_area_m2": 12.0, "cargo_capacity_t": cargo}
+
+
+def _stages(name, *upper):
+    """The largest ship for low orbit: a stage holds 650 t at most and every one above it 320 t (docs, StageSpec). One stage of 1,000 t was refused at tick 162,877."""
+    d = _orbit_spec(name, "methalox", 650.0)
+    return dict(d, stages=d["stages"] + [dict(d["stages"][0], name=f"M{i}", propellant_mass_t=t) for i, t in enumerate(upper, 2)])
+
+
+PROTOTYPES = [_return_spec(RETURN, 9.0), _return_spec("lifter_return_7m_v1", 7.0), _orbit_spec("methane_ship_450", "methalox", 450.0),
+              _orbit_spec("methane_ship_650", "methalox", 650.0), _orbit_spec("kerosene_ship_650", "kerolox", 650.0),
+              _orbit_spec("methane_ship_450c", "methalox", 450.0, 56.0), _stages("methane_ship_970", 320.0),
+              _stages("methane_ship_1290", 320.0, 320.0),       # its light hull yields little scrap, so it takes the parts along
+              _stages("methane_ship_1930", *[320.0] * 4), _stages("methane_ship_2570", *[320.0] * 6)]      # for asteroids beyond 2.5 AU; no mission uses them yet
+
+
+def _sun_spec(name, **count):
+    return {"kind": "register_blueprint", "name": name, "frame": "frame_static", "modules": [m for m, n in count.items() for _ in range(n)]}
+
+
+# Mine designs for sites in constant sunlight: one battery, the saved tonnes in radiators, because heat holds the v3 set back there.
+# Registered ahead of any use, so that the server's answer is known before a ship lands. No mine builds them yet.
+PROTOTYPES += [_sun_spec("mn_miner_sun_v1", extractor=6, solar_array=2, radiator=3, battery_bank=1),
+               _sun_spec("mn_refinery_sun_v1", processor=4, solar_array=4, radiator=3, battery_bank=1),
+               _sun_spec("mn_factory_sun_v1", fabricator=4, solar_array=3, radiator=4, battery_bank=1),
+               _sun_spec("mn_miner_sun_s_v1", extractor=2, solar_array=1, radiator=1, battery_bank=1),
+               _sun_spec("mn_refinery_sun_s_v1", processor=2, solar_array=2, radiator=2, battery_bank=1),
+               _sun_spec("mn_factory_sun_s_v1", fabricator=2, solar_array=2, radiator=2, battery_bank=1)]
 
 STAGE_DRY_T, STAGE_VE = 31.2, 4.548      # the heavy upper stage as the server counts it in orbit; exhaust speed in km/s
 DV_FACTOR = 1.01                         # over astro.transfer; the charges on record are within 0.3% of it
@@ -60,9 +94,9 @@ ROCKETS = {
 }
 
 PRICE = {"lox": 140.4, "lch4": 330.0, "lh2": 616.0, "avionics": 30_000.0, "structural_parts": 3_577.0, "silicon": 1_800.0,
-         "refined_rare": 58_500.0, "water_ice": 105.0}
+         "refined_rare": 58_500.0, "water_ice": 105.0, "thorium_isotopes": 92_000.0, "zero_g_semiconductors": 138_000.0}
 IMPACT = {"lox": 0.00026, "lch4": 0.00026, "lh2": 0.00026, "avionics": 0.0052, "structural_parts": 0.0052, "silicon": 0.0052,
-          "refined_rare": 0.0052, "water_ice": 0.0052}
+          "refined_rare": 0.0052, "water_ice": 0.0052, "thorium_isotopes": 0.0052, "zero_g_semiconductors": 0.0052}
 
 # made by a shipyard core in orbit, sold on Earth: inputs and output in tonnes per batch, price before our own effect
 PRODUCTS = {

@@ -17,16 +17,19 @@ from pathlib import Path
 
 from rules import bridge
 
-from . import approvals, board, bodies, designs as D, growth_review
+from . import approvals, board, bodies, depot, designs as D, evidence, fuel, growth_review, orewatch, routes, startnode, target
 from .dispatcher import Dispatcher
 from .expedition import LANDING_SHARE, ExpeditionPlanner
 from .fuel import MICRO_SHARE
 from .experiment import BeltScan, ChargeProbe, Experiment, Probe
 from .guard import Guard
+from .bank_rest import BankRest
+from .idle_care import IdleCare
 from .trials import Trials
+from .export import Export
 from .ledger import Ledger
 from .mining import MiningPlanner
-from .planners import (ASCENT_SRC, DESCENT_SRC, MICRO_SRC, REENTRY_SRC, FlightPlanner, GrowthPlanner, HomePlanner, MaintenancePlanner, View, qualification_key, setup_batch)
+from .planners import (ASCENT_SRC, DESCENT_SRC, GENTLE_SRC, MICRO_SRC, REENTRY_SRC, FlightPlanner, GrowthPlanner, HomePlanner, MaintenancePlanner, SLOTS, View, descent_program, qualification_key, setup_batch)
 
 ROOT = Path(__file__).resolve().parent.parent
 BLIND_S = 60.0            # no telemetry for this long: hold all new orders
@@ -44,12 +47,22 @@ def _spot(cat):
     return next((x["spot_prices_by_hub"] or {} for x in cat.values() if isinstance(x, dict) and "spot_prices_by_hub" in x), {})
 
 
-def descent_request(blueprint, site, payload, src=DESCENT_SRC):
+def descent_request(blueprint, site, payload, src=DESCENT_SRC, ship=fuel.CHEMICAL):
     """One paid run of the flight stand, $2,000. The stage there is built lighter than the real one; its payload makes up for it."""
-    weight = payload + D.STAGE_DRY_T
+    weight = payload + ship.dry
+    if ship is not fuel.CHEMICAL:                       # how light the stand builds this one is not known
+        return {"blueprint_id": blueprint, "phase": "powered_descent", "body_node_id": site, "payload_mass_t": round(payload, 2),
+                "fuel_fraction": 0.05, "script": src}        # it never loads less: what counts is what the landing burns
     share = LANDING_SHARE if src is DESCENT_SRC else MICRO_SHARE
     return {"blueprint_id": blueprint, "phase": "powered_descent", "body_node_id": site, "payload_mass_t": round(weight - 9.43 - 0.0, 2),
             "fuel_fraction": round(max(0.05, share * weight / 240.0), 4), "script": src}
+
+
+def burns_little(res, spec):
+    """The stand flies with 5% in the tanks, far more than is left after months of flight. A landing that burnt too much of it is not a pass."""
+    q = res.get("propellant_used_t")
+    ship = fuel.ship_of(spec)
+    return type(q) in (int, float) and 0.0 <= q <= 0.8 * routes.least_lh2(spec) / dict(ship.mix)[ship.burns]
 
 
 class Company:
@@ -63,8 +76,10 @@ class Company:
         self.home = HomePlanner(ledger, self.d, log, self._landing_qualified)
         self.experiment = Experiment(ledger, self.d, log, api)
         self.probe, self.mining = Probe(ledger, self.d, log, api), MiningPlanner(ledger, self.d, log)
+        self.flight.between = self._tend
         self.belt_scan, self.charge_probe = BeltScan(ledger, self.d, log), ChargeProbe(ledger, self.d, log)
-        self.trials = Trials(ledger, self.d, log, api)
+        self.trials, self.bank_rest, self.idle_care = Trials(ledger, self.d, log, api), BankRest(ledger, self.d, log), IdleCare(ledger, self.d, log)
+        self.export = Export(ledger, self.d, log)
         self.guard = Guard(ledger, self.d, log)
         self.expedition = ExpeditionPlanner(ledger, self.d, log, api, getattr(self.d, "sleep", time.sleep), self._descent_qualified)
         self.nodes, self.macro, self.ports, self.world_tick = {}, {}, {}, -999
@@ -85,11 +100,16 @@ class Company:
             self.world_tick = tick
             self.ledger.world_sample(tick, [(n["id"], n.get("collision_risk_pct"), n.get("orbital_debris_t")) for n in nodes
                                             if n.get("collision_risk_pct") is not None and not n["id"].startswith("earth")])
-        return View(snap, self.api.pulse(), self.macro, dict(self.nodes, **bodies.nodes(snap, self.cfg, self.nodes)), self.cfg, self.ports)
+        v = View(snap, self.api.pulse(), self.macro, dict(self.nodes, **bodies.nodes(snap, self.cfg, self.nodes)), self.cfg, self.ports)
+        startnode.choose(v, self.ledger, self.log)
+        target.choose(v, self.ledger, self.log)
+        return v
 
     def cycle(self, hold=False) -> View:
         """Look once, then act in order of urgency: open orders, safety, the flight in progress, growth."""
         v = self.look()
+        self.trials.looks = 0
+        orewatch.watch(v, self.ledger, self.log)
         self.d.reconcile(v.tick, RECONCILE_WINDOW)
         setup = setup_batch(v)
         if setup:
@@ -104,22 +124,52 @@ class Company:
         if v.tick - self.last_maint >= 6:
             self.last_maint = v.tick
             self.maint.step(v, flying)
+            self._tend()
         self.guard.step(v)
         self.home.step(v)
         self.expedition.step(v)
-        self.experiment.step(v)
+        self._tend()
+        fuelling = self._fuelling(v)
+        if not fuelling:                        # every order waits for its receipt, about a tick: what can wait does, until the ship is full
+            self.experiment.step(v)
         self.probe.step(v)
-        self.belt_scan.step(v)
-        self.charge_probe.step(v)
-        self.trials.step(v)
+        self.belt_scan.step(v, busy=fuelling)
+        if not fuelling:
+            self.charge_probe.step(v)
+            self._tend()
+        self._landings(v)
+        self.trials.step(v, wait=fuelling)
+        self.bank_rest.step(v, wait=fuelling)
+        self.idle_care.step(v, wait=fuelling)
+        if not fuelling:
+            self.export.step(v)
         self.mining.step(v)
+        self.trials.hurry(self.look, self.cfg)
+        self.flight.claimed, self.flight.buying = {}, {}
         if flying:
             self.flight.step(v)
-            return v
+            if not self.flight.room():
+                return v
         if hold or self.ledger.unresolved():
             return v
-        self._grow(v)
+        known = {f["name"] for f in self.flight.flights()}
+        for _ in range(SLOTS):                  # a round takes up to 8 ticks: whatever is wanted now is approved now, and started, not one lift per round
+            before = len(self.flight.flights())
+            self._grow(v, beside=before > 0)
+            if len(self.flight.flights()) == before or not self.flight.room():
+                break
+        self.flight.start(v, known)
         return v
+
+    def _tend(self):
+        self.mining.tend(self.look)
+        self.trials.hurry(self.look, self.cfg)
+
+    def _fuelling(self, v):
+        """A ship from our yard is short of fuel and its departure is less than 250 ticks away."""
+        ours = {s["name"] for s in v.cfg.get("expeditions") or [] if s.get("vessel")}
+        return any(e["name"] in ours and (e.get("short") or depot.coming(self.ledger, e)) and not (e.get("sent") or e.get("lost") or e.get("done"))
+                   and v.tick - (e.get("fuel_tick") or -999) < 60 and 0 <= (e.get("window") or [0, -1])[1] - v.tick < 250 for e in self.ledger.get("expeditions") or [])
 
     def _prototypes(self, v):
         """Register designs for the test stand, each tried once. A refusal is logged and never holds up operations."""
@@ -132,9 +182,11 @@ class Company:
             self.ledger.set("prototypes", tried)
             self.log("prototype", name=spec["name"], state=r.state, result=r.summaries()[:1])
 
-    def _grow(self, v):
-        plan = self.growth.best(v)
+    def _grow(self, v, beside=False):
+        plan = self.growth.beside(v) if beside else self.growth.best(v)
         if "wait" in plan:
+            if beside:
+                return
             if self.ledger.note(v.tick, "growth", "wait", plan["wait"]):
                 self.log("growth_wait", reason=plan["wait"])
             return
@@ -162,9 +214,15 @@ class Company:
             approvals.spend(self.ledger, mission, plan)
         to = plan.get("tanker_for") or (plan.get("rider") or {}).get("id")
         if to:
-            self.ledger.set("expeditions", [dict(e, tankers=e.get("tankers", 0) + 1) if e["id"] == to else e for e in self.ledger.get("expeditions")])
+            self.ledger.set("expeditions", [self._sent_to(e, plan) if e["id"] == to else e for e in self.ledger.get("expeditions")])
         if plan.get("product"):
             self.ledger.set("product", {"commodity": plan["product"], "trial": self.ledger.get("flight")["name"], "tick": v.tick})
+
+    @staticmethod
+    def _sent_to(e, plan):
+        """What this tanker brings is no longer missing: the next one, perhaps of the same round, is for the rest."""
+        left = {c: fuel.ceil_kg(q - plan["cargo"].get(c, 0.0)) for c, q in (e.get("short") or {}).items()} if plan.get("tanker_for") else e.get("short")
+        return dict(e, tankers=e.get("tankers", 0) + 1, short=left and {c: q for c, q in left.items() if q > 0.0})
 
     def _landing_qualified(self, v, port, load) -> bool:
         """The landing program must pass the stand at full load, at this port, before any ship comes home with it."""
@@ -187,26 +245,49 @@ class Company:
             return True
         return False
 
+    def _landings(self, v):
+        """A mission whose ship our yard builds lands on the stand before anything is bought for it, a tenth of a tonne of material included."""
+        proven = {}
+        for spec in v.cfg.get("expeditions") or []:
+            if spec.get("vessel") and spec["name"] in (v.cfg.get("approved_missions") or {}) and v.tick >= ((v.cfg.get("trials") or {}).get("materials") or {}).get("from_tick", 0):
+                known = v.nodes.get(spec["dest"])
+                proven[spec["name"]] = bool(known) and evidence.ready(spec, known)[0] and not depot.before(self.ledger, spec, "leave") and self._descent_qualified(v, spec, depot.payload(spec))
+        if proven != (self.ledger.get("landing_proven") or {}):
+            self.ledger.set("landing_proven", proven)
+
     def _descent_qualified(self, v, spec, payload) -> bool:
         """The descent program must land this load at this very site on the stand before the ship leaves low orbit."""
         site = f"site:{spec['body']}:{spec['lat']:.1f}:{spec['lon']:.1f}" if "lat" in spec else spec["dest"]
-        src = MICRO_SRC if bodies.micro(spec, v.nodes) else DESCENT_SRC
-        key = f"descent@{site}/{payload:.0f}:{hashlib.sha256(src.encode()).hexdigest()[:16]}"
+        src, ship = descent_program(spec, v.nodes)[1], fuel.ship_of(spec)
+        kind = "" if ship is fuel.CHEMICAL else f"{ship.blueprint}/"
+        key = f"descent@{kind}{site}/{payload:.0f}:{hashlib.sha256(src.encode()).hexdigest()[:16]}"
         done, tried = self.ledger.get("qualified", {}), self.ledger.get("stand_tries", {})
         if key in done:
             return True
-        if tried.get(key, 0) >= 2:
+        if kind and ship.blueprint not in v.blueprints:                  # the one paid run would be lost on a design the server does not know yet
+            return False
+        runs = sum(n for k, n in tried.items() if k.startswith(f"descent@{kind}")) if kind else 0
+        if tried.get(key, 0) >= (2 if ship is fuel.CHEMICAL else 1) or kind and runs >= (spec.get("vessel") or {}).get("stand_runs", 1):       # counted for all bodies together          # a new kind of ship gets one paid run; another is for a person to decide
             self.ledger.note(v.tick, "expedition", "blocked", f"landing at {site} failed qualification")
             return False
         tried[key] = tried.get(key, 0) + 1
         self.ledger.set("stand_tries", tried)
-        bp = next((b.get("id") for b in v.blueprints.values() if b.get("name") == D.HEAVY), D.HEAVY)
-        res = self.api.stand(descent_request(bp, site, payload, src))
-        self.log("stand", rocket=D.HEAVY, site=site, payload_t=round(payload, 1), outcome=res.get("outcome"), diagnostic=str(res.get("diagnostic"))[:200])
-        if res.get("outcome") == "success":
+        bp = next((b.get("id") for b in v.blueprints.values() if b.get("name") == ship.blueprint), ship.blueprint)
+        try:
+            res = self.api.stand(descent_request(bp, site, payload, src, ship))
+        except Exception as x:
+            if ship is fuel.CHEMICAL:
+                raise
+            res = {"outcome": "no answer", "diagnostic": f"{type(x).__name__}: it may have been billed"}
+        self.log("stand", rocket=ship.blueprint, site=site, payload_t=round(payload, 1), outcome=res.get("outcome"), burnt_t=res.get("propellant_used_t"), diagnostic=str(res.get("diagnostic"))[:200])
+        if res.get("outcome") == "success" and (ship is fuel.CHEMICAL or burns_little(res, spec)):
             done[key] = {"tick": v.tick, "diagnostic": res.get("diagnostic")}
             self.ledger.set("qualified", done)
             return True
+        if ship is not fuel.CHEMICAL:
+            text = f"{spec['name']} stopped: {ship.blueprint} did not pass its landing at {site} ({res.get('outcome')}, {res.get('propellant_used_t')} t burnt); no second try"
+            self.ledger.note(v.tick, "expedition", "alarm", text)
+            self.log("landing_alarm", expedition=spec["name"], alarm=text)
         return False
 
     def _qualified(self, v, rocket, azimuth, port) -> bool:
@@ -307,6 +388,9 @@ def main(argv=None) -> int:
                 continue
             try:
                 held = store.hold()
+                if store.handover(ledger, tick):
+                    continue                        # minutes have passed: look again before any order
+                ledger.set("control:dump", store.dump)
                 v = company.cycle(hold=held)
                 if time.monotonic() - last_status > 120:
                     last_status = time.monotonic()

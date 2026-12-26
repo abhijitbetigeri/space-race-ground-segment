@@ -1,4 +1,4 @@
-"""ast-mine-5 to ast_s_0034: held without an approval; with one bought, fuelled and landed in the world as measured."""
+"""ast-mine-5 to ast_s_0034: held without a grant; with one bought, fuelled and landed in the world as measured."""
 import copy
 from types import SimpleNamespace
 

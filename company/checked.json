@@ -1,1 +1,26 @@
-{}
+{
+ "ast-mine-7": {
+  "passed": true,
+  "spec": "803f9c96e3f30a0a09d76c50acd669dd4511d683c950ecfecd619564edccaf14",
+  "tick": 157226,
+  "checks": {
+   "evidence": "14 known guesses",
+   "ore, heat and night": "",
+   "fuel": "13 of 160 flights land with 1.0 t LH2 or more, best 1.10 t",
+   "mine": "300 machines after 147 ticks, 139 ticks, 138 ticks; worth $1.49B",
+   "tests": "1221 tests passed, 0 files failed"
+  }
+ },
+ "ast-mine-8": {
+  "passed": true,
+  "spec": "1d319b786035f3bf2297fe541ac77c0b03e2e9489950e82bda86f39a74d246fe",
+  "tick": 158173,
+  "checks": {
+   "evidence": "14 known guesses",
+   "ore, heat and night": "",
+   "fuel": "55 of 55 flights land with 1.0 t LH2 or more, best 2.15 t",
+   "mine": "300 machines after 138 ticks, 127 ticks, 127 ticks; worth $1.89B",
+   "tests": "1390 tests passed, 0 failures"
+  }
+ }
+}

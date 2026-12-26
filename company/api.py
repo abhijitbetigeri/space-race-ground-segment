@@ -84,3 +84,7 @@ class LiveApi:
 
     def stand(self, body) -> dict:
         return self.http.flight_stand(body)
+
+    def site_stand(self, body) -> dict:
+        """One paid run of the stand for site programs, $750. Sent once: a lost answer may have been billed."""
+        return self.http._request("POST", "/v1/company/test-stand/autonomy", retry=False, json=body, timeout=60.0)

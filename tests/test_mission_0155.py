@@ -1,4 +1,4 @@
-"""ast-mine-6 to ast_m_0155: held without an approval; with one it lands with more than a tonne of hydrogen, charged the dear way."""
+"""ast-mine-6 to ast_m_0155: held without a grant; with one it lands with more than a tonne of hydrogen, charged the dear way."""
 import copy
 
 import pytest

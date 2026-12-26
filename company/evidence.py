@@ -18,7 +18,10 @@ from rules import bridge
 from . import bodies
 from .mine import BLUEPRINTS, night_ok
 
-HOT_K = 345                 # ast_s_0026 reached 391 K five times in 4,500 ticks and lost three quarters of its health; ast_c_0167, 311 K, lost a tenth
+HOT_K = 365                 # the operator's limit since 24 December (350 and 345 before), for the ground at the point nearest the Sun.
+KEPT_K = 350                # above it the mine must repair in time and keep parts for the wear ahead ("preserve"): without, a mine at 364 K ends worth a third
+                            # Read machine by machine at ast_s_0026, ticks 157389-157672, health per 1,000 ticks by the machine's own temperature:
+                            # at rest 0.008 below 349 K, 0.20 at 349-354, 0.27-0.31 at 357-368, 0.46-0.58 at 369-392; above 395 K it is destroyed.
 
 BOOK = json.loads((Path(__file__).parent / "evidence.json").read_text())
 for _name, _base in BOOK["based_on"].items():          # a second site of the same kind states only what differs there
@@ -56,6 +59,8 @@ def ready(spec, node, book=None):
     warm = bodies.hottest_k(node or {})
     if warm is not None and warm > HOT_K:
         return False, f"its ground reaches {warm:.0f} K at the closest to the Sun, machines wear out above {HOT_K}"
+    if warm is not None and warm > KEPT_K and not (spec.get("mine") or {}).get("preserve"):
+        return False, f"its ground reaches {warm:.0f} K at the closest to the Sun, and the mine keeps no parts for repairs (preserve)"
     for ore, least in ((spec.get("mine") or {}).get("least_ore_t") or {}).items():
         left = ((node or {}).get("ore_left_t") or {}).get(ore, 0.0)
         if left < least:                # others dig there too

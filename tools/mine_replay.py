@@ -79,7 +79,7 @@ def replay(ground, ticks, switch=DEFAULT_SWITCH, marks=(), heard=0):
                 units = switch(view) if callable(switch) else switch
                 if not chosen or chosen[-1][1] != units:
                     chosen.append([i, units])
-                with patch.object(P, "charge_room", P.charge_room if i >= heard else lambda live, light, dark_ticks, most: most):
+                with patch.object(P, "charge_room", P.charge_room if i >= heard else lambda live, light, dark_ticks, most, sun=False: most):
                     batches, memory = P.plan(dict(where, switch_units=units), view, memory)
                 for acts, _ in batches:
                     srv.apply(acts)

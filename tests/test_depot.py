@@ -89,3 +89,11 @@ def test_dry_cargo_never_misses_the_last_tanker():
     assert depot.tanker({}, 4, lack, last=False) == lack                                          # the tanks are full already
     assert depot.tanker({}, 4, {}) == {} and depot.tanker({}, 4, {"silicon": 99.0}) == {}
     assert "silicon" not in depot.tanker({"lox": 120.0, "lh2": 25.0}, 60, lack, last=False)       # two more will come
+
+
+def test_the_last_part_load_for_a_ship_not_built_yet_comes_before_it_is_too_late_to_build_it():
+    """With tankers of 28 ticks it left 55 ticks before the departure, docked at 27, and the ship is not begun after HURRY: methane-72 never left."""
+    ask = lambda wait, by: depot.tanker({"lox": 6.3, "lch4": 1.3}, wait, have={"lox": 700.0, "lch4": 200.0}, last=False, ship=fuel.METHANE, took=28, by=by)
+    first = max(w for w in range(200) if ask(w, depot.HURRY))
+    assert first - 28 - fuel.MIN_LEAD > depot.HURRY >= max(w for w in range(200) if ask(w, 0)) - 28
+    assert not ask(first + 1, depot.HURRY)

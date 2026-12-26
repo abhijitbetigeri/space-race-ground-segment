@@ -29,7 +29,7 @@ class Clock:
 def make(world, path, one_flight=False):
     led, clk = Ledger(path), Clock()
     quiet = lambda *a, **k: None
-    c = Company(world, led, dict(CFG, trial_ticks=10**9, expeditions=[], experiment=None, probe=None, belt_scan=None) if one_flight else dict(CFG, expeditions=[], experiment=None, probe=None, belt_scan=None), review_growth=False, log=quiet, dispatcher=Dispatcher(world, led, quiet, sleep=clk.sleep, clock=clk))
+    c = Company(world, led, dict(CFG, trial_ticks=10**9, expeditions=[], experiment=None, probe=None, belt_scan=None, belt_scans_also=()) if one_flight else dict(CFG, expeditions=[], experiment=None, probe=None, belt_scan=None, belt_scans_also=()), review_growth=False, log=quiet, dispatcher=Dispatcher(world, led, quiet, sleep=clk.sleep, clock=clk))
     return c, led
 
 
@@ -294,7 +294,7 @@ def test_new_controller_is_uploaded_even_after_an_earlier_setup(w, tmp_path):
 
 def test_cargo_follows_what_the_orbit_needs_and_is_bought_again(w, tmp_path):
     c, led = grown(w, tmp_path)
-    while not (led.get("flight") and not led.get("flight")["launched"] and led.order(f"{led.get('flight')['name']}@{led.get('flight')['approved_tick']}-supply-0")):
+    while not (led.get("flight") and not led.get("flight")["launched"] and any(led.order(f"{led.get('flight')['name']}@{led.get('flight')['approved_tick']}-{step}-0") for step in ("supply", "prepare"))):      # bought in an order of its own, or in the one that builds the rocket
         w.weather = "scrub"
         for pad in w.pads.values():
             pad["weather"]["clearance"] = "scrub"
@@ -607,11 +607,70 @@ def test_the_belt_scan_builds_one_scout_from_stock_and_stops_after_its_scans(w, 
 def test_the_scout_leaves_the_repair_stock_alone_and_can_be_switched_off(w, tmp_path):
     c, led = belt(w, tmp_path, stock=(300.0, 21.0))
     run(c, 40)
-    assert w._find("sc-belt-1") is None and CFG["belt_scan"] == dict(BELT, scans=80)
+    assert w._find("sc-belt-1") is None and CFG["belt_scan"] == dict(BELT, inclination_band="any", scans=400)
     c.cfg = dict(c.cfg, belt_scan=None)
     w.inv["leo_freeflyer"]["avionics"] = 45.0
     run(c, 40)
     assert w._find("sc-belt-1") is None
+
+
+def test_a_second_series_counts_for_itself_and_shares_the_scout(w, tmp_path):
+    c, led = belt(w, tmp_path)
+    c.cfg = dict(c.cfg, belt_scans_also=[dict(BELT, name="inner-belt", sector_band="inner_belt", inclination_band="any", scans=3)])
+    run(c, 200)
+    assert led.get("belt_scan:nea-low")["scans"] == 2 and led.get("belt_scan:inner-belt")["scans"] == 3
+    assert [x[1:] for x in w.belt_scans].count(("inner_belt", "any")) == 3 and len(w.belt_scans) == 5 and sum(a["label"] == "sc-belt-1" for a in w.asm.values()) == 1
+    assert [(x["name"], x["sector_band"], x["inclination_band"], x["scans"]) for x in CFG["belt_scans_also"]] == [("inner-belt-low", "inner_belt", "low", 24),
+        ("inner-belt-high", "inner_belt", "high", 3), ("main-belt", "main_belt", "any", 300), ("outer-belt", "outer_belt", "any", 250), ("trojans", "trojans", "any", 3), ("nea-high", "nea", "high", 3),
+        ("inner-belt", "inner_belt", "any", 400)]
+    assert all(dict(x, name="", sector_band="", inclination_band="", scans=0) == dict(BELT, name="", sector_band="", inclination_band="", scans=0) for x in CFG["belt_scans_also"])
+
+
+# every zone with a small number of scans, to see the end of each series
+ZONES = [dict(x, scans=min(x["scans"], 24 if x["name"] == "inner-belt-low" else 3)) for x in CFG["belt_scans_also"] if x["name"] != "inner-belt"]
+
+
+def test_the_full_survey_goes_on_beside_the_mines_and_stops_at_its_number(w, tmp_path):
+    """The main, outer and inner belt in turn, one scan in 4 ticks, each up to its own number. What was scanned before the number was raised counts."""
+    c, led = belt(w, tmp_path, spec=dict(BELT, scans=0))
+    full = [dict(x, scans={"main-belt": 12, "outer-belt": 9, "inner-belt": 10}[x["name"]]) for x in CFG["belt_scans_also"] if x["name"] in ("main-belt", "outer-belt", "inner-belt")]
+    c.cfg = dict(c.cfg, belt_scans_also=full)
+    led.set("belt_scan:main-belt", {"built": True, "scans": 3, "tries": 0, "at": -999, "known": [], "found": {}})
+    run(c, 400)
+    zones, ticks = [x[1] for x in w.belt_scans], [x[0] for x in w.belt_scans]
+    assert min(b - a for a, b in zip(ticks, ticks[1:])) >= 4 and zones.count("outer_belt") == 9 and zones.count("inner_belt") == 10
+    assert zones.count("main_belt") == 9 and led.get("belt_scan:main-belt")["scans"] == 12
+
+
+@pytest.mark.parametrize("busy,gap", [(False, 4), (True, 12)])
+def test_all_zones_take_turns_and_never_two_scans_in_one_cycle(w, tmp_path, monkeypatch, busy, gap):
+    c, led = belt(w, tmp_path, spec=dict(BELT, scans=400))
+    c.cfg = dict(c.cfg, belt_scans_also=ZONES)
+    monkeypatch.setattr(c, "_fuelling", lambda v: busy)
+    run(c, 300)
+    ticks, zones = [x[0] for x in w.belt_scans], [x[1:] for x in w.belt_scans]
+    assert min(b - a for a, b in zip(ticks, ticks[1:])) >= gap and len({a["label"] for a in w.asm.values() if a["label"].startswith("sc-")}) == 1
+    assert len(set(zones[:7])) == 7                                        # every zone is looked at before any zone is looked at twice
+    assert all(zones.count(z) == 3 for z in (("main_belt", "any"), ("outer_belt", "any"), ("trojans", "any"), ("nea", "high"), ("inner_belt", "high")))
+    assert zones.count(("nea", "low")) >= 5                                # and the first series goes on
+
+
+def test_a_zone_that_refuses_is_dropped_and_the_others_go_on(w, tmp_path):
+    c, led = belt(w, tmp_path, spec=dict(BELT, scans=6))
+    c.cfg = dict(c.cfg, belt_scans_also=ZONES)
+    real = w._apply
+    w._apply = lambda a: w._r(False, "scan refused") if a["kind"] == "scan_belt_sector" and a["sector_band"] == "trojans" else real(a)
+    run(c, 300)
+    assert led.get("belt_scan:trojans")["scans"] == 0 and led.get("belt_scan:trojans")["tries"] == 2
+    assert led.get("belt_scan:main-belt")["scans"] == 3 and led.get("belt_scan:nea-low")["scans"] == 6 and led.get("belt_scan:inner-belt-low")["scans"] >= 6
+
+
+def test_while_a_ship_is_fuelled_scans_are_rare_but_go_on(w, tmp_path, monkeypatch):
+    c, led = belt(w, tmp_path, spec=dict(BELT, scans=30))
+    monkeypatch.setattr(c, "_fuelling", lambda v: True)
+    run(c, 200)
+    ticks = [x[0] for x in w.belt_scans]
+    assert len(ticks) >= 4 and min(b - a for a, b in zip(ticks, ticks[1:])) >= 24
 
 
 def test_a_refused_scan_is_tried_twice_and_a_lost_scout_is_not_replaced(w, tmp_path):
@@ -709,7 +768,7 @@ def test_a_lost_message_never_sends_two_scouts_or_rigs(w, tmp_path, kind, at):
 def test_order_names_differ_when_a_flight_number_is_reused_after_a_restore(w, tmp_path):
     """Seen live: a ledger restored from an older copy reused f337's names, and every step waited for receipts long gone."""
     c, led = make(w, tmp_path / "l.db")
-    run(c, 5)
+    run(c, 4)
     first = {k for k in w.keys if k.startswith("f1@")}
     led.set("flight", None); led.set("next_flight", 1)          # the copy from before the flight was approved
     w.advance(5)
@@ -836,8 +895,10 @@ def second(w, tmp_path, monkeypatch, wear=0.0005, dodging=0.43):
 
 
 def stow(w, c):
-    """The factory kit of the first attempt still waits in orbit."""
+    """The factory kit of the first attempt still waits in orbit, before the next ship is bought."""
+    best, c.growth.best = c.growth.best, lambda v: {"wait": "test"}     # a flight is started in the round that approves it: its own kit would be built first
     run(c, 3)
+    c.growth.best = best
     bp = next(i for i, b in w.bps.items() if b["name"] == D.MINE_KIT)
     w.kits["kit-left"] = {"kit_id": "kit-left", "label": "mn-parts-s-1", "node_id": "leo_freeflyer", "blueprint_id": bp}
 
@@ -865,8 +926,8 @@ def test_the_yard_rests_while_a_ship_waits_for_silicon(w, tmp_path, monkeypatch)
     stow(w, c)
     w.asm["yard"] = dict(w._asm("yard", "yd-9a", "leo_freeflyer", "x"))
     yard, off = w.asm["yard"], []
-    for _ in range(12):
-        run(c, 30)
+    for _ in range(72):
+        run(c, 5)
         e = (led.get("expeditions") or [None])[0]
         off.append((bool(e) and not e.get("sent"), (yard.get("policy") or {}).get("recipe") == "fabricate_parts"))
         if e and e.get("done"):

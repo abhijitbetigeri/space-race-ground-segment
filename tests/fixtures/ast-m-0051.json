@@ -1,0 +1,45 @@
+{
+ "ast_m_0051": {
+  "id": "ast_m_0051",
+  "name": "2032 BZ52 (M-type NEA)",
+  "gravity_ms2": 0.00022654911243922705,
+  "ambient_temp_k": 260.0,
+  "orbital_elements": {
+   "a": 0.977,
+   "arg_periapsis_deg": 8.82,
+   "e": 0.1204,
+   "inc_deg": 1.19,
+   "lat_deg": null,
+   "lon_asc_node_deg": 178.25,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 84.76,
+   "parent": "sun",
+   "period_hours": 8465.881457192556
+  },
+  "state_vector": {
+   "earth_dist_km": 19596054.481769677,
+   "helio_r_au": 0.8781989507445523,
+   "irradiance_wm2": 1764.7057364701188,
+   "light_time_s": 65.36540182665195,
+   "pos_km": [
+    -94671658.29404527,
+    1950866.4091540307,
+    91067594.24386686
+   ],
+   "true_anomaly_deg": 36.82455628475805,
+   "vel_kms": [
+    21.495458774596774,
+    0.5157123765562059,
+    25.495132012611855
+   ]
+  },
+  "commodity_reserves_t": {
+   "metals": 468811.9599837819,
+   "pgms": 665746.7719457013,
+   "rare_earths": 376051.0315917552,
+   "regolith": 0.0,
+   "thorium_isotopes": 262038.46153846156
+  },
+  "spectral_class": "M"
+ }
+}

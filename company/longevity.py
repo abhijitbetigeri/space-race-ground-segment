@@ -3,26 +3,29 @@
 Pure functions. All tonnes are per site, health is 0..1, a "loss" is the health a resting machine will lose, 0.12 = 12 points.
 What the numbers rest on (ast_s_0026, ticks 145838-150660):
   surroundings    312.3 K x sunlight^0.25, sunlight 1 at the Earth's distance; read at two bodies
-  wear at rest    read at 316-323 K, 341-357 K, 384-386 K and 386-391 K; between them it is drawn on a log line
+  wear at rest    read at 341-357 K, 384-386 K and 386-391 K; between them it is drawn on a log line. Below 323 K it is the loss of
+                  value of whole mines, 1.6e-5 to 2.3e-5 at five bodies and 270-311 K (ticks 159233-159569); 8e-6, read before, was too low
   a repair        half the parts of the bill of materials for the health gained, 0.4 of its avionics when health is low, 25 points at most
 A new machine takes the whole bill, so a tonne of parts saves twice the value by repair that it makes by building.
 """
 from __future__ import annotations
 
 SINK_K = 312.3
-WEAR_AT = ((316.0, 8e-6), (323.0, 8e-6), (349.0, 1.6e-4), (385.0, 5e-4), (391.0, 1e-3))      # kelvin, health per tick
+WEAR_AT = ((316.0, 2e-5), (323.0, 2e-5), (349.0, 1.6e-4), (385.0, 5e-4), (391.0, 1e-3))      # kelvin, health per tick
 DAMAGE_K, DAMAGE = 395.0, 0.28
 REPAIR_PARTS, REPAIR_AVIONICS = 0.51, 0.41      # shares of the bill of materials per unit of health gained (receipts, a little rounded up)
+REPAIR_INPUTS = {"structural_parts": REPAIR_PARTS, "avionics": REPAIR_AVIONICS}
 REPAIR_MOST = 0.25
 THIN = 0.66                                     # below this a repair also takes avionics
 WRECK = 0.05
 EPOCH = 10_080
+CAMPAIGN_END = 171_360                          # what the machines are worth at this tick is what counts; the epoch that ends at 161,280 takes nothing away
 CLOSING, CLOSING_BELOW = 100, 0.99              # in the last ticks of the period the reserve has done its waiting: every machine is brought up
 
 
-def due_below(below, tick, until):
-    """Health under which a machine is repaired now."""
-    return max(below, CLOSING_BELOW) if until is not None and 0 <= until - tick <= CLOSING else below
+def due_below(below, tick, until, closing=None):
+    """Health under which a machine is repaired now. closing: ticks before the end from which every machine is brought up, for a mine without radio contact in the last ones."""
+    return max(below, CLOSING_BELOW) if until is not None and 0 <= until - tick <= max(CLOSING, closing or 0) else below
 
 
 def surroundings(flux):
@@ -50,6 +53,11 @@ def epoch_end(tick):
     return (int(tick) // EPOCH + 1) * EPOCH
 
 
+def keep_until(tick):
+    """The tick up to which machines must keep their value: parts are held back for the wear until then."""
+    return CAMPAIGN_END if tick < CAMPAIGN_END else epoch_end(tick)
+
+
 def parts_for(units, bom_parts, health):
     """Tonnes of parts that restore this much health on so many machines."""
     return REPAIR_PARTS * bom_parts * units * max(0.0, health)
@@ -58,6 +66,17 @@ def parts_for(units, bom_parts, health):
 def reserve(rows, loss):
     """Tonnes of parts to keep: what is worn now and what will wear. rows: (units, health, parts in one machine)."""
     return sum(parts_for(units, parts, (1.0 - health) + loss) for units, health, parts in rows if health > WRECK)
+
+
+def paired_reserve(rows, loss):
+    """Conservative bill for future wear, including avionics even if repaired early."""
+    held = dict.fromkeys(REPAIR_INPUTS, 0.0)
+    for row in rows:
+        if row["health"] > WRECK:
+            demand = row["units"] * (1.0 - row["health"] + loss)
+            held["structural_parts"] += REPAIR_PARTS * row["parts"] * demand
+            held["avionics"] += REPAIR_AVIONICS * row["avionics"] * demand
+    return held
 
 
 def affordable(stock_parts, held, bom_parts, loss):

@@ -59,6 +59,7 @@ class Server(twin.Server):
             a["last_output_note"] = "nominal" if not ore else f"{ore} reserves depleted" if self.cx.site.left(ore) <= 0.0 else f"+{10.0 * x.units:.2f}t {ore}" if x.streak or x.batt > 0 else "nominal"
             if x.recipe == "alloy_niobium_nozzles" and x.streak:
                 a["last_output_note"] = f"{x.recipe} x{x.units}.00"
+        v["left"] = {o: max(0.0, self.cx.site.left(o)) for o in ORES}
         return v
 
 

@@ -41,12 +41,20 @@ class Wear(unittest.TestCase):
         """Three whole passes took 13.4, 15.7 and 17.9% of what was left, about 3.0 of 23 $B at full health each."""
         self.assertAlmostEqual(L.loss_ahead(N.path("ast_s_0026", 0), 148_437, 148_919), 0.13, delta=0.02)
 
+    def test_the_service_asks_for_the_whole_campaign_on_a_real_orbit(self):
+        node = "site:ast_m_0119:0.0:0.0"
+        nodes = {node: dict(bodies.node(json.loads(N.DATA.read_text())["discovered_asteroids"]["ast_m_0119"]), id=node)}
+        told = mining.loss_ahead(nodes, node, 160_000)
+        self.assertEqual(told, mining.loss_ahead(nodes, node, 160_000, 171_360))
+        self.assertTrue(0.18 < told < 0.35)                  # 11,360 ticks at about 2e-5
+        self.assertGreater(told, 5 * mining.loss_ahead(nodes, node, 160_000, 161_280))
+
     def test_the_adapter_reads_the_same_orbit_and_says_so_when_it_cannot(self):
         found = json.loads(N.DATA.read_text())["discovered_asteroids"]["ast_s_0026"]
         node = "site:ast_s_0026:0.0:0.0"
         nodes = {node: dict(bodies.node(found), id=node)}
         want = L.loss_ahead(N.path("ast_s_0026", 0), 146_000, 151_200)
-        self.assertAlmostEqual(mining.loss_ahead(nodes, node, 146_000), want, delta=0.03 * want)
+        self.assertAlmostEqual(mining.loss_ahead(nodes, node, 146_000, 151_200), want, delta=0.03 * want)
         for bad in ({}, {node: {}}, {node: {"kind": "asteroid", "orbital_elements": {"a": 1.0}}}, {node: {"kind": "surface", "orbital_elements": {"lat_deg": 1.0}}}):
             self.assertIsNone(mining.loss_ahead(bad, node, 146_000), bad)
 
@@ -191,6 +199,16 @@ class Simulated(unittest.TestCase):
         for srv in (a, b):
             self.assertLess(srv.cx.mass_error(), 1.0)
 
+
+
+class IdleDrills(unittest.TestCase):
+    def test_scrapped_drills_of_ast_s_0034_let_the_repairs_outrun_the_wear(self):
+        from tools import recycle_0034 as R
+        a, b = (R.run(c, end=R.START + 1500) for c in ("nothing scrapped", "all metal drills"))
+        self.assertEqual(set(b["scrap"]), {"metal"})
+        self.assertLessEqual(b["store"], P.SCRAP_MOST)
+        self.assertGreater(b["low"], a["low"])
+        self.assertGreater(b["repair"], 50)
 
 if __name__ == "__main__":
     unittest.main()

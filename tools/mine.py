@@ -506,6 +506,8 @@ def load(src, name, count=None):
 
 def program(role, path=None):
     """step_site of the site program for one role, with only the VM builtins in scope."""
+    if role in ("vent", "dump", "pgm", "strip"):                      # these run on programs of their own
+        path = PROGRAM.with_name({"pgm": "miner_v7.py", "strip": "miner_v15.py"}.get(role, "valve_v1.py"))
     src = (path or PROGRAM).read_text().replace('return "auto"', f'return "{role}"', 1)
     return load(src, f"miner[{role}]")["step_site"]
 

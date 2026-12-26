@@ -1,0 +1,45 @@
+{
+ "ast_m_0065": {
+  "id": "ast_m_0065",
+  "name": "2028 CN66 (M-type NEA)",
+  "gravity_ms2": 0.00028637354811199837,
+  "ambient_temp_k": 260.0,
+  "orbital_elements": {
+   "a": 1.0546,
+   "arg_periapsis_deg": 111.08,
+   "e": 0.1156,
+   "inc_deg": 7.9,
+   "lat_deg": null,
+   "lon_asc_node_deg": 206.67,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 131.61,
+   "parent": "sun",
+   "period_hours": 9494.078917200184
+  },
+  "state_vector": {
+   "earth_dist_km": 27135099.65910742,
+   "helio_r_au": 0.9651609619579009,
+   "irradiance_wm2": 1461.0283058247337,
+   "light_time_s": 90.51294965901852,
+   "pos_km": [
+    24315.02706119418,
+    17769019.941750977,
+    143288469.50898948
+   ],
+   "true_anomaly_deg": 312.4781871822764,
+   "vel_kms": [
+    31.418253789211274,
+    1.6201992470026871,
+    -2.7148114203573854
+   ]
+  },
+  "commodity_reserves_t": {
+   "metals": 1256520.366598778,
+   "pgms": 1340873.496334012,
+   "rare_earths": 1037408.733401222,
+   "regolith": 420397.1486761711,
+   "thorium_isotopes": 532503.0549898166
+  },
+  "spectral_class": "M"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "ast_m_0107": {
+  "id": "ast_m_0107",
+  "name": "2034 ED11 (M-type NEA)",
+  "gravity_ms2": 0.0002885421885124533,
+  "ambient_temp_k": 260.0,
+  "orbital_elements": {
+   "a": 0.8664,
+   "arg_periapsis_deg": 130.68,
+   "e": 0.0784,
+   "inc_deg": 7.92,
+   "lat_deg": null,
+   "lon_asc_node_deg": 83.06,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 60.33,
+   "parent": "sun",
+   "period_hours": 7069.311733372901
+  },
+  "state_vector": {
+   "earth_dist_km": 229439030.72044826,
+   "helio_r_au": 0.9018319452460043,
+   "irradiance_wm2": 1673.4274746004128,
+   "light_time_s": 765.3262268540734,
+   "pos_km": [
+    124663013.63695295,
+    -18028049.676880896,
+    48326055.44293138
+   ],
+   "true_anomaly_deg": 125.20145860444497,
+   "vel_kms": [
+    12.841400432435465,
+    -1.3048523485581793,
+    -27.87224984941343
+   ]
+  },
+  "commodity_reserves_t": {
+   "metals": 1287895.216400911,
+   "pgms": 1374008.233257403,
+   "rare_earths": 1058395.1835990888,
+   "regolith": 427517.08428246016,
+   "thorium_isotopes": 545084.2824601367
+  },
+  "spectral_class": "M"
+ }
+}

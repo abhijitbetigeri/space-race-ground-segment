@@ -1,0 +1,39 @@
+{
+ "id": "f1161",
+ "name": "methane-1",
+ "rocket": "mx-1",
+ "label": "mx-1",
+ "kits": [
+  "mn-parts-s-971"
+ ],
+ "since": 157867,
+ "tries": {
+  "price": 1,
+  "fuel-158220": 3,
+  "fuel-158240": 5,
+  "fuel-158250": 2
+ },
+ "built": 157871,
+ "payload": 54.45,
+ "window": null,
+ "bound": "ast_m_0107",
+ "ask": [
+  4800,
+  56.506367780773
+ ],
+ "quote": {
+  "tick": 157882,
+  "ve_km_s": 3.855,
+  "text": [
+   "Lambert mission requires 112877648.1t propellant (cruise 112877647.3t + arrival EDL reserve 0.8t, \u0394v 57201 m/s), exceeding active tank capacity 450.0t \u2014 wait for optimal synodic window, stage via orbital depot, or reduce payload"
+  ]
+ },
+ "short": {},
+ "reserve": {
+  "lox": 6.328,
+  "lch4": 4.721
+ },
+ "fuel_tick": 158253,
+ "fuel_state": "supply",
+ "tankers": 5
+}

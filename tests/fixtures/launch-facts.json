@@ -1,0 +1,4567 @@
+{
+ "tick": 158491,
+ "groups": 1125,
+ "programs": [
+  "mine_alloy_v6",
+  "mine_avionics_v2",
+  "mine_avionics_v4",
+  "mine_bank_v12",
+  "mine_bank_v4",
+  "mine_dump_v12",
+  "mine_metal_v5",
+  "mine_ore_v2",
+  "mine_ore_v4",
+  "mine_parts_v1",
+  "mine_parts_v2",
+  "mine_parts_v4",
+  "mine_pgm_v7",
+  "mine_rare_v2",
+  "mine_rare_v4",
+  "mine_refine_v14",
+  "mine_refine_v2",
+  "mine_refine_v4",
+  "mine_sili_v5",
+  "mine_smelt_v1",
+  "mine_smelt_v14",
+  "mine_smelt_v2",
+  "mine_smelt_v3",
+  "mine_smelt_v4",
+  "mine_thor_v8",
+  "mine_vent_v10",
+  "mine_vent_v12",
+  "mine_vent_v9",
+  "site_carrier_v1",
+  "site_carrier_v3",
+  "site_fdir_v3",
+  "site_fdir_v4"
+ ],
+ "flight_sw": [
+  "ascent_v1",
+  "descent_micro_v1",
+  "descent_micro_v2",
+  "descent_micro_v3",
+  "descent_v1",
+  "reentry_v1"
+ ],
+ "designs": [
+  "Starter Lifter Mk-I",
+  "kerosene_ship_650",
+  "lifter_heavy_v1",
+  "lifter_return_7m_v1",
+  "lifter_return_v1",
+  "md_trial_v1",
+  "methane_ship_970",
+  "methane_ship_1290",
+  "methane_ship_450",
+  "methane_ship_450c",
+  "methane_ship_650",
+  "mn_bank_sun_v1",
+  "mn_bank_v1",
+  "mn_bank_v2",
+  "mn_bank_v3",
+  "mn_factory_s_v1",
+  "mn_factory_s_v2",
+  "mn_factory_s_v3",
+  "mn_factory_sun_s_v1",
+  "mn_factory_sun_v1",
+  "mn_factory_v1",
+  "mn_factory_v2",
+  "mn_factory_v3",
+  "mn_miner_s_v1",
+  "mn_miner_s_v2",
+  "mn_miner_s_v3",
+  "mn_miner_sun_s_v1",
+  "mn_miner_sun_v1",
+  "mn_miner_v1",
+  "mn_miner_v2",
+  "mn_miner_v3",
+  "mn_refinery_s_v1",
+  "mn_refinery_s_v2",
+  "mn_refinery_s_v3",
+  "mn_refinery_sun_s_v1",
+  "mn_refinery_sun_v1",
+  "mn_refinery_v1",
+  "mn_refinery_v2",
+  "mn_refinery_v3",
+  "mn_seed_v3",
+  "mn_silo_v1",
+  "nuclear_ship_v1",
+  "px_kerolox_40_v1",
+  "px_kerolox_5000_v1",
+  "px_kerolox_500_v1",
+  "px_xenon_5000_v1",
+  "px_xenon_500_v1",
+  "scout_survey_v1",
+  "solar_bank_v1",
+  "station_compute_v1",
+  "station_power_v1",
+  "station_yard_v1"
+ ],
+ "bodies": {
+  "ast_m_0065": {
+   "node": {
+    "id": "ast_m_0065",
+    "name": "2028 CN66 (M-type NEA)",
+    "gravity_ms2": 0.00028637354811199837,
+    "ambient_temp_k": 260.0,
+    "orbital_elements": {
+     "a": 1.0546,
+     "arg_periapsis_deg": 111.08,
+     "e": 0.1156,
+     "inc_deg": 7.9,
+     "lat_deg": null,
+     "lon_asc_node_deg": 206.67,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 131.61,
+     "parent": "sun",
+     "period_hours": 9494.078917200184
+    },
+    "state_vector": {
+     "earth_dist_km": 61811087.92117634,
+     "helio_r_au": 1.0740513446992537,
+     "irradiance_wm2": 1179.7990410937414,
+     "light_time_s": 206.17959615640612,
+     "pos_km": [
+      -136212752.66106543,
+      2080454.3101546299,
+      85196646.41744377
+     ],
+     "true_anomaly_deg": 254.32564263580792,
+     "vel_kms": [
+      17.656748956512725,
+      3.828555794292534,
+      22.007070957178428
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 1256520.366598778,
+     "pgms": 1340873.496334012,
+     "rare_earths": 1037408.733401222,
+     "regolith": 420397.1486761711,
+     "thorium_isotopes": 532503.0549898166
+    },
+    "spectral_class": "M"
+   },
+   "ore": {
+    "pgms": 981266.8,
+    "thorium_isotopes": 521560.9
+   },
+   "grades": {
+    "metals": 2.69,
+    "pgms": 2.87,
+    "rare_earths": 2.22,
+    "regolith": 0.9,
+    "thorium_isotopes": 1.14
+   }
+  },
+  "ast_s_0202": {
+   "node": {
+    "id": "ast_s_0202",
+    "name": "2030 HU9 (S-type NEA)",
+    "gravity_ms2": 0.00021470093627923303,
+    "ambient_temp_k": 218.80941116590904,
+    "orbital_elements": {
+     "a": 1.6142,
+     "arg_periapsis_deg": 98.81,
+     "e": 0.3376,
+     "inc_deg": 0.01,
+     "lat_deg": null,
+     "lon_asc_node_deg": 292.7,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 193.46,
+     "parent": "sun",
+     "period_hours": 17977.85452486155
+    },
+    "state_vector": {
+     "earth_dist_km": 168163488.68875504,
+     "helio_r_au": 1.6844325975934304,
+     "irradiance_wm2": 479.67915970336946,
+     "light_time_s": 560.9330194982925,
+     "pos_km": [
+      21772992.02268122,
+      -13402.979307026508,
+      251045119.21727738
+     ],
+     "true_anomaly_deg": 243.4468246418795,
+     "vel_kms": [
+      20.417692138823718,
+      0.0039152648411504695,
+      -9.320186232606893
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 351742.62295081967,
+     "pgms": 285196.7213114754,
+     "rare_earths": 370755.7377049179,
+     "regolith": 453145.9016393442,
+     "silicon": 472159.0163934426
+    },
+    "spectral_class": "S"
+   },
+   "ore": {
+    "metals": 351742.62295081967,
+    "pgms": 285196.7213114754,
+    "rare_earths": 370755.7377049179,
+    "regolith": 453145.9016393442,
+    "silicon": 472159.0163934426
+   },
+   "grades": {
+    "metals": 1.11,
+    "pgms": 0.9,
+    "rare_earths": 1.17,
+    "regolith": 1.43,
+    "silicon": 1.49
+   }
+  },
+  "ast_m_0181": {
+   "node": {
+    "id": "ast_m_0181",
+    "name": "2027 GZ85 (M-type NEA)",
+    "gravity_ms2": 0.0002908603857854491,
+    "ambient_temp_k": 243.84436992256164,
+    "orbital_elements": {
+     "a": 1.2998,
+     "arg_periapsis_deg": 45.2,
+     "e": 0.0722,
+     "inc_deg": 0.0,
+     "lat_deg": null,
+     "lon_asc_node_deg": 143.26,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 309.04,
+     "parent": "sun",
+     "period_hours": 12989.656179539095
+    },
+    "state_vector": {
+     "earth_dist_km": 269232418.44836706,
+     "helio_r_au": 1.3722155257194761,
+     "irradiance_wm2": 722.7922173410728,
+     "light_time_s": 898.0626805773983,
+     "pos_km": [
+      180446101.19201228,
+      0.0,
+      97873882.01176155
+     ],
+     "true_anomaly_deg": 143.0646162303731,
+     "vel_kms": [
+      12.76668298906896,
+      -0.0,
+      -21.153887338290993
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 442255.62256418273,
+     "pgms": 1124091.8063274224,
+     "rare_earths": 587065.3086441838,
+     "regolith": 0.0,
+     "thorium_isotopes": 557601.8038447514
+    },
+    "spectral_class": "M"
+   },
+   "ore": {
+    "metals": 442255.62256418273,
+    "pgms": 1124091.8063274224,
+    "rare_earths": 587065.3086441838,
+    "regolith": 0.0,
+    "thorium_isotopes": 557601.8038447514
+   },
+   "grades": {
+    "metals": 2.48,
+    "pgms": 2.65,
+    "rare_earths": 2.04,
+    "regolith": 0.83,
+    "thorium_isotopes": 1.05
+   }
+  },
+  "ast_m_0107": {
+   "node": {
+    "id": "ast_m_0107",
+    "name": "2034 ED11 (M-type NEA)",
+    "gravity_ms2": 0.0002885421885124533,
+    "ambient_temp_k": 260.0,
+    "orbital_elements": {
+     "a": 0.8664,
+     "arg_periapsis_deg": 130.68,
+     "e": 0.0784,
+     "inc_deg": 7.92,
+     "lat_deg": null,
+     "lon_asc_node_deg": 83.06,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 60.33,
+     "parent": "sun",
+     "period_hours": 7069.311733372901
+    },
+    "state_vector": {
+     "earth_dist_km": 35569495.85659248,
+     "helio_r_au": 0.8051701523522828,
+     "irradiance_wm2": 2099.340048466992,
+     "light_time_s": 118.64706702058689,
+     "pos_km": [
+      -57214094.07209472,
+      6122382.450540805,
+      105819117.48034687
+     ],
+     "true_anomaly_deg": 27.673248300806435,
+     "vel_kms": [
+      29.284389571218377,
+      -4.336847687688836,
+      17.414671124570056
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 428728.82879003906,
+     "pgms": 1232448.8187267706,
+     "rare_earths": 437613.245003733,
+     "regolith": 307406.40388167213,
+     "thorium_isotopes": 545084.2824601367
+    },
+    "spectral_class": "M"
+   },
+   "ore": {
+    "metals": 428728.82879003906,
+    "pgms": 1232448.8187267706,
+    "rare_earths": 437613.245003733,
+    "regolith": 307406.40388167213,
+    "thorium_isotopes": 545084.2824601367
+   },
+   "grades": {
+    "metals": 2.41,
+    "pgms": 2.57,
+    "rare_earths": 1.98,
+    "regolith": 0.8,
+    "thorium_isotopes": 1.02
+   }
+  },
+  "ast_s_0092": {
+   "node": {
+    "id": "ast_s_0092",
+    "name": "2028 DO93 (S-type NEA)",
+    "gravity_ms2": 0.000237363740861228,
+    "ambient_temp_k": 260.0,
+    "orbital_elements": {
+     "a": 0.8988,
+     "arg_periapsis_deg": 136.77,
+     "e": 0.0889,
+     "inc_deg": 0.57,
+     "lat_deg": null,
+     "lon_asc_node_deg": 248.45,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 308.68,
+     "parent": "sun",
+     "period_hours": 7469.718595389702
+    },
+    "state_vector": {
+     "earth_dist_km": 95174575.51073802,
+     "helio_r_au": 0.8198520305070637,
+     "irradiance_wm2": 2024.8234972050304,
+     "light_time_s": 317.46821166107526,
+     "pos_km": [
+      100572296.64264205,
+      674109.7206091172,
+      -70194868.65885565
+     ],
+     "true_anomaly_deg": 9.691975141963209,
+     "vel_kms": [
+      -19.245326900800585,
+      -0.2818691363069747,
+      -28.40143158090345
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 331727.2446391986,
+     "pgms": 369638.53295302525,
+     "rare_earths": 400661.60599936615,
+     "regolith": 0.0,
+     "silicon": 637452.3809523808
+    },
+    "spectral_class": "S"
+   },
+   "ore": {
+    "metals": 331727.2446391986,
+    "pgms": 369638.53295302525,
+    "rare_earths": 400661.60599936615,
+    "regolith": 0.0,
+    "silicon": 637452.3809523808
+   },
+   "grades": {
+    "metals": 1.23,
+    "pgms": 0.99,
+    "rare_earths": 1.28,
+    "regolith": 1.58,
+    "silicon": 1.64
+   }
+  },
+  "ast_m_0007": {
+   "node": {
+    "id": "ast_m_0007",
+    "name": "2033 AH8 (M-type NEA)",
+    "gravity_ms2": 0.00022568122756176588,
+    "ambient_temp_k": 249.6066711880357,
+    "orbital_elements": {
+     "a": 1.2404,
+     "arg_periapsis_deg": 200.75,
+     "e": 0.1826,
+     "inc_deg": 7.41,
+     "lat_deg": null,
+     "lon_asc_node_deg": 102.55,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 7.9,
+     "parent": "sun",
+     "period_hours": 12110.645414086548
+    },
+    "state_vector": {
+     "earth_dist_km": 303179893.20481545,
+     "helio_r_au": 1.042331158593817,
+     "irradiance_wm2": 1252.6988663317466,
+     "light_time_s": 1011.2992675913664,
+     "pos_km": [
+      143405240.65286046,
+      -16538852.520377245,
+      58955330.271830976
+     ],
+     "true_anomaly_deg": 34.57708677704291,
+     "vel_kms": [
+      14.230829601553081,
+      -2.5946835942842146,
+      -27.888272911073127
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 614670.9753231491,
+     "pgms": 656880.1410105757,
+     "rare_earths": 506950.8882491186,
+     "regolith": 205769.6827262044,
+     "thorium_isotopes": 261169.21269095177
+    },
+    "spectral_class": "M"
+   },
+   "ore": {
+    "metals": 614670.9753231491,
+    "pgms": 656880.1410105757,
+    "rare_earths": 506950.8882491186,
+    "regolith": 205769.6827262044,
+    "thorium_isotopes": 261169.21269095177
+   },
+   "grades": {
+    "metals": 2.33,
+    "pgms": 2.49,
+    "rare_earths": 1.92,
+    "regolith": 0.78,
+    "thorium_isotopes": 0.99
+   }
+  },
+  "ast_c_0208": {
+   "node": {
+    "ambient_temp_k": 260.0,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 523771.3135852368,
+     "pgms": 446.6,
+     "rare_earths": 1352029.52234493,
+     "regolith": 1290507.307588773,
+     "water_ice": 2874822.580645161
+    },
+    "gravity_ms2": 0.0003139184880444989,
+    "id": "ast_c_0208",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 6042000.0,
+    "name": "2027 IA15 (C-type NEA)",
+    "orbital_elements": {
+     "a": 1.0767,
+     "arg_periapsis_deg": 112.61,
+     "e": 0.2791,
+     "inc_deg": 0.37,
+     "lat_deg": null,
+     "lon_asc_node_deg": 266.84,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 232.12,
+     "parent": "sun",
+     "period_hours": 9793.351583718928
+    },
+    "remaining_reserves_t": 6041577.324164101,
+    "spectral_class": "C",
+    "state_vector": {
+     "earth_dist_km": 109547376.01099025,
+     "helio_r_au": 1.3188648306250979,
+     "irradiance_wm2": 782.4517217271228,
+     "light_time_s": 365.4107136043771,
+     "pos_km": [
+      -134284569.6734367,
+      -814408.8751818476,
+      144547682.95299113
+     ],
+     "true_anomaly_deg": 207.65737452731142,
+     "vel_kms": [
+      19.121385201020985,
+      0.12773662993663545,
+      12.478545557375325
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 523771.3135852368,
+    "pgms": 446.6,
+    "rare_earths": 1352029.52234493,
+    "regolith": 1290507.307588773,
+    "water_ice": 2874822.580645161
+   },
+   "grades": {
+    "metals": 0.43,
+    "rare_earths": 1.11,
+    "regolith": 1.06,
+    "water_ice": 2.36
+   }
+  },
+  "ast_c_0081": {
+   "node": {
+    "ambient_temp_k": 239.43886481060835,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 330332.2475570032,
+     "rare_earths": 838065.1465798045,
+     "regolith": 801361.5635179152,
+     "water_ice": 1786241.0423452766
+    },
+    "gravity_ms2": 0.0002679159162965901,
+    "id": "ast_c_0081",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 3756000.0,
+    "name": "2026 DD82 (C-type NEA)",
+    "orbital_elements": {
+     "a": 1.348,
+     "arg_periapsis_deg": 134.07,
+     "e": 0.212,
+     "inc_deg": 4.19,
+     "lat_deg": null,
+     "lon_asc_node_deg": 289.99,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 53.2,
+     "parent": "sun",
+     "period_hours": 13719.9307584313
+    },
+    "remaining_reserves_t": 3756000.0,
+    "spectral_class": "C",
+    "state_vector": {
+     "earth_dist_km": 343335467.57169735,
+     "helio_r_au": 1.5529318209489087,
+     "irradiance_wm2": 564.3562602969993,
+     "light_time_s": 1145.243845899877,
+     "pos_km": [
+      41656124.92896502,
+      -2855579.0384517256,
+      228532292.32933632
+     ],
+     "true_anomaly_deg": 216.24488042692755,
+     "vel_kms": [
+      20.767182712506585,
+      1.607807423638226,
+      -7.11002085238521
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 330332.2475570032,
+    "rare_earths": 838065.1465798045,
+    "regolith": 801361.5635179152,
+    "water_ice": 1786241.0423452766
+   },
+   "grades": {
+    "metals": 0.54,
+    "rare_earths": 1.37,
+    "regolith": 1.31,
+    "water_ice": 2.92
+   }
+  },
+  "ast_s_0116": {
+   "node": {
+    "id": "ast_s_0116",
+    "name": "2034 EM20 (S-type NEA)",
+    "gravity_ms2": 0.00016560159939955256,
+    "ambient_temp_k": 260.0,
+    "orbital_elements": {
+     "a": 1.1087,
+     "arg_periapsis_deg": 57.52,
+     "e": 0.2355,
+     "inc_deg": 0.13,
+     "lat_deg": null,
+     "lon_asc_node_deg": 351.26,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 268.69,
+     "parent": "sun",
+     "period_hours": 10233.233951570484
+    },
+    "state_vector": {
+     "earth_dist_km": 48571768.921642624,
+     "helio_r_au": 1.334464360511043,
+     "irradiance_wm2": 764.2653427527575,
+     "light_time_s": 162.01798152521445,
+     "pos_km": [
+      -59333376.750069514,
+      -447918.3830432724,
+      190611372.1288408
+     ],
+     "true_anomaly_deg": 203.92973700558485,
+     "vel_kms": [
+      22.63457301679469,
+      -0.0014668609417266172,
+      4.1338437807030015
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 161817.5675675676,
+     "pgms": 132273.3513513514,
+     "rare_earths": 169309.12162162163,
+     "regolith": 208265.20270270272,
+     "silicon": 215756.7567567568
+    },
+    "spectral_class": "S"
+   },
+   "ore": {
+    "metals": 161817.5675675676,
+    "pgms": 132273.3513513514,
+    "rare_earths": 169309.12162162163,
+    "regolith": 208265.20270270272,
+    "silicon": 215756.7567567568
+   },
+   "grades": {
+    "metals": 1.08,
+    "pgms": 0.88,
+    "rare_earths": 1.13,
+    "regolith": 1.39,
+    "silicon": 1.44
+   }
+  },
+  "ast_s_0040": {
+   "node": {
+    "ambient_temp_k": 231.890959765255,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 719838.9982110912,
+     "pgms": 585751.3416815741,
+     "rare_earths": 755418.3236135956,
+     "regolith": 924499.105545617,
+     "silicon": 959785.3309481216
+    },
+    "gravity_ms2": 0.00027233637737777056,
+    "id": "ast_s_0040",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 3945000.0,
+    "name": "2030 BO41 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.4372,
+     "arg_periapsis_deg": 59.09,
+     "e": 0.1,
+     "inc_deg": 6.91,
+     "lat_deg": null,
+     "lon_asc_node_deg": 300.76,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 110.95,
+     "parent": "sun",
+     "period_hours": 15103.73648518566
+    },
+    "remaining_reserves_t": 3945293.1,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 82275088.58925423,
+     "helio_r_au": 1.323186995924423,
+     "irradiance_wm2": 777.3483429036667,
+     "light_time_s": 274.44015482622393,
+     "pos_km": [
+      148338675.49605113,
+      7337157.066366919,
+      130860251.49627787
+     ],
+     "true_anomaly_deg": 318.85422541909986,
+     "vel_kms": [
+      16.329052003700166,
+      3.012321247833719,
+      -21.164177715211583
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 719838.9982110912,
+    "pgms": 585751.3416815741,
+    "rare_earths": 755418.3236135956,
+    "regolith": 924499.105545617,
+    "silicon": 959785.3309481216
+   },
+   "grades": {
+    "metals": 1.02,
+    "pgms": 0.83,
+    "rare_earths": 1.07,
+    "regolith": 1.31,
+    "silicon": 1.36
+   }
+  },
+  "ast_s_0060": {
+   "node": {
+    "id": "ast_s_0060",
+    "name": "2032 CI61 (S-type NEA)",
+    "gravity_ms2": 0.0002696170153067315,
+    "ambient_temp_k": 251.10124230369564,
+    "orbital_elements": {
+     "a": 1.2257,
+     "arg_periapsis_deg": 45.98,
+     "e": 0.1579,
+     "inc_deg": 5.78,
+     "lat_deg": null,
+     "lon_asc_node_deg": 71.49,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 341.02,
+     "parent": "sun",
+     "period_hours": 11895.679920046396
+    },
+    "state_vector": {
+     "earth_dist_km": 301340900.0123517,
+     "helio_r_au": 1.0394424648634168,
+     "irradiance_wm2": 1259.6712419295716,
+     "light_time_s": 1005.165046588169,
+     "pos_km": [
+      -111016410.98662293,
+      14125529.029514832,
+      -107960974.13221
+     ],
+     "true_anomaly_deg": 18.443313791932116,
+     "vel_kms": [
+      -22.70126084357774,
+      1.4856150950627738,
+      21.577846843746666
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 698080.7174887891,
+     "pgms": 568924.0363228698,
+     "rare_earths": 733613.8560538116,
+     "regolith": 898349.7757847534,
+     "silicon": 932681.6143497756
+    },
+    "spectral_class": "S"
+   },
+   "ore": {
+    "metals": 698080.7174887891,
+    "pgms": 568924.0363228698,
+    "rare_earths": 733613.8560538116,
+    "regolith": 898349.7757847534,
+    "silicon": 932681.6143497756
+   },
+   "grades": {
+    "metals": 1.22,
+    "pgms": 0.99,
+    "rare_earths": 1.28,
+    "regolith": 1.57,
+    "silicon": 1.63
+   }
+  },
+  "ast_s_0080": {
+   "node": {
+    "id": "ast_s_0080",
+    "name": "2034 DC81 (S-type NEA)",
+    "gravity_ms2": 0.0001972531124295571,
+    "ambient_temp_k": 238.8575550427394,
+    "orbital_elements": {
+     "a": 1.3546,
+     "arg_periapsis_deg": 59.99,
+     "e": 0.3332,
+     "inc_deg": 3.05,
+     "lat_deg": null,
+     "lon_asc_node_deg": 120.57,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 134.07,
+     "parent": "sun",
+     "period_hours": 13820.345697710552
+    },
+    "state_vector": {
+     "earth_dist_km": 119098504.7016549,
+     "helio_r_au": 1.5961537524361362,
+     "irradiance_wm2": 534.2058981212385,
+     "light_time_s": 397.26984960260376,
+     "pos_km": [
+      177454245.44675675,
+      -3812667.8621916045,
+      159724503.71580836
+     ],
+     "true_anomaly_deg": 137.47322618951836,
+     "vel_kms": [
+      18.21218426035543,
+      -1.1369256275863586,
+      -11.122296271516664
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 272933.1436699858,
+     "pgms": 221758.17923186344,
+     "rare_earths": 288947.8749644381,
+     "regolith": 351827.880512091,
+     "silicon": 364621.6216216216
+    },
+    "spectral_class": "S"
+   },
+   "ore": {
+    "metals": 272933.1436699858,
+    "pgms": 221758.17923186344,
+    "rare_earths": 288947.8749644381,
+    "regolith": 351827.880512091,
+    "silicon": 364621.6216216216
+   },
+   "grades": {
+    "metals": 1.28,
+    "pgms": 1.04,
+    "rare_earths": 1.35,
+    "regolith": 1.65,
+    "silicon": 1.71
+   }
+  },
+  "ast_s_0145": {
+   "node": {
+    "id": "ast_s_0145",
+    "name": "2027 FP49 (S-type NEA)",
+    "gravity_ms2": 0.0001930864334058141,
+    "ambient_temp_k": 250.20181705623824,
+    "orbital_elements": {
+     "a": 1.2345,
+     "arg_periapsis_deg": 201.42,
+     "e": 0.2403,
+     "inc_deg": 0.11,
+     "lat_deg": null,
+     "lon_asc_node_deg": 27.96,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 25.32,
+     "parent": "sun",
+     "period_hours": 12024.429376932503
+    },
+    "state_vector": {
+     "earth_dist_km": 250238453.90239543,
+     "helio_r_au": 1.0021290489646393,
+     "irradiance_wm2": 1355.2231839440144,
+     "light_time_s": 834.7056345973701,
+     "pos_km": [
+      -149873805.55261624,
+      128853.36326880065,
+      3569925.3725633174
+     ],
+     "true_anomaly_deg": 311.9844589228267,
+     "vel_kms": [
+      5.694709133713108,
+      -0.059269660785482445,
+      31.9286699005377
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 256958.62068965513,
+     "pgms": 209128.66206896552,
+     "rare_earths": 269079.3103448276,
+     "regolith": 329682.7586206896,
+     "silicon": 341803.448275862
+    },
+    "spectral_class": "S"
+   },
+   "ore": {
+    "metals": 256958.62068965513,
+    "pgms": 209128.66206896552,
+    "rare_earths": 269079.3103448276,
+    "regolith": 329682.7586206896,
+    "silicon": 341803.448275862
+   },
+   "grades": {
+    "metals": 1.06,
+    "pgms": 0.86,
+    "rare_earths": 1.11,
+    "regolith": 1.36,
+    "silicon": 1.41
+   }
+  },
+  "ast_s_0151": {
+   "node": {
+    "ambient_temp_k": 260.0,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 319747.82608695654,
+     "pgms": 258843.47826086957,
+     "rare_earths": 334973.9130434783,
+     "regolith": 411104.347826087,
+     "silicon": 426330.43478260865
+    },
+    "gravity_ms2": 0.00020773931840066683,
+    "id": "ast_s_0151",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 1751000.0,
+    "name": "2033 FV55 (S-type NEA)",
+    "orbital_elements": {
+     "a": 0.9266,
+     "arg_periapsis_deg": 270.04,
+     "e": 0.1379,
+     "inc_deg": 3.49,
+     "lat_deg": null,
+     "lon_asc_node_deg": 312.86,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 304.98,
+     "parent": "sun",
+     "period_hours": 7818.909612804104
+    },
+    "remaining_reserves_t": 1751000.0,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 263650711.09819508,
+     "helio_r_au": 0.8762983286259735,
+     "irradiance_wm2": 1772.369053787745,
+     "light_time_s": 879.4441089581883,
+     "pos_km": [
+      59988873.9699049,
+      -2152835.249814769,
+      116541444.19543749
+     ],
+     "true_anomaly_deg": 74.30921405974786,
+     "vel_kms": [
+      30.675073358889207,
+      1.831410266289592,
+      -11.090593273746086
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 319747.82608695654,
+    "pgms": 258843.47826086957,
+    "rare_earths": 334973.9130434783,
+    "regolith": 411104.347826087,
+    "silicon": 426330.43478260865
+   },
+   "grades": {
+    "metals": 1.26,
+    "pgms": 1.02,
+    "rare_earths": 1.32,
+    "regolith": 1.62,
+    "silicon": 1.68
+   }
+  },
+  "ast_m_0123": {
+   "node": {
+    "id": "ast_m_0123",
+    "name": "2032 ET27 (M-type NEA)",
+    "gravity_ms2": 0.0001961947252609607,
+    "ambient_temp_k": 221.9911103830665,
+    "orbital_elements": {
+     "a": 1.5683,
+     "arg_periapsis_deg": 173.26,
+     "e": 0.1755,
+     "inc_deg": 0.88,
+     "lat_deg": null,
+     "lon_asc_node_deg": 288.58,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 4.23,
+     "parent": "sun",
+     "period_hours": 17215.875112767997
+    },
+    "state_vector": {
+     "earth_dist_km": 280089292.41950023,
+     "helio_r_au": 1.575808660993198,
+     "irradiance_wm2": 548.0890920786317,
+     "light_time_s": 934.2773140060123,
+     "pos_km": [
+      -216187040.30966264,
+      -3607278.9595821216,
+      93927508.07154277
+     ],
+     "true_anomaly_deg": 101.64308637167716,
+     "vel_kms": [
+      5.477291051241728,
+      -0.03295403527561343,
+      23.02758308599151
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 404005.1679586563,
+     "pgms": 430684.75452196377,
+     "rare_earths": 333494.8320413437,
+     "regolith": 135303.6175710594,
+     "thorium_isotopes": 171511.62790697673
+    },
+    "spectral_class": "M"
+   },
+   "ore": {
+    "metals": 404005.1679586563,
+    "pgms": 430684.75452196377,
+    "rare_earths": 333494.8320413437,
+    "regolith": 135303.6175710594,
+    "thorium_isotopes": 171511.62790697673
+   },
+   "grades": {
+    "metals": 2.12,
+    "pgms": 2.26,
+    "rare_earths": 1.75,
+    "regolith": 0.71,
+    "thorium_isotopes": 0.9
+   }
+  },
+  "ast_s_0030": {
+   "node": {
+    "id": "ast_s_0030",
+    "name": "2029 BE31 (S-type NEA)",
+    "gravity_ms2": 0.00017968009020484258,
+    "ambient_temp_k": 226.50763748476345,
+    "orbital_elements": {
+     "a": 1.5063,
+     "arg_periapsis_deg": 177.47,
+     "e": 0.1706,
+     "inc_deg": 0.96,
+     "lat_deg": null,
+     "lon_asc_node_deg": 308.67,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 45.31,
+     "parent": "sun",
+     "period_hours": 16206.42796118137
+    },
+    "state_vector": {
+     "earth_dist_km": 142596100.24239746,
+     "helio_r_au": 1.6675862200279112,
+     "irradiance_wm2": 489.41979387676975,
+     "light_time_s": 475.649391561403,
+     "pos_km": [
+      -33493290.00967011,
+      -3026315.075910326,
+      247190207.17304778
+     ],
+     "true_anomaly_deg": 136.139626019321,
+     "vel_kms": [
+      21.0113495933684,
+      0.21429101700674727,
+      5.787803987616689
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 206157.49235474007,
+     "pgms": 168420.84250764523,
+     "rare_earths": 216551.9877675841,
+     "regolith": 266792.0489296636,
+     "silicon": 275454.128440367
+    },
+    "spectral_class": "S"
+   },
+   "ore": {
+    "metals": 206157.49235474007,
+    "pgms": 168420.84250764523,
+    "rare_earths": 216551.9877675841,
+    "regolith": 266792.0489296636,
+    "silicon": 275454.128440367
+   },
+   "grades": {
+    "metals": 1.19,
+    "pgms": 0.97,
+    "rare_earths": 1.25,
+    "regolith": 1.54,
+    "silicon": 1.59
+   }
+  },
+  "ast_s_0198": {
+   "node": {
+    "id": "ast_s_0198",
+    "name": "2026 HQ5 (S-type NEA)",
+    "gravity_ms2": 0.00019372519280030565,
+    "ambient_temp_k": 241.4649667150157,
+    "orbital_elements": {
+     "a": 1.3255,
+     "arg_periapsis_deg": 12.17,
+     "e": 0.2478,
+     "inc_deg": 4.39,
+     "lat_deg": null,
+     "lon_asc_node_deg": 292.63,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 186.2,
+     "parent": "sun",
+     "period_hours": 13377.453984730912
+    },
+    "state_vector": {
+     "earth_dist_km": 292483915.13065356,
+     "helio_r_au": 1.4074502496666352,
+     "irradiance_wm2": 687.0558160752888,
+     "light_time_s": 975.6213251056955,
+     "pos_km": [
+      -208489679.85551694,
+      -15511053.353507927,
+      24968384.657556966
+     ],
+     "true_anomaly_deg": 242.07317768308206,
+     "vel_kms": [
+      8.631351256952584,
+      -0.05993827633167825,
+      22.734011773794542
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 258917.37891737893,
+     "pgms": 210370.3703703704,
+     "rare_earths": 271054.1310541311,
+     "regolith": 333760.68376068375,
+     "silicon": 345897.43589743593
+    },
+    "spectral_class": "S"
+   },
+   "ore": {
+    "metals": 258917.37891737893,
+    "pgms": 210370.3703703704,
+    "rare_earths": 271054.1310541311,
+    "regolith": 333760.68376068375,
+    "silicon": 345897.43589743593
+   },
+   "grades": {
+    "metals": 1.28,
+    "pgms": 1.04,
+    "rare_earths": 1.34,
+    "regolith": 1.65,
+    "silicon": 1.71
+   }
+  },
+  "ast_s_0169": {
+   "node": {
+    "id": "ast_s_0169",
+    "name": "2033 GN73 (S-type NEA)",
+    "gravity_ms2": 0.0002069054933555739,
+    "ambient_temp_k": 257.3478995828378,
+    "orbital_elements": {
+     "a": 1.1669,
+     "arg_periapsis_deg": 120.2,
+     "e": 0.0721,
+     "inc_deg": 6.5,
+     "lat_deg": null,
+     "lon_asc_node_deg": 98.5,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 267.94,
+     "parent": "sun",
+     "period_hours": 11050.29749266971
+    },
+    "state_vector": {
+     "earth_dist_km": 302124004.64358544,
+     "helio_r_au": 1.197460045046871,
+     "irradiance_wm2": 949.1526448414542,
+     "light_time_s": 1007.7772024657987,
+     "pos_km": [
+      159798305.46107003,
+      -16672505.946644729,
+      79226026.94518322
+     ],
+     "true_anomaly_deg": 115.10148002284406,
+     "vel_kms": [
+      13.344338990533515,
+      -1.8949581591123725,
+      -23.23310359299854
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 316839.54619124794,
+     "pgms": 255153.97082658025,
+     "rare_earths": 331329.09513776336,
+     "regolith": 406564.0194489465,
+     "silicon": 420583.4683954619
+    },
+    "spectral_class": "S"
+   },
+   "ore": {
+    "metals": 316839.54619124794,
+    "pgms": 255153.97082658025,
+    "rare_earths": 331329.09513776336,
+    "regolith": 406564.0194489465,
+    "silicon": 420583.4683954619
+   },
+   "grades": {
+    "metals": 1.13,
+    "pgms": 0.91,
+    "rare_earths": 1.18,
+    "regolith": 1.45,
+    "silicon": 1.5
+   }
+  },
+  "ast_s_0234": {
+   "node": {
+    "id": "ast_s_0234",
+    "name": "2026 JA41 (S-type NEA)",
+    "gravity_ms2": 0.00030329290878058934,
+    "ambient_temp_k": 260.0,
+    "orbital_elements": {
+     "a": 1.0669,
+     "arg_periapsis_deg": 250.63,
+     "e": 0.309,
+     "inc_deg": 6.37,
+     "lat_deg": null,
+     "lon_asc_node_deg": 268.18,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 179.73,
+     "parent": "sun",
+     "period_hours": 9659.728840255077
+    },
+    "state_vector": {
+     "earth_dist_km": 71290839.09342892,
+     "helio_r_au": 1.392484605933509,
+     "irradiance_wm2": 701.9033574543979,
+     "light_time_s": 237.80064238116668,
+     "pos_km": [
+      200312964.95852816,
+      22537523.133800864,
+      52544937.400239386
+     ],
+     "true_anomaly_deg": 186.56853677441913,
+     "vel_kms": [
+      4.244893608440212,
+      0.40060189984087646,
+      -20.603041836872226
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 995176.6467065868,
+     "pgms": 807561.3772455088,
+     "rare_earths": 1044520.4604790418,
+     "regolith": 1280678.1437125748,
+     "silicon": 1321464.0718562873
+    },
+    "spectral_class": "S"
+   },
+   "ore": {
+    "metals": 995176.6467065868,
+    "pgms": 807561.3772455088,
+    "rare_earths": 1044520.4604790418,
+    "regolith": 1280678.1437125748,
+    "silicon": 1321464.0718562873
+   },
+   "grades": {
+    "metals": 1.22,
+    "pgms": 0.99,
+    "rare_earths": 1.28,
+    "regolith": 1.57,
+    "silicon": 1.62
+   }
+  },
+  "ast_s_0223": {
+   "node": {
+    "ambient_temp_k": 260.0,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 1130872.0112517583,
+     "pgms": 913396.624472574,
+     "rare_earths": 1183066.1040787625,
+     "regolith": 1452735.5836849508,
+     "silicon": 1504929.676511955
+    },
+    "gravity_ms2": 0.0003163757747257355,
+    "id": "ast_s_0223",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 6185000.0,
+    "name": "2033 IP30 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.0677,
+     "arg_periapsis_deg": 270.12,
+     "e": 0.3137,
+     "inc_deg": 0.35,
+     "lat_deg": null,
+     "lon_asc_node_deg": 30.4,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 180.61,
+     "parent": "sun",
+     "period_hours": 9670.44279443006
+    },
+    "remaining_reserves_t": 6185000.0,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 212109554.3148393,
+     "helio_r_au": 1.4016631719806256,
+     "irradiance_wm2": 692.7408529016493,
+     "light_time_s": 707.5213156791266,
+     "pos_km": [
+      -116280884.98666005,
+      1278791.248262961,
+      -174485718.87431803
+     ],
+     "true_anomaly_deg": 183.160246502117,
+     "vel_kms": [
+      -17.058032275610405,
+      -0.01048907420177746,
+      11.99865474623704
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 1130872.0112517583,
+    "pgms": 913396.624472574,
+    "rare_earths": 1183066.1040787625,
+    "regolith": 1452735.5836849508,
+    "silicon": 1504929.676511955
+   },
+   "grades": {
+    "metals": 1.3,
+    "pgms": 1.05,
+    "rare_earths": 1.36,
+    "regolith": 1.67,
+    "silicon": 1.73
+   }
+  },
+  "ast_c_0038": {
+   "node": {
+    "ambient_temp_k": 260.0,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 407533.98058252427,
+     "pgms": 445.4,
+     "rare_earths": 1041712.2281553396,
+     "regolith": 996194.1747572816,
+     "water_ice": 2218796.1165048545
+    },
+    "gravity_ms2": 0.00028796707442523044,
+    "id": "ast_c_0038",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 4664000.0,
+    "name": "2028 BM39 (C-type NEA)",
+    "orbital_elements": {
+     "a": 1.1087,
+     "arg_periapsis_deg": 98.05,
+     "e": 0.1495,
+     "inc_deg": 10.48,
+     "lat_deg": null,
+     "lon_asc_node_deg": 351.89,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 11.86,
+     "parent": "sun",
+     "period_hours": 10233.064193162303
+    },
+    "remaining_reserves_t": 4664681.9,
+    "spectral_class": "C",
+    "state_vector": {
+     "earth_dist_km": 216731005.11580318,
+     "helio_r_au": 1.201667139967317,
+     "irradiance_wm2": 942.5182200691638,
+     "light_time_s": 722.9368162283896,
+     "pos_km": [
+      -135574549.23795426,
+      -24678394.120719478,
+      115441054.99404806
+     ],
+     "true_anomaly_deg": 130.9519936545909,
+     "vel_kms": [
+      14.496717826771011,
+      -3.5227116312145084,
+      21.302099461020543
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 407533.98058252427,
+    "pgms": 445.4,
+    "rare_earths": 1041712.2281553396,
+    "regolith": 996194.1747572816,
+    "water_ice": 2218796.1165048545
+   },
+   "grades": {
+    "metals": 0.54,
+    "rare_earths": 1.38,
+    "regolith": 1.32,
+    "water_ice": 2.94
+   }
+  },
+  "ast_s_0077": {
+   "node": {
+    "ambient_temp_k": 239.61823492129224,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 974498.2456140352,
+     "pgms": 787480.8368421053,
+     "rare_earths": 1021665.9228070178,
+     "regolith": 1255603.50877193,
+     "silicon": 1302454.3859649124
+    },
+    "gravity_ms2": 0.0003012757523481791,
+    "id": "ast_s_0077",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 5341000.0,
+    "name": "2031 CZ78 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.346,
+     "arg_periapsis_deg": 160.03,
+     "e": 0.2405,
+     "inc_deg": 11.63,
+     "lat_deg": null,
+     "lon_asc_node_deg": 25.4,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 293.97,
+     "parent": "sun",
+     "period_hours": 13689.142987476687
+    },
+    "remaining_reserves_t": 5341702.899999999,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 258274696.3423103,
+     "helio_r_au": 1.5087800547096486,
+     "irradiance_wm2": 597.8693044579791,
+     "light_time_s": 861.5116539800022,
+     "pos_km": [
+      133970266.27466182,
+      21703689.640045304,
+      -180349798.18576917
+     ],
+     "true_anomaly_deg": 228.45915880570664,
+     "vel_kms": [
+      -20.613531708335938,
+      3.4810044052705735,
+      -8.93499780177337
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 974498.2456140352,
+    "pgms": 787480.8368421053,
+    "rare_earths": 1021665.9228070178,
+    "regolith": 1255603.50877193,
+    "silicon": 1302454.3859649124
+   },
+   "grades": {
+    "metals": 1.04,
+    "pgms": 0.84,
+    "rare_earths": 1.09,
+    "regolith": 1.34,
+    "silicon": 1.39
+   }
+  },
+  "ast_s_0073": {
+   "node": {
+    "ambient_temp_k": 256.447460099206,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 1023156.5217391304,
+     "pgms": 828704.1652173913,
+     "rare_earths": 1071878.2608695652,
+     "regolith": 1315486.9565217393,
+     "silicon": 1364208.6956521738
+    },
+    "gravity_ms2": 0.0003061236346632836,
+    "id": "ast_s_0073",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 5603000.0,
+    "name": "2027 CV74 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.1751,
+     "arg_periapsis_deg": 288.23,
+     "e": 0.1285,
+     "inc_deg": 13.66,
+     "lat_deg": null,
+     "lon_asc_node_deg": 165.09,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 188.14,
+     "parent": "sun",
+     "period_hours": 11167.106237537302
+    },
+    "remaining_reserves_t": 5603434.6,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 283178625.62955886,
+     "helio_r_au": 1.3093474690977913,
+     "irradiance_wm2": 793.868004950844,
+     "light_time_s": 944.5822203758004,
+     "pos_km": [
+      -67899503.3781553,
+      46019893.357042275,
+      177873761.24580687
+     ],
+     "true_anomaly_deg": 155.95477912030165,
+     "vel_kms": [
+      22.387255115549266,
+      0.9259629807253498,
+      9.9037306971035
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 1023156.5217391304,
+    "pgms": 828704.1652173913,
+    "rare_earths": 1071878.2608695652,
+    "regolith": 1315486.9565217393,
+    "silicon": 1364208.6956521738
+   },
+   "grades": {
+    "metals": 1.05,
+    "pgms": 0.85,
+    "rare_earths": 1.1,
+    "regolith": 1.35,
+    "silicon": 1.4
+   }
+  },
+  "ast_c_0226": {
+   "node": {
+    "id": "ast_c_0226",
+    "name": "2027 IS33 (C-type NEA)",
+    "gravity_ms2": 0.00026784456718102,
+    "ambient_temp_k": 245.46742905477856,
+    "orbital_elements": {
+     "a": 1.2826,
+     "arg_periapsis_deg": 153.92,
+     "e": 0.2189,
+     "inc_deg": 10.81,
+     "lat_deg": null,
+     "lon_asc_node_deg": 7.2,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 288.36,
+     "parent": "sun",
+     "period_hours": 12733.688807750099
+    },
+    "state_vector": {
+     "earth_dist_km": 359576115.63509524,
+     "helio_r_au": 1.4927498766609468,
+     "irradiance_wm2": 610.7789165666067,
+     "light_time_s": 1199.4168166668665,
+     "pos_km": [
+      135028971.4303076,
+      -36219135.57783886,
+      174136989.51495862
+     ],
+     "true_anomaly_deg": 146.22319152950823,
+     "vel_kms": [
+      19.537362764875578,
+      1.5446041482286545,
+      -10.62186506061981
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 329853.515625,
+     "pgms": 380.1,
+     "rare_earths": 835628.9062499999,
+     "regolith": 798978.515625,
+     "water_ice": 1788539.0625
+    },
+    "spectral_class": "C"
+   },
+   "ore": {
+    "metals": 329853.515625,
+    "pgms": 380.1,
+    "rare_earths": 835628.9062499999,
+    "regolith": 798978.515625,
+    "water_ice": 1788539.0625
+   },
+   "grades": {
+    "metals": 0.45,
+    "rare_earths": 1.14,
+    "regolith": 1.09,
+    "water_ice": 2.44
+   }
+  },
+  "ast_m_0115": {
+   "node": {
+    "ambient_temp_k": 238.81276355961356,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 1645000,
+     "pgms": 1757000,
+     "rare_earths": 1351000,
+     "regolith": 546000,
+     "thorium_isotopes": 693000
+    },
+    "gravity_ms2": 0.00031305015408915945,
+    "id": "ast_m_0115",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 5992000.0,
+    "name": "2033 EL19 (M-type NEA)",
+    "orbital_elements": {
+     "a": 1.3551,
+     "arg_periapsis_deg": 24.28,
+     "e": 0.2354,
+     "inc_deg": 9.97,
+     "lat_deg": null,
+     "lon_asc_node_deg": 355.9,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 224.63,
+     "parent": "sun",
+     "period_hours": 13828.123546990875
+    },
+    "remaining_reserves_t": 5992000.0,
+    "spectral_class": "M",
+    "state_vector": {
+     "earth_dist_km": 225439393.7818866,
+     "helio_r_au": 1.6697730610353914,
+     "irradiance_wm2": 488.13868275507934,
+     "light_time_s": 751.9848740887492,
+     "pos_km": [
+      -243557848.2488831,
+      -12535379.69337954,
+      54034510.142983094
+     ],
+     "true_anomaly_deg": 172.56908389666978,
+     "vel_kms": [
+      3.6929578132993854,
+      -3.384213235068975,
+      19.565877004274654
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 1645000,
+    "pgms": 1757000,
+    "rare_earths": 1351000,
+    "regolith": 546000,
+    "thorium_isotopes": 693000
+   },
+   "grades": {
+    "metals": 2.35,
+    "pgms": 2.51,
+    "rare_earths": 1.93,
+    "regolith": 0.78,
+    "thorium_isotopes": 0.99
+   }
+  },
+  "ast_s_0214": {
+   "node": {
+    "ambient_temp_k": 219.6470096542964,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 973187,
+     "pgms": 785754,
+     "rare_earths": 1015774,
+     "regolith": 1254015,
+     "silicon": 1297603
+    },
+    "gravity_ms2": 0.00030101228413128466,
+    "id": "ast_s_0214",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 5327000.0,
+    "name": "2033 IG21 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.6019,
+     "arg_periapsis_deg": 146.88,
+     "e": 0.1103,
+     "inc_deg": 0.03,
+     "lat_deg": null,
+     "lon_asc_node_deg": 1.34,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 243.91,
+     "parent": "sun",
+     "period_hours": 17772.968412454007
+    },
+    "remaining_reserves_t": 5326332.387196391,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 177701960.3955673,
+     "helio_r_au": 1.5932960760925434,
+     "irradiance_wm2": 536.1238800905836,
+     "light_time_s": 592.7499363428526,
+     "pos_km": [
+      -112740414.78152256,
+      -108547.81672079093,
+      210004937.02815515
+     ],
+     "true_anomaly_deg": 93.55103185996346,
+     "vel_kms": [
+      19.485857365371135,
+      -0.007263043388850824,
+      13.419377426763448
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 973187,
+    "pgms": 785754,
+    "rare_earths": 1015774,
+    "regolith": 1254015,
+    "silicon": 1297603
+   },
+   "grades": {
+    "metals": 1.14,
+    "pgms": 0.92,
+    "rare_earths": 1.19,
+    "regolith": 1.47,
+    "silicon": 1.52
+   }
+  },
+  "ast_c_0072": {
+   "node": {
+    "ambient_temp_k": 260.0,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 390795.1807228917,
+     "pgms": 329.5,
+     "rare_earths": 996144.578313253,
+     "regolith": 950168.6746987952,
+     "water_ice": 2114891.56626506
+    },
+    "gravity_ms2": 0.00028353610705660005,
+    "id": "ast_c_0072",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 4452000.0,
+    "name": "2026 CU73 (C-type NEA)",
+    "orbital_elements": {
+     "a": 1.1306,
+     "arg_periapsis_deg": 30.68,
+     "e": 0.3132,
+     "inc_deg": 8.35,
+     "lat_deg": null,
+     "lon_asc_node_deg": 4.68,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 133.9,
+     "parent": "sun",
+     "period_hours": 10538.709969471423
+    },
+    "remaining_reserves_t": 4452329.5,
+    "spectral_class": "C",
+    "state_vector": {
+     "earth_dist_km": 236639421.4473874,
+     "helio_r_au": 0.7989022487335077,
+     "irradiance_wm2": 2132.410626041438,
+     "light_time_s": 789.3441450331196,
+     "pos_km": [
+      118551639.87322506,
+      791560.0157284932,
+      -15116094.4966238
+     ],
+     "true_anomaly_deg": 331.93404256599996,
+     "vel_kms": [
+      -9.05861940823295,
+      5.432661593359254,
+      -36.39563766504915
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 390795.1807228917,
+    "pgms": 329.5,
+    "rare_earths": 996144.578313253,
+    "regolith": 950168.6746987952,
+    "water_ice": 2114891.56626506
+   },
+   "grades": {
+    "metals": 0.51,
+    "rare_earths": 1.3,
+    "regolith": 1.24,
+    "water_ice": 2.76
+   }
+  },
+  "ast_s_0156": {
+   "node": {
+    "ambient_temp_k": 247.91695010832095,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 1045449.2350486788,
+     "pgms": 845936.0222531295,
+     "rare_earths": 1101312.9346314324,
+     "regolith": 1348709.318497914,
+     "silicon": 1396592.4895688456
+    },
+    "gravity_ms2": 0.0003085627536917186,
+    "id": "ast_s_0156",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 5738000.0,
+    "name": "2029 GA60 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.2574,
+     "arg_periapsis_deg": 264.22,
+     "e": 0.133,
+     "inc_deg": 12.69,
+     "lat_deg": null,
+     "lon_asc_node_deg": 348.55,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 92.15,
+     "parent": "sun",
+     "period_hours": 12359.963619426244
+    },
+    "remaining_reserves_t": 5738000.0,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 298709644.8914303,
+     "helio_r_au": 1.403514002031043,
+     "irradiance_wm2": 690.9150069239328,
+     "light_time_s": 996.3881242517126,
+     "pos_km": [
+      141842994.15650696,
+      39381359.053368874,
+      -149713097.50077167
+     ],
+     "true_anomaly_deg": 154.40955735349857,
+     "vel_kms": [
+      -16.318821157042322,
+      2.9858786642238364,
+      -16.834711832743753
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 1045449.2350486788,
+    "pgms": 845936.0222531295,
+    "rare_earths": 1101312.9346314324,
+    "regolith": 1348709.318497914,
+    "silicon": 1396592.4895688456
+   },
+   "grades": {
+    "metals": 1.31,
+    "pgms": 1.06,
+    "rare_earths": 1.38,
+    "regolith": 1.69,
+    "silicon": 1.75
+   }
+  },
+  "ast_s_0140": {
+   "node": {
+    "ambient_temp_k": 235.96465471422957,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 449737.0517928287,
+     "pgms": 361745.0199203187,
+     "rare_earths": 469290.8366533864,
+     "regolith": 576836.6533864541,
+     "silicon": 596390.4382470119
+    },
+    "gravity_ms2": 0.00023247781034616943,
+    "id": "ast_s_0140",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 2454000.0,
+    "name": "2031 FK44 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.388,
+     "arg_periapsis_deg": 147.59,
+     "e": 0.088,
+     "inc_deg": 12.48,
+     "lat_deg": null,
+     "lon_asc_node_deg": 297.92,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 193.77,
+     "parent": "sun",
+     "period_hours": 14334.910647150202
+    },
+    "remaining_reserves_t": 2454000.0,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 343551192.915834,
+     "helio_r_au": 1.2942939008426115,
+     "irradiance_wm2": 812.4419052230793,
+     "light_time_s": 1145.9634281921597,
+     "pos_km": [
+      -120464306.21198198,
+      -7870369.885084387,
+      -151382004.1677803
+     ],
+     "true_anomaly_deg": 43.25181337308399,
+     "vel_kms": [
+      -21.456728611434546,
+      -5.794085512782609,
+      15.418344564284757
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 449737.0517928287,
+    "pgms": 361745.0199203187,
+    "rare_earths": 469290.8366533864,
+    "regolith": 576836.6533864541,
+    "silicon": 596390.4382470119
+   },
+   "grades": {
+    "metals": 0.92,
+    "pgms": 0.74,
+    "rare_earths": 0.96,
+    "regolith": 1.18,
+    "silicon": 1.22
+   }
+  },
+  "ast_s_0062": {
+   "node": {
+    "ambient_temp_k": 247.44196571400389,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 671496.4234620887,
+     "pgms": 540344.7782546495,
+     "rare_earths": 702972.8183118742,
+     "regolith": 860354.7925608011,
+     "silicon": 891831.1874105865
+    },
+    "gravity_ms2": 0.00026578285178108235,
+    "id": "ast_s_0062",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 3667000.0,
+    "name": "2034 CK63 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.2622,
+     "arg_periapsis_deg": 75.08,
+     "e": 0.1806,
+     "inc_deg": 12.57,
+     "lat_deg": null,
+     "lon_asc_node_deg": 267.93,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 201.2,
+     "parent": "sun",
+     "period_hours": 12431.27811701554
+    },
+    "remaining_reserves_t": 3667000.0,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 200000016.16959032,
+     "helio_r_au": 1.0596300804529608,
+     "irradiance_wm2": 1212.1310279176876,
+     "light_time_s": 667.1282443322518,
+     "pos_km": [
+      149126997.48543525,
+      32887734.305109017,
+      -42516113.24658297
+     ],
+     "true_anomaly_deg": 32.498657061565865,
+     "vel_kms": [
+      -5.619757381323441,
+      -1.4988923492751742,
+      -30.622534187369876
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 671496.4234620887,
+    "pgms": 540344.7782546495,
+    "rare_earths": 702972.8183118742,
+    "regolith": 860354.7925608011,
+    "silicon": 891831.1874105865
+   },
+   "grades": {
+    "metals": 1.28,
+    "pgms": 1.03,
+    "rare_earths": 1.34,
+    "regolith": 1.64,
+    "silicon": 1.7
+   }
+  },
+  "ast_c_0144": {
+   "node": {
+    "id": "ast_c_0144",
+    "name": "2026 FO48 (C-type NEA)",
+    "gravity_ms2": 0.0002406795555166668,
+    "ambient_temp_k": 225.9896316549705,
+    "orbital_elements": {
+     "a": 1.5133,
+     "arg_periapsis_deg": 283.6,
+     "e": 0.109,
+     "inc_deg": 0.01,
+     "lat_deg": null,
+     "lon_asc_node_deg": 101.19,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 8.42,
+     "parent": "sun",
+     "period_hours": 16318.127089989262
+    },
+    "state_vector": {
+     "earth_dist_km": 202958931.8385667,
+     "helio_r_au": 1.6774068604016616,
+     "irradiance_wm2": 483.7058005162541,
+     "light_time_s": 676.9981246111491,
+     "pos_km": [
+      -217350747.07239115,
+      41461.386262819535,
+      125410427.62473407
+     ],
+     "true_anomaly_deg": 185.19475718240918,
+     "vel_kms": [
+      11.059754951457357,
+      -0.0012606635190769108,
+      18.686848949652827
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 239445.8077709611,
+     "rare_earths": 606967.2801635992,
+     "regolith": 579124.744376278,
+     "water_ice": 1297462.1676891614
+    },
+    "spectral_class": "C"
+   },
+   "ore": {
+    "metals": 239445.8077709611,
+    "rare_earths": 606967.2801635992,
+    "regolith": 579124.744376278,
+    "water_ice": 1297462.1676891614
+   },
+   "grades": {
+    "metals": 0.43,
+    "rare_earths": 1.09,
+    "regolith": 1.04,
+    "water_ice": 2.33
+   }
+  },
+  "ast_m_0239": {
+   "node": {
+    "id": "ast_m_0239",
+    "name": "2031 JF46 (M-type NEA)",
+    "gravity_ms2": 0.0001828485114973444,
+    "ambient_temp_k": 224.3295884946659,
+    "orbital_elements": {
+     "a": 1.5357,
+     "arg_periapsis_deg": 332.1,
+     "e": 0.3124,
+     "inc_deg": 6.18,
+     "lat_deg": null,
+     "lon_asc_node_deg": 305.49,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 64.94,
+     "parent": "sun",
+     "period_hours": 16683.07779716894
+    },
+    "state_vector": {
+     "earth_dist_km": 93657661.32323246,
+     "helio_r_au": 1.520880897078449,
+     "irradiance_wm2": 588.3932951252676,
+     "light_time_s": 312.40833057658995,
+     "pos_km": [
+      -223997252.41625103,
+      -17495396.96883301,
+      -35843267.73517807
+     ],
+     "true_anomaly_deg": 253.48574247546546,
+     "vel_kms": [
+      3.9606136684831776,
+      -1.1541833175023335,
+      23.9146146010608
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 327387.0967741936,
+     "pgms": 350481.9432637571,
+     "rare_earths": 270477.9032258065,
+     "regolith": 108751.42314990512,
+     "thorium_isotopes": 138204.93358633778
+    },
+    "spectral_class": "M"
+   },
+   "ore": {
+    "metals": 327387.0967741936,
+    "pgms": 350481.9432637571,
+    "rare_earths": 270477.9032258065,
+    "regolith": 108751.42314990512,
+    "thorium_isotopes": 138204.93358633778
+   },
+   "grades": {
+    "metals": 2.89,
+    "pgms": 3.09,
+    "rare_earths": 2.38,
+    "regolith": 0.96,
+    "thorium_isotopes": 1.22
+   }
+  },
+  "ast_m_0066": {
+   "node": {
+    "id": "ast_m_0066",
+    "name": "2029 CO67 (M-type NEA)",
+    "gravity_ms2": 0.00022514380929892087,
+    "ambient_temp_k": 240.9162996787923,
+    "orbital_elements": {
+     "a": 1.3315,
+     "arg_periapsis_deg": 169.48,
+     "e": 0.2576,
+     "inc_deg": 9.83,
+     "lat_deg": null,
+     "lon_asc_node_deg": 286.04,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 230.05,
+     "parent": "sun",
+     "period_hours": 13469.060444485647
+    },
+    "state_vector": {
+     "earth_dist_km": 151553448.23709977,
+     "helio_r_au": 1.3504283479580972,
+     "irradiance_wm2": 746.3027349710585,
+     "light_time_s": 505.5278883536816,
+     "pos_km": [
+      -182463127.62768745,
+      -34199557.97118372,
+      79687920.77282564
+     ],
+     "true_anomaly_deg": 107.96291864122266,
+     "vel_kms": [
+      3.8418433113051336,
+      -0.5643017242375042,
+      25.149680383195793
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 611177.4193548387,
+     "pgms": 651814.1838709676,
+     "rare_earths": 503630.0806451613,
+     "regolith": 204474.79838709676,
+     "thorium_isotopes": 258402.2177419354
+    },
+    "spectral_class": "M"
+   },
+   "ore": {
+    "metals": 611177.4193548387,
+    "pgms": 651814.1838709676,
+    "rare_earths": 503630.0806451613,
+    "regolith": 204474.79838709676,
+    "thorium_isotopes": 258402.2177419354
+   },
+   "grades": {
+    "metals": 2.72,
+    "pgms": 2.9,
+    "rare_earths": 2.24,
+    "regolith": 0.91,
+    "thorium_isotopes": 1.15
+   }
+  },
+  "ast_s_0501": {
+   "node": {
+    "ambient_temp_k": 193.10126011023087,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 1086937.5000000002,
+     "pgms": 888618.2000000001,
+     "rare_earths": 1145375.0000000002,
+     "regolith": 1402500.0000000002,
+     "silicon": 1460937.5000000002
+    },
+    "gravity_ms2": 0.00031291077288013447,
+    "id": "ast_s_0501",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 5984000.0,
+    "name": "2032 TH17 (S-type Inner Belt)",
+    "orbital_elements": {
+     "a": 2.0726,
+     "arg_periapsis_deg": 2.19,
+     "e": 0.1886,
+     "inc_deg": 0.07,
+     "lat_deg": null,
+     "lon_asc_node_deg": 270.37,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 185.77,
+     "parent": "sun",
+     "period_hours": 26156.55420097425
+    },
+    "remaining_reserves_t": 5984368.2,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 346121808.1427049,
+     "helio_r_au": 1.8283879681043045,
+     "irradiance_wm2": 407.1190418780229,
+     "light_time_s": 1154.5380776146974,
+     "pos_km": [
+      243556650.89383477,
+      296572.44938306435,
+      124478400.93461877
+     ],
+     "true_anomaly_deg": 60.36907681364863,
+     "vel_kms": [
+      13.556622407389868,
+      0.01671160058742783,
+      -18.936330292471457
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 1086937.5000000002,
+    "pgms": 888618.2000000001,
+    "rare_earths": 1145375.0000000002,
+    "regolith": 1402500.0000000002,
+    "silicon": 1460937.5000000002
+   },
+   "grades": {
+    "metals": 0.93,
+    "pgms": 0.76,
+    "rare_earths": 0.98,
+    "regolith": 1.2,
+    "silicon": 1.25
+   }
+  },
+  "ast_c_0259": {
+   "node": {
+    "ambient_temp_k": 204.97797590478396,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 748000.0000000001,
+     "rare_earths": 1920999.9999999998,
+     "regolith": 1836000.0000000002,
+     "water_ice": 4080000.0
+    },
+    "gravity_ms2": 0.00035291497496122885,
+    "id": "ast_c_0259",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 8585000.0,
+    "name": "2033 JZ66 (C-type Inner Belt)",
+    "orbital_elements": {
+     "a": 1.8394,
+     "arg_periapsis_deg": 158.46,
+     "e": 0.0667,
+     "inc_deg": 0.05,
+     "lat_deg": null,
+     "lon_asc_node_deg": 210.57,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 131.49,
+     "parent": "sun",
+     "period_hours": 21868.26123160431
+    },
+    "remaining_reserves_t": 8585000.0,
+    "spectral_class": "C",
+    "state_vector": {
+     "earth_dist_km": 356502363.78805506,
+     "helio_r_au": 1.961218528428652,
+     "irradiance_wm2": 353.8393675466945,
+     "light_time_s": 1189.1638841296503,
+     "pos_km": [
+      -293081547.95162624,
+      -119905.4751517913,
+      13538798.942564331
+     ],
+     "true_anomaly_deg": 173.6148690664791,
+     "vel_kms": [
+      0.7852444531219778,
+      0.015779306836612585,
+      20.536826642839536
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 748000.0000000001,
+    "rare_earths": 1920999.9999999998,
+    "regolith": 1836000.0000000002,
+    "water_ice": 4080000.0
+   },
+   "grades": {
+    "metals": 0.44,
+    "rare_earths": 1.13,
+    "regolith": 1.08,
+    "water_ice": 2.4
+   }
+  },
+  "ast_v_0407": {
+   "node": {
+    "ambient_temp_k": 196.22394076530654,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 2034365.558912387,
+     "pgms": 1464743.2024169185,
+     "rare_earths": 2180839.8791540787,
+     "regolith": 2262214.5015105736,
+     "silicon": 2831836.858006042
+    },
+    "gravity_ms2": 0.0003806702851274227,
+    "id": "ast_v_0407",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 10774000.0,
+    "name": "2028 PR20 (V-type Inner Belt)",
+    "orbital_elements": {
+     "a": 2.0072,
+     "arg_periapsis_deg": 211.59,
+     "e": 0.0555,
+     "inc_deg": 0.9,
+     "lat_deg": null,
+     "lon_asc_node_deg": 327.0,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 116.89,
+     "parent": "sun",
+     "period_hours": 24927.565946746956
+    },
+    "remaining_reserves_t": 10774000.0,
+    "spectral_class": "V",
+    "state_vector": {
+     "earth_dist_km": 269053532.9481302,
+     "helio_r_au": 2.108878721697356,
+     "irradiance_wm2": 306.0235969544576,
+     "light_time_s": 897.4659827770924,
+     "pos_km": [
+      293644463.6174575,
+      4031026.722089384,
+      -115267890.70871052
+     ],
+     "true_anomaly_deg": 202.84545485105468,
+     "vel_kms": [
+      -7.72434125450636,
+      0.17672193977775913,
+      -18.429787733078427
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 2034365.558912387,
+    "pgms": 1464743.2024169185,
+    "rare_earths": 2180839.8791540787,
+    "regolith": 2262214.5015105736,
+    "silicon": 2831836.858006042
+   },
+   "grades": {
+    "metals": 1.25,
+    "pgms": 0.9,
+    "rare_earths": 1.34,
+    "regolith": 1.39,
+    "silicon": 1.74
+   }
+  },
+  "ast_s_0380": {
+   "node": {
+    "id": "ast_s_0380",
+    "name": "2028 OQ90 (S-type Inner Belt)",
+    "gravity_ms2": 0.00036733591638380976,
+    "ambient_temp_k": 191.88047843137753,
+    "orbital_elements": {
+     "a": 2.0991,
+     "arg_periapsis_deg": 269.15,
+     "e": 0.0558,
+     "inc_deg": 0.14,
+     "lat_deg": null,
+     "lon_asc_node_deg": 18.94,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 313.98,
+     "parent": "sun",
+     "period_hours": 26658.976762457205
+    },
+    "state_vector": {
+     "earth_dist_km": 428679460.9667397,
+     "helio_r_au": 2.0803798542236875,
+     "irradiance_wm2": 314.46538425658093,
+     "light_time_s": 1429.9207652740208,
+     "pos_km": [
+      -284059666.5026872,
+      -68589.65646455005,
+      127154379.87546629
+     ],
+     "true_anomaly_deg": 276.0248629348217,
+     "vel_kms": [
+      9.504452864155455,
+      -0.05014709032082344,
+      18.43615226779917
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 1773847.8260869563,
+     "pgms": 1428097.8260869563,
+     "rare_earths": 1849010.869565217,
+     "regolith": 2269923.913043478,
+     "silicon": 2360119.565217391
+    },
+    "spectral_class": "S"
+   },
+   "ore": {
+    "metals": 1773847.8260869563,
+    "pgms": 1428097.8260869563,
+    "rare_earths": 1849010.869565217,
+    "regolith": 2269923.913043478,
+    "silicon": 2360119.565217391
+   },
+   "grades": {
+    "metals": 1.18,
+    "pgms": 0.95,
+    "rare_earths": 1.23,
+    "regolith": 1.51,
+    "silicon": 1.57
+   }
+  },
+  "ast_c_0059": {
+   "node": {
+    "ambient_temp_k": 220.62518333773124,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 527595.8466453674,
+     "rare_earths": 1343588.3460063895,
+     "regolith": 1285415.335463259,
+     "water_ice": 2849017.571884984
+    },
+    "gravity_ms2": 0.0003132763841975338,
+    "id": "ast_c_0059",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 6005000.0,
+    "name": "2031 CH60 (C-type NEA)",
+    "orbital_elements": {
+     "a": 1.5877,
+     "arg_periapsis_deg": 238.39,
+     "e": 0.2428,
+     "inc_deg": 1.58,
+     "lat_deg": null,
+     "lon_asc_node_deg": 250.14,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 343.97,
+     "parent": "sun",
+     "period_hours": 17537.61788046762
+    },
+    "remaining_reserves_t": 6005617.100000001,
+    "spectral_class": "C",
+    "state_vector": {
+     "earth_dist_km": 53964864.73320972,
+     "helio_r_au": 1.3155948140833287,
+     "irradiance_wm2": 786.3462489569376,
+     "light_time_s": 180.00741277223767,
+     "pos_km": [
+      59167122.41762467,
+      -223969.37508162437,
+      -187705752.58115596
+     ],
+     "true_anomaly_deg": 303.97541676592954,
+     "vel_kms": [
+      -27.858378100688398,
+      -0.7567945927230189,
+      -3.6361516193698886
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 527595.8466453674,
+    "rare_earths": 1343588.3460063895,
+    "regolith": 1285415.335463259,
+    "water_ice": 2849017.571884984
+   },
+   "grades": {
+    "metals": 0.55,
+    "rare_earths": 1.4,
+    "regolith": 1.34,
+    "water_ice": 2.97
+   }
+  },
+  "ast_v_0342": {
+   "node": {
+    "id": "ast_v_0342",
+    "name": "2026 NE52 (V-type Inner Belt)",
+    "gravity_ms2": 0.0003641849078643759,
+    "ambient_temp_k": 191.59105716041915,
+    "orbital_elements": {
+     "a": 2.1054,
+     "arg_periapsis_deg": 284.97,
+     "e": 0.1824,
+     "inc_deg": 1.16,
+     "lat_deg": null,
+     "lon_asc_node_deg": 146.45,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 107.7,
+     "parent": "sun",
+     "period_hours": 26779.974105020337
+    },
+    "state_vector": {
+     "earth_dist_km": 118792465.35611618,
+     "helio_r_au": 1.7300482782852205,
+     "irradiance_wm2": 454.7175119861448,
+     "light_time_s": 396.24901222870716,
+     "pos_km": [
+      141788850.79852125,
+      -5239410.498481271,
+      -216452957.70651066
+     ],
+     "true_anomaly_deg": 345.3528819868411,
+     "vel_kms": [
+      -21.073329328427373,
+      0.02229538503976826,
+      -12.653405678619706
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 1772832.2147651007,
+     "pgms": 1278971.812080537,
+     "rare_earths": 1912126.1744966444,
+     "regolith": 1988104.6979865776,
+     "silicon": 2481965.1006711414
+    },
+    "spectral_class": "V",
+    "remaining_reserves_t": 9434000.0
+   },
+   "ore": {
+    "metals": 1772832.2147651007,
+    "pgms": 1278971.812080537,
+    "rare_earths": 1912126.1744966444,
+    "regolith": 1988104.6979865776,
+    "silicon": 2481965.1006711414
+   },
+   "grades": {
+    "metals": 1.4,
+    "pgms": 1.01,
+    "rare_earths": 1.51,
+    "regolith": 1.57,
+    "silicon": 1.96
+   }
+  },
+  "ast_s_0141": {
+   "node": {
+    "ambient_temp_k": 221.59681661054492,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 1135439.5796847637,
+     "pgms": 928276.5026269704,
+     "rare_earths": 1190028.021015762,
+     "regolith": 1462970.2276707534,
+     "silicon": 1517558.669001751
+    },
+    "gravity_ms2": 0.00031720906243604884,
+    "id": "ast_s_0141",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 6234000.0,
+    "name": "2032 FL45 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.5738,
+     "arg_periapsis_deg": 189.04,
+     "e": 0.2007,
+     "inc_deg": 11.19,
+     "lat_deg": null,
+     "lon_asc_node_deg": 290.79,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 126.55,
+     "parent": "sun",
+     "period_hours": 17307.936874787683
+    },
+    "remaining_reserves_t": 6234273.0,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 416623246.00296634,
+     "helio_r_au": 1.8051492582858946,
+     "irradiance_wm2": 417.66866167676056,
+     "light_time_s": 1389.7055609149659,
+     "pos_km": [
+      -24800459.472133383,
+      -23396627.968757622,
+      267885496.53086156
+     ],
+     "true_anomaly_deg": 144.44392829642837,
+     "vel_kms": [
+      19.594653838803325,
+      3.2762271136136114,
+      4.951414272009291
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 1135439.5796847637,
+    "pgms": 928276.5026269704,
+    "rare_earths": 1190028.021015762,
+    "regolith": 1462970.2276707534,
+    "silicon": 1517558.669001751
+   },
+   "grades": {
+    "metals": 1.04,
+    "pgms": 0.85,
+    "rare_earths": 1.09,
+    "regolith": 1.34,
+    "silicon": 1.39
+   }
+  },
+  "ast_c_0125": {
+   "node": {
+    "ambient_temp_k": 230.56418331901287,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 426845.4604920485,
+     "pgms": 326.8,
+     "rare_earths": 1089999.9456385858,
+     "regolith": 1044197.0033129997,
+     "water_ice": 2324851.794071763
+    },
+    "gravity_ms2": 0.0002924653866071353,
+    "id": "ast_c_0125",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 4886000.0,
+    "name": "2034 EV29 (C-type NEA)",
+    "orbital_elements": {
+     "a": 1.4538,
+     "arg_periapsis_deg": 121.83,
+     "e": 0.1015,
+     "inc_deg": 1.41,
+     "lat_deg": null,
+     "lon_asc_node_deg": 266.72,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 312.53,
+     "parent": "sun",
+     "period_hours": 15365.982142627983
+    },
+    "remaining_reserves_t": 4886221.003515397,
+    "spectral_class": "C",
+    "state_vector": {
+     "earth_dist_km": 54889637.30062932,
+     "helio_r_au": 1.3493441483764947,
+     "irradiance_wm2": 747.502527013567,
+     "light_time_s": 183.09212201939155,
+     "pos_km": [
+      42795696.44562681,
+      773836.8710488675,
+      -197268826.83589697
+     ],
+     "true_anomaly_deg": 49.20719505275479,
+     "vel_kms": [
+      -25.462731558573964,
+      -0.6362483943995323,
+      -7.4788805600671235
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 426845.4604920485,
+    "pgms": 326.8,
+    "rare_earths": 1089999.9456385858,
+    "regolith": 1044197.0033129997,
+    "water_ice": 2324851.794071763
+   },
+   "grades": {
+    "metals": 0.56,
+    "rare_earths": 1.43,
+    "regolith": 1.37,
+    "water_ice": 3.05
+   }
+  },
+  "ast_v_0486": {
+   "node": {
+    "ambient_temp_k": 185.0738699291875,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 2288812.5,
+     "pgms": 1656491.2219512195,
+     "rare_earths": 2475227.517073171,
+     "regolith": 2567935.975609756,
+     "silicon": 3219224.0853658537
+    },
+    "gravity_ms2": 0.0003968499243462032,
+    "id": "ast_v_0486",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 12207000.0,
+    "name": "2026 SS2 (V-type Inner Belt)",
+    "orbital_elements": {
+     "a": 2.2563,
+     "arg_periapsis_deg": 231.34,
+     "e": 0.1846,
+     "inc_deg": 3.84,
+     "lat_deg": null,
+     "lon_asc_node_deg": 39.04,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 10.34,
+     "parent": "sun",
+     "period_hours": 29709.85521487275
+    },
+    "remaining_reserves_t": 12207691.3,
+    "spectral_class": "V",
+    "state_vector": {
+     "earth_dist_km": 315205363.9900421,
+     "helio_r_au": 2.2570776474125887,
+     "irradiance_wm2": 267.1561188471702,
+     "light_time_s": 1051.4119204094256,
+     "pos_km": [
+      331087815.12819046,
+      -10587181.002920318,
+      -65414071.72738313
+     ],
+     "true_anomaly_deg": 100.74292954836947,
+     "vel_kms": [
+      -0.14591461598686753,
+      1.0381059355395506,
+      -19.794147350125293
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 2288812.5,
+    "pgms": 1656491.2219512195,
+    "rare_earths": 2475227.517073171,
+    "regolith": 2567935.975609756,
+    "silicon": 3219224.0853658537
+   },
+   "grades": {
+    "metals": 1.23,
+    "pgms": 0.89,
+    "rare_earths": 1.33,
+    "regolith": 1.38,
+    "silicon": 1.73
+   }
+  },
+  "ast_s_0260": {
+   "node": {
+    "ambient_temp_k": 177.86994705591798,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 1629883.597883598,
+     "pgms": 1316444.4444444443,
+     "rare_earths": 1692571.4285714286,
+     "regolith": 2084370.3703703706,
+     "silicon": 2162730.1587301586
+    },
+    "gravity_ms2": 0.00035699222417135237,
+    "id": "ast_s_0260",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 8886000.0,
+    "name": "2034 KA67 (S-type Inner Belt)",
+    "orbital_elements": {
+     "a": 2.4428,
+     "arg_periapsis_deg": 61.03,
+     "e": 0.0666,
+     "inc_deg": 0.23,
+     "lat_deg": null,
+     "lon_asc_node_deg": 57.39,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 109.38,
+     "parent": "sun",
+     "period_hours": 33467.874108390475
+    },
+    "remaining_reserves_t": 8886000.0,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 445568080.01112854,
+     "helio_r_au": 2.399535064000083,
+     "irradiance_wm2": 236.37629655948464,
+     "light_time_s": 1486.2551345808993,
+     "pos_km": [
+      -343802308.47524905,
+      939242.7785735093,
+      103224043.39662433
+     ],
+     "true_anomaly_deg": 78.29175893937033,
+     "vel_kms": [
+      4.3733014607891985,
+      -0.05567104341644029,
+      18.89781327583775
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 1629883.597883598,
+    "pgms": 1316444.4444444443,
+    "rare_earths": 1692571.4285714286,
+    "regolith": 2084370.3703703706,
+    "silicon": 2162730.1587301586
+   },
+   "grades": {
+    "metals": 1.04,
+    "pgms": 0.84,
+    "rare_earths": 1.08,
+    "regolith": 1.33,
+    "silicon": 1.38
+   }
+  },
+  "ast_c_0200": {
+   "node": {
+    "ambient_temp_k": 260.0,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 198733.2185886403,
+     "rare_earths": 506574.8709122203,
+     "regolith": 483194.4922547332,
+     "water_ice": 1075497.418244406
+    },
+    "gravity_ms2": 0.00022631610554736537,
+    "id": "ast_c_0200",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 2264000.0,
+    "name": "2028 HS7 (C-type NEA)",
+    "orbital_elements": {
+     "a": 1.063,
+     "arg_periapsis_deg": 187.42,
+     "e": 0.1211,
+     "inc_deg": 11.79,
+     "lat_deg": null,
+     "lon_asc_node_deg": 280.41,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 141.59,
+     "parent": "sun",
+     "period_hours": 9606.887524117228
+    },
+    "remaining_reserves_t": 2264000.0,
+    "spectral_class": "C",
+    "state_vector": {
+     "earth_dist_km": 313056681.5806946,
+     "helio_r_au": 1.1407793419316006,
+     "irradiance_wm2": 1045.8149097417256,
+     "light_time_s": 1044.244687372004,
+     "pos_km": [
+      -82143908.43892866,
+      -22441492.20064535,
+      147895116.47290063
+     ],
+     "true_anomaly_deg": 132.52068686392775,
+     "vel_kms": [
+      21.547598129614865,
+      3.8371895671203236,
+      15.547580832904554
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 198733.2185886403,
+    "rare_earths": 506574.8709122203,
+    "regolith": 483194.4922547332,
+    "water_ice": 1075497.418244406
+   },
+   "grades": {
+    "metals": 0.51,
+    "rare_earths": 1.3,
+    "regolith": 1.24,
+    "water_ice": 2.76
+   }
+  },
+  "ast_s_0133": {
+   "node": {
+    "id": "ast_s_0133",
+    "name": "2033 FD37 (S-type NEA)",
+    "gravity_ms2": 0.00012709782282758738,
+    "ambient_temp_k": 260.0,
+    "orbital_elements": {
+     "a": 1.1103,
+     "arg_periapsis_deg": 232.9,
+     "e": 0.1329,
+     "inc_deg": 1.02,
+     "lat_deg": null,
+     "lon_asc_node_deg": 358.52,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 86.59,
+     "parent": "sun",
+     "period_hours": 10255.97803385872
+    },
+    "state_vector": {
+     "earth_dist_km": 146978097.1615004,
+     "helio_r_au": 0.9643928523570181,
+     "irradiance_wm2": 1463.3565619438364,
+     "light_time_s": 490.2661599362196,
+     "pos_km": [
+      -69452693.60921794,
+      -2282227.761454056,
+      126432867.77544731
+     ],
+     "true_anomaly_deg": 9.802622271021578,
+     "vel_kms": [
+      27.960332664004902,
+      -0.27352988112560295,
+      16.090715658765806
+     ]
+    },
+    "commodity_reserves_t": {
+     "metals": 73462.66247833188,
+     "pgms": 59111.55378486055,
+     "rare_earths": 76525.54450709469,
+     "regolith": 93280.40106348078,
+     "silicon": 97454.18326693226
+    },
+    "spectral_class": "S"
+   },
+   "ore": {
+    "metals": 73462.66247833188,
+    "pgms": 59111.55378486055,
+    "rare_earths": 76525.54450709469,
+    "regolith": 93280.40106348078,
+    "silicon": 97454.18326693226
+   },
+   "grades": {
+    "metals": 0.92,
+    "pgms": 0.74,
+    "rare_earths": 0.96,
+    "regolith": 1.18,
+    "silicon": 1.22
+   }
+  },
+  "ast_s_0090": {
+   "node": {
+    "ambient_temp_k": 231.73805843787872,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 74929.60288808664,
+     "pgms": 60833.93501805053,
+     "rare_earths": 78638.98916967509,
+     "regolith": 96444.04332129964,
+     "silicon": 100153.42960288808
+    },
+    "gravity_ms2": 0.00012814566749685746,
+    "id": "ast_s_0090",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 411000.0,
+    "name": "2026 DM91 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.4391,
+     "arg_periapsis_deg": 130.18,
+     "e": 0.2741,
+     "inc_deg": 11.34,
+     "lat_deg": null,
+     "lon_asc_node_deg": 133.71,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 101.65,
+     "parent": "sun",
+     "period_hours": 15133.652660064176
+    },
+    "remaining_reserves_t": 411000.0,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 416433002.73307717,
+     "helio_r_au": 1.7830298800363094,
+     "irradiance_wm2": 428.09571706651406,
+     "light_time_s": 1389.0709776730848,
+     "pos_km": [
+      123483540.8500889,
+      -49926480.588508025,
+      -231101798.81719515
+     ],
+     "true_anomaly_deg": 157.6611903884161,
+     "vel_kms": [
+      -15.616046631473116,
+      0.6575650564105235,
+      -11.590490891018497
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 74929.60288808664,
+    "pgms": 60833.93501805053,
+    "rare_earths": 78638.98916967509,
+    "regolith": 96444.04332129964,
+    "silicon": 100153.42960288808
+   },
+   "grades": {
+    "metals": 1.01,
+    "pgms": 0.82,
+    "rare_earths": 1.06,
+    "regolith": 1.3,
+    "silicon": 1.35
+   }
+  },
+  "ast_s_0096": {
+   "node": {
+    "ambient_temp_k": 255.93108006225475,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 52506.21669626998,
+     "pgms": 42891.0348134991,
+     "rare_earths": 55055.0621669627,
+     "regolith": 67289.52042628774,
+     "silicon": 69838.36589698047
+    },
+    "gravity_ms2": 0.0001136886961866862,
+    "id": "ast_s_0096",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 287000.0,
+    "name": "2032 DS97 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.1799,
+     "arg_periapsis_deg": 40.11,
+     "e": 0.2045,
+     "inc_deg": 5.14,
+     "lat_deg": null,
+     "lon_asc_node_deg": 340.17,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 234.24,
+     "parent": "sun",
+     "period_hours": 11234.836736979763
+    },
+    "remaining_reserves_t": 287580.2,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 135706459.62879723,
+     "helio_r_au": 1.131217705847397,
+     "irradiance_wm2": 1063.569163139124,
+     "light_time_s": 452.66802418624303,
+     "pos_km": [
+      58378622.48798215,
+      -11623190.23358789,
+      158413612.6450717
+     ],
+     "true_anomaly_deg": 269.83618251000075,
+     "vel_kms": [
+      24.287309824651423,
+      2.003844835746167,
+      -14.922862557847548
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 52506.21669626998,
+    "pgms": 42891.0348134991,
+    "rare_earths": 55055.0621669627,
+    "regolith": 67289.52042628774,
+    "silicon": 69838.36589698047
+   },
+   "grades": {
+    "metals": 1.03,
+    "pgms": 0.83,
+    "rare_earths": 1.08,
+    "regolith": 1.32,
+    "silicon": 1.37
+   }
+  },
+  "ast_s_0139": {
+   "node": {
+    "ambient_temp_k": 260.0,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 70783.78378378379,
+     "pgms": 57347.55135135136,
+     "rare_earths": 74454.05405405405,
+     "regolith": 91232.43243243244,
+     "silicon": 94378.3783783784
+    },
+    "gravity_ms2": 0.00012570924812556797,
+    "id": "ast_s_0139",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 388000.0,
+    "name": "2030 FJ43 (S-type NEA)",
+    "orbital_elements": {
+     "a": 0.9908,
+     "arg_periapsis_deg": 48.98,
+     "e": 0.2329,
+     "inc_deg": 12.5,
+     "lat_deg": null,
+     "lon_asc_node_deg": 268.83,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 26.66,
+     "parent": "sun",
+     "period_hours": 8645.13299644101
+    },
+    "remaining_reserves_t": 388196.2,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 35057713.599667676,
+     "helio_r_au": 0.9302615582049081,
+     "irradiance_wm2": 1572.7075649337876,
+     "light_time_s": 116.93994516589099,
+     "pos_km": [
+      -88096760.52404137,
+      -19046520.04338423,
+      106033623.72941078
+     ],
+     "true_anomaly_deg": 271.7972674748882,
+     "vel_kms": [
+      27.57042280368394,
+      6.177102641817349,
+      14.615588177883952
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 70783.78378378379,
+    "pgms": 57347.55135135136,
+    "rare_earths": 74454.05405405405,
+    "regolith": 91232.43243243244,
+    "silicon": 94378.3783783784
+   },
+   "grades": {
+    "metals": 1.35,
+    "pgms": 1.09,
+    "rare_earths": 1.42,
+    "regolith": 1.74,
+    "silicon": 1.8
+   }
+  },
+  "ast_s_0024": {
+   "node": {
+    "ambient_temp_k": 247.55900491699688,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 60345.96375617793,
+     "pgms": 49130.15980230642,
+     "rare_earths": 63064.250411861605,
+     "regolith": 77199.3410214168,
+     "silicon": 80461.28500823723
+    },
+    "gravity_ms2": 0.0001191044442363062,
+    "id": "ast_s_0024",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 330000.0,
+    "name": "2032 AY25 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.261,
+     "arg_periapsis_deg": 240.45,
+     "e": 0.2914,
+     "inc_deg": 11.38,
+     "lat_deg": null,
+     "lon_asc_node_deg": 79.66,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 300.41,
+     "parent": "sun",
+     "period_hours": 12413.65493503095
+    },
+    "remaining_reserves_t": 330201.0,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 329411152.34700906,
+     "helio_r_au": 1.6165106161957088,
+     "irradiance_wm2": 520.8360096909158,
+     "light_time_s": 1098.797329808107,
+     "pos_km": [
+      -149386081.89955318,
+      36322520.31992929,
+      -186666953.35171086
+     ],
+     "true_anomaly_deg": 169.12208275277288,
+     "vel_kms": [
+      -16.024837548626582,
+      2.761626375961849,
+      11.386409760428652
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 60345.96375617793,
+    "pgms": 49130.15980230642,
+    "rare_earths": 63064.250411861605,
+    "regolith": 77199.3410214168,
+    "silicon": 80461.28500823723
+   },
+   "grades": {
+    "metals": 1.11,
+    "pgms": 0.9,
+    "rare_earths": 1.16,
+    "regolith": 1.42,
+    "silicon": 1.48
+   }
+  },
+  "ast_s_0177": {
+   "node": {
+    "ambient_temp_k": 218.1080307043293,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 202369.88543371524,
+     "pgms": 162897.75793780686,
+     "rare_earths": 211843.0553191489,
+     "regolith": 258382.97872340423,
+     "silicon": 269224.22258592467
+    },
+    "gravity_ms2": 0.0001781338050433523,
+    "id": "ast_s_0177",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 1104000.0,
+    "name": "2032 GV81 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.6246,
+     "arg_periapsis_deg": 156.41,
+     "e": 0.2506,
+     "inc_deg": 14.04,
+     "lat_deg": null,
+     "lon_asc_node_deg": 309.1,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 36.73,
+     "parent": "sun",
+     "period_hours": 18151.84960029404
+    },
+    "remaining_reserves_t": 1104717.9,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 347367173.2083243,
+     "helio_r_au": 1.3375412416238208,
+     "irradiance_wm2": 760.7531537194297,
+     "light_time_s": 1158.6921683277446,
+     "pos_km": [
+      126660573.75041087,
+      47817279.43617325,
+      -147336160.67220652
+     ],
+     "true_anomaly_deg": 303.50629955723196,
+     "vel_kms": [
+      -23.825642799946685,
+      -2.3532928068293666,
+      -14.396073886140435
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 202369.88543371524,
+    "pgms": 162897.75793780686,
+    "rare_earths": 211843.0553191489,
+    "regolith": 258382.97872340423,
+    "silicon": 269224.22258592467
+   },
+   "grades": {
+    "metals": 1.12,
+    "pgms": 0.9,
+    "rare_earths": 1.17,
+    "regolith": 1.43,
+    "silicon": 1.49
+   }
+  },
+  "ast_v_0339": {
+   "node": {
+    "ambient_temp_k": 196.79061063895531,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 401500.7299270073,
+     "pgms": 289749.6145985402,
+     "rare_earths": 432624.81751824816,
+     "regolith": 448186.8613138686,
+     "silicon": 560233.5766423357
+    },
+    "gravity_ms2": 0.00022182937407388357,
+    "id": "ast_v_0339",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 2132000.0,
+    "name": "2032 NB49 (V-type Inner Belt)",
+    "orbital_elements": {
+     "a": 1.9956,
+     "arg_periapsis_deg": 122.69,
+     "e": 0.1963,
+     "inc_deg": 11.07,
+     "lat_deg": null,
+     "lon_asc_node_deg": 214.7,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 133.7,
+     "parent": "sun",
+     "period_hours": 24712.84436208063
+    },
+    "remaining_reserves_t": 2132295.6,
+    "spectral_class": "V",
+    "state_vector": {
+     "earth_dist_km": 395936140.1875024,
+     "helio_r_au": 2.3763912371490354,
+     "irradiance_wm2": 241.00288456340274,
+     "light_time_s": 1320.7008035789293,
+     "pos_km": [
+      -292072112.43725693,
+      -63489917.071608774,
+      -192471669.74582407
+     ],
+     "true_anomaly_deg": 168.85553930706874,
+     "vel_kms": [
+      -10.384278120861914,
+      1.0784893030047054,
+      13.895301087781622
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 401500.7299270073,
+    "pgms": 289749.6145985402,
+    "rare_earths": 432624.81751824816,
+    "regolith": 448186.8613138686,
+    "silicon": 560233.5766423357
+   },
+   "grades": {
+    "metals": 1.29,
+    "pgms": 0.93,
+    "rare_earths": 1.39,
+    "regolith": 1.44,
+    "silicon": 1.8
+   }
+  },
+  "ast_s_0015": {
+   "node": {
+    "ambient_temp_k": 228.60461054815693,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 154679.37608318892,
+     "pgms": 125216.63778162912,
+     "rare_earths": 162045.06065857888,
+     "regolith": 200346.62045060663,
+     "silicon": 207712.30502599652
+    },
+    "gravity_ms2": 0.00016326620407669393,
+    "id": "ast_s_0015",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 850000.0,
+    "name": "2032 AP16 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.4788,
+     "arg_periapsis_deg": 5.47,
+     "e": 0.3032,
+     "inc_deg": 8.48,
+     "lat_deg": null,
+     "lon_asc_node_deg": 6.61,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 201.28,
+     "parent": "sun",
+     "period_hours": 15764.525334318396
+    },
+    "remaining_reserves_t": 850000.0,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 96661803.68491843,
+     "helio_r_au": 1.6133162221922475,
+     "irradiance_wm2": 522.9005802140211,
+     "light_time_s": 322.42907086381217,
+     "pos_km": [
+      -88672530.96733667,
+      -31395949.181103416,
+      222262587.74862218
+     ],
+     "true_anomaly_deg": 236.43275347063485,
+     "vel_kms": [
+      22.279960614633396,
+      -0.6411177128352274,
+      1.7470412516135605
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 154679.37608318892,
+    "pgms": 125216.63778162912,
+    "rare_earths": 162045.06065857888,
+    "regolith": 200346.62045060663,
+    "silicon": 207712.30502599652
+   },
+   "grades": {
+    "metals": 1.05,
+    "pgms": 0.85,
+    "rare_earths": 1.1,
+    "regolith": 1.36,
+    "silicon": 1.41
+   }
+  },
+  "ast_s_0068": {
+   "node": {
+    "ambient_temp_k": 235.70697507425436,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 61752.84009521715,
+     "pgms": 50582.69959839357,
+     "rare_earths": 64346.63636628965,
+     "regolith": 78385.69389935878,
+     "silicon": 82124.49799196786
+    },
+    "gravity_ms2": 0.00012005923001948922,
+    "id": "ast_s_0068",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 338000.0,
+    "name": "2031 CQ69 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.3911,
+     "arg_periapsis_deg": 349.76,
+     "e": 0.2829,
+     "inc_deg": 0.06,
+     "lat_deg": null,
+     "lon_asc_node_deg": 55.79,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 94.4,
+     "parent": "sun",
+     "period_hours": 14381.975706272402
+    },
+    "remaining_reserves_t": 337192.367951227,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 125551156.3881957,
+     "helio_r_au": 1.7845218238832168,
+     "irradiance_wm2": 427.3802001442269,
+     "light_time_s": 418.7935788171019,
+     "pos_km": [
+      -183393094.65141296,
+      44602.45389101039,
+      193997339.00170177
+     ],
+     "true_anomaly_deg": 181.0595181451222,
+     "vel_kms": [
+      13.815586702426085,
+      -0.01954240208457771,
+      12.870878421330104
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 61752.84009521715,
+    "pgms": 50582.69959839357,
+    "rare_earths": 64346.63636628965,
+    "regolith": 78385.69389935878,
+    "silicon": 82124.49799196786
+   },
+   "grades": {
+    "metals": 0.91,
+    "pgms": 0.74,
+    "rare_earths": 0.95,
+    "regolith": 1.17,
+    "silicon": 1.21
+   }
+  },
+  "ast_s_0005": {
+   "node": {
+    "ambient_temp_k": 238.9286703911816,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 16300.366300366297,
+     "pgms": 13421.396703296705,
+     "rare_earths": 17268.48095238095,
+     "regolith": 20864.46886446886,
+     "silicon": 21679.487179487176
+    },
+    "gravity_ms2": 7.695201372861638e-05,
+    "id": "ast_s_0005",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 89000.0,
+    "name": "2031 AF6 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.3538,
+     "arg_periapsis_deg": 72.57,
+     "e": 0.3074,
+     "inc_deg": 6.73,
+     "lat_deg": null,
+     "lon_asc_node_deg": 234.51,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 22.33,
+     "parent": "sun",
+     "period_hours": 13808.008799932955
+    },
+    "remaining_reserves_t": 89534.20000000001,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 387069011.1649151,
+     "helio_r_au": 1.6093635672384161,
+     "irradiance_wm2": 525.4722597704538,
+     "light_time_s": 1291.1232448846831,
+     "pos_km": [
+      9563933.85082686,
+      -15527611.182245117,
+      -240065683.141998
+     ],
+     "true_anomaly_deg": 140.82040056153724,
+     "vel_kms": [
+      -20.17365807998654,
+      -2.3419167629165285,
+      -5.891493971710397
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 16300.366300366297,
+    "pgms": 13421.396703296705,
+    "rare_earths": 17268.48095238095,
+    "regolith": 20864.46886446886,
+    "silicon": 21679.487179487176
+   },
+   "grades": {
+    "metals": 1.0,
+    "pgms": 0.81,
+    "rare_earths": 1.04,
+    "regolith": 1.28,
+    "silicon": 1.33
+   }
+  },
+  "ast_s_0013": {
+   "node": {
+    "ambient_temp_k": 260.0,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 14841.614906832296,
+     "pgms": 11948.757763975153,
+     "rare_earths": 15470.496894409936,
+     "regolith": 18992.23602484472,
+     "silicon": 19746.89440993789
+    },
+    "gravity_ms2": 7.457358014289262e-05,
+    "id": "ast_s_0013",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 81000.0,
+    "name": "2030 AN14 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.1065,
+     "arg_periapsis_deg": 62.43,
+     "e": 0.2064,
+     "inc_deg": 8.92,
+     "lat_deg": null,
+     "lon_asc_node_deg": 236.44,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 281.14,
+     "parent": "sun",
+     "period_hours": 10202.604366669384
+    },
+    "remaining_reserves_t": 81000.0,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 309074677.02836823,
+     "helio_r_au": 1.2041757115565093,
+     "irradiance_wm2": 938.5953512686393,
+     "light_time_s": 1030.9621499162872,
+     "pos_km": [
+      77787077.86626142,
+      -3919896.514052851,
+      -162434568.95078456
+     ],
+     "true_anomaly_deg": 125.63736036644437,
+     "vel_kms": [
+      -20.62934276663573,
+      -4.013971023484201,
+      -15.165594058122169
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 14841.614906832296,
+    "pgms": 11948.757763975153,
+    "rare_earths": 15470.496894409936,
+    "regolith": 18992.23602484472,
+    "silicon": 19746.89440993789
+   },
+   "grades": {
+    "metals": 1.18,
+    "pgms": 0.95,
+    "rare_earths": 1.23,
+    "regolith": 1.51,
+    "silicon": 1.57
+   }
+  },
+  "ast_m_0069": {
+   "node": {
+    "ambient_temp_k": 250.71043095220605,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 22247.58220502901,
+     "pgms": 24036.54023210832,
+     "rare_earths": 18743.117794970985,
+     "regolith": 7441.972920696325,
+     "thorium_isotopes": 9400.386847195356
+    },
+    "gravity_ms2": 7.457358014289262e-05,
+    "id": "ast_m_0069",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 81000.0,
+    "name": "2032 CR70 (M-type NEA)",
+    "orbital_elements": {
+     "a": 1.2295,
+     "arg_periapsis_deg": 136.81,
+     "e": 0.0981,
+     "inc_deg": 11.16,
+     "lat_deg": null,
+     "lon_asc_node_deg": 88.91,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 266.65,
+     "parent": "sun",
+     "period_hours": 11951.396198502129
+    },
+    "remaining_reserves_t": 81869.6,
+    "spectral_class": "M",
+    "state_vector": {
+     "earth_dist_km": 310734324.9136171,
+     "helio_r_au": 1.1941157643565143,
+     "irradiance_wm2": 954.4765470773588,
+     "light_time_s": 1036.4981393681928,
+     "pos_km": [
+      -147479597.15224016,
+      29451287.0149661,
+      -96403478.49084482
+     ],
+     "true_anomaly_deg": 281.5985945473318,
+     "vel_kms": [
+      -12.44804108849042,
+      2.363091255009037,
+      24.571505152918427
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 22247.58220502901,
+    "pgms": 24036.54023210832,
+    "rare_earths": 18743.117794970985,
+    "regolith": 7441.972920696325,
+    "thorium_isotopes": 9400.386847195356
+   },
+   "grades": {
+    "metals": 2.84,
+    "pgms": 3.02,
+    "rare_earths": 2.33,
+    "regolith": 0.95,
+    "thorium_isotopes": 1.2
+   }
+  },
+  "ast_c_0046": {
+   "node": {
+    "ambient_temp_k": 229.192185490427,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 17405.582922824302,
+     "pgms": 219.7,
+     "rare_earths": 44663.382594417075,
+     "regolith": 42692.93924466338,
+     "water_ice": 95238.09523809522
+    },
+    "gravity_ms2": 0.00010079368399158986,
+    "id": "ast_c_0046",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 200000.0,
+    "name": "2027 BU47 (C-type NEA)",
+    "orbital_elements": {
+     "a": 1.4713,
+     "arg_periapsis_deg": 244.9,
+     "e": 0.3184,
+     "inc_deg": 5.94,
+     "lat_deg": null,
+     "lon_asc_node_deg": 283.75,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 88.46,
+     "parent": "sun",
+     "period_hours": 15643.59040717588
+    },
+    "remaining_reserves_t": 200219.7,
+    "spectral_class": "C",
+    "state_vector": {
+     "earth_dist_km": 341733964.7550609,
+     "helio_r_au": 1.4791925914654247,
+     "irradiance_wm2": 622.0262021175084,
+     "light_time_s": 1139.9018075199908,
+     "pos_km": [
+      112592632.99215873,
+      16073296.737929258,
+      -189818819.50981784
+     ],
+     "true_anomaly_deg": 250.52113701715757,
+     "vel_kms": [
+      -23.751830245040548,
+      -2.2714468078613312,
+      -5.216491345846022
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 17405.582922824302,
+    "pgms": 219.7,
+    "rare_earths": 44663.382594417075,
+    "regolith": 42692.93924466338,
+    "water_ice": 95238.09523809522
+   },
+   "grades": {
+    "metals": 0.53,
+    "rare_earths": 1.36,
+    "regolith": 1.3,
+    "water_ice": 2.9
+   }
+  },
+  "ast_s_0075": {
+   "node": {
+    "ambient_temp_k": 222.09240798277264,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 15304.589707927678,
+     "pgms": 12773.466481223924,
+     "rare_earths": 16122.392211404727,
+     "regolith": 19744.089012517383,
+     "silicon": 20445.062586926288
+    },
+    "gravity_ms2": 7.548310368506454e-05,
+    "id": "ast_s_0075",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 84000.0,
+    "name": "2029 CX76 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.5668,
+     "arg_periapsis_deg": 285.95,
+     "e": 0.1543,
+     "inc_deg": 11.74,
+     "lat_deg": null,
+     "lon_asc_node_deg": 254.89,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 313.1,
+     "parent": "sun",
+     "period_hours": 17192.329082343087
+    },
+    "remaining_reserves_t": 84389.6,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 375331303.8436812,
+     "helio_r_au": 1.5058301597475288,
+     "irradiance_wm2": 600.2140298829225,
+     "light_time_s": 1251.9704676616022,
+     "pos_km": [
+      -24539086.39454485,
+      -17019059.22983242,
+      -223280766.53711596
+     ],
+     "true_anomaly_deg": 275.8461806753829,
+     "vel_kms": [
+      -23.434191190639623,
+      -4.342184806775286,
+      6.636113958212521
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 15304.589707927678,
+    "pgms": 12773.466481223924,
+    "rare_earths": 16122.392211404727,
+    "regolith": 19744.089012517383,
+    "silicon": 20445.062586926288
+   },
+   "grades": {
+    "metals": 1.31,
+    "pgms": 1.06,
+    "rare_earths": 1.38,
+    "regolith": 1.69,
+    "silicon": 1.75
+   }
+  },
+  "ast_s_0054": {
+   "node": {
+    "ambient_temp_k": 218.34759684784353,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 42466.12903225806,
+     "pgms": 34574.1935483871,
+     "rare_earths": 45160.76774193549,
+     "regolith": 54491.93548387097,
+     "silicon": 56746.774193548394
+    },
+    "gravity_ms2": 0.00010605764042006534,
+    "id": "ast_s_0054",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 233000.0,
+    "name": "2026 CC55 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.621,
+     "arg_periapsis_deg": 110.17,
+     "e": 0.2191,
+     "inc_deg": 12.4,
+     "lat_deg": null,
+     "lon_asc_node_deg": 328.09,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 356.39,
+     "parent": "sun",
+     "period_hours": 18092.16770874659
+    },
+    "remaining_reserves_t": 233439.8,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 138706739.18405053,
+     "helio_r_au": 1.9192504527149712,
+     "irradiance_wm2": 369.4833067547541,
+     "light_time_s": 462.6758795381388,
+     "pos_km": [
+      75959525.00319406,
+      -42244619.77059373,
+      273643955.5315709
+     ],
+     "true_anomaly_deg": 206.57947000606578,
+     "vel_kms": [
+      17.840389970332183,
+      3.361084983746921,
+      -6.899568522243482
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 42466.12903225806,
+    "pgms": 34574.1935483871,
+    "rare_earths": 45160.76774193549,
+    "regolith": 54491.93548387097,
+    "silicon": 56746.774193548394
+   },
+   "grades": {
+    "metals": 1.13,
+    "pgms": 0.92,
+    "rare_earths": 1.19,
+    "regolith": 1.45,
+    "silicon": 1.51
+   }
+  },
+  "ast_c_0022": {
+   "node": {
+    "ambient_temp_k": 260.0,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 23956.12431444241,
+     "pgms": 459.6,
+     "rare_earths": 61141.882632541136,
+     "regolith": 58393.05301645338,
+     "water_ice": 129762.34003656308
+    },
+    "gravity_ms2": 0.0001118091989490948,
+    "id": "ast_c_0022",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 273000.0,
+    "name": "2030 AW23 (C-type NEA)",
+    "orbital_elements": {
+     "a": 0.9092,
+     "arg_periapsis_deg": 144.42,
+     "e": 0.0709,
+     "inc_deg": 14.16,
+     "lat_deg": null,
+     "lon_asc_node_deg": 144.4,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 196.18,
+     "parent": "sun",
+     "period_hours": 7599.103373302674
+    },
+    "remaining_reserves_t": 273713.0,
+    "spectral_class": "C",
+    "state_vector": {
+     "earth_dist_km": 218687924.51930243,
+     "helio_r_au": 0.913672024175523,
+     "irradiance_wm2": 1630.3373211635615,
+     "light_time_s": 729.4643967304289,
+     "pos_km": [
+      119811030.1412694,
+      -29643811.112463232,
+      -58727424.93307229
+     ],
+     "true_anomaly_deg": 98.02398879063463,
+     "vel_kms": [
+      -12.327469444403008,
+      -3.9856986202356315,
+      -28.254553481907497
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 23956.12431444241,
+    "pgms": 459.6,
+    "rare_earths": 61141.882632541136,
+    "regolith": 58393.05301645338,
+    "water_ice": 129762.34003656308
+   },
+   "grades": {
+    "metals": 0.48,
+    "rare_earths": 1.22,
+    "regolith": 1.17,
+    "water_ice": 2.6
+   }
+  },
+  "ast_s_0132": {
+   "node": {
+    "ambient_temp_k": 260.0,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 26329.11392405064,
+     "pgms": 21912.12278481013,
+     "rare_earths": 27868.40379746836,
+     "regolith": 33822.784810126584,
+     "silicon": 35037.97468354431
+    },
+    "gravity_ms2": 9.033945877257874e-05,
+    "id": "ast_s_0132",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 144000.0,
+    "name": "2032 FC36 (S-type NEA)",
+    "orbital_elements": {
+     "a": 0.8831,
+     "arg_periapsis_deg": 349.74,
+     "e": 0.1008,
+     "inc_deg": 15.27,
+     "lat_deg": null,
+     "lon_asc_node_deg": 226.47,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 311.23,
+     "parent": "sun",
+     "period_hours": 7274.54358593072
+    },
+    "remaining_reserves_t": 144970.40000000002,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 154346873.76957378,
+     "helio_r_au": 0.9389810391360444,
+     "irradiance_wm2": 1543.6345124573993,
+     "light_time_s": 514.8457529561127,
+     "pos_km": [
+      135084431.2190675,
+      31029757.330990642,
+      22826498.54242914
+     ],
+     "true_anomaly_deg": 133.25151064512067,
+     "vel_kms": [
+      8.086660588026277,
+      -3.736348714082346,
+      -28.38377958925135
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 26329.11392405064,
+    "pgms": 21912.12278481013,
+    "rare_earths": 27868.40379746836,
+    "regolith": 33822.784810126584,
+    "silicon": 35037.97468354431
+   },
+   "grades": {
+    "metals": 1.3,
+    "pgms": 1.05,
+    "rare_earths": 1.36,
+    "regolith": 1.67,
+    "silicon": 1.73
+   }
+  },
+  "ast_m_0126": {
+   "node": {
+    "ambient_temp_k": 227.04418264115245,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 45527.42616033755,
+     "pgms": 48562.58790436006,
+     "rare_earths": 37589.31082981716,
+     "regolith": 15175.808720112518,
+     "thorium_isotopes": 19144.866385372712
+    },
+    "gravity_ms2": 9.472385180343187e-05,
+    "id": "ast_m_0126",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 166000.0,
+    "name": "2026 EW30 (M-type NEA)",
+    "orbital_elements": {
+     "a": 1.4992,
+     "arg_periapsis_deg": 241.25,
+     "e": 0.2485,
+     "inc_deg": 11.49,
+     "lat_deg": null,
+     "lon_asc_node_deg": 239.88,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 116.31,
+     "parent": "sun",
+     "period_hours": 16091.803385890958
+    },
+    "remaining_reserves_t": 166000.0,
+    "spectral_class": "M",
+    "state_vector": {
+     "earth_dist_km": 200921514.63194883,
+     "helio_r_au": 1.5072132979719093,
+     "irradiance_wm2": 599.1129275376994,
+     "light_time_s": 670.2020323404828,
+     "pos_km": [
+      -153717989.87038815,
+      -10233725.7147543,
+      164637273.9065231
+     ],
+     "true_anomaly_deg": 105.57941209052458,
+     "vel_kms": [
+      12.56580361060959,
+      4.272987267158565,
+      20.23077517201733
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 45527.42616033755,
+    "pgms": 48562.58790436006,
+    "rare_earths": 37589.31082981716,
+    "regolith": 15175.808720112518,
+    "thorium_isotopes": 19144.866385372712
+   },
+   "grades": {
+    "metals": 1.95,
+    "pgms": 2.08,
+    "rare_earths": 1.61,
+    "regolith": 0.65,
+    "thorium_isotopes": 0.82
+   }
+  },
+  "ast_m_0395": {
+   "node": {
+    "ambient_temp_k": 194.13745802247024,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 106759.77653631289,
+     "pgms": 114460.19776536316,
+     "rare_earths": 88022.3463687151,
+     "regolith": 35729.30149784636,
+     "thorium_isotopes": 45318.43575418995
+    },
+    "gravity_ms2": 0.00012592487333051549,
+    "id": "ast_m_0395",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 390000.0,
+    "name": "2034 PF8 (M-type Inner Belt)",
+    "orbital_elements": {
+     "a": 2.0506,
+     "arg_periapsis_deg": 22.17,
+     "e": 0.1796,
+     "inc_deg": 0.93,
+     "lat_deg": null,
+     "lon_asc_node_deg": 254.43,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 168.04,
+     "parent": "sun",
+     "period_hours": 25739.9582211704
+    },
+    "remaining_reserves_t": 390290.0579224275,
+    "spectral_class": "M",
+    "state_vector": {
+     "earth_dist_km": 330489299.97583395,
+     "helio_r_au": 1.717228445934693,
+     "irradiance_wm2": 461.5321693531503,
+     "light_time_s": 1102.3936431910972,
+     "pos_km": [
+      -101817595.65004745,
+      -564490.4861612513,
+      235854280.0906399
+     ],
+     "true_anomaly_deg": 330.04927285649956,
+     "vel_kms": [
+      23.18062331043393,
+      0.3970912425201941,
+      7.943000238753871
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 106759.77653631289,
+    "pgms": 114460.19776536316,
+    "rare_earths": 88022.3463687151,
+    "regolith": 35729.30149784636,
+    "thorium_isotopes": 45318.43575418995
+   },
+   "grades": {
+    "metals": 2.45,
+    "pgms": 2.62,
+    "rare_earths": 2.02,
+    "regolith": 0.82,
+    "thorium_isotopes": 1.04
+   }
+  },
+  "ast_s_0275": {
+   "node": {
+    "ambient_temp_k": 202.7004031436013,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 64181.81818181819,
+     "pgms": 53198.73438735178,
+     "rare_earths": 67669.9604743083,
+     "regolith": 83017.78656126482,
+     "silicon": 85808.30039525693
+    },
+    "gravity_ms2": 0.00012180961077021664,
+    "id": "ast_s_0275",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 353000.0,
+    "name": "2031 KP82 (S-type Inner Belt)",
+    "orbital_elements": {
+     "a": 1.881,
+     "arg_periapsis_deg": 132.63,
+     "e": 0.1173,
+     "inc_deg": 6.18,
+     "lat_deg": null,
+     "lon_asc_node_deg": 148.13,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 122.08,
+     "parent": "sun",
+     "period_hours": 22613.7203249544
+    },
+    "remaining_reserves_t": 353876.6,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 350860851.2760136,
+     "helio_r_au": 1.7142637062093147,
+     "irradiance_wm2": 463.1299468450199,
+     "light_time_s": 1170.3458239633687,
+     "pos_km": [
+      -145479372.50913087,
+      27571999.358231716,
+      209385391.66529298
+     ],
+     "true_anomaly_deg": 314.4656694905446,
+     "vel_kms": [
+      20.480480287797665,
+      -0.06773853708320177,
+      11.996477713486085
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 64181.81818181819,
+    "pgms": 53198.73438735178,
+    "rare_earths": 67669.9604743083,
+    "regolith": 83017.78656126482,
+    "silicon": 85808.30039525693
+   },
+   "grades": {
+    "metals": 0.92,
+    "pgms": 0.75,
+    "rare_earths": 0.97,
+    "regolith": 1.19,
+    "silicon": 1.23
+   }
+  },
+  "ast_s_0097": {
+   "node": {
+    "ambient_temp_k": 227.55035877396455,
+    "capturable": true,
+    "captured_at_orbit_node": null,
+    "commodity_reserves_t": {
+     "metals": 21182.608695652172,
+     "pgms": 17620.626086956523,
+     "rare_earths": 22191.304347826088,
+     "regolith": 27234.782608695652,
+     "silicon": 28243.478260869564
+    },
+    "gravity_ms2": 8.405740595988642e-05,
+    "id": "ast_s_0097",
+    "in_redirect_transit": false,
+    "initial_reserves_t": 116000.0,
+    "name": "2033 DT1 (S-type NEA)",
+    "orbital_elements": {
+     "a": 1.4926,
+     "arg_periapsis_deg": 335.31,
+     "e": 0.2906,
+     "inc_deg": 8.48,
+     "lat_deg": null,
+     "lon_asc_node_deg": 123.58,
+     "lon_deg": null,
+     "mean_anomaly_0_deg": 106.51,
+     "parent": "sun",
+     "period_hours": 15984.655481034975
+    },
+    "remaining_reserves_t": 116472.8,
+    "spectral_class": "S",
+    "state_vector": {
+     "earth_dist_km": 303734639.94178456,
+     "helio_r_au": 1.917493867102231,
+     "irradiance_wm2": 370.1605723820707,
+     "light_time_s": 1013.1497035251787,
+     "pos_km": [
+      2827833.3937690854,
+      23225006.53428957,
+      285897264.4300919
+     ],
+     "true_anomaly_deg": 171.38830637576572,
+     "vel_kms": [
+      18.03066456346797,
+      -2.1482178769476734,
+      1.1085521694581528
+     ]
+    },
+    "surveyed": true
+   },
+   "ore": {
+    "metals": 21182.608695652172,
+    "pgms": 17620.626086956523,
+    "rare_earths": 22191.304347826088,
+    "regolith": 27234.782608695652,
+    "silicon": 28243.478260869564
+   },
+   "grades": {
+    "metals": 1.05,
+    "pgms": 0.85,
+    "rare_earths": 1.1,
+    "regolith": 1.35,
+    "silicon": 1.4
+   }
+  }
+ },
+ "blind": {
+  "ast_m_0119": [
+   158192,
+   158313,
+   158557,
+   158679
+  ],
+  "ast_s_0034": [
+   158313,
+   158434,
+   158491
+  ],
+  "ast_s_0026": [
+   155746,
+   156237
+  ]
+ },
+ "seen": {
+  "ast_m_0119": [
+   158434
+  ],
+  "ast_s_0034": [
+   158679
+  ],
+  "ast_s_0026": [
+   158491
+  ],
+  "ast_c_0167": [
+   158491
+  ],
+  "ast_m_0155": [
+   158491
+  ]
+ },
+ "old": {
+  "ast_m_0119": {
+   "id": "ast_m_0119",
+   "name": "2028 EP23 (M-type NEA)",
+   "gravity_ms2": 0.000244535953495187,
+   "ambient_temp_k": 260.0,
+   "orbital_elements": {
+    "a": 1.1001,
+    "arg_periapsis_deg": 160.81,
+    "e": 0.0939,
+    "inc_deg": 0.2,
+    "lat_deg": null,
+    "lon_asc_node_deg": 198.08,
+    "lon_deg": null,
+    "mean_anomaly_0_deg": 212.88,
+    "parent": "sun",
+    "period_hours": 10113.937379808662
+   },
+   "state_vector": {
+    "earth_dist_km": 305050577.1114051,
+    "helio_r_au": 1.0297853552682017,
+    "irradiance_wm2": 1283.4078828885272,
+    "light_time_s": 1017.5391974383995,
+    "pos_km": [
+     98876445.41204236,
+     -284895.8956223389,
+     -118135129.23586014
+    ],
+    "true_anomaly_deg": 51.18158281375933,
+    "vel_kms": [
+     -21.821088716285914,
+     -0.09327330112402385,
+     -20.984809958095664
+    ]
+   },
+   "commodity_reserves_t": {
+    "metals": 0.0,
+    "pgms": 0.0,
+    "rare_earths": 0.0,
+    "regolith": 0.0,
+    "thorium_isotopes": 0.0
+   },
+   "spectral_class": "M"
+  },
+  "ast_s_0034": {
+   "id": "ast_s_0034",
+   "name": "2033 BI35 (S-type NEA)",
+   "gravity_ms2": 0.0002596254963273403,
+   "ambient_temp_k": 259.3472333895519,
+   "orbital_elements": {
+    "a": 1.149,
+    "arg_periapsis_deg": 357.91,
+    "e": 0.187,
+    "inc_deg": 0.13,
+    "lat_deg": null,
+    "lon_asc_node_deg": 26.63,
+    "lon_deg": null,
+    "mean_anomaly_0_deg": 47.34,
+    "parent": "sun",
+    "period_hours": 10796.699043394285
+   },
+   "state_vector": {
+    "earth_dist_km": 295152169.58090943,
+    "helio_r_au": 0.9819211709523439,
+    "irradiance_wm2": 1411.577988399041,
+    "light_time_s": 984.521663920276,
+    "pos_km": [
+     48253523.214954555,
+     232327.667560793,
+     -138741449.88176304
+    ],
+    "true_anomaly_deg": 46.28267648329873,
+    "vel_kms": [
+     -28.91254825208017,
+     0.05800846025706134,
+     -14.103086712278243
+    ]
+   },
+   "commodity_reserves_t": {
+    "metals": 0.0,
+    "pgms": 0.0,
+    "rare_earths": 0.0,
+    "regolith": 0.0,
+    "silicon": 0.0
+   },
+   "spectral_class": "S"
+  },
+  "ast_s_0026": {
+   "id": "ast_s_0026",
+   "name": "2034 BA27 (S-type NEA)",
+   "gravity_ms2": 0.0003163757747257355,
+   "ambient_temp_k": 260.0,
+   "orbital_elements": {
+    "a": 0.9172,
+    "arg_periapsis_deg": 169.9,
+    "e": 0.3058,
+    "inc_deg": 6.62,
+    "lat_deg": null,
+    "lon_asc_node_deg": 262.55,
+    "lon_deg": null,
+    "mean_anomaly_0_deg": 102.17,
+    "parent": "sun",
+    "period_hours": 7700.069130244163
+   },
+   "state_vector": {
+    "earth_dist_km": 70986475.71640019,
+    "helio_r_au": 1.0672848243362416,
+    "irradiance_wm2": 1194.8061701075972,
+    "light_time_s": 236.78539543646625,
+    "pos_km": [
+     -139164400.48219582,
+     -14858404.60984664,
+     76843623.98071726
+    ],
+    "true_anomaly_deg": 136.2737394938468,
+    "vel_kms": [
+     6.111878759775238,
+     1.0889535513046211,
+     25.62513135512583
+    ]
+   },
+   "commodity_reserves_t": {
+    "metals": 0.0,
+    "pgms": 0.0,
+    "rare_earths": 0.0,
+    "regolith": 0.0,
+    "silicon": 0.0
+   },
+   "spectral_class": "S"
+  },
+  "ast_c_0167": {
+   "id": "ast_c_0167",
+   "name": "2031 GL71 (C-type NEA)",
+   "gravity_ms2": 0.0002056218279398448,
+   "ambient_temp_k": 255.9481668243264,
+   "orbital_elements": {
+    "a": 1.1797,
+    "arg_periapsis_deg": 122.05,
+    "e": 0.1438,
+    "inc_deg": 6.06,
+    "lat_deg": null,
+    "lon_asc_node_deg": 257.51,
+    "lon_deg": null,
+    "mean_anomaly_0_deg": 126.01,
+    "parent": "sun",
+    "period_hours": 11232.586818536009
+   },
+   "state_vector": {
+    "earth_dist_km": 198280132.64693037,
+    "helio_r_au": 1.3139603818444323,
+    "irradiance_wm2": 788.3037341674218,
+    "light_time_s": 661.391330421429,
+    "pos_km": [
+     -190194337.75593388,
+     -20749160.492215216,
+     -45096019.045742065
+    ],
+    "true_anomaly_deg": 147.10595200618752,
+    "vel_kms": [
+     -7.711135243390059,
+     -0.2663270575871075,
+     23.21173066254563
+    ]
+   },
+   "commodity_reserves_t": {
+    "metals": 0.0,
+    "rare_earths": 170688.70486896523,
+    "regolith": 0.0,
+    "water_ice": 807597.0853224503
+   },
+   "spectral_class": "C"
+  },
+  "ast_m_0155": {
+   "id": "ast_m_0155",
+   "name": "2028 FZ59 (M-type NEA)",
+   "gravity_ms2": 0.0002282652089851694,
+   "ambient_temp_k": 260.0,
+   "orbital_elements": {
+    "a": 1.0535,
+    "arg_periapsis_deg": 50.66,
+    "e": 0.1331,
+    "inc_deg": 2.3,
+    "lat_deg": null,
+    "lon_asc_node_deg": 185.59,
+    "lon_deg": null,
+    "mean_anomaly_0_deg": 123.22,
+    "parent": "sun",
+    "period_hours": 9479.244736424653
+   },
+   "state_vector": {
+    "earth_dist_km": 61916535.760796286,
+    "helio_r_au": 0.9240741413051182,
+    "irradiance_wm2": 1593.8391502514924,
+    "light_time_s": 206.5313322885404,
+    "pos_km": [
+     -119139727.9859391,
+     2334981.931078486,
+     70074524.93722168
+    ],
+    "true_anomaly_deg": 334.2304302802535,
+    "vel_kms": [
+     18.0896270659605,
+     1.1650210381380028,
+     27.37457733827685
+    ]
+   },
+   "commodity_reserves_t": {
+    "metals": 0.0,
+    "pgms": 0.0,
+    "rare_earths": 0.0,
+    "regolith": 0.0,
+    "thorium_isotopes": 267828.23529411765
+   },
+   "spectral_class": "M"
+  }
+ },
+ "stays": [
+  "methane-3",
+  "methane-58"
+ ],
+ "groups_tick": 161726,
+ "out": {
+  "methane-1": "landed, its machines are in the held count",
+  "methane-4": "landed, its machines are in the held count",
+  "methane-5": "landed, its machines are in the held count",
+  "methane-2": "ast_m_0107 was dug out by others",
+  "methane-19": "ast_s_0116 was dug out by others",
+  "methane-17": "its only window has passed",
+  "methane-3": "its window has passed and its guesses are not accepted",
+  "methane-10": "others dig at ast_s_0060 since tick 160,786",
+  "methane-16": "ast_m_0123 was dug out by others by tick 161,730",
+  "methane-43": "others dig at ast_s_0077 since tick 161,647",
+  "methane-7": "landed, 127 of its 140 groups are in the held count",
+  "methane-58": "its guesses are not accepted: the ship meant for ast_s_0140 goes to ast_s_0501, and there are not tankers for both",
+  "methane-45": "others dig at ast_m_0066: 0.24 Mt were left at tick 163,683",
+  "methane-46": "ast_m_0115 was dug out by others by tick 163,683",
+  "methane-55": "others dig at ast_s_0040: 0.95 Mt were left at tick 163,683",
+  "methane-9": "its ship was worn out by the debris of tick 164,383 and scrapped at tick 164,411",
+  "methane-56": "leo_freeflyer is shut by debris until about tick 165,100: too late to lift its 620 t for 165,360",
+  "methane-57": "its approval was taken back on 25 December: it was not named when the operator was asked about more ships",
+  "methane-71": "a rival digs at ast_s_0260 since tick 165,314; the ship would land 2,300 ticks later",
+  "methane-72": "too late: its fuel flights had to begin by tick 165,400",
+  "methane-73": "too late: its fuel flights had to begin by tick 165,600",
+  "methane-74": "a rival digs at ast_s_0141 since tick 165,456",
+  "methane-75": "a rival digs at ast_s_0151 since tick 166,220",
+  "methane-77": "its window closed at tick 167,470 and nothing was bought",
+  "methane-86": "others dig at ast_v_0339; its grant was withdrawn on 2026-12-25",
+  "methane-88": "others dig at ast_s_0015; its grant was withdrawn on 2026-12-25",
+  "methane-89": "others dig at ast_s_0177; its grant was withdrawn on 2026-12-25",
+  "methane-91": "others dig at ast_s_0068; its grant was withdrawn on 2026-12-25",
+  "methane-93": "others dig at ast_s_0024; its grant was withdrawn on 2026-12-25",
+  "methane-84": "it left at tick 173,059; others dig at ast_s_0090 since about tick 173,000",
+  "methane-92": "it left at tick 173,449 for ast_s_0139",
+  "methane-105": "others dig at ast_m_0395 since about tick 174,250; its grant was withdrawn on 2026-12-25 before anything was bought"
+ },
+ "hull": {
+  "methane-38": 0.6,
+  "methane-40": 0.6,
+  "methane-42": 0.6,
+  "methane-41": 0.6,
+  "methane-43": 0.6,
+  "methane-46": 0.6,
+  "methane-14": 0.6,
+  "methane-57": 0.6,
+  "methane-58": 0.6,
+  "methane-55": 0.6,
+  "methane-56": 0.6,
+  "methane-54": 0.6,
+  "methane-44": 0.6,
+  "methane-26": 0.6,
+  "methane-67": 0.6,
+  "methane-9": 0.6,
+  "methane-73": 0.6,
+  "methane-72": 0.6,
+  "methane-71": 0.6,
+  "methane-74": 0.6,
+  "methane-75": 0.6,
+  "methane-77": 0.6,
+  "methane-78": 0.6,
+  "methane-83": 0.6,
+  "methane-84": 0.6,
+  "methane-85": 0.6,
+  "methane-92": 0.6,
+  "methane-93": 0.6,
+  "methane-89": 0.6,
+  "methane-86": 0.6,
+  "methane-88": 0.6,
+  "methane-91": 0.6,
+  "methane-95": 0.6,
+  "methane-98": 0.6,
+  "methane-99": 0.6,
+  "methane-100": 0.6,
+  "methane-102": 0.6,
+  "methane-103": 0.6,
+  "methane-97": 0.6,
+  "methane-101": 0.6,
+  "methane-104": 0.6,
+  "methane-105": 0.6,
+  "methane-106": 0.6,
+  "methane-107": 0.6
+ },
+ "stands": [
+  "descent@methane_ship_1290/site:ast_s_0141:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_1290/site:ast_s_0260:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_1290/site:ast_v_0486:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_c_0038:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_c_0072:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_c_0081:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_c_0081:0.0:0.0/54:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_c_0125:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_c_0144:0.0:0.0/42:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_c_0200:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_c_0208:0.0:0.0/54:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_c_0226:0.0:0.0/41:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_m_0007:0.0:0.0/54:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_m_0065:0.0:0.0/54:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_m_0107:0.0:0.0/54:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_m_0123:0.0:0.0/54:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_m_0181:0.0:0.0/54:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0030:0.0:0.0/54:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0040:0.0:0.0/54:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0073:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0077:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0080:0.0:0.0/54:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0092:0.0:0.0/54:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0145:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0145:0.0:0.0/54:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0151:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0151:0.0:0.0/39:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0151:0.0:0.0/54:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0169:0.0:0.0/48:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0198:0.0:0.0/54:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0214:0.0:0.0/42:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0223:0.0:0.0/46:7a96eb0fdc02b1d1",
+  "descent@methane_ship_450c/site:ast_s_0234:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_c_0022:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_c_0046:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_c_0059:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_c_0208:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_m_0069:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0005:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0013:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0015:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0024:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0040:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0054:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0062:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0068:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0075:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0090:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0132:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0139:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0140:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0156:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_650/site:ast_s_0501:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_970/site:ast_m_0126:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_970/site:ast_s_0141:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_970/site:ast_s_0177:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_970/site:ast_v_0339:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_970/site:ast_v_0342:0.0:0.0/37:7a96eb0fdc02b1d1",
+  "descent@methane_ship_970/site:ast_v_0407:0.0:0.0/37:7a96eb0fdc02b1d1"
+ ]
+}

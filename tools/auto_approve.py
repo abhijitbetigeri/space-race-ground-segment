@@ -6,6 +6,7 @@ STATE.json is one fresh read: {"tick": n, "ore": {body: {ore: tonnes}}}. With --
 guesses a person has accepted before for such missions are marked for this one. Any other open question fails the check.
 """
 import json
+import re
 import math
 import subprocess
 import sys
@@ -38,10 +39,22 @@ def hydrogen(payload, dv, hours, share):
     return max(0.0, left) * math.exp(-LEAK * routes.arrival(0, hours))
 
 
+def other_ship(spec, payload, dv, hours):
+    """The same forecast for a ship with a tank for hydrogen alone: its own dry mass and exhaust speed, everything aboard charged."""
+    own = fuel.ship_of(spec)
+    if set(own.cap) != {"lh2"}:
+        return 0.0                                          # a kind of ship nobody has counted here never passes
+    need = fuel.departure_fuel(payload, True, dv, **routes.terms(spec))
+    left = need - (own.weighed + payload + need) * (1 - math.exp(-OVER * dv / own.ve))
+    return max(0.0, left) * math.exp(-LEAK * routes.arrival(0, hours))
+
+
 def fuel_check(spec, nodes, tick):
     load = depot.payload(spec)
     share = spec.get("landing_share", 0.0)
-    all_ = [(hydrogen(load, dv, h, share), t, h) for dv, t, h in routes.flights(nodes, spec, spec["from"], max(tick, spec.get("not_before_tick", 0)), tick + spec.get("look_ticks", 1500))
+    own = fuel.ship_of(spec)
+    left = lambda dv, h: hydrogen(load, dv, h, share) if own is fuel.CHEMICAL else other_ship(spec, load, dv, h)
+    all_ = [(left(dv, h), t, h) for dv, t, h in routes.flights(nodes, spec, spec["from"], max(tick, spec.get("not_before_tick", 0)), tick + spec.get("look_ticks", 1500))
             if routes.lands(spec, load, h) and routes.fits(spec, load, dv)]
     good = [x for x in all_ if x[0] >= LH2_T]
     return bool(good), f"{len(good)} of {len(all_)} flights land with {LH2_T} t LH2 or more" + (f", best {max(good)[0]:.2f} t" if good else "")
@@ -54,6 +67,7 @@ def _mine(args):
     N.CARGO = cargo
     began = time.time()
     out, _ = N.run(dict(ore), grades, 0.8, ticks=ticks, units=setting.get("night_units", 200), switch=setting.get("switch_units", 8000), nozzles=True, dark=setting.get("dark_ticks") or 0,
+                   more={k: setting[k] for k in ("nozzle_start",) if k in setting},
                    stop=lambda i, o: time.time() - began > 50 or (ticks <= START[1] and o[-1][0] >= START[0]) or (i > 400 and o[-1][0] == o[-150][0] > 100))
     return out[-1][0], max(x[1] for x in out), len(out)
 
@@ -73,12 +87,19 @@ def guess_check(spec, node):
 
 
 def suite(root=ROOT):
-    """The whole suite as split by ../suite.py. A file that holds no tests at all does not count as failed."""
-    r = subprocess.run([sys.executable, str(root.parent / "suite.py")], cwd=root, capture_output=True, text=True).stdout
-    bad = [l for l in r.splitlines() if l.startswith("BAD") and "test_pgm_hoard" not in l]
-    last = r.strip().splitlines()[-1] if r.strip() else "no result"
-    n = int(last.split()[1]) if last.startswith("passed ") else 0
-    return n > 900 and not bad, f"{n} tests passed, {len(bad)} files failed"
+    """The whole suite of this very tree on a cloud machine, by ../bin/cloudsuite.sh. Passed only with both of its results, no failure, and the
+    checksum of the tree at the end, which the script prints last."""
+    r = subprocess.run(["bash", str(root.parent / "bin/cloudsuite.sh"), str(root)], cwd=root, capture_output=True, text=True)
+    return read_suite(r.returncode, r.stdout)
+
+
+def read_suite(code, text):
+    lines = text.splitlines()
+    totals = [l for l in lines if re.search(r"\b\d+ passed", l)]
+    n = sum(int(re.search(r"(\d+) passed", l)[1]) for l in totals)
+    bad = [l for l in lines if l.startswith(("FAILED", "ERROR")) or re.search(r"\b\d+ (failed|errors?)\b", l)]
+    whole = code == 0 and any(l.startswith("LOCAL ") for l in totals) and len(totals) == 2 and bool(lines) and re.fullmatch(r"TREE [0-9a-f]{40}", lines[-1]) is not None
+    return whole and n > 900 and not bad, f"{n} tests passed, {len(bad)} failures" + ("" if whole else ", the run is not complete")
 
 
 def verdict(name, cfg, state, nodes, grades, pool, tests=suite):

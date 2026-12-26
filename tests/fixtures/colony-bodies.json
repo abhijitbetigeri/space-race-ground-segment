@@ -1,0 +1,95 @@
+{
+ "ast_c_0081": {
+  "id": "ast_c_0081",
+  "orbital_elements": {
+   "a": 1.348,
+   "arg_periapsis_deg": 134.07,
+   "e": 0.212,
+   "inc_deg": 4.19,
+   "lat_deg": null,
+   "lon_asc_node_deg": 289.99,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 53.2,
+   "parent": "sun",
+   "period_hours": 13719.9307584313
+  },
+  "gravity_ms2": 0.0002679159162965901,
+  "initial_reserves_t": 3756000.0,
+  "commodity_reserves_t": {
+   "metals": 165270.82607383505,
+   "rare_earths": 328204.42452343385,
+   "regolith": 0.0,
+   "water_ice": 1786241.0423452766
+  }
+ },
+ "ast_c_0801": {
+  "id": "ast_c_0801",
+  "orbital_elements": {
+   "a": 3.2429,
+   "arg_periapsis_deg": 92.14,
+   "e": 0.0738,
+   "inc_deg": 5.34,
+   "lat_deg": null,
+   "lon_asc_node_deg": 359.59,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 184.82,
+   "parent": "sun",
+   "period_hours": 51192.4872837109
+  },
+  "gravity_ms2": 0.0003764906827509443,
+  "initial_reserves_t": 10423000.0,
+  "commodity_reserves_t": {
+   "metals": 905604.9180327868,
+   "rare_earths": 2323816.393442623,
+   "regolith": 2221295.081967213,
+   "water_ice": 4972283.606557377
+  }
+ },
+ "ast_m_1013": {
+  "id": "ast_m_1013",
+  "orbital_elements": {
+   "a": 3.3726,
+   "arg_periapsis_deg": 355.26,
+   "e": 0.1423,
+   "inc_deg": 0.79,
+   "lat_deg": null,
+   "lon_asc_node_deg": 281.25,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 263.93,
+   "parent": "sun",
+   "period_hours": 54294.2946035793
+  },
+  "gravity_ms2": 0.00035404865961602546,
+  "initial_reserves_t": 8668000.0,
+  "commodity_reserves_t": {
+   "metals": 2376135.523613963,
+   "pgms": 2536324.435318275,
+   "rare_earths": 1957864.4763860372,
+   "regolith": 792045.1745379877,
+   "thorium_isotopes": 1005630.3901437372
+  }
+ },
+ "ast_c_0863": {
+  "id": "ast_c_0863",
+  "orbital_elements": {
+   "a": 3.2458,
+   "arg_periapsis_deg": 129.73,
+   "e": 0.1987,
+   "inc_deg": 0.12,
+   "lat_deg": null,
+   "lon_asc_node_deg": 71.37,
+   "lon_deg": null,
+   "mean_anomaly_0_deg": 229.38,
+   "parent": "sun",
+   "period_hours": 51261.66412582134
+  },
+  "gravity_ms2": 0.0004668348056257844,
+  "initial_reserves_t": 19871000.0,
+  "commodity_reserves_t": {
+   "metals": 1730807.3701842546,
+   "rare_earths": 4426872.6968174195,
+   "regolith": 4260448.91122278,
+   "water_ice": 9452871.021775542
+  }
+ }
+}

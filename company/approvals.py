@@ -3,6 +3,7 @@
     "approved_missions": {"moon-mine-3": {"ships": 1, "tankers": 5, "max_usd": 4600000}}
 
 A ship that carries machines from Earth needs them named, each at most once: "kits": ["mn_seed_v3"].
+A ship built in orbit needs its rare materials named too: "materials": ["thorium_isotopes"].
 Optional: "unbooked_usd" is what earlier flights really cost beyond the estimates in the ledger. With "share_supply" a
 mission's last tonnes may ride on a supply flight for the stations; it counts as one tanker and pays for its part by weight.
 
@@ -14,7 +15,7 @@ from rules import bridge
 
 from . import mandate
 
-CARGO = {"lox", "lh2", "silicon", "avionics", "structural_parts"}
+CARGO = {"lox", "lh2", "lch4", "silicon", "avionics", "structural_parts"}
 NONE = {"ships": 0, "tankers": 0, "usd": 0.0}
 
 
@@ -34,7 +35,7 @@ def mission(ledger, plan, cfg, tick=None):
     grant = (cfg.get("approved_missions") or {}).get(bill[0]) if bill else None
     if bill and grant is None:
         grant, _ = mandate.grant(ledger, cfg, bill[0], tick, bill[1], bill[2])
-    if not grant or (plan.get("rider") and not grant.get("share_supply")) or not set(plan["cargo"]) <= CARGO:
+    if not grant or (plan.get("rider") and not grant.get("share_supply")) or not set(plan["cargo"]) <= CARGO | set(grant.get("materials") or ()):
         return None
     name, kind, usd = bill
     kits = [k["bp"] if isinstance(k, dict) else k for k in plan.get("kits") or ()]

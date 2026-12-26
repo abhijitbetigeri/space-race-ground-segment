@@ -126,17 +126,25 @@ class BeltScan:
     def __init__(self, ledger, dispatcher, log):
         self.l, self.d, self.log = ledger, dispatcher, log
 
-    def step(self, v):
-        spec = v.cfg.get("belt_scan")
-        if not spec or not v.in_contact(spec["node"]):
-            return
-        key = f"belt_scan:{spec['name']}"
-        st = self.l.get(key) or {"built": False, "scans": 0, "tries": 0, "at": -999, "known": sorted(v.discovered), "found": {}}
-        self._note(v, st)
-        if st["tries"] < self.TRIES and v.tick - st["at"] >= (spec["gap_ticks"] if st["scans"] else self.WAIT):
-            self._act(v, spec, st)
-        if st != self.l.get(key):
-            self.l.set(key, st)
+    def step(self, v, busy=False):
+        """The series take turns with the one scout, the one that waited longest first. A scan takes 5 s, so no two go out in one cycle:
+        4 ticks lie between them, and 12 while a ship is being fuelled (`busy`), when each series also waits 24. Only the first series builds the scout."""
+        first = v.cfg.get("belt_scan")
+        specs = [s for s in (first, *(v.cfg.get("belt_scans_also") or ())) if s and v.in_contact(s["node"]) and (s is first or v.asm(s["label"]) is not None)]
+        states = [self._state(v, s) for s in specs]
+        free = v.tick - max((st["at"] for st in states), default=0) >= (12 if busy else 4)
+        for spec, st in sorted(zip(specs, states), key=lambda x: x[1]["at"]):
+            self._note(v, st)
+            if free and st["tries"] < self.TRIES and v.tick - st["at"] >= max(24 if busy else 0, spec["gap_ticks"] if st["scans"] else self.WAIT):
+                free = not self._act(v, spec, st)
+            if st != self.l.get(self._key(spec)):
+                self.l.set(self._key(spec), st)
+
+    def _key(self, spec):
+        return f"belt_scan:{spec['name']}"
+
+    def _state(self, v, spec):
+        return self.l.get(self._key(spec)) or {"built": False, "scans": 0, "tries": 0, "at": -999, "known": sorted(v.discovered), "found": {}}
 
     def _note(self, v, st):
         for i, a in v.discovered.items():
@@ -146,6 +154,7 @@ class BeltScan:
                 self.log("asteroid_found", id=i, tick=v.tick, **st["found"][i])
 
     def _act(self, v, spec, st):
+        """True when an order went out, settled or not."""
         unit = v.asm(spec["label"])
         if unit is None:
             bom, keep = D.STATIONS[D.SCOUT]["bom"], {"structural_parts": spec["keep_parts_t"], "avionics": spec["keep_avionics_t"]}
@@ -162,13 +171,14 @@ class BeltScan:
         r = self.d.send(key=f"belt-{spec['name']}-{what}-{st['scans']}-{st['tries']}", planner=self.name, actions=acts, tick=v.tick,
                         reason=f"Belt scan {spec['name']}: {what} with {spec['label']} at {spec['node']}")
         if r.state not in ("done", "failed"):
-            return                                          # not settled: the same key goes out again
+            return True                                     # not settled: the same key goes out again
         self.log("belt_scan", step=what, state=r.state, result=r.summaries()[:1])
         st.update(at=v.tick, tries=0 if r.ok else st["tries"] + 1)
         if what == "scan" and r.ok:
             st["scans"] += 1
         if what == "build" and r.ok:
             st["built"] = True
+        return True
 
 
 QUOTE = re.compile(r"requires ([\d.]+)t propellant \(cruise ([\d.]+)t(?: \+ arrival EDL reserve ([\d.]+)t)?, .v ([\d.]+) m/s\)")

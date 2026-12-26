@@ -1,0 +1,60 @@
+{
+ "body": "ast_c_0081",
+ "ship": "hydrogen_ship_1290p",
+ "least_kw": 400.0,
+ "most_dry_t": 114.0,
+ "kit": "mn_seed_v3",
+ "cargo": {
+  "structural_parts": 18.2,
+  "avionics": 2.9
+ },
+ "payload_t": 36.5,
+ "ships": [
+  {
+   "label": "hs-1",
+   "to": "ast_c_0801",
+   "window": [
+    171890,
+    172000
+   ]
+  },
+  {
+   "label": "hs-2",
+   "to": "ast_m_1013",
+   "window": [
+    172130,
+    172190
+   ]
+  },
+  {
+   "label": "hs-3",
+   "to": "ast_c_0863",
+   "window": [
+    172420,
+    172510
+   ]
+  }
+ ],
+ "lat": 20.0,
+ "lon": 0.0,
+ "tof_hours": [
+  8000,
+  24001,
+  100
+ ],
+ "max_dv_km_s": 10.0,
+ "full": {
+  "lh2": 184.2,
+  "lox": 1105.2
+ },
+ "spare_lh2_t": 0.5,
+ "lead_ticks": 400,
+ "fill_ticks": 100,
+ "keeper": "site_fdir_v4",
+ "drill": "mn-rare-f-41",
+ "stack": "mn-refine-f-41",
+ "most_damage": 0.06,
+ "keep_parts_t": 2000.0,
+ "keep_avionics_t": 2000.0,
+ "most_gone_t": 0.5
+}

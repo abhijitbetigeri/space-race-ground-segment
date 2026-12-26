@@ -121,6 +121,14 @@ class RunsOut(unittest.TestCase):
         self.assertEqual(P._next_job("rare", set(), both), "rare")
         self.assertEqual(P._next_job("smelt", {"regolith"}, both), "smelt")
 
+    def test_without_metals_the_platinum_metals_come_before_silicon(self):
+        """ast_s_0034, tick 156471: the metals ran out, 2,600 drills went on to silicon and 486,544 t of platinum metals lay untouched."""
+        gone, native = {"regolith", "metals"}, ("silicon", "pgms")
+        self.assertEqual([P._next_job(t, gone, native) for t in ("ore", "metal", "sili", "pgm", "rare")], ["pgm"] * 4 + ["rare"])
+        self.assertEqual(P._next_job("metal", gone, ("silicon",)), "sili")                          # no platinum metals: as before
+        self.assertEqual(P._next_job("sili", {"regolith"}, ("metals", "silicon", "pgms")), "sili")   # metals left: silicon is needed for parts
+        self.assertEqual(P._next_job("metal", gone | {"pgms"}, ("silicon",)), "sili")
+
 
 class Unchanged(unittest.TestCase):
     """The Moon: neither a site without `direct` nor one whose survey names no such ore may see a new order."""

@@ -17,7 +17,7 @@ import lint_vm  # noqa: E402
 import mine as M  # noqa: E402
 from company import mine as P  # noqa: E402
 
-SHORT = {"extractor": "E", "processor": "P", "fabricator": "F", "solar_array": "S", "radiator": "R", "battery_bank": "B"}
+SHORT = {"extractor": "E", "processor": "P", "fabricator": "F", "solar_array": "S", "radiator": "R", "battery_bank": "B", "cargo_bay": "C"}
 BPS = {n: M.rig(n, **{SHORT[k]: c for k, c in Counter(b["modules"]).items()}) for n, b in P.BLUEPRINTS.items()}
 GOAL = 200e6
 ALONE = [{"kits": [P.FACTORY_KIT], "cargo": {"avionics": 15.8, "silicon": 4.5}}]
@@ -32,6 +32,8 @@ class Server:
     """The part of the game server the planner talks to, on top of the simulator."""
 
     unit_cap = 10_000
+    designs = list(P.BLUEPRINTS)
+    calm = {}
 
     def __init__(self, site, law="sum", ships=6, every=80, scrap=True, manifest=P.SHIPS, **physics):
         self.cx = M.Complex(site, {}, bank=BPS["mn_bank_v3"], law=law, cash=0.0, **physics)
@@ -60,12 +62,12 @@ class Server:
             out.append({"assembly_id": a.aid, "label": a.label, "unit_count": a.units, "health": a.health, "battery_kwh": a.batt * a.units,
                         "policy": {"enabled": True}, "blueprint": a.bp.name,
                         "last_output_note": "regolith reserves depleted" if a.task == "ore" and not self.cx.site.f("regolith") else "nominal",
-                        "site_autonomy_program_id": "edge-" + a.task if a.bound else None, "in_transit": False})
+                        "site_autonomy_program_id": "edge-" + a.task + self.calm.get(a.task, "") if a.bound else None, "in_transit": False})
         lit = lambda t: self.cx.site.light(t) > 0
         now = self.cx.tick
         change = next((n for n in range(1, 83) if lit(now + n) != lit(now)), None)
         view = {"light": {"flux": self.cx.site.light(now), "change": change}, "tick": now, "in_contact": True, "inventory": dict(self.cx.inv), "assemblies": out,
-                "kits": copy.deepcopy(self.kits), "programs": {n: "edge-" + n.split("_")[1] for n in P.PROGRAMS}, "refusals": self.refusals}
+                "kits": copy.deepcopy(self.kits), "programs": {n: "edge-" + n.split("_")[1] + n[-4:] * n.endswith("_v14") for n in P.PROGRAMS}, "refusals": self.refusals, "designs": self.designs}
         self.refusals = []
         return json.loads(json.dumps(view))
 
@@ -106,7 +108,11 @@ class Server:
         elif k == "bind_site_autonomy":
             t = self.find(a["assembly_id"])
             task = a["program_id"].split("_")[1]
-            assert a["program_id"] == P.program_for(task) and P._KIND.get(task) == P._KIND.get(t.task)
+            if a["program_id"] != P.program_for(task):
+                assert a["program_id"] == P.program_for(task, True)
+                self.calm = dict(self.calm, **{task: "_v14"})
+                self.cx.prog[task] = M.program(task, ROOT / "flight_sw" / "miner_v14.py")
+            assert (task == "vent" or t.task in ("vent", "dump") or P._KIND.get(task) == P._KIND.get(t.task))
             t.task, t.bound = task, True
         elif k == "set_policy":
             self.find(a["assembly_id"])
@@ -306,10 +312,12 @@ class Data(unittest.TestCase):
             self.assertLessEqual(BPS[n].slots, 12)
 
     def test_programs_lint_and_carry_their_role(self):
-        self.assertEqual(len(set(P.PROGRAMS.values())), 12)
+        self.assertEqual(len(set(P.PROGRAMS.values())), 19)
+        self.assertEqual(sorted(n for n in P.PROGRAMS if "refine" in n), ["mine_refine_v14", "mine_refine_v16", "mine_refine_v4"])      # the last one stops later
         for n, src in P.PROGRAMS.items():
             self.assertEqual(lint_vm.lint_source(src, "step_site"), ([], []))
-            self.assertIn(f'return "{n.split("_")[1]}"', src)
+            if n not in ("mine_vent_v12", "mine_dump_v12"):                         # a program of its own, with one job
+                self.assertIn(f'return "{n.split("_")[1]}"', src)
 
     def test_ships_carry_no_more_than_36_t(self):
         for s in P.SHIPS:
@@ -318,7 +326,7 @@ class Data(unittest.TestCase):
 
     def test_setup_is_idempotent(self):
         acts = P.setup_actions((), ())
-        self.assertEqual(len(acts), len(P.BLUEPRINTS) + 12)
+        self.assertEqual(len(acts), len(P.BLUEPRINTS) - len(P.SUN) + 19)      # the sun designs are registered by company/designs.py
         self.assertEqual(P.setup_actions(P.BLUEPRINTS, P.PROGRAMS), [])
 
 

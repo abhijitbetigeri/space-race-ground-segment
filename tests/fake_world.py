@@ -140,8 +140,8 @@ class FakeWorld:
             self.tick += 1
             for box in [b for n, b in self.inv.items() if not n.startswith("earth")]:
                 box["lh2"] = box.get("lh2", 0.0) * (1 - 0.0022)
-                lost = getattr(self, "dodging", 0.0)            # tonnes per tick the stations burn, hydrogen first
-                for c in ("lh2", "lox"):
+                lost = getattr(self, "dodging", 0.0)            # tonnes per tick the stations burn, methane first, as at leo_freeflyer on 25 December
+                for c in ("lch4", "lh2", "lox"):
                     q = min(lost, box.get(c, 0.0))
                     box[c], lost = box.get(c, 0.0) - q, lost - q
             for a in self.asm.values():

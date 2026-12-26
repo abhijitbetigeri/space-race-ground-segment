@@ -10,9 +10,9 @@ GONE = {"gone": ["regolith", "metals", "silicon", "rare_earths", "pgms"], "alloy
 
 class Mine:
     """Scrap, repair and nozzle factories by the receipts of 24 December."""
-    def __init__(self, health=0.83, n=100, alloy=1, avionics=8000.0):        # as many per bank as the live site had
+    def __init__(self, health=0.83, n=100, alloy=1, avionics=8000.0):        # platinum metals as far as the store has room for them
         self.asm = {a["assembly_id"]: a for a in [asm("bank", i, health) for i in range(n)] + [asm("alloy", i, 0.66) for i in range(alloy)]}
-        self.stock, self.mem, self.tick, self.scrapped = {"pgms": 600000.0, "refined_rare": 38000.0, "structural_parts": 0.0, "avionics": avionics, "metals": 0.0}, dict(GONE), 1000, 0
+        self.stock, self.mem, self.tick, self.scrapped = {"pgms": 300000.0, "refined_rare": 38000.0, "structural_parts": 0.0, "avionics": avionics, "metals": 0.0}, dict(GONE), 1000, 0
 
     def look(self, flux=0.8, rule=RULE):
         view = {"tick": self.tick, "in_contact": True, "light": {"flux": flux, "change": None}, "inventory": dict(self.stock), "assemblies": [dict(a) for a in self.asm.values()], "kits": [], "programs": {}, "refusals": []}

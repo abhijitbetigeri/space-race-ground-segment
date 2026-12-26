@@ -1,0 +1,65 @@
+{
+ "name": "ast-mine-8",
+ "evidence": "asteroid-mine-ast_m_0051",
+ "kits": [
+  "mn_seed_v3"
+ ],
+ "labels": {
+  "mn_seed_v3": "mn-parts-s-959"
+ },
+ "from": "leo_freeflyer",
+ "dest": "ast_m_0051",
+ "land": true,
+ "body": "ast_m_0051",
+ "lat": 0.0,
+ "lon": 0.0,
+ "cargo": {
+  "structural_parts": 6.0,
+  "avionics": 4.7,
+  "silicon": 3.3
+ },
+ "keep": {
+  "avionics": 5.0,
+  "silicon": 0.5
+ },
+ "cap_usd": 4000000,
+ "max_tankers": 6,
+ "tof_hours": [
+  800,
+  2000,
+  100
+ ],
+ "look_ticks": 3000,
+ "max_dv_km_s": 5.9,
+ "landing_share": 0.5,
+ "not_before_tick": 159190,
+ "mine": {
+  "preserve": {
+   "below": 0.94
+  },
+  "grades": null,
+  "nozzle_start": true,
+  "dark_ticks": 28,
+  "direct": [
+   "metals",
+   "pgms"
+  ],
+  "night_units": 200,
+  "switch_units": 8000,
+  "refit": {
+   "groups": {}
+  },
+  "spare": 0.04,
+  "least_ore_t": {
+   "metals": 150000,
+   "pgms": 150000,
+   "rare_earths": 120000
+  }
+ },
+ "least_lh2_t": 1.0,
+ "route_margin": 1.015,
+ "ahead_ticks": [
+  190,
+  200
+ ]
+}
